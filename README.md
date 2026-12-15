@@ -6,3 +6,4 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browse
 
 - `index.html`: the whole site. Contact details are in the `CONTACT` line near the bottom.
 - `assets/`: all the illustrations, as SVG files.
+- `gubbi/`: a concept site for a made-up bakery. Its bread photos are public domain (CC0), from StockSnap and rawpixel.

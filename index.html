@@ -173,6 +173,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
  @keyframes up{from{transform:translateY(100%)}}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#is{justify-self:start;align-self:flex-start;font-weight:600;text-underline-offset:4px;padding-block:6px}#is[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -251,7 +252,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
   <div class="open" id="iw"><div class="pic"><img id="ic" alt=""></div><div class="web">
     <button class="rnd" id="ix" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h3 id="ih"></h3>
-    <ul id="il"></ul>
+    <ul id="il"></ul><a id="is" href="gubbi/" hidden>See Gubbi, a bakery site we made up</a>
     <div><p id="iq">What are you?</p><div class="who" id="ig" role="group" aria-labelledby="iq"></div></div>
     <div class="go"><button class="btn" id="iy" type="button"></button><button class="rnd" id="ip" type="button" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><button class="rnd" id="io" type="button" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div>
   </div></div>
@@ -324,7 +325,7 @@ let cur=0,pick='';
 const choose=t=>{pick=t;[...$('ig').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===t));$('iy').textContent=t?`Get my ${t.toLowerCase()} website`:ideas[cur][4]};
 function openIdea(i){cur=(i+N)%N;const d=ideas[cur],w=$('iw');$('ic').src=`assets/cover-${d[0]}.svg`;$('ih').textContent=`Need a website for ${d[3]}?`;
  w.style.setProperty('--bg2',d[1]);w.classList.remove('swap');if($('idea').open){void w.offsetWidth;w.classList.add('swap')}
- $('il').innerHTML=d[5].map(x=>`<li>${x}</li>`).join('');$('ig').innerHTML=d[6].map(x=>`<button type="button">${x}</button>`).join('');choose('');
+ $('il').innerHTML=d[5].map(x=>`<li>${x}</li>`).join('');$('ig').innerHTML=d[6].map(x=>`<button type="button">${x}</button>`).join('');choose('');$('is').hidden=d[0]!=='baker';
  if(!$('idea').open)$('idea').showModal()}
 $('ig').onclick=e=>{const b=e.target.closest('button');if(b)choose(pick===b.textContent?'':b.textContent)};
 $('ip').onclick=()=>openIdea(cur-1);$('io').onclick=()=>openIdea(cur+1);
