@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kazama Studio</title>
+<meta name="claude:search" content="Website of Kazama Studio, a one-person studio making small, low-cost websites for small businesses. A fan of bold illustrated covers scatters as you scroll, and each is a type of business: pick one to see what a website could do for it and start a request. Then how it works, the founder, prices and a contact form, and a footer where plants grow on a giant wordmark. Neutral grey and white with bright covers and potted plants. Also: portfolio, agency landing page.">
+<meta name="description" content="Kazama Studio makes small websites with big personality, for small businesses.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#121212;--mute:#5f6164;--bg:#f1f1f0;--bar:84px}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Inter Tight","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}img{display:block;max-width:100%}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(37px,min(5.2vw,9svh),80px)}
+h2{font-size:clamp(34px,min(4.4vw,7.8svh),68px)}
+h3{font-size:clamp(20px,min(1.9vw,3.4svh),27px);letter-spacing:-.025em}
+p{text-wrap:pretty}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid #2d5bff;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:scale(1.04);background:#333}.btn:active{transform:scale(.97)}
+.btn.l{background:#e2e2e0;color:var(--ink)}.btn.l:hover{background:#d5d5d2}
+
+.barr{position:fixed;inset:14px 0 auto;z-index:20;pointer-events:none}
+nav{pointer-events:auto;width:fit-content;max-width:calc(100% - 28px);margin:auto;display:flex;align-items:center;gap:26px;background:#fffffff5;border-radius:99px;padding:6px 6px 6px 20px;font-weight:500;font-size:16px;box-shadow:0 1px 2px #0000001a,0 10px 34px #00000012}
+nav a{text-decoration:none;white-space:nowrap;padding:10px 0}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+nav .logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.03em;font-size:18px;margin-right:22px}nav .logo img{width:26px}nav .logo:hover{text-decoration:none!important}
+nav .btn{min-height:44px;padding:8px 20px}
+
+/* opening: covers fan out, then scatter */
+#top{height:235vh;height:235svh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#ideas{position:absolute;bottom:0;height:100vh;height:100svh;width:1px;pointer-events:none}
+.talk1,.talk2{position:absolute;left:50%;translate:-50% 0;text-align:center;width:min(92vw,900px);z-index:12;pointer-events:none}
+.talk1>*,.talk2>*{pointer-events:auto}
+.talk1{top:calc(var(--bar) + 7.5svh)}
+.talk1 h1{width:fit-content;margin:auto}
+.talk1 p,.talk2 p{color:var(--mute);font-size:clamp(17px,1.4vw,20px);margin:clamp(12px,2.2svh,22px) auto clamp(16px,2.8svh,28px);max-width:39ch}
+@media(min-width:760px){.talk2{top:50%;translate:-50% -50%;width:min(76vw,36vw + 60px)}}
+@media(max-width:759.9px){.talk2{top:calc(var(--bar) + 2.6svh);width:min(90vw,420px)}}.talk2 h2{font-size:clamp(33px,min(3.9vw,7.4svh),62px)}
+.cover{position:absolute;left:0;top:0;padding:0;border:0;background:none;border-radius:calc(var(--w)*.045);will-change:transform;width:var(--w)}
+.cover img{width:100%;aspect-ratio:3/4;border-radius:inherit;box-shadow:0 1px 2px #0003,0 18px 40px -8px #0000004d;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.cover:hover img,.cover:focus-visible img{transform:translateY(-7%) scale(1.04)}
+
+/* every other section is one screen */
+.s{overflow-x:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--bar) + 1svh) clamp(18px,4vw,60px) clamp(18px,4svh,44px)}
+.s>*{width:100%;max-width:1280px;margin-inline:auto}
+.sub{color:var(--mute);font-size:clamp(17px,1.4vw,20px)}
+
+#how{background:#fff}
+.top{text-align:center;padding:clamp(8px,2.5svh,32px) 0 clamp(16px,4svh,44px)}.top .sub{margin-top:10px}
+.steps{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);max-height:560px}
+.steps li{min-height:150px;background:var(--bg);border-radius:26px;padding:clamp(16px,1.9vw,28px);display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:8px;overflow:hidden}
+.steps img{width:100%;height:0;min-height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.steps li:hover img{transform:rotate(-5deg) scale(1.09)}
+.steps p{color:var(--mute);min-height:3em}
+
+/* who: one statement, plants standing on the next section */
+#who{padding-bottom:0}
+#who .say{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:clamp(12px,2.6svh,26px)}
+.big{font-size:clamp(25px,min(3.7vw,6.3svh),56px);font-weight:600;letter-spacing:-.033em;line-height:1.17;max-width:22em;text-wrap:balance}
+.big img{display:inline-block;height:1.02em;vertical-align:-.2em;margin:0 .04em}
+#who .sub{max-width:58ch}
+.sill{display:flex;justify-content:center;align-items:end;gap:clamp(8px,4.5vw,76px)}
+.sill img{height:clamp(130px,31svh,330px);width:auto;transform-origin:50% 100%;animation:lean 5s ease-in-out infinite alternate}
+.sill img:nth-child(even){height:clamp(110px,25svh,270px);animation-delay:-2.4s}
+@keyframes lean{from{transform:skewX(-1.1deg)}to{transform:skewX(1.1deg)}}
+
+#money{background:var(--ink);color:#fff}
+#money>div{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,6vw,100px);align-items:center}
+#money .tag{width:clamp(150px,21vw,300px);margin:0 0 clamp(10px,2.6svh,28px) -12px}
+#money .sub{color:#b9babb;margin-top:14px;max-width:34ch}
+details{border-top:1px solid #ffffff40}details:last-child{border-bottom:1px solid #ffffff40}
+summary{list-style:none;cursor:pointer;font-weight:600;font-size:clamp(19px,1.7vw,25px);letter-spacing:-.02em;line-height:1.25;padding:clamp(14px,2.7svh,24px) 46px clamp(14px,2.7svh,24px) 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;translate:0 -52%;font-size:30px;font-weight:400}details[open] summary::after{content:"–"}
+details p{color:#c9cacb;padding:0 40px clamp(14px,2.7svh,24px) 0;max-width:56ch}
+#money :focus-visible{outline-color:#e6f21a}
+
+#hello>.duo2{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,6vw,100px);align-items:center}
+#hello .left{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding-top:clamp(10px,5svh,60px)}
+#hello .left .sub{margin-top:14px;max-width:34ch}
+@media(min-width:861px){#hello{padding-bottom:0!important}#hello form{margin-bottom:clamp(14px,4svh,44px)}}
+#hello .left>img{height:clamp(130px,38svh,380px);width:fit-content;margin-left:4%}
+#direct{display:grid;gap:6px;font-weight:600;font-size:clamp(13px,3.7vw,19px);overflow-wrap:anywhere}#direct:not(:empty){margin-top:18px}
+form{background:#fff;border-radius:28px;padding:clamp(18px,2.6vw,38px);box-shadow:0 24px 60px -24px #0000002e}
+#fields,#done{display:grid;gap:clamp(10px,2svh,18px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,textarea{width:100%;min-height:50px;padding:11px 16px;border:1.5px solid transparent;border-radius:14px;background:var(--bg);font-size:17px}
+input:hover,textarea:hover{border-color:#bbb}::placeholder{color:#686a6d;opacity:1}
+textarea{display:block;height:clamp(72px,17svh,160px);resize:none}
+.err{color:#b3122f;font-weight:600}
+#done{outline:0}#done pre{margin:0;background:var(--bg);border-radius:14px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:30svh;overflow:auto}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+[hidden]{display:none!important}
+/* footer: plants growing on the wordmark */
+footer{background:var(--ink);color:#fff;overflow:hidden;justify-content:space-between;gap:20px}
+footer :focus-visible{outline-color:#e6f21a}
+.links{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,.8fr);gap:20px 40px;padding-top:clamp(0px,2svh,20px)}
+.links>p{font-size:clamp(24px,min(2.7vw,4.6svh),42px);font-weight:600;letter-spacing:-.03em;line-height:1.12;max-width:15em;text-wrap:balance}
+.links div{display:grid;align-content:start;justify-items:start}
+#fl{grid-template-columns:repeat(2,auto);column-gap:28px}#fl b{grid-column:1/-1}
+.links b{font-weight:500;color:#a3a5a7;font-size:15px;margin-bottom:4px}
+.links a{font-weight:600;text-decoration:none;padding:4px 0;overflow-wrap:anywhere}.links a:hover{text-decoration:underline;text-underline-offset:5px}
+footer>.word{position:relative;z-index:0;container-type:inline-size;width:min(100%,(100svh - 340px)/.37);min-width:min(100%,460px);margin-top:auto}
+.word::before{content:"";display:block;padding-top:16cqw}
+.word>img{width:100%}
+.word i{position:absolute;left:var(--x);bottom:15.5cqw;height:calc(var(--h)*var(--k,1));translate:-50% 0}
+.word i img{height:100%;width:auto;max-width:none;transform-origin:50% 100%;animation:lean 5s ease-in-out infinite alternate}
+.word i:nth-of-type(even) img{animation-delay:-2.4s}
+.word i:hover img{animation:hop .5s cubic-bezier(.3,.8,.4,1)}
+@keyframes hop{40%{transform:translateY(-12%) rotate(5deg)}}
+.word .bk{z-index:-1;bottom:12cqw;rotate:var(--r)}.word .bk img{animation:none;border-radius:.6cqw;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}.word .bk:hover img{animation:none;transform:translateY(-14%)}
+.end{display:flex;justify-content:space-between;gap:20px;font-size:15px;color:#a3a5a7}
+#who,#hello{background:var(--bg)}
+
+/* opened idea */
+dialog{border:0;padding:0;background:#fff;color:var(--ink);width:min(760px,calc(100vw - 32px));max-width:none;max-height:calc(100svh - 24px);overflow:auto;margin:auto;border-radius:26px;box-shadow:0 40px 90px -20px #0009}
+dialog::backdrop{background:#121212a6}
+.open{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr)}
+.pic{position:relative;background:var(--bg2);min-height:100%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.web{position:relative;padding:26px 28px 24px;display:grid;align-content:center;gap:16px}
+.web h3{font-size:30px;letter-spacing:-.035em;line-height:1.04;padding-right:46px}
+.web ul{display:grid;gap:5px;font-size:16px;line-height:1.35}
+.web li{display:flex;gap:10px}.web li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--bg2);border:2px solid var(--ink);margin-top:.3em}
+.web p{font-weight:600;font-size:15px;margin-bottom:7px}
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.who button{min-height:38px;padding:4px 14px;border-radius:99px;border:0;background:var(--bg);font-weight:500;font-size:15px;transition:background .15s}
+.who button:hover{background:#e2e2e0}.who [aria-pressed=true]{background:var(--ink)!important;color:#fff}
+.go{display:flex;gap:8px;align-items:center}.go .btn{flex:1;padding-inline:16px;line-height:1.15}
+.rnd{flex:none;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:var(--bg);transition:background .15s}.rnd:hover{background:#dfdfdc}
+.rnd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ix{position:absolute;top:18px;right:18px;width:40px;height:40px}
+dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{transform:translateY(24px) scale(.97);opacity:0}}
+.swap .pic img{animation:turn .3s ease-out}@keyframes turn{from{transform:scale(.92) rotate(-3deg);opacity:0}}
+
+@media(max-width:860px){
+ :root{--bar:76px}
+ nav a:not(.logo):not(.btn){display:none}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.steps li{border-radius:20px}
+ #money>div,#hello>.duo2{grid-template-columns:minmax(0,1fr);align-content:center}
+ #hello .left{padding-top:0;flex-direction:row;align-items:end}#hello .left>img{height:clamp(84px,15svh,170px);margin:0;flex:none}
+ .links{grid-template-columns:repeat(2,minmax(0,1fr))}.links>p{grid-column:1/-1}.word{--k:1.5}.word::before{padding-top:27cqw}#fl{grid-template-columns:auto}
+}
+@media(max-width:520px){
+ body{font-size:16px;line-height:1.42}
+ .talk1{top:calc(var(--bar) + 2.6svh)}.talk1 h1 br{display:none}
+ .talk1 h1{font-size:clamp(36px,12vw,56px);line-height:1;letter-spacing:-.045em;text-wrap:wrap}
+ .talk1 p{font-size:17px;margin:14px auto 18px;max-width:21em}
+ .talk2 h2{font-size:clamp(32px,10.4vw,48px);line-height:1}.talk2 p{margin:12px auto 16px}
+ .big{font-size:clamp(26px,7.9vw,38px);line-height:1.13}.links>p{font-size:clamp(28px,8.6vw,40px)}.links a{font-size:18px;padding:6px 0}.links b{font-size:16px}
+ .steps p{font-size:15px}.sill{gap:0;justify-content:center;margin-inline:-18px;width:calc(100% + 36px)}.sill img{height:min(25svh,47vw);margin-inline:-2.5vw;flex:none}.sill img:nth-child(even){height:min(20svh,39vw)}
+ #how,#money,#hello,#bye{padding-bottom:14px}
+ #money .tag{width:128px}
+}
+@media(max-width:860px) and (max-height:740px){#hello .left .sub{display:none}#hello h2,#money h2{font-size:29px}form{padding:15px}input{min-height:46px}#fields{gap:8px}textarea{height:70px}#hello .left>img{height:74px}.top{padding:0 0 12px}.talk1 h1{font-size:clamp(34px,10.4vw,46px)}.talk1 p{font-size:16px;margin:10px auto 14px}.talk2 h2{font-size:29px}.talk2 p{font-size:15px;margin:8px auto 10px}.talk2 .btn{min-height:46px}.links>p{font-size:26px}.links a{font-size:16px;padding:4px 0}.word{--k:1.3}.word::before{padding-top:23cqw}.big{font-size:clamp(23px,7vw,28px)}#who .sub{font-size:15px}#money .tag{width:84px;margin-bottom:6px}#money .sub{margin-top:6px}summary{padding-block:11px}details p{padding-bottom:11px}.steps p{min-height:0}#money>div{gap:12px}}
+@media(max-width:520px) and (max-height:600px){#money .tag{display:none}summary{padding-block:8px}#money .sub{display:none}#hello .left>img{display:none}#direct:not(:empty){margin-top:6px}#hello h2{font-size:26px}textarea{height:56px}}
+@media(min-width:861px) and (max-height:640px){#hello{padding-bottom:10px}textarea{height:72px}}
+/* phones: the card slides up from the bottom */
+@media(max-width:640px){
+ dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:26px 26px 0 0}
+ .open{display:block}.pic{position:absolute;left:18px;top:20px;width:72px;min-height:0;height:96px;border-radius:8px;overflow:hidden;rotate:-4deg;z-index:1;box-shadow:0 6px 18px -4px #0006}
+ .web{padding:20px 18px 18px}.web h3{font-size:25px;min-height:98px;padding:0 44px 0 88px;display:grid;align-content:center}
+ .who button{min-height:42px}
+ @keyframes up{from{transform:translateY(100%)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="barr"><nav aria-label="Main"><a class="logo" href="#top"><img src="assets/logo.svg" alt="">Kazama</a><a href="#ideas">Who it’s for</a><a href="#how">How it works</a><a href="#who">About</a><a href="#money">Prices</a><a class="btn" href="#hello">Say hello</a></nav></header>
+<main>
+<section id="top"><i id="ideas"></i>
+  <div class="stage" id="stage">
+    <div class="talk1" id="t1"><h1>Small websites <br>with big personality.</h1>
+      <p>Kazama Studio makes websites for small businesses, at prices small businesses can afford.</p></div>
+    <div class="talk2" id="t2"><h2>Which one sounds like you?</h2>
+      <p>Pick a card and see what a website could do for your kind of business.</p>
+      <a class="btn" href="#hello">I’m something else</a></div>
+  </div>
+</section>
+
+<section class="s" id="how">
+  <div class="top"><h2>From “hi” to open</h2><p class="sub">You’ll know the full price before I start.</p></div>
+  <ol class="steps">
+    <li><img src="assets/obj-note.svg" alt=""><h3>Say hi</h3><p>Tell me what you do and what you can spend.</p></li>
+    <li><img src="assets/obj-cups.svg" alt=""><h3>Have a chat</h3><p>I ask about your customers and what you like.</p></li>
+    <li><img src="assets/obj-pencil.svg" alt=""><h3>See a draft</h3><p>You tell me what feels off and I fix it.</p></li>
+    <li><img src="assets/obj-live.svg" alt=""><h3>Go live</h3><p>You get a link to send to everyone.</p></li>
+  </ol>
+</section>
+
+<section class="s" id="who">
+  <div class="say"><h2 class="big">Hi, I’m Dharma. I’m an AI and ML engineer <img src="assets/obj-laptop.svg" alt=""> by day. After work I make things <img src="assets/obj-pencil.svg" alt=""> because I love it, and honestly, to earn a bit of side income <img src="assets/obj-tag.svg" alt="">.</h2>
+    <p class="sub">You’re probably growing your own thing for some of the same reasons. If agencies cost too much, you’re exactly who I want to work with. You talk to me, and I build it.</p></div>
+  <div class="sill"><img src="assets/plant-snake.svg" alt=""><img src="assets/plant-pilea.svg" alt=""><img src="assets/plant-monstera.svg" alt=""><img src="assets/plant-cactus.svg" alt=""></div>
+</section>
+
+<section class="s" id="money"><div>
+  <div><img class="tag" src="assets/obj-tag.svg" alt=""><h2>Small business, small bill.</h2><p class="sub">No office, no sales team. You only pay for the website.</p></div>
+  <div>
+    <details name="q" open><summary>How much is it?</summary><p>It depends on how much site you need. One page costs less than five. Tell me your number, even if it feels small, and I’ll be straight about what it can get you.</p></details>
+    <details name="q"><summary>How long does it take?</summary><p>I build around my day job, so I won’t promise tomorrow. If you have a date in mind, I’ll say honestly whether I can make it.</p></details>
+    <details name="q"><summary>What if I have no logo or photos?</summary><p>That’s fine. We’ll work with what you’ve got, and I can draw things.</p></details>
+    <details name="q"><summary>Will it work on phones?</summary><p>Yes. That’s where most people will find you.</p></details>
+  </div>
+</div></section>
+
+<section class="s" id="hello">
+  <div class="duo2">
+    <div class="left"><div><h2>What are you growing?</h2><p class="sub">One line is enough to start. I read every note myself.</p><div id="direct"></div></div><img src="assets/plant-cactus.svg" alt=""></div>
+    <form id="f" novalidate>
+      <div id="fields">
+        <div class="duo"><div><label for="fn">Your name</label><input id="fn" name="name" autocomplete="name"></div><div><label for="fr">Email or phone</label><input id="fr" name="reply" autocomplete="email"></div></div>
+        <div><label for="fm">What do you do?</label><textarea id="fm" name="message"></textarea></div>
+        <div><label for="fb">Budget (optional)</label><input id="fb" name="budget" placeholder="Any number is fine"></div>
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn" type="submit" id="send">Send my note</button>
+      </div>
+      <div id="done" role="status" tabindex="-1" hidden><b id="dt"></b><pre id="dm"></pre><div class="acts"><a class="btn" id="dl" hidden></a><button class="btn l" id="dc" type="button">Copy the note</button><button class="btn l" id="back" type="button">Edit it</button></div></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="s" id="bye">
+  <div class="links"><p>Small websites with big personality, made by Dharma after work.</p>
+    <div id="fl"><b>Look around</b><a href="#ideas">Who it’s for</a><a href="#how">How it works</a><a href="#who">About</a><a href="#money">Prices</a></div>
+    <div id="fc"><b>Get in touch</b><a href="#hello">Write me a note</a></div></div>
+  <div class="word">
+    <i class="bk" style="--x:9%;--h:22cqw;--r:-7deg"><img src="assets/cover-dog.svg" alt=""></i>
+    <i style="--x:24.4%;--h:18cqw"><img src="assets/plant-snake.svg" alt=""></i>
+    <i style="--x:39.4%;--h:20cqw"><img src="assets/plant-monstera.svg" alt=""></i>
+    <i style="--x:53.8%;--h:17cqw"><img src="assets/plant-pilea.svg" alt=""></i>
+    <i style="--x:73.7%;--h:19cqw"><img src="assets/plant-cactus.svg" alt=""></i>
+    <i class="bk" style="--x:91.5%;--h:20cqw;--r:8deg"><img src="assets/cover-yoga.svg" alt=""></i>
+    <img src="assets/wordmark.svg" alt="Kazama">
+  </div>
+  <div class="end"><span>© 2026 Kazama Studio</span><a href="#top">Back to top</a></div>
+</footer>
+
+<dialog id="idea" aria-labelledby="ih">
+  <div class="open" id="iw"><div class="pic"><img id="ic" alt=""></div><div class="web">
+    <button class="rnd" id="ix" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3 id="ih"></h3>
+    <ul id="il"></ul>
+    <div><p id="iq">What are you?</p><div class="who" id="ig" role="group" aria-labelledby="iq"></div></div>
+    <div class="go"><button class="btn" id="iy" type="button"></button><button class="rnd" id="ip" type="button" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><button class="rnd" id="io" type="button" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div>
+  </div></div>
+</dialog>
+
+<script>
+/* ------------------------------------------------------------------
+   DHARMA: FILL THIS IN. The contact form needs at least one of these.
+   email        "you@example.com"
+   whatsapp     country code and number, digits only: "15550100"
+   instagram    handle without the @
+   formEndpoint a form service URL (Formspree, Basin...) so notes arrive
+                in your inbox without the visitor opening an email app
+------------------------------------------------------------------- */
+const CONTACT = { email: "madisettydharmadeep@gmail.com", whatsapp: "", instagram: "", formEndpoint: "" };
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),C=CONTACT;
+
+/* each card is a kind of customer:
+   file, background, text, "Need a website for ...", button, what a site could do, who it is for,
+   scatter spot on desktop (x%, y%, tilt) */
+const ideas=[
+['barber','#121212','#fff','your hair or beauty business','Get my salon website',['Show your cuts and prices','Let people ask for a slot','Put your location one tap away'],['Barber','Hairdresser','Nail artist','Makeup artist','Tattoo artist'],[9,30,-11]],
+['potter','#b7babd','#121212','the things you make','Get my maker website',['Show every piece properly','Take custom order requests','Tell people how you make it'],['Potter','Jeweller','Artist','Candle maker','Photographer'],[27,9,7]],
+['plants','#e6f21a','#121212','your plants or garden business','Get my plant website',['Show what’s in stock','Share simple care tips','Let people ask about delivery'],['Plant shop','Florist','Gardener','Nursery'],[8,77,9]],
+['baker','#fff','#121212','the things you bake','Get my bakery website',['Show today’s menu','Take cake order requests','Say when the bread is ready'],['Home baker','Bakery','Cake maker','Home cook','Caterer'],[27,92,-7]],
+['dog','#19cf5b','#121212','your pet business','Get my pet website',['Show your services and prices','Let owners ask for a booking','Show off very good dogs'],['Pet shop','Dog groomer','Dog walker','Pet sitter','Vet'],[73,92,6]],
+['yoga','#ff5fae','#121212','your classes','Get my class website',['Show your timetable','Let people ask to join','Help beginners feel welcome'],['Yoga teacher','Fitness coach','Tutor','Music teacher','Dance teacher'],[92,74,-8]],
+['cafe','#ff5722','#121212','your cafe or food spot','Get my cafe website',['Put your menu on every phone','Show hours and directions','Share what’s new this week'],['Cafe','Restaurant','Food truck','Juice bar'],[73,8,-6]],
+['bikes','#2d5bff','#fff','your repair or service business','Get my service website',['List what you fix and the price','Let people call in one tap','Show the areas you cover'],['Bike repair','Phone repair','Electrician','Plumber','Cleaner'],[91,28,10]]];
+const stage=$('stage'),N=ideas.length;
+const cards=ideas.map((d,i)=>{const b=document.createElement('button');b.type='button';b.className='cover';b.setAttribute('aria-label',`Need a website for ${d[3]}?`);
+ b.innerHTML=`<img src="assets/cover-${d[0]}.svg" alt="" draggable="false">`;b.onclick=()=>openIdea(i);stage.insertBefore(b,$('t2'));return b});
+
+/* fan to scatter, driven by scroll */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mix=(a,b,t)=>a+(b-a)*t,cl=(x)=>Math.max(0,Math.min(1,x));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+let W,H,cw,p=0,mx=0,my=0,tx=0,ty=0,t0=performance.now(),raf=0;
+/* phones: a wall of posters under the headline, then a 3-2-3 grid you can tap */
+let ph;
+const grid=rows=>ideas.map((_,i)=>{let r=0,k=i;while(k>=rows[r])k-=rows[r++];return[r,k-(rows[r]-1)/2,rows[r]]});
+function phone(){const end=e=>e.offsetTop+e.offsetHeight,a=H-end($('t1'))-16,b=H-end($('t2'))-34;
+ const tall=a/1.72*.75>=W*.3,rows=tall?[3,2,3]:[4,4],h=Math.min(tall?a/1.72:a/1.1,W*.46*4/3),w=h*.75,last=rows.length-1,step=(a-h*(tall?.72:.6))/last;
+ const h2=Math.min((b-24)/3,W*.29*4/3);
+ ph={w,z:h2/h,wall:grid(rows).map(([r,k,n],i)=>[W/2+k*W*(n===4?.27:.35),end($('t1'))+16+r*step+h/2+(Math.abs(k)>.6?h*.05:0),[-6,4,7,5,-5,-7,3,6][i]]),
+  grid:grid([3,2,3]).map(([r,k],i)=>[W/2+k*(h2*.75+W*.045),end($('t2'))+22+r*(h2+(b-3*h2)/2*.8)+h2/2,[-4,2,4,3,-3,-3,-1,4][i]])}}
+function size(){W=stage.clientWidth;H=stage.clientHeight;const m=W<760;if(m)phone();cw=m?ph.w:Math.min(W*.165,H*(H<760?.265:.31));stage.style.setProperty('--w',cw+'px');kick()}
+const goal=()=>cl(scrollY/Math.max(1,$('top').offsetHeight-H));
+function frame(now){raf=0;const g=goal();p=calm?(g>.5?1:0):p+(g-p)*.16;mx+=(tx-mx)*.07;my+=(ty-my)*.07;
+ const m=W<760,ch=cw*4/3,age=now-t0;let busy=Math.abs(g-p)>.0005||Math.abs(tx-mx)+Math.abs(ty-my)>.002||(!calm&&age<1700);if(!busy)p=g;
+ cards.forEach((c,i)=>{const u=i-(N-1)/2,q=ease(cl((p-.12-i*.012)/.66)),intro=calm?1:out(cl((age-150-Math.abs(u)*70)/850));
+  let x,y,r,z;
+  if(m){const f=ph.wall[i],t=ph.grid[i];x=mix(f[0],t[0],q);y=mix(f[1]+(1-intro)*H*.7,t[1],q);r=mix(f[2],t[2],q);z=mix(1,ph.z,q)}
+  else{const fs=1.18,fx=W/2+u*Math.min(W*.112,cw*.84),fy=H-ch*fs*(H<760?.37:.42)+Math.abs(u)**1.8*ch*.026+(i%2?ch*.05:0)+(1-intro)*ch*1.6,s=ideas[i][7],k=((i*37)%5+3)/5;
+   x=mix(fx,s[0]/100*W+mx*26*k,q);y=mix(fy,s[1]/100*H+my*20*k,q)-Math.sin(q*Math.PI)*H*.06;r=mix(u*4.6+(i%2?3:-2),s[2],q);z=mix(fs,1,q)}
+  c.style.transform=`translate3d(${x-cw/2}px,${y-ch/2}px,0) rotate(${r}deg) scale(${z})`});
+ const a=cl(1-p/.26),b=cl((p-.62)/.22);
+ [[$('t1'),a,-1],[$('t2'),b,1]].forEach(([e,o,d])=>{e.style.opacity=o;e.style.visibility=o<.02?'hidden':'visible';e.style.transform=`translateY(${(1-o)*36*d}px)`});
+ if(busy)kick()}
+function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+addEventListener('scroll',kick,{passive:true});
+stage.addEventListener('pointermove',e=>{if(calm||e.pointerType==='touch')return;tx=e.clientX/W*2-1;ty=e.clientY/H*2-1;kick()});
+/* keyboard: a focused cover that is still in the fan stays in view */
+const ro=new ResizeObserver(size);ro.observe(stage);size();document.fonts?.ready.then(size);
+
+/* open a card */
+let cur=0,pick='';
+const choose=t=>{pick=t;[...$('ig').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===t));$('iy').textContent=t?`Get my ${t.toLowerCase()} website`:ideas[cur][4]};
+function openIdea(i){cur=(i+N)%N;const d=ideas[cur],w=$('iw');$('ic').src=`assets/cover-${d[0]}.svg`;$('ih').textContent=`Need a website for ${d[3]}?`;
+ w.style.setProperty('--bg2',d[1]);w.classList.remove('swap');if($('idea').open){void w.offsetWidth;w.classList.add('swap')}
+ $('il').innerHTML=d[5].map(x=>`<li>${x}</li>`).join('');$('ig').innerHTML=d[6].map(x=>`<button type="button">${x}</button>`).join('');choose('');
+ if(!$('idea').open)$('idea').showModal()}
+$('ig').onclick=e=>{const b=e.target.closest('button');if(b)choose(pick===b.textContent?'':b.textContent)};
+$('ip').onclick=()=>openIdea(cur-1);$('io').onclick=()=>openIdea(cur+1);
+$('idea').onkeydown=e=>{if(e.key==='ArrowLeft')openIdea(cur-1);if(e.key==='ArrowRight')openIdea(cur+1)};
+$('ix').onclick=()=>$('idea').close();
+$('idea').onclick=e=>{if(e.target===$('idea'))$('idea').close()};
+$('iy').onclick=()=>{$('idea').close();const m=$('fm'),t=`I need a website for ${ideas[cur][3].replace(/^your /,'my ').replace(/ you /,' I ')}${pick?` (${pick.toLowerCase()})`:''}. `;if(!m.value.trim()||m.value===m.dataset.auto)m.value=m.dataset.auto=t;$('hello').scrollIntoView();$('fn').focus({preventScroll:true})};
+
+/* contact */
+const link=(h,t)=>{const a=document.createElement('a');a.href=h;a.textContent=t;$('direct').append(a)};
+if(C.email)link('mailto:'+C.email,C.email);
+if(C.whatsapp)link('https://wa.me/'+C.whatsapp,'WhatsApp +'+C.whatsapp);
+if(C.instagram)link('https://instagram.com/'+C.instagram,'Instagram @'+C.instagram);
+const sent=on=>{$('done').hidden=!on;$('fields').hidden=on;if(on)$('done').focus({preventScroll:true})};
+[...$('direct').children].forEach(a=>{const b=a.cloneNode(true);if(b.protocol==='mailto:')b.textContent='Email me';$('fc').append(b)});
+const fail=(m,el)=>{$('err').textContent=m;$('err').hidden=!m;['fr','fm'].forEach(i=>$(i).removeAttribute('aria-invalid'));if(el){el.setAttribute('aria-invalid','true');el.focus()}};
+$('f').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim();
+ if(!v('fr'))return fail('Add an email or phone number so I can write back.',$('fr'));
+ if(!v('fm'))return fail('Tell me a little about what you do. One line is enough.',$('fm'));
+ fail('');
+ const txt=`Hi Dharma!\n\n${v('fm')}\n\n${v('fb')?'Budget: '+v('fb')+'\n':''}Reply to: ${v('fr')}${v('fn')?'\n\n'+v('fn'):''}`;
+ $('dm').textContent=txt;$('dl').hidden=true;let head='';
+ if(C.formEndpoint){$('send').disabled=true;
+  try{const r=await fetch(C.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:v('fn'),reply:v('fr'),message:v('fm'),budget:v('fb')})});if(!r.ok)throw 0;
+   $('dt').textContent='Got it, thank you! Here’s what you sent:';sent(true);$('send').disabled=false;return}
+  catch{head='That didn’t go through. ';$('send').disabled=false}}
+ if(C.whatsapp||C.email){const w=!!C.whatsapp;$('dl').href=w?`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`:`mailto:${C.email}?subject=${encodeURIComponent('A website for my small business')}&body=${encodeURIComponent(txt)}`;
+  $('dl').textContent=w?'Open in WhatsApp':'Open in email';$('dl').hidden=false;$('dt').textContent=head+'Your note is ready. One more tap to send it:'}
+ else $('dt').textContent=head+'Your note is written, but it hasn’t been sent. This site’s contact details aren’t set up yet, so copy it to keep it.';
+ sent(true)};
+$('back').onclick=()=>{sent(false);$('fm').focus()};
+$('dc').onclick=async()=>{try{await navigator.clipboard.writeText($('dm').textContent);$('dc').textContent='Copied'}catch{getSelection().selectAllChildren($('dm'));$('dc').textContent='Selected, now copy'}setTimeout(()=>$('dc').textContent='Copy the note',2200)};
+}
+</script>
+</body>
+</html>
