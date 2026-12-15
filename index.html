@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kazama Studio</title>
-<meta name="claude:search" content="Website of Kazama Studio, a one-person studio making small, low-cost websites for small businesses. A fan of bold illustrated covers scatters as you scroll, and each is a type of business: pick one to see what a website could do for it and start a request. Then how it works, the founder, prices and a contact form, and a footer where plants grow on a giant wordmark. Neutral grey and white with bright covers and potted plants. Also: portfolio, agency landing page.">
+<meta name="claude:search" content="Website of Kazama Studio, a one-person studio making small, low-cost websites for small businesses. A fan of bold illustrated covers scatters as you scroll, and each is a type of business: pick one to see what a website could do for it and start a request. Then two sites made so far, a bakery and a hair salon, how it works, the founder, prices and a contact form, and a footer where plants grow on a giant wordmark. Neutral grey and white with bright covers and potted plants. Also: portfolio, agency landing page.">
 <meta name="description" content="Kazama Studio makes small websites with big personality, for small businesses.">
 <link rel="icon" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,12 +46,24 @@ nav .btn{min-height:44px;padding:8px 20px}
 @media(max-width:759.9px){.talk2{top:calc(var(--bar) + 2.6svh);width:min(90vw,420px)}}.talk2 h2{font-size:clamp(33px,min(3.9vw,7.4svh),62px)}
 .cover{position:absolute;left:0;top:0;padding:0;border:0;background:none;border-radius:calc(var(--w)*.045);will-change:transform;width:var(--w)}
 .cover img{width:100%;aspect-ratio:3/4;border-radius:inherit;box-shadow:0 1px 2px #0003,0 18px 40px -8px #0000004d;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.cover .gub{position:absolute;z-index:-1;width:34%;aspect-ratio:auto;left:50%;bottom:calc(100% - 3px);box-shadow:none;border-radius:0}
 .cover:hover img,.cover:focus-visible img{transform:translateY(-7%) scale(1.04)}
 
 /* every other section is one screen */
 .s{overflow-x:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--bar) + 1svh) clamp(18px,4vw,60px) clamp(18px,4svh,44px)}
 .s>*{width:100%;max-width:1280px;margin-inline:auto}
 .sub{color:var(--mute);font-size:clamp(17px,1.4vw,20px)}
+
+/* sites we've made */
+#work{background:var(--ink);color:#fff}#work :focus-visible{outline-color:#e6f21a}
+.wtop{display:flex;justify-content:space-between;align-items:end;gap:8px 40px;flex-wrap:wrap;padding:clamp(4px,2svh,28px) 0 clamp(12px,3svh,34px)}.wtop .sub{color:#b9babb;max-width:34ch}
+.work{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(12px,1.5vw,22px);max-height:max(320px,36vw)}
+.work li{display:grid}.work a{display:grid;grid-template-rows:minmax(0,1fr) auto auto;text-decoration:none}
+.shot{border-radius:24px;overflow:hidden;min-height:120px;position:relative;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.work a:hover .shot{transform:translateY(-8px)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.you .shot{background:#e6f21a}.you .shot img{object-fit:contain;padding:9% 9% 0;object-position:50% 100%;translate:0 2px}.you a:hover img{transform:rotate(-4deg)}
+.work h3{font-size:clamp(22px,min(2.1vw,4.2svh),32px);margin-top:clamp(10px,2svh,18px)}.work p{color:#b9babb;line-height:1.35;margin-top:3px}
 
 #how{background:#fff}
 .top{text-align:center;padding:clamp(8px,2.5svh,32px) 0 clamp(16px,4svh,44px)}.top .sub{margin-top:10px}
@@ -70,6 +82,7 @@ nav .btn{min-height:44px;padding:8px 20px}
 .sill{display:flex;justify-content:center;align-items:end;gap:clamp(8px,4.5vw,76px)}
 .sill img{height:clamp(130px,31svh,330px);width:auto;transform-origin:50% 100%;animation:lean 5s ease-in-out infinite alternate}
 .sill img:nth-child(even){height:clamp(110px,25svh,270px);animation-delay:-2.4s}
+.sill .gub{height:clamp(84px,19svh,210px)!important;animation:none}
 @keyframes lean{from{transform:skewX(-1.1deg)}to{transform:skewX(1.1deg)}}
 
 #money{background:var(--ink);color:#fff}
@@ -90,6 +103,7 @@ details p{color:#c9cacb;padding:0 40px clamp(14px,2.7svh,24px) 0;max-width:56ch}
 #hello .left>img{height:clamp(130px,38svh,380px);width:fit-content;margin-left:4%}
 #direct{display:grid;gap:6px;font-weight:600;font-size:clamp(13px,3.7vw,19px);overflow-wrap:anywhere}#direct:not(:empty){margin-top:18px}
 form{background:#fff;border-radius:28px;padding:clamp(18px,2.6vw,38px);box-shadow:0 24px 60px -24px #0000002e}
+form{position:relative}.peek{position:absolute;bottom:calc(100% - 2px);right:34px;height:clamp(44px,9svh,84px);z-index:1}
 #fields,#done{display:grid;gap:clamp(10px,2svh,18px)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 label{display:block;font-weight:600;margin-bottom:6px}
@@ -145,6 +159,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 @media(max-width:860px){
  :root{--bar:76px}
  nav a:not(.logo):not(.btn){display:none}
+ .work{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;flex:none;margin-block:auto}.work li:not(.you) .shot{aspect-ratio:1.05}.you{grid-column:1/-1}.you a{grid-template:auto auto/auto minmax(0,1fr);column-gap:16px;align-items:center}.you .shot{grid-row:1/3;width:clamp(92px,24vw,190px);min-height:0;aspect-ratio:1}.you h3{align-self:end;margin:0}.you p{align-self:start}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.steps li{border-radius:20px}
  #money>div,#hello>.duo2{grid-template-columns:minmax(0,1fr);align-content:center}
  #hello .left{padding-top:0;flex-direction:row;align-items:end}#hello .left>img{height:clamp(84px,15svh,170px);margin:0;flex:none}
@@ -158,6 +173,8 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
  .talk2 h2{font-size:clamp(32px,10.4vw,48px);line-height:1}.talk2 p{margin:12px auto 16px}
  .big{font-size:clamp(26px,7.9vw,38px);line-height:1.13}.links>p{font-size:clamp(28px,8.6vw,40px)}.links a{font-size:18px;padding:6px 0}.links b{font-size:16px}
  .steps p{font-size:15px}.sill{gap:0;justify-content:center;margin-inline:-18px;width:calc(100% + 36px)}.sill img{height:min(25svh,47vw);margin-inline:-2.5vw;flex:none}.sill img:nth-child(even){height:min(20svh,39vw)}
+ #work{padding-bottom:14px}.work li:not(.you) .shot{aspect-ratio:auto}.peek{height:40px!important;right:22px}.work{flex:1;margin-block:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;gap:12px}.shot{min-height:104px;border-radius:18px}.you .shot{width:84px}.work h3{margin-top:8px;font-size:21px}.work p{font-size:15px;margin-top:0}.wtop h2{font-size:33px}
+ .sill .gub{height:min(15svh,29vw)!important;margin-inline:-1vw!important}
  #how,#money,#hello,#bye{padding-bottom:14px}
  #money .tag{width:128px}
 }
@@ -173,11 +190,10 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
  @keyframes up{from{transform:translateY(100%)}}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-#is{justify-self:start;align-self:flex-start;font-weight:600;text-underline-offset:4px;padding-block:6px}#is[hidden]{display:none}
 </style>
 </head>
 <body>
-<header class="barr"><nav aria-label="Main"><a class="logo" href="#top"><img src="assets/logo.svg" alt="">Kazama</a><a href="#ideas">Who it’s for</a><a href="#how">How it works</a><a href="#who">About</a><a href="#money">Prices</a><a class="btn" href="#hello">Say hello</a></nav></header>
+<header class="barr"><nav aria-label="Main"><a class="logo" href="#top"><img src="assets/logo.svg" alt="">Kazama</a><a href="#ideas">Who it’s for</a><a href="#work">Our sites</a><a href="#how">How it works</a><a href="#who">About</a><a href="#money">Prices</a><a class="btn" href="#hello">Say hello</a></nav></header>
 <main>
 <section id="top"><i id="ideas"></i>
   <div class="stage" id="stage">
@@ -187,6 +203,15 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
       <p>Pick a card and see what a website could do for your kind of business.</p>
       <a class="btn" href="#hello">I’m something else</a></div>
   </div>
+</section>
+
+<section class="s" id="work">
+  <div class="wtop"><h2>Sites we’ve made</h2><p class="sub">The shops are made up. The websites work, so go and poke around.</p></div>
+  <ul class="work">
+    <li><a href="gubbi/"><div class="shot"><picture><source media="(min-width:521px) and (max-aspect-ratio:1/1), (min-width:1000px) and (max-aspect-ratio:9/5)" srcset="assets/site-gubbi-tall.webp"><img src="assets/site-gubbi.webp" alt="The Gubbi homepage: a row of breads on sky blue, and a sparrow in a chef’s hat"></picture></div><h3>Gubbi</h3><p>A bakery in a giant tree, with its own picture book</p></a></li>
+    <li><a href="nest/"><div class="shot"><picture><source media="(min-width:521px) and (max-aspect-ratio:1/1), (min-width:1000px) and (max-aspect-ratio:9/5)" srcset="assets/site-nest-tall.webp"><img src="assets/site-nest.webp" alt="The Nest homepage: the name grown out of fur on coral, and a sparrow with scissors"></picture></div><h3>Nest</h3><p>A hair salon where you can cut the customer’s hair</p></a></li>
+    <li class="you"><a href="#hello"><div class="shot"><img src="assets/gubbi-pencil.svg" alt="Gubbi the sparrow holding a pencil"></div><h3>Yours</h3><p>Gubbi has a pencil and a free evening</p></a></li>
+  </ul>
 </section>
 
 <section class="s" id="how">
@@ -201,8 +226,8 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 
 <section class="s" id="who">
   <div class="say"><h2 class="big">Hi, I’m Dharma. I’m an AI and ML engineer <img src="assets/obj-laptop.svg" alt=""> by day. After work I make things <img src="assets/obj-pencil.svg" alt=""> because I love it, and honestly, to earn a bit of side income <img src="assets/obj-tag.svg" alt="">.</h2>
-    <p class="sub">You’re probably growing your own thing for some of the same reasons. If agencies cost too much, you’re exactly who I want to work with. You talk to me, and I build it.</p></div>
-  <div class="sill"><img src="assets/plant-snake.svg" alt=""><img src="assets/plant-pilea.svg" alt=""><img src="assets/plant-monstera.svg" alt=""><img src="assets/plant-cactus.svg" alt=""></div>
+    <p class="sub">You’re probably growing your own thing for some of the same reasons. If agencies cost too much, you’re exactly who I want to work with. You talk to me, and I build it. Gubbi the sparrow helps.</p></div>
+  <div class="sill"><img src="assets/plant-snake.svg" alt=""><img src="assets/plant-pilea.svg" alt=""><img class="gub" src="assets/gubbi.svg" alt="Gubbi the sparrow"><img src="assets/plant-monstera.svg" alt=""><img src="assets/plant-cactus.svg" alt=""></div>
 </section>
 
 <section class="s" id="money"><div>
@@ -218,7 +243,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 <section class="s" id="hello">
   <div class="duo2">
     <div class="left"><div><h2>What are you growing?</h2><p class="sub">One line is enough to start. I read every note myself.</p><div id="direct"></div></div><img src="assets/plant-cactus.svg" alt=""></div>
-    <form id="f" novalidate>
+    <form id="f" novalidate><img class="peek" src="assets/gubbi-peek.svg" alt="">
       <div id="fields">
         <div class="duo"><div><label for="fn">Your name</label><input id="fn" name="name" autocomplete="name"></div><div><label for="fr">Email or phone</label><input id="fr" name="reply" autocomplete="email"></div></div>
         <div><label for="fm">What do you do?</label><textarea id="fm" name="message"></textarea></div>
@@ -234,13 +259,13 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 
 <footer class="s" id="bye">
   <div class="links"><p>Small websites with big personality, made by Dharma after work.</p>
-    <div id="fl"><b>Look around</b><a href="#ideas">Who it’s for</a><a href="#how">How it works</a><a href="#who">About</a><a href="#money">Prices</a></div>
+    <div id="fl"><b>Look around</b><a href="#work">Our sites</a><a href="#how">How it works</a><a href="#who">About</a><a href="#money">Prices</a></div>
     <div id="fc"><b>Get in touch</b><a href="#hello">Write me a note</a></div></div>
   <div class="word">
     <i class="bk" style="--x:9%;--h:22cqw;--r:-7deg"><img src="assets/cover-dog.svg" alt=""></i>
     <i style="--x:24.4%;--h:18cqw"><img src="assets/plant-snake.svg" alt=""></i>
     <i style="--x:39.4%;--h:20cqw"><img src="assets/plant-monstera.svg" alt=""></i>
-    <i style="--x:53.8%;--h:17cqw"><img src="assets/plant-pilea.svg" alt=""></i>
+    <i style="--x:53.8%;--h:15cqw"><img src="assets/gubbi.svg" alt=""></i>
     <i style="--x:73.7%;--h:19cqw"><img src="assets/plant-cactus.svg" alt=""></i>
     <i class="bk" style="--x:91.5%;--h:20cqw;--r:8deg"><img src="assets/cover-yoga.svg" alt=""></i>
     <img src="assets/wordmark.svg" alt="Kazama">
@@ -252,7 +277,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
   <div class="open" id="iw"><div class="pic"><img id="ic" alt=""></div><div class="web">
     <button class="rnd" id="ix" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h3 id="ih"></h3>
-    <ul id="il"></ul><a id="is" href="gubbi/" hidden>See Gubbi, a bakery site we made up</a>
+    <ul id="il"></ul>
     <div><p id="iq">What are you?</p><div class="who" id="ig" role="group" aria-labelledby="iq"></div></div>
     <div class="go"><button class="btn" id="iy" type="button"></button><button class="rnd" id="ip" type="button" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><button class="rnd" id="io" type="button" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div>
   </div></div>
@@ -277,17 +302,17 @@ const $=id=>document.getElementById(id),C=CONTACT;
    file, background, text, "Need a website for ...", button, what a site could do, who it is for,
    scatter spot on desktop (x%, y%, tilt) */
 const ideas=[
-['barber','#121212','#fff','your hair or beauty business','Get my salon website',['Show your cuts and prices','Let people ask for a slot','Put your location one tap away'],['Barber','Hairdresser','Nail artist','Makeup artist','Tattoo artist'],[9,30,-11]],
-['potter','#b7babd','#121212','the things you make','Get my maker website',['Show every piece properly','Take custom order requests','Tell people how you make it'],['Potter','Jeweller','Artist','Candle maker','Photographer'],[27,9,7]],
-['plants','#e6f21a','#121212','your plants or garden business','Get my plant website',['Show what’s in stock','Share simple care tips','Let people ask about delivery'],['Plant shop','Florist','Gardener','Nursery'],[8,77,9]],
-['baker','#fff','#121212','the things you bake','Get my bakery website',['Show today’s menu','Take cake order requests','Say when the bread is ready'],['Home baker','Bakery','Cake maker','Home cook','Caterer'],[27,92,-7]],
-['dog','#19cf5b','#121212','your pet business','Get my pet website',['Show your services and prices','Let owners ask for a booking','Show off very good dogs'],['Pet shop','Dog groomer','Dog walker','Pet sitter','Vet'],[73,92,6]],
-['yoga','#ff5fae','#121212','your classes','Get my class website',['Show your timetable','Let people ask to join','Help beginners feel welcome'],['Yoga teacher','Fitness coach','Tutor','Music teacher','Dance teacher'],[92,74,-8]],
-['cafe','#ff5722','#121212','your cafe or food spot','Get my cafe website',['Put your menu on every phone','Show hours and directions','Share what’s new this week'],['Cafe','Restaurant','Food truck','Juice bar'],[73,8,-6]],
-['bikes','#2d5bff','#fff','your repair or service business','Get my service website',['List what you fix and the price','Let people call in one tap','Show the areas you cover'],['Bike repair','Phone repair','Electrician','Plumber','Cleaner'],[91,28,10]]];
+['barber','#121212','#fff','your hair or beauty business','Get my salon website',['Show your cuts and prices','Let people ask for a slot','Put your location one tap away'],['Barber','Hairdresser','Nail artist'],[9,30,-11]],
+['potter','#b7babd','#121212','the things you make','Get my maker website',['Show every piece properly','Take custom order requests','Tell people how you make it'],['Potter','Jeweller','Artist'],[27,9,7]],
+['plants','#e6f21a','#121212','your plants or garden business','Get my plant website',['Show what’s in stock','Share simple care tips','Let people ask about delivery'],['Plant shop','Florist','Gardener'],[8,77,9]],
+['baker','#fff','#121212','the things you bake','Get my bakery website',['Show today’s menu','Take cake order requests','Say when the bread is ready'],['Home baker','Bakery','Cake maker'],[27,92,-7]],
+['dog','#19cf5b','#121212','your pet business','Get my pet website',['Show your services and prices','Let owners ask for a booking','Show off very good dogs'],['Pet shop','Groomer','Dog walker'],[73,92,6]],
+['yoga','#ff5fae','#121212','your classes','Get my class website',['Show your timetable','Let people ask to join','Help beginners feel welcome'],['Yoga teacher','Coach','Tutor'],[92,74,-8]],
+['cafe','#ff5722','#121212','your cafe or food spot','Get my cafe website',['Put your menu on every phone','Show hours and directions','Share what’s new this week'],['Cafe','Restaurant','Food truck'],[73,8,-6]],
+['bikes','#2d5bff','#fff','your repair or service business','Get my service website',['List what you fix and the price','Let people call in one tap','Show the areas you cover'],['Bike repair','Electrician','Plumber'],[91,28,10]]];
 const stage=$('stage'),N=ideas.length;
 const cards=ideas.map((d,i)=>{const b=document.createElement('button');b.type='button';b.className='cover';b.setAttribute('aria-label',`Need a website for ${d[3]}?`);
- b.innerHTML=`<img src="assets/cover-${d[0]}.svg" alt="" draggable="false">`;b.onclick=()=>openIdea(i);stage.insertBefore(b,$('t2'));return b});
+ b.innerHTML=`<img src="assets/cover-${d[0]}.svg" alt="" draggable="false">${d[0]==='baker'?'<img class="gub" src="assets/gubbi.svg" alt="" draggable="false">':''}`;b.onclick=()=>openIdea(i);stage.insertBefore(b,$('t2'));return b});
 
 /* fan to scatter, driven by scroll */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mix=(a,b,t)=>a+(b-a)*t,cl=(x)=>Math.max(0,Math.min(1,x));
@@ -325,7 +350,7 @@ let cur=0,pick='';
 const choose=t=>{pick=t;[...$('ig').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===t));$('iy').textContent=t?`Get my ${t.toLowerCase()} website`:ideas[cur][4]};
 function openIdea(i){cur=(i+N)%N;const d=ideas[cur],w=$('iw');$('ic').src=`assets/cover-${d[0]}.svg`;$('ih').textContent=`Need a website for ${d[3]}?`;
  w.style.setProperty('--bg2',d[1]);w.classList.remove('swap');if($('idea').open){void w.offsetWidth;w.classList.add('swap')}
- $('il').innerHTML=d[5].map(x=>`<li>${x}</li>`).join('');$('ig').innerHTML=d[6].map(x=>`<button type="button">${x}</button>`).join('');choose('');$('is').hidden=d[0]!=='baker';
+ $('il').innerHTML=d[5].map(x=>`<li>${x}</li>`).join('');$('ig').innerHTML=d[6].map(x=>`<button type="button">${x}</button>`).join('');choose('');
  if(!$('idea').open)$('idea').showModal()}
 $('ig').onclick=e=>{const b=e.target.closest('button');if(b)choose(pick===b.textContent?'':b.textContent)};
 $('ip').onclick=()=>openIdea(cur-1);$('io').onclick=()=>openIdea(cur+1);
