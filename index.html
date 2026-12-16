@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kazama Studio</title>
-<meta name="claude:search" content="Website of Kazama Studio, a one-person studio making small, low-cost websites for solo people, small businesses and personal sites. A fan of bold illustrated covers scatters as you scroll, and each is a type of business: pick one to see what a website could do for it and start a request. Then two sites made so far, a bakery and a hair salon, services (web design now, illustration soon), how it works, Gubbi the sparrow who runs it, two prices in rupees, questions and a contact form, and a footer where plants grow on a giant wordmark. Neutral grey and white with bright covers and potted plants. Also: portfolio, agency landing page.">
+<meta name="claude:search" content="Website of Kazama Studio, a one-person studio making small, low-cost websites for solo people, small businesses and personal sites. A fan of bold illustrated covers scatters as you scroll, and each is a type of business: pick one to see what a website could do for it and start a request. Then two sites made so far, a bakery and a hair salon, services (web design now, illustration soon), how it works, Gubbi the sparrow who runs it, two prices (in rupees for India, dollars for everywhere else), questions and a contact form, and a footer where plants grow on a giant wordmark. Neutral grey and white with bright covers and potted plants. Also: portfolio, agency landing page.">
 <meta name="description" content="Kazama Studio makes small websites with big personality, for solo people, small businesses and personal sites.">
 <link rel="icon" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,7 +103,10 @@ nav .btn{min-height:44px;padding:8px 20px}
 
 /* prices */
 #money{background:var(--ink);color:#fff}#money :focus-visible{outline-color:#e6f21a}#money .pop :focus-visible{outline-color:var(--ink)}
-#money .wtop .sub{max-width:38ch}
+#money .wtop .sub{max-width:none;margin-top:6px}
+.cur{display:flex;gap:4px;padding:5px;border-radius:99px;background:#ffffff1f}
+.cur button{min-height:44px;padding:6px 18px;border:0;border-radius:99px;background:none;font-weight:600;font-size:16px;white-space:nowrap;transition:background .2s,color .2s}
+.cur button:hover{background:#ffffff24}.cur [aria-pressed=true]{background:#fff!important;color:var(--ink)}
 .plans{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(12px,1.5vw,22px);max-height:640px}
 .plans>li{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:28px;padding:clamp(16px,1.9vw,28px);overflow:hidden}
 .plans>.pop{background:#e6f21a}
@@ -272,12 +275,13 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 </section>
 
 <section class="s" id="money">
-  <div class="wtop"><h2>Small website, small bill.</h2><p class="sub">You pay once, and the website is yours. Half to start, half when you’re happy.</p></div>
+  <div class="wtop"><div><h2>Small website, small bill.</h2><p class="sub">You pay once, and the website is yours. Half to start, half when you’re happy.</p></div>
+    <div class="cur" id="cur" role="group" aria-label="Where are you?"><button type="button" data-c="in" aria-pressed="true">₹ India</button><button type="button" data-c="out" aria-pressed="false">$ Outside India</button></div></div>
   <ul class="plans">
-    <li><div class="fan"><img src="assets/cover-baker.svg" alt=""></div><h3>One page</h3><p class="amt">₹5,000</p><p>Everything people need to find you, on one good page.</p>
-      <ul><li>What you do, photos, prices or links</li><li>WhatsApp and call buttons</li><li>One round of changes</li></ul><a class="btn" href="#hello" data-plan="One page, ₹5,000">Start with one page</a></li>
-    <li class="pop"><div class="fan"><img src="assets/cover-potter.svg" alt=""><img src="assets/cover-plants.svg" alt=""><img src="assets/cover-cafe.svg" alt=""><img src="assets/cover-bikes.svg" alt=""></div><h3>Small site</h3><p class="amt">₹15,000 <s>₹20,000</s></p><p>Four single pages would be ₹20,000. Together they’re ₹15,000.</p>
-      <ul><li>Up to four pages, like a menu, a gallery and your story</li><li>A form that lands in your inbox</li><li>Two rounds of changes</li></ul><a class="btn" href="#hello" data-plan="Small site, ₹15,000">Get a small site</a></li>
+    <li><div class="fan"><img src="assets/cover-baker.svg" alt=""></div><h3>One page</h3><p class="amt"><span data-p="one">₹5,000</span></p><p>Everything people need to find you, on one good page.</p>
+      <ul><li>What you do, photos, prices or links</li><li>WhatsApp and call buttons</li><li>One round of changes</li></ul><a class="btn" href="#hello" data-plan="one">Start with one page</a></li>
+    <li class="pop"><div class="fan"><img src="assets/cover-potter.svg" alt=""><img src="assets/cover-plants.svg" alt=""><img src="assets/cover-cafe.svg" alt=""><img src="assets/cover-bikes.svg" alt=""></div><h3>Small site</h3><p class="amt"><span data-p="site">₹15,000</span> <s data-p="four">₹20,000</s></p><p>Four single pages would be <span data-p="four">₹20,000</span>. Together they’re <span data-p="site">₹15,000</span>.</p>
+      <ul><li>Up to four pages, like a menu, a gallery and your story</li><li>A form that lands in your inbox</li><li>Two rounds of changes</li></ul><a class="btn" href="#hello" data-plan="site">Get a small site</a></li>
   </ul>
 </section>
 
@@ -412,7 +416,16 @@ $('ix').onclick=()=>$('idea').close();
 $('idea').onclick=e=>{if(e.target===$('idea'))$('idea').close()};
 $('iy').onclick=()=>{$('idea').close();const m=$('fm'),t=`I need a website for ${ideas[cur][3].replace(/^your /,'my ').replace(/ you /,' I ')}${pick?` (${pick.toLowerCase()})`:''}. `;if(!m.value.trim()||m.value===m.dataset.auto)m.value=m.dataset.auto=t;$('hello').scrollIntoView();$('fn').focus({preventScroll:true})};
 
-document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const b=$('fb');if(!b.value.trim()||b.value===b.dataset.auto)b.value=b.dataset.auto=a.dataset.plan}));
+/* prices: India in rupees, everywhere else in dollars. Change them here.
+   "four" is four single pages, so keep it at 4 x "one". */
+const prices={in:{one:'₹5,000',site:'₹15,000',four:'₹20,000'},out:{one:'$99',site:'$299',four:'$396'}},plans={one:'One page',site:'Small site'};
+let where='in',plan='';
+const fillBudget=()=>{const b=$('fb');if(plan&&(!b.value.trim()||b.value===b.dataset.auto))b.value=b.dataset.auto=`${plans[plan]}, ${prices[where][plan]}`};
+const setWhere=w=>{where=w;document.querySelectorAll('[data-p]').forEach(e=>e.textContent=prices[w][e.dataset.p]);[...$('cur').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===w));if($('fb').value)fillBudget()};
+$('cur').onclick=e=>{const b=e.target.closest('button');if(b)setWhere(b.dataset.c)};
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{plan=a.dataset.plan;fillBudget()}));
+let zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
+setWhere(!zone||/^Asia\/(Kolkata|Calcutta)$/.test(zone)?'in':'out');
 
 /* contact */
 const link=(h,t)=>{const a=document.createElement('a');a.href=h;a.textContent=t;$('direct').append(a)};
