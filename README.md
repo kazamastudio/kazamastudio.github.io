@@ -1,6 +1,6 @@
 # Kazama-Studio
 
-Website for Kazama Studio: small websites with big personality, for small businesses.
+Website for Kazama Studio: small websites with big personality, for solo people, small businesses and personal sites.
 
 Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browser to view it.
 

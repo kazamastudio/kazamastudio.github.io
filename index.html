@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kazama Studio</title>
-<meta name="claude:search" content="Website of Kazama Studio, a one-person studio making small, low-cost websites for small businesses. A fan of bold illustrated covers scatters as you scroll, and each is a type of business: pick one to see what a website could do for it and start a request. Then two sites made so far, a bakery and a hair salon, services (web design now, illustration soon), how it works, Gubbi the sparrow who runs it, two prices in rupees, questions and a contact form, and a footer where plants grow on a giant wordmark. Neutral grey and white with bright covers and potted plants. Also: portfolio, agency landing page.">
-<meta name="description" content="Kazama Studio makes small websites with big personality, for small businesses.">
+<meta name="claude:search" content="Website of Kazama Studio, a one-person studio making small, low-cost websites for solo people, small businesses and personal sites. A fan of bold illustrated covers scatters as you scroll, and each is a type of business: pick one to see what a website could do for it and start a request. Then two sites made so far, a bakery and a hair salon, services (web design now, illustration soon), how it works, Gubbi the sparrow who runs it, two prices in rupees, questions and a contact form, and a footer where plants grow on a giant wordmark. Neutral grey and white with bright covers and potted plants. Also: portfolio, agency landing page.">
+<meta name="description" content="Kazama Studio makes small websites with big personality, for solo people, small businesses and personal sites.">
 <link rel="icon" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@ nav .btn{min-height:44px;padding:8px 20px}
 .talk1,.talk2{position:absolute;left:50%;translate:-50% 0;text-align:center;width:min(92vw,900px);z-index:12;pointer-events:none}
 .talk1>*,.talk2>*{pointer-events:auto}
 .talk1{top:calc(var(--bar) + 7.5svh)}
-.talk1 h1{width:fit-content;margin:auto}
+.talk1 h1{width:fit-content;margin:auto}.talk1 p{text-wrap:balance}
 .talk1 p,.talk2 p{color:var(--mute);font-size:clamp(17px,1.4vw,20px);margin:clamp(12px,2.2svh,22px) auto clamp(16px,2.8svh,28px);max-width:39ch}
 @media(min-width:760px){.talk2{top:50%;translate:-50% -50%;width:min(76vw,36vw + 60px)}}
 @media(max-width:759.9px){.talk2{top:calc(var(--bar) + 2.6svh);width:min(90vw,420px)}}.talk2 h2{font-size:clamp(33px,min(3.9vw,7.4svh),62px)}
@@ -231,9 +231,9 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 <section id="top"><i id="ideas"></i>
   <div class="stage" id="stage">
     <div class="talk1" id="t1"><h1>Small websites <br>with big personality.</h1>
-      <p>Kazama Studio makes websites for small businesses, at prices small businesses can afford.</p></div>
+      <p>For solo people, small businesses and personal sites, all at small prices.</p></div>
     <div class="talk2" id="t2"><h2>Which one sounds like you?</h2>
-      <p>Pick a card and see what a website could do for your kind of business.</p>
+      <p>Pick a card and see what a website could do for you.</p>
       <a class="btn" href="#hello">I’m something else</a></div>
   </div>
 </section>
@@ -259,7 +259,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
   <div class="top"><h2>From “hi” to open</h2><p class="sub">You’ll know the full price before I start.</p></div>
   <ol class="steps">
     <li><img src="assets/obj-note.svg" alt=""><h3>Say hi</h3><p>Tell me what you do and what you can spend.</p></li>
-    <li><img src="assets/obj-cups.svg" alt=""><h3>Have a chat</h3><p>I ask about your customers and what you like.</p></li>
+    <li><img src="assets/obj-cups.svg" alt=""><h3>Have a chat</h3><p>I ask who it’s for and what you like.</p></li>
     <li><img src="assets/obj-pencil.svg" alt=""><h3>See a draft</h3><p>You tell me what feels off and I fix it.</p></li>
     <li><img src="assets/obj-live.svg" alt=""><h3>Go live</h3><p>You get a link to send to everyone.</p></li>
   </ol>
@@ -267,15 +267,15 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 
 <section class="s" id="who">
   <div class="say"><h2 class="big">Hi, I’m Gubbi. I’m a small sparrow with a laptop <img src="assets/obj-laptop.svg" alt=""> and a pencil <img src="assets/obj-pencil.svg" alt=""> who loves building cute little things, like websites at small prices <img src="assets/obj-tag.svg" alt="">.</h2>
-    <p class="sub">Huge projects scare me, so I only take small, personal ones. If you work solo, make things or run a very small shop, you’re exactly who I want to work with. You talk to me, and I build it.</p></div>
+    <p class="sub">Huge projects scare me, so I only take small, personal ones. If you work solo, run something small or want a site that’s just about you, you’re exactly who I want to work with. You talk to me, and I build it.</p></div>
   <div class="sill"><img src="assets/plant-snake.svg" alt=""><img src="assets/plant-pilea.svg" alt=""><img class="gub" src="assets/gubbi.svg" alt="Gubbi the sparrow"><img src="assets/plant-monstera.svg" alt=""><img src="assets/plant-cactus.svg" alt=""></div>
 </section>
 
 <section class="s" id="money">
-  <div class="wtop"><h2>Small business, small bill.</h2><p class="sub">You pay once, and the website is yours. Half to start, half when you’re happy.</p></div>
+  <div class="wtop"><h2>Small website, small bill.</h2><p class="sub">You pay once, and the website is yours. Half to start, half when you’re happy.</p></div>
   <ul class="plans">
     <li><div class="fan"><img src="assets/cover-baker.svg" alt=""></div><h3>One page</h3><p class="amt">₹5,000</p><p>Everything people need to find you, on one good page.</p>
-      <ul><li>What you do, prices, photos, map</li><li>WhatsApp and call buttons</li><li>One round of changes</li></ul><a class="btn" href="#hello" data-plan="One page, ₹5,000">Start with one page</a></li>
+      <ul><li>What you do, photos, prices or links</li><li>WhatsApp and call buttons</li><li>One round of changes</li></ul><a class="btn" href="#hello" data-plan="One page, ₹5,000">Start with one page</a></li>
     <li class="pop"><div class="fan"><img src="assets/cover-potter.svg" alt=""><img src="assets/cover-plants.svg" alt=""><img src="assets/cover-cafe.svg" alt=""><img src="assets/cover-bikes.svg" alt=""></div><h3>Small site</h3><p class="amt">₹15,000 <s>₹20,000</s></p><p>Four single pages would be ₹20,000. Together they’re ₹15,000.</p>
       <ul><li>Up to four pages, like a menu, a gallery and your story</li><li>A form that lands in your inbox</li><li>Two rounds of changes</li></ul><a class="btn" href="#hello" data-plan="Small site, ₹15,000">Get a small site</a></li>
   </ul>
@@ -432,7 +432,7 @@ $('f').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim();
   try{const r=await fetch(C.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:C.formKey,subject:'New note from the Kazama Studio site',from_name:'Kazama Studio',name:v('fn')||'Not given',...(/^\S+@\S+\.\S+$/.test(v('fr'))?{email:v('fr')}:{}),reply_to:v('fr'),message:v('fm'),budget:v('fb')||'Not given'})});if(!r.ok)throw 0;
    $('dt').textContent='Got it, thank you! Here’s what you sent:';sent(true);$('send').disabled=false;return}
   catch{head='That didn’t go through. ';$('send').disabled=false}}
- if(C.whatsapp||C.email){const w=!!C.whatsapp;$('dl').href=w?`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`:`mailto:${C.email}?subject=${encodeURIComponent('A website for my small business')}&body=${encodeURIComponent(txt)}`;
+ if(C.whatsapp||C.email){const w=!!C.whatsapp;$('dl').href=w?`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`:`mailto:${C.email}?subject=${encodeURIComponent('A website for me')}&body=${encodeURIComponent(txt)}`;
   $('dl').textContent=w?'Open in WhatsApp':'Open in email';$('dl').hidden=false;$('dt').textContent=head+'Your note is ready. One more tap to send it:'}
  else $('dt').textContent=head+'Your note hasn’t been sent yet. Copy it to keep it safe, then press Edit it and try again in a minute.';
  sent(true)};
