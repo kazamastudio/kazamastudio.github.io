@@ -142,6 +142,7 @@ nav .btn{min-height:44px;padding:8px 20px}
 .steps img{width:100%;height:0;min-height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
 .steps li:hover img{transform:rotate(-5deg) scale(1.09)}
 .steps p{color:var(--mute);min-height:3em}
+.steps .hi{position:relative;background:#e6f21a;transition:scale .2s}.steps .hi:hover{scale:1.02}.steps .hi:active{scale:.98}.hi p{color:var(--ink)}.hi a{display:flex;align-items:center;justify-content:space-between;text-decoration:none}.hi a::after{content:"";position:absolute;inset:0;border-radius:26px}.hi a:focus-visible{outline:none}.hi a:focus-visible::after{outline:3px solid var(--ink);outline-offset:-6px}.hi svg{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--ink);fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-block:-5px;transition:translate .25s}.hi:hover svg{translate:4px 0}
 
 /* who: one statement, plants standing on the next section */
 #who{padding-bottom:0}
@@ -349,7 +350,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 <section class="s" id="how">
   <div class="top"><h2>From “hi” to open</h2><p class="sub">You’ll know the full price before I start.</p></div>
   <ol class="steps">
-    <li><img src="assets/obj-note.svg" alt=""><h3>Say hi</h3><p>Tell me what you do and what you can spend.</p></li>
+    <li class="hi"><img src="assets/obj-note.svg" alt=""><h3><a href="#hello">Say hi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500"/></svg></a></h3><p>Tell me what you do and what you can spend.</p></li>
     <li><img src="assets/obj-cups.svg" alt=""><h3>Have a chat</h3><p>I ask who it’s for and what you like.</p></li>
     <li><img src="assets/obj-pencil.svg" alt=""><h3>See a draft</h3><p>You tell me what feels off and I fix it.</p></li>
     <li><img src="assets/obj-live.svg" alt=""><h3>Go live</h3><p>You get a link to send to everyone.</p></li>
