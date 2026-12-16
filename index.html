@@ -171,15 +171,11 @@ nav .btn{min-height:44px;padding:8px 20px}
 .ill::after{content:"";position:absolute;inset:auto 0 0;height:17%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M-5 14C70 2 130 6 200 12S330 18 405 7V70H-5Z' fill='%23fff6df' stroke='%2315130f' stroke-width='5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100%}
 .ill .pict{z-index:1;margin-bottom:0}.ill .pict img{object-position:75% 100%}
 
-/* instagram: each post is a sign on the street */
-#insta{position:relative;background:#a9d3f2;padding-bottom:0;min-height:min(100svh,900px)}#insta .wtop .sub{color:var(--ink);margin-top:6px;max-width:none}#insta .btn{gap:10px}
-#insta #posts{width:calc(100% + 2*clamp(18px,4vw,60px));max-width:none;flex:1;display:flex;justify-content:safe center;align-items:flex-end;gap:clamp(14px,2.6vw,48px);margin:0 0 0 calc(clamp(18px,4vw,60px)*-1);padding:18px clamp(18px,4vw,60px) 0;border-bottom:5px solid var(--ink);position:relative;list-style:none}
-#posts li{flex:0 1 min(270px,28svh);display:flex;flex-direction:column;align-items:center}#posts li::after{content:"";width:6px;background:var(--ink);height:var(--h,60px)}
-#posts li:nth-child(5n+1){--h:clamp(34px,6svh,74px)}#posts li:nth-child(5n+2){--h:clamp(64px,12svh,150px)}#posts li:nth-child(5n+3){--h:clamp(44px,8svh,94px)}#posts li:nth-child(5n+4){--h:clamp(72px,14svh,168px)}#posts li:nth-child(5n){--h:clamp(50px,9svh,106px)}
-#posts a{display:block;width:100%;background:#fff;border:4px solid var(--ink);border-radius:16px;overflow:hidden;text-decoration:none;font-size:14px;font-weight:600;line-height:1;transform-origin:50% 100%;transition:rotate .35s cubic-bezier(.3,2.2,.5,1)}#posts li:nth-child(odd) a:hover{rotate:-2.5deg}#posts li:nth-child(even) a:hover{rotate:2.5deg}
-#posts a>span{display:flex;align-items:center;gap:7px;padding:8px 9px;white-space:nowrap}#posts a>span img{width:22px;height:22px;border-radius:50%;background:#a9d3f2}#posts a>span i{margin-left:auto;font-style:normal;font-weight:500;color:var(--mute)}
-#posts a>img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee;border-block:3px solid var(--ink)}#posts a>svg{display:block;width:22px;height:22px;margin:7px 9px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;transition:fill .2s}#posts a:hover>svg{fill:#ff6b52}
-#insta .walk{position:absolute;bottom:3px;left:2.5%;width:clamp(60px,6.5vw,96px);pointer-events:none}
+/* instagram */
+#insta{background:#a9d3f2;padding-bottom:0;border-bottom:5px solid var(--ink)}
+#insta>div{flex:1;max-height:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,70px);align-items:end}
+#insta .tx{align-self:center;padding-bottom:6svh}#insta .sub{color:var(--ink);margin:14px 0 24px;max-width:30ch;font-size:clamp(18px,1.500vw,21px)}#insta .btn{gap:10px}
+#insta .scene{width:min(56vw,740px,calc((100svh - 108px)*1.258));height:auto;margin-bottom:-1px}
 
 /* prices */
 #money{background:var(--ink);color:#fff}#money :focus-visible{outline-color:#e6f21a}#money .pop :focus-visible{outline-color:var(--ink)}
@@ -294,7 +290,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
  #how,#money,#ask,#services,#hello,#bye{padding-bottom:14px}
  #ask .tag{width:112px}
 }
-@media(max-width:860px){#insta{min-height:0}#insta #posts{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;scroll-padding-left:18px}#posts::-webkit-scrollbar{display:none}#posts li{flex:0 0 min(58vw,230px);scroll-snap-align:start}#insta .walk{display:none}}
+@media(max-width:860px){#insta{min-height:0}#insta>div{grid-template-columns:minmax(0,1fr)}#insta .tx{padding:0}#insta .sub{margin:8px 0 16px}#insta .scene{width:min(100%,560px);margin-inline:auto}}
 @media(max-width:860px) and (max-height:740px){#hello .left .sub{display:none}#hello h2,#ask h2{font-size:29px}form{padding:15px}input{min-height:46px}#fields{gap:8px}textarea{height:70px}#hello .left>img{height:74px}.top{padding:0 0 12px}.talk1 h1{font-size:clamp(34px,10.4vw,46px)}.talk1 p{font-size:16px;margin:10px auto 14px}.talk2 h2{font-size:29px}.talk2 p{font-size:15px;margin:8px auto 10px}.talk2 .btn{min-height:46px}.links>p{font-size:26px}.links a{font-size:16px;padding:4px 0}.word{--k:1.3}.word::before{padding-top:23cqw}.big{font-size:clamp(23px,7vw,28px)}#who .sub{font-size:15px}#ask .tag{width:84px;margin-bottom:6px}#ask .sub{margin-top:6px}summary{padding-block:11px}details p{padding-bottom:11px}.steps p{min-height:0}#ask>div{gap:12px}}
 @media(max-width:520px) and (max-height:600px){#ask .tag{display:none}summary{padding-block:8px}#ask .sub{display:none}#hello .left>img{display:none}#direct:not(:empty){margin-top:6px}#hello h2{font-size:26px}textarea{height:56px}}
 @media(min-width:861px) and (max-height:640px){#hello{padding-bottom:10px}textarea{height:72px}}
@@ -390,8 +386,8 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 </div></section>
 
 <section class="s" id="insta">
-  <div class="wtop"><div><h2>My signs on the busy street</h2><p class="sub">Little drawings and things I’m making. Come and wave.</p></div><a class="btn" href="https://www.instagram.com/kazama_studio/"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Follow along</a></div>
-  <ul id="posts" aria-label="Posts from Instagram"></ul><img class="walk" src="assets/gubbi-side.svg" alt="">
+  <div><div class="tx"><h2>I’m on Instagram too</h2><p class="sub">Little drawings, half-made websites and small jokes. Come and wave.</p><a class="btn" href="https://www.instagram.com/kazama_studio/"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Follow along</a></div>
+    <img class="scene" src="assets/insta.svg" alt="Gubbi looking up at a giant phone, where a photo of a cactus is getting hearts. The cactus stands next to it, posing." loading="lazy" width="780" height="620"></div>
 </section>
 
 <section class="s" id="hello">
@@ -445,14 +441,11 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
    email        "you@example.com"
    whatsapp     country code and number, digits only: "15550100"
    instagram    handle without the @
-   instagramFeed the JSON feed URL from behold.so. New posts then show up
-                by themselves. Left empty, the drawings in assets/insta-*
-                are shown instead.
    formEndpoint a form service URL (Web3Forms) so notes arrive
                 in your inbox without the visitor opening an email app
    formKey      the Web3Forms access key (public by design)
 ------------------------------------------------------------------- */
-const CONTACT = { email: "", whatsapp: "", instagram: "kazama_studio", instagramFeed: "", formEndpoint: "https://api.web3forms.com/submit", formKey: "fff6a690-7060-4723-961e-9d02597083a8" };
+const CONTACT = { email: "", whatsapp: "", instagram: "kazama_studio", formEndpoint: "https://api.web3forms.com/submit", formKey: "fff6a690-7060-4723-961e-9d02597083a8" };
 </script>
 <script>
 {
@@ -521,7 +514,7 @@ const ro=new ResizeObserver(size);ro.observe(stage);size();document.fonts?.ready
  new IntersectionObserver(e=>{live=e[0].isIntersecting;go()}).observe(why);new ResizeObserver(fit).observe(pin);addEventListener('scroll',go,{passive:true});
  /* the floating house hides where it isn't needed */
  const nb=$('nb'),on=new Set;new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));nb.classList.toggle('off',on.size>0)},{rootMargin:'-45% 0px -45% 0px'}).observe(why);
- const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));nb.classList.toggle('off',on.size>0)},{rootMargin:'-45% 0px -10% 0px'});[$('hello'),$('bye')].forEach(e=>io.observe(e));
+ const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));nb.classList.toggle('off',on.size>0)},{rootMargin:'-45% 0px -10% 0px'});[$('insta'),$('hello'),$('bye')].forEach(e=>io.observe(e));
  setTimeout(()=>{nb.classList.add('hi');setTimeout(()=>nb.classList.remove('hi'),4200)},2600)}
 
 /* open a card */
@@ -548,21 +541,6 @@ $('cur').onclick=e=>{const b=e.target.closest('button');if(b)setWhere(b.dataset.
 document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{plan=a.dataset.plan;fillBudget()}));
 let zone='';try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch{}
 setWhere(!zone||/^Asia\/(Kolkata|Calcutta)$/.test(zone)?'in':'out');
-
-/* instagram: pictures from the first post, until the live feed answers */
-{const home='https://www.instagram.com/'+C.instagram+'/',ul=$('posts');
-const first=['Hello Instagram, I’m Gubbi','I love building cute little things','So I started Kazama Studio to make cute websites','Huge projects scare me. I only take small, personal ones','Got a small shop? Come say hi'].map((alt,i)=>({src:`assets/insta-${i+1}.webp`,alt,href:home}));
-const ago=t=>{const d=Math.floor((Date.now()-new Date(t))/864e5);return!(d>=0)?'':d<1?'today':d<7?d+'d':d<365?Math.floor(d/7)+'w':Math.floor(d/365)+'y'};
-const el=(n,o={})=>Object.assign(document.createElement(n),o);
-const draw=list=>{ul.replaceChildren(...list.map(p=>{const li=el('li'),a=el('a',{href:p.href}),s=el('span'),im=el('img',{src:p.src,alt:p.alt,loading:'lazy'});im.onerror=()=>li.remove();
-  s.append(el('img',{src:'assets/gubbi.svg',alt:''}),C.instagram);if(p.when)s.append(el('i',{textContent:p.when}));a.append(s,im);a.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 2.500 11.500 2.500 8A5 5 0 0 1 12 6a5 5 0 0 1 9.500 2c0 3.500-2.500 7-9.500 12z"/></svg>');li.append(a);return li}))};
-draw(first);
-/* newest posts first; if there are only a few, more slides from the same posts fill the street */
-const live=d=>{const url=x=>{const z=x.sizes||{};return(z.medium||z.large||z.small||{}).mediaUrl||x.thumbnailUrl||(x.mediaType!=='VIDEO'&&x.mediaUrl)||''},ok=p=>/^https:\/\/(www\.)?instagram\.com\//.test(p.permalink);
- const ps=(d.posts||(Array.isArray(d)?d:[])).filter(ok),mk=(x,p,w)=>({src:url(x),alt:(x.altText||p.prunedCaption||p.caption||'A post by Gubbi').slice(0,140),href:p.permalink,when:w});
- const a=ps.map(p=>mk(p,p,ago(p.timestamp))),b=ps.flatMap(p=>(p.children||[]).slice(1).map(c=>mk(c,p,'')));const all=[...a,...b].filter(p=>/^https:/.test(p.src)).slice(0,5);if(all.length)draw(all.length<5?[...all,...first.slice(all.length)]:all)};
-if(C.instagramFeed)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const k='kz-ig';let c;try{c=JSON.parse(sessionStorage.getItem(k))}catch{}if(c)return live(c);
- fetch(C.instagramFeed).then(r=>r.ok?r.json():Promise.reject()).then(d=>{live(d);try{sessionStorage.setItem(k,JSON.stringify(d))}catch{}}).catch(()=>{})},{rootMargin:'700px'}).observe($('insta'))}
 
 /* contact */
 const link=(h,t)=>{const a=document.createElement('a');a.href=h;a.textContent=t;$('direct').append(a)};
