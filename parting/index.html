@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parting: a tiny hair studio with one chair</title>
+<meta name="claude:search" content="Concept website for Parting, a made-up one-chair hair studio. The name is grown out of hair on marigold yellow: comb it with the pointer, or part it left, middle or right. The price list hangs in wobbly mirrors with real photos, then comes the story of the studio, a three-question fringe quiz, visiting details and an Instagram wall. Marigold, hair brown and white with fat retro lettering. Also: salon site, hairdresser, barber, landing page, price list.">
+<meta name="description" content="One chair, one person at a time, and no judging your fringe.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kazamastudio.github.io/parting/">
+<meta name="theme-color" content="#ffbf2e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Parting">
+<meta property="og:url" content="https://kazamastudio.github.io/parting/">
+<meta property="og:title" content="Parting, a one-chair hair studio">
+<meta property="og:description" content="One chair, one person at a time, and no judging your fringe.">
+<meta property="og:image" content="https://kazamastudio.github.io/parting/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light;--k:#2b150f;--y:#ffbf2e;--w:#fff;--d:Shrikhand,"Cooper Black",serif}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--k);font:500 17px/1.45 "Albert Sans","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}img,canvas{display:block}img{max-width:100%}
+h2,h3{font-family:var(--d);font-weight:400;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,min(5vw,9.6svh),78px)}
+p{text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:6px 26px;border-radius:99px;background:var(--k);color:#fff;font-weight:700;text-decoration:none;transition:rotate .2s,scale .2s}
+.btn:hover{rotate:-2deg;scale:1.04}.btn.l{background:none;color:var(--k);box-shadow:inset 0 0 0 2.5px}
+.in{width:100%;max-width:1280px;margin-inline:auto;padding-inline:clamp(18px,4vw,52px)}
+section{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:clamp(26px,6svh,70px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* the name is hair */
+.hero{height:100vh;height:100svh;min-height:500px;background:var(--y);display:flex;flex-direction:column;position:relative;overflow:hidden}
+nav{display:flex;gap:28px;align-items:center;padding-block:14px;font-weight:700;position:relative;z-index:3}
+nav a{padding:8px 0;text-decoration:none}nav a:hover{text-decoration:underline 2.5px;text-underline-offset:5px}nav a:first-child{margin-right:auto;font:400 24px/1 var(--d);text-decoration:none}
+.fur{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.foot{margin-top:auto;padding-bottom:clamp(22px,5.4svh,52px);display:flex;align-items:end;justify-content:space-between;gap:24px 40px;position:relative;z-index:2;pointer-events:none}.foot>*{pointer-events:auto}
+.foot p{font-size:clamp(20px,min(2vw,4svh),29px);line-height:1.25;font-weight:600;max-width:21em;text-wrap:balance}
+.part{text-align:right;font-weight:700}.part div{display:flex;gap:8px;margin-top:10px}
+.part button{min-height:48px;padding:6px 20px;border-radius:99px;box-shadow:inset 0 0 0 2.5px;font-weight:700;transition:background .2s,color .2s}.part button:not([aria-pressed=true]):hover{background:#ffffff80}.part [aria-pressed=true]{background:var(--k);color:#fff}
+
+/* mirrors */
+#cuts{background:var(--k);color:#fff}#cuts :focus-visible{outline-color:#fff}
+.mir{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,30px);margin-top:clamp(24px,6svh,60px);align-items:start}
+.mir .m{aspect-ratio:4/5;overflow:hidden;border:clamp(6px,.7vw,10px) solid var(--y);border-radius:var(--b);rotate:var(--r);transition:rotate .5s cubic-bezier(.3,2.2,.5,1),scale .4s}
+.mir li:hover .m{rotate:calc(var(--r)*-1.6);scale:1.04}
+.mir li:nth-child(even){margin-top:clamp(0px,4svh,40px)}
+.mir img{width:100%;height:100%;object-fit:cover}
+.mir h3{font-size:clamp(20px,1.9vw,28px);margin-top:18px}.mir b{color:var(--y);font-size:18px}.mir p{line-height:1.35;margin-top:2px;max-width:22ch}
+
+/* our story */
+#story .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,6vw,96px);align-items:center}
+.two{position:relative;padding:0 0 16% 0}.two img{object-fit:cover}.two .a{width:74%;aspect-ratio:5/6;border-radius:46% 54% 50% 50%/40% 42% 58% 60%}.two .b{position:absolute;right:0;bottom:0;width:58%;aspect-ratio:1.25;border:10px solid #fff;border-radius:52% 48% 46% 54%/56% 50% 50% 44%;transition:rotate .5s cubic-bezier(.3,2,.5,1)}.two:hover .b{rotate:-4deg}
+#story h2{margin-bottom:clamp(14px,3svh,28px)}#story p{font-size:clamp(17px,1.35vw,20px);max-width:42ch;margin-top:14px}#story p.big{font-size:clamp(22px,min(2.1vw,4.200svh),31px);line-height:1.24;font-weight:600;max-width:24ch;text-wrap:balance}
+
+/* the fringe quiz */
+#fringe{background:var(--k);color:#fff;text-align:center}#fringe :focus-visible{outline-color:#fff}
+#fringe h2{color:var(--y)}#q{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4.600svh,40px);min-height:clamp(230px,42svh,360px)}
+#q p{font-size:clamp(27px,min(3.600vw,7svh),54px);line-height:1.16;font-weight:600;max-width:20em;text-wrap:balance;letter-spacing:-.015em}#q div{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#q button{min-height:58px;padding:8px 34px;border-radius:99px;background:var(--y);color:var(--k);font-weight:700;font-size:19px;transition:rotate .2s,scale .2s}#q button:hover{rotate:-3deg;scale:1.06}#q button.l{background:none;color:#fff;box-shadow:inset 0 0 0 2.5px}
+#q.in2>*{animation:up .4s cubic-bezier(.2,.9,.3,1.2) backwards}#q.in2>div{animation-delay:.08s}@keyframes up{from{opacity:0;translate:0 18px}}
+
+/* instagram */
+#social{background:var(--y);display:block;min-height:0;padding-bottom:0;overflow:hidden}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:18px 40px;flex-wrap:wrap}.sh p{margin-top:10px;font-size:18px}.sh .btn{gap:10px}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);margin-top:clamp(22px,4.600svh,44px)}.wall img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 46% 54%/54% 48% 52% 46%;transition:border-radius .4s,scale .4s}.wall li:nth-child(even) img{border-radius:46% 54% 52% 48%/48% 54% 46% 52%}.wall img:hover{border-radius:22px;scale:1.04}
+
+/* one chair */
+#chair{background:var(--y)}
+#chair .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(26px,6vw,90px);align-items:center}
+.ph{position:relative;max-width:520px;margin:auto;width:100%}.ph .c{border-radius:50% 50% 47% 53%/56% 52% 48% 44%;overflow:hidden;aspect-ratio:1/1.02}.ph .c img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.ph .br{position:absolute;width:40%;right:-6%;bottom:-5%;rotate:10deg;transition:rotate .4s cubic-bezier(.3,2,.5,1)}.ph:hover .br{rotate:-8deg}
+#chair p{font-size:clamp(18px,1.5vw,21px);margin-top:clamp(14px,2.6svh,24px);max-width:36ch}
+
+#visit{flex-direction:column;align-items:stretch;justify-content:space-between;min-height:0;padding-block:clamp(50px,13svh,130px)}
+.come{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px clamp(30px,6vw,90px)}
+.come dl{border-top:3px solid}.come dl div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:2px solid #2b150f26}.come dt{font-weight:700}
+.end{margin-top:clamp(20px,6svh,60px)}.end .w{font:400 min(22.4vw,60svh)/.8 var(--d);color:var(--k);text-align:center;white-space:nowrap;padding:.06em 0 .12em}
+.fine{background:#fff;color:var(--k);font-size:15px;position:relative;z-index:2}.fine .in{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;padding-block:15px}
+
+@media(max-width:820px){
+ nav{gap:18px;padding-block:10px}nav a.x{display:none}
+ .foot{flex-direction:column;align-items:start;gap:16px}.part{text-align:left}.part button{padding:6px 18px}
+ #chair .in,.come{grid-template-columns:minmax(0,1fr);gap:18px}
+ #story .in{grid-template-columns:minmax(0,1fr);gap:26px}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mir{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.mir h3{margin-top:12px}.mir .m{aspect-ratio:1/1.05}.mir li:nth-child(even){margin-top:0}.mir li:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:center}
+ .ph{max-width:320px}.ph .br{right:0}.come dl div{grid-template-columns:6em minmax(0,1fr)}#visit{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <h1 class="vh">Parting, a tiny hair studio</h1>
+  <canvas class="fur" id="fur" aria-hidden="true"></canvas>
+  <nav class="in" aria-label="Main"><a href="#top">Parting</a><a href="#cuts">Cuts</a><a href="#story">Our story</a><a class="x" href="#fringe">Fringe?</a><a href="#visit">Visit</a></nav>
+  <div class="foot in"><p>A tiny hair studio with one chair. Go on, run your fingers through it.</p><div class="part" id="part" role="group" aria-labelledby="pl"><span id="pl">Where’s your parting?</span><div><button type="button" data-p=".27">Left</button><button type="button" data-p=".5">Middle</button><button type="button" data-p=".73">Right</button></div></div></div>
+</header>
+
+<main>
+<section id="cuts"><div class="in">
+  <h2>Things we’re good at</h2>
+  <ul class="mir">
+    <li><div class="m" style="--r:-3deg;--b:50% 50% 44% 56%/58% 54% 46% 42%"><img src="assets/bob.webp" alt="The back of a shoulder-length bob" style="object-position:66% 50%"></div><div><h3>The usual</h3><b>₹900</b><p>Cut, wash, and you feel like yourself again.</p></div></li>
+    <li><div class="m" style="--r:2.5deg;--b:46% 54% 50% 50%/50% 46% 54% 50%"><img src="assets/clipper.webp" alt="A short cut being finished with clippers" style="object-position:14% 50%"></div><div><h3>The short one</h3><b>₹600</b><p>Ready before your chai goes cold.</p></div></li>
+    <li><div class="m" style="--r:-2deg;--b:54% 46% 52% 48%/46% 54% 46% 54%"><img src="assets/curls.webp" alt="Thick golden curls up close"></div><div><h3>The curly one</h3><b>₹1,400</b><p>Cut dry, curl by curl. No brush will touch you.</p></div></li>
+    <li><div class="m" style="--r:3deg;--b:50% 50% 58% 42%/44% 56% 44% 56%"><img src="assets/braids.webp" alt="Two neat braids either side of a centre parting" style="object-position:50% 0"></div><div><h3>The braids</h3><b>₹800</b><p>They’ll last through a wedding and the dancing.</p></div></li>
+    <li><div class="m" style="--r:-3deg;--b:44% 56% 46% 54%/54% 48% 52% 46%"><img src="assets/long.webp" alt="Long brown hair, pushed back by hand" style="object-position:34% 50%"></div><div><h3>The big change</h3><b>From ₹2,800</b><p>New colour. We’ll ask twice if you’re sure.</p></div></li>
+  </ul>
+</div></section>
+
+<section id="story"><div class="in">
+  <div class="two"><img class="a" src="assets/snip.webp" alt="Dark hair being cut over a white cape" loading="lazy"><img class="b" src="assets/room.webp" alt="An old barber shop with leather chairs and green windows" loading="lazy"></div>
+  <div><h2>Our story</h2><p class="big">Tara used to work in a salon with fourteen chairs and one clock.</p><p>A cut took eighteen minutes. She was very good at it, and after nine years she couldn’t tell you a single customer’s name.</p><p>Then the barber on Old Mill Road retired. He left the mirrors, the green windows and a lot of chairs. Tara kept one, sold the rest, and took the clock off the wall.</p><p>That was six years ago. She knows everybody’s name now. Also their exams, their exes and what the dog did.</p></div>
+</div></section>
+
+<section id="chair"><div class="in"><div class="ph"><div class="c"><img src="assets/comb.webp" alt="A hairdresser combing a client’s hair" loading="lazy"></div><img class="br" src="assets/brush.webp" alt=""></div><div><h2>One chair. All yours.</h2><p>No queue, no second person under the dryer. First we talk for ten minutes, with the scissors in the drawer. What you love, what you hate, what the last place did.</p><p>Don’t feel like talking? Say “quiet chair” and we’ll just snip.</p></div></div></section>
+
+<section id="fringe"><div class="in"><h2>Should you get a fringe?</h2><div id="q" aria-live="polite"></div></div></section>
+
+<section id="visit"><div class="in come"><h2>Come as you are. Especially the hair.</h2><dl><div><dt>Find us</dt><dd>Old Mill Road, up the stairs above the bookshop</dd></div><div><dt>Open</dt><dd>Tuesday to Sunday, 10 to 6</dd></div><div><dt>Before you come</dt><dd>Don’t tidy it. We want to see how it really behaves.</dd></div><div><dt>Nervous?</dt><dd>Bring a friend. There’s a stool.</dd></div></dl></div></section>
+
+<section id="social"><div class="in"><div class="sh"><div><h2>Fresh out of the chair</h2><p>New heads every week, and a bit of showing off.</p></div><a class="btn" href="https://instagram.com/kazama_studio"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.300" cy="6.700" r=".6" fill="currentColor"/></svg>See more on Instagram</a></div>
+  <ul class="wall"><li><img src="assets/ig-1.webp" alt="Two loose plaits from behind" loading="lazy"></li><li><img src="assets/ig-2.webp" alt="A short cropped cut with a side fringe" loading="lazy"></li><li><img src="assets/ig-3.webp" alt="Copper waves in evening sun" loading="lazy"></li><li><img src="assets/ig-4.webp" alt="Hair being pinned up" loading="lazy"></li><li><img src="assets/ig-5.webp" alt="One long dark plait down the back" loading="lazy"></li><li><img src="assets/ig-6.webp" alt="Red hair pinned up with small white flowers" loading="lazy"></li></ul></div>
+  <div class="end"><div class="w" aria-hidden="true">Parting</div><div class="fine"><div class="in"><span>Parting is a concept site. The studio isn’t real.</span><a href="https://kazamastudio.github.io">Made by Kazama Studio</a></div></div></div></section>
+</main>
+
+<script>
+
+{
+const $=i=>document.getElementById(i),K='#2b150f',C='#fff',still=matchMedia('(prefers-reduced-motion:reduce)').matches,dpr=Math.min(devicePixelRatio||1,1.6);
+const seen=(el,f)=>new IntersectionObserver(e=>f(e[0].isIntersecting)).observe(el);
+
+/* ---- the name, grown as fur. Moving the pointer combs it. ---- */
+{
+const cv=$('fur'),g=cv.getContext('2d');let W,H,n=0,X,Y,A,O,V,L,T,vis=true,run=0,px=-999,py=-999,vx=0,vy=0,glyph,wind=0,lw=1.9,slow=0,was=0;
+const TONE=[K,'#5e2c19','#964c22'];let G,part=null,pk=0;
+function grow(){
+ W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+ glyph=document.createElement('canvas');glyph.width=W;glyph.height=H;const q=glyph.getContext('2d',{willReadFrequently:true}),two=W<=820&&H>W*1.15,rows=two?['Par','ting']:['Parting'];
+ q.font='400 200px Shrikhand,serif';const w=Math.max(...rows.map(r=>q.measureText(r).width)),top=two?58:64,room=H*(two?.62:.72)-top;
+ const size=Math.min(200*W*(two?.86:.89)/w,room/rows.length/(two?.98:1.02));q.font=`400 ${size}px Shrikhand,serif`;q.textAlign='center';q.textBaseline='alphabetic';q.fillStyle=K;
+ const gap=Math.max(0,(document.querySelector('.foot').offsetTop-top-size*(two?2.02:1.08))*.5);rows.forEach((r,i)=>q.fillText(r,W/2,top+gap+size*(two?.8:.82)+i*size*.95));
+ const D=q.getImageData(0,0,W,H).data,pts=[];let area=0;for(let y=0;y<H;y+=4)for(let x=0;x<W;x+=4)if(D[(y*W+x)*4+3]>128)area+=16;
+ const st=Math.max(3.6,Math.sqrt(area/6500));
+ for(let y=0;y<H;y+=st)for(let x=0;x<W;x+=st){const a=x+Math.random()*st,b=y+Math.random()*st;if(D[((b|0)*W+(a|0))*4+3]>128)pts.push([a,b])}
+ for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]]}
+ n=pts.length;lw=1.9;[X,Y,A,O,V,L,G]=[0,0,0,0,0,0,0].map(()=>new Float32Array(n));T=new Uint8Array(n);const k=Math.max(.6,Math.min(1.5,size/300));
+ pts.forEach((p,i)=>{X[i]=p[0];Y[i]=p[1];A[i]=1.35+.75*Math.sin(p[0]*.011/k+p[1]*.006)+.5*Math.sin(p[1]*.017/k-p[0]*.005)+(Math.random()-.5)*.7;L[i]=(15+Math.random()*13)*k;const r=Math.random();T[i]=r<.6?0:r<.85?1:2});aim();
+ paint()}
+/* strands lean away from the parting */
+function aim(){if(part===null)return;const p=part*W;for(let i=0;i<n;i++){const d=X[i]-p,k=Math.min(1,Math.abs(d)/(W*.16)),a=d<0?Math.PI-.25-k*.75:.25+k*.75;let w=a+(Math.sin(i*12.9)*.28)-A[i];G[i]=Math.atan2(Math.sin(w),Math.cos(w))}}
+function paint(){g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.drawImage(glyph,0,0);g.lineCap='round';g.lineWidth=lw;
+ for(let t=0;t<3;t++){g.strokeStyle=TONE[t];g.beginPath();for(let i=0;i<n;i++)if(T[i]===t){const a=A[i],b=a+O[i],l=L[i],m=a+O[i]*.4;g.moveTo(X[i],Y[i]);g.quadraticCurveTo(X[i]+Math.cos(m)*l*.55,Y[i]+Math.sin(m)*l*.55,X[i]+Math.cos(b)*l,Y[i]+Math.sin(b)*l)}g.stroke()}
+ if(part!==null&&pk>0){g.globalCompositeOperation='destination-out';g.lineWidth=Math.max(5,W*.0065)*pk;g.lineJoin='round';g.beginPath();for(let y=0,k=0;y<=H*.9;y+=34,k++)g.lineTo(part*W+(k%2?2.5:-2.5),y);g.stroke();g.globalCompositeOperation='source-over'}}
+function step(){run=0;if(!vis||!glyph)return;const now=performance.now();if(now-was<400&&now-was>30){if(++slow>12&&n>2400){n=n*.65|0;lw*=1.2;slow=0}}else slow=0;was=now;let max=0;const sp=Math.hypot(vx,vy),dir=Math.atan2(vy,vx),R=Math.max(46,W*.055);
+ for(let i=0;i<n;i++){let f=0;if(sp>.6){const dx=X[i]-px,dy=Y[i]-py;if(dx*dx+dy*dy<R*R){let w=dir-A[i];w=Math.atan2(Math.sin(w),Math.cos(w));O[i]+=(w-O[i])*.34;V[i]=0}}
+  if(wind>0){f=.012*Math.sin(X[i]*.012-wind*.11)}
+  V[i]=(V[i]-(O[i]-G[i])*.006+f)*.9;O[i]+=V[i];const m=Math.abs(V[i]);if(m>max)max=m}
+ vx*=.6;vy*=.6;if(wind>0)wind--;if(part!==null&&pk<1)pk=Math.min(1,pk+.035);paint();if(max>.0006||sp>.6||wind>0||(part!==null&&pk<1))go()}
+const go=()=>{if(!run)run=requestAnimationFrame(step)};
+const set=v=>{part=v;pk=0;[...$('part').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===v));aim();if(still){O.set(G);pk=1;paint()}else go()};
+$('part').onclick=e=>{const b=e.target.closest('button');if(b)set(+b.dataset.p)};
+$('top').addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(px>-900){vx=x-px;vy=y-py}px=x;py=y;go()});
+seen(cv,v=>{vis=v;if(v)go()});
+let rt;const re=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cv.clientWidth!==W||Math.abs(cv.clientHeight-H)>90)grow()},150)};addEventListener('resize',re);
+document.fonts.load('400 100px Shrikhand','Parting').finally(()=>{grow();if(still)set(.5);else{wind=70;go();setTimeout(()=>{if(part===null)set(.5)},1500)}});
+}
+
+}
+
+/* three questions, then the truth */
+{const q=document.getElementById('q'),Q=[['Is it after midnight?',0],['Have you wanted one for more than two weeks?',1],['Are you ready to style it every single morning?',1]];let a=[];
+const show=(t,b,first)=>{q.classList.remove('in2');q.innerHTML=`<p>${t}</p><div>${b}</div>`;if(!first){void q.offsetWidth;q.classList.add('in2')}};
+const ask=f=>show(Q[a.length][0],'<button type="button" data-a="1">Yes</button><button type="button" class="l" data-a="0">No</button>',f);
+const end=()=>{const[m,w,e]=a;show(m?'Go to sleep. Ask us again at breakfast.':w&&e?'Yes. Come in. You’ve thought about this more than most people think about marriage.':w?'Yes, a long one. It parts in the middle on lazy days.':e?'Not yet. Give it two weeks. Hair grows back, but slowly.':'No. And we’d have charged you for it, so you know we mean it.','<button type="button" data-a="x">Ask me again</button>')};
+q.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='x')a=[];else a.push(+b.dataset.a);a.length===3||a[0]===1?end():ask();q.querySelector('button').focus({preventScroll:true})};ask(true)}
+</script>
+</body>
+</html>

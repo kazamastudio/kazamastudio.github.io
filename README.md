@@ -6,5 +6,8 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` in a browse
 
 - `index.html`: the whole site. Contact details are in the `CONTACT` line near the bottom.
 - `assets/`: all the illustrations, as SVG files.
-- `gubbi/`: a concept site for a made-up bakery. Its bread photos are public domain (CC0), from StockSnap and rawpixel.
-- `nest/`: a concept site for a made-up hair salon. Its tool photos are public domain (CC0), from StockSnap and rawpixel.
+- `saturday-loaf/`: a concept site for a made-up home bakery.
+- `parting/`: a concept site for a made-up hair studio.
+- `gubbi/` and `nest/`: redirects from older links.
+
+Photos on the concept sites are public domain (CC0), from StockSnap and rawpixel.
