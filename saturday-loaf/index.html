@@ -85,9 +85,16 @@ section{padding-block:clamp(44px,8svh,92px)}
 .rec .end{margin-top:clamp(12px,2.600svh,22px);font-weight:600}
 
 /* notes written on the bags */
-.bags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.800vw,26px);align-items:end;margin-top:clamp(22px,4.600svh,44px)}
-.bags li{--z:14px;min-height:clamp(250px,46svh,350px);padding:calc(var(--z) + 30px) clamp(16px,1.700vw,26px) 18px;display:flex;flex-direction:column;color:#1d3c8c;font:400 clamp(27px,2.350vw,35px)/1.020 "Nanum Pen Script",cursive;background:linear-gradient(#0000 calc(100% - 62px),#8a5f2c38 0,#0000 calc(100% - 59px)),linear-gradient(90deg,#8a5f2c2e,#0000 7% 93%,#8a5f2c2e),#dcb98a;mask:conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 0 0/var(--z) calc(var(--z)/2 + .5px) repeat-x,linear-gradient(#000 0 0) 0 calc(var(--z)/2)/100% 100% no-repeat}
-.bags li:nth-child(2){min-height:clamp(290px,53svh,410px)}.bags li:nth-child(4){min-height:clamp(230px,41svh,315px)}
+.bags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.800vw,26px);align-items:end;margin-top:clamp(64px,12.5svh,124px)}
+/* each bag has its bread inside, and lets it out when you come close */
+.bags li{position:relative}
+.bags img{position:absolute;top:26px;left:50%;width:min(74%,29svh);aspect-ratio:1;object-fit:contain;translate:-50% 0;rotate:var(--r);scale:.8;pointer-events:none;transition:translate .28s ease-in,rotate .28s,scale .28s}
+.bags .eaten{mask:radial-gradient(circle at 92% 22%,#0000 17%,#000 17.6%),radial-gradient(circle at 99% 50%,#0000 20%,#000 20.6%),radial-gradient(circle at 78% 4%,#0000 15%,#000 15.6%);mask-composite:intersect}
+.bag{transform-origin:50% 100%;transition:transform .28s}
+.bags .up img{translate:-50% var(--u,-80%);rotate:calc(var(--r)*-1);scale:1;transition:translate .55s cubic-bezier(.25,1.7,.45,1),rotate .6s cubic-bezier(.25,1.5,.45,1),scale .4s}
+.bags .up .bag{transform:scale(1.025,.965);transition:transform .45s cubic-bezier(.3,2.4,.5,1)}
+.bag{position:relative;--z:14px;min-height:clamp(230px,41svh,330px);padding:calc(var(--z) + 30px) clamp(16px,1.700vw,26px) 18px;display:flex;flex-direction:column;color:#1d3c8c;font:400 clamp(27px,2.350vw,35px)/1.020 "Nanum Pen Script",cursive;background:linear-gradient(#0000 calc(100% - 62px),#8a5f2c38 0,#0000 calc(100% - 59px)),linear-gradient(90deg,#8a5f2c2e,#0000 7% 93%,#8a5f2c2e),#dcb98a;mask:conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 0 0/var(--z) calc(var(--z)/2 + .5px) repeat-x,linear-gradient(#000 0 0) 0 calc(var(--z)/2)/100% 100% no-repeat}
+.bags li:nth-child(2) .bag{min-height:clamp(260px,46svh,370px)}.bags li:nth-child(4) .bag{min-height:clamp(215px,37svh,295px)}
 .bags span{margin-top:auto;padding-top:20px;height:62px;font:600 15px/1 Figtree,sans-serif;color:#5c3d18}
 
 /* one loaf, five days */
@@ -116,7 +123,7 @@ footer .w{font:400 clamp(50px,12.4vw,178px)/.8 var(--d);color:#fff;text-align:ce
  .hero>img{width:var(--mw);left:var(--mx);top:var(--my)}.hero .x{display:none}
  .days{grid-template-columns:minmax(0,1fr);gap:28px}.days img{height:210px}.days h3{margin-top:12px}
  .info,.five{grid-template-columns:minmax(0,1fr)}.five .sh{min-height:0;height:250px}.tabs{gap:5px}.tabs button{flex:1;padding:6px 4px}
- .wheat{height:60px;top:16px;right:20px} .rec .cols{grid-template-columns:minmax(0,1fr)}.bags{grid-template-columns:repeat(2,minmax(0,1fr))}.bags li{min-height:240px!important}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall li:first-child{grid-column:1/-1}.wall li:first-child img{aspect-ratio:1.6}
+ .wheat{height:60px;top:16px;right:20px} .rec .cols{grid-template-columns:minmax(0,1fr)}.bags{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:84px;margin-top:84px}.bags img{width:min(78%,130px)}.bags .bag{min-height:240px!important}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall li:first-child{grid-column:1/-1}.wall li:first-child img{aspect-ratio:1.6}
  .info img{height:280px;order:-1}
  .goods{grid-template-columns:repeat(2,minmax(0,1fr))}.pic{height:34vw;border-radius:18px}.goods h3{font-size:17px;margin-top:9px;line-height:1.15}.goods p{font-size:15px}.info dl div{grid-template-columns:6.4em minmax(0,1fr)}
 }
@@ -150,7 +157,7 @@ footer .w{font:400 clamp(50px,12.4vw,178px)/.8 var(--d);color:#fff;text-align:ce
   <p class="end">That was five years ago. It’s the same oven and the same lane, and the door has a proper stopper now.</p>
 </div></div></section>
 
-<section id="bags"><div class="in"><h2>What the bags said</h2><p class="lead">People fold the bag, write on it and hang it on my gate. I keep all of them.</p><ul class="bags"><li>The dog got half. He would like his own loaf next week.<span>Gate 4</span></li><li>I told my wife I saved her a slice. Please help me make this true.<span>Gate 7</span></li><li>Is 8:40 too early? I can smell it from bed.<span>Gate 2</span></li><li>Bread was perfect. Sorry about your gate.<span>Gate 9</span></li></ul></div></section>
+<section id="bags"><div class="in"><h2>What the bags said</h2><p class="lead">People fold the bag, write on it and hang it on my gate. I keep all of them.</p><ul class="bags"><li><img class="eaten" src="assets/rosemary.webp" alt="" loading="lazy" style="--r:-14deg;--u:-64%"><div class="bag">The dog got half. He would like his own loaf next week.<span>Gate 4</span></div></li><li><img src="assets/plait.webp" alt="" loading="lazy" style="--r:12deg"><div class="bag">I told my wife I saved her a slice. Please help me make this true.<span>Gate 7</span></div></li><li><img src="assets/croissant.webp" alt="" loading="lazy" style="--r:-12deg"><div class="bag">Is 8:40 too early? I can smell it from bed.<span>Gate 2</span></div></li><li><img src="assets/knots.webp" alt="" loading="lazy" style="--r:10deg"><div class="bag">Bread was perfect. Sorry about your gate.<span>Gate 9</span></div></li></ul></div></section>
 
 <section id="five" class="cloth"><div class="in"><div class="five"><div class="sh" id="shots"></div><div class="tx"><h2>One loaf, five days</h2><div class="tabs" id="tabs" role="tablist" aria-label="Day"></div><div id="tip" role="tabpanel" aria-live="polite"></div></div></div></div></section>
 
@@ -182,6 +189,10 @@ document.querySelectorAll('.hero>img').forEach(m=>{let x=0,y=0,sx,sy,on=false;m.
  m.onpointermove=e=>{if(!on)return;x=e.clientX-sx;y=e.clientY-sy;m.style.translate=`calc(-50% + ${x}px) calc(-50% + ${y}px)`};
  m.onpointerup=m.onpointercancel=()=>{on=false;m.classList.remove('up')}});
 }
+
+/* bread pops out of the bag under your mouse. on phones, it pops as the bags scroll in, or when tapped */
+{const L=[...document.querySelectorAll('.bags li')];L.forEach(l=>{l.onpointerenter=e=>{if(e.pointerType==='mouse')l.classList.add('up')};l.onpointerleave=e=>{if(e.pointerType==='mouse')l.classList.remove('up')};l.onclick=()=>{if(matchMedia('(hover:none)').matches)l.classList.toggle('up')}});
+ if(matchMedia('(hover:none)').matches){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);setTimeout(()=>e.target.classList.add('up'),150+L.indexOf(e.target)%2*180)}}),{threshold:.75});L.forEach(l=>o.observe(l))}}
 </script>
 </body>
 </html>
