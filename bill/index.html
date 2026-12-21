@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My 2026 Bill</title>
+<meta name="description" content="Press what your year was made of and get the bill. Free, made by Kazama Studio.">
+<meta name="theme-color" content="#a9c6e6">
+<meta property="og:title" content="My 2026 Bill">
+<meta property="og:description" content="47 × “i’ll start monday”. 212 × chai. What did your year come to?">
+<link rel="canonical" href="https://kazamastudio.github.io/bill/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kazamastudio.github.io/bill/">
+<meta property="og:image" content="https://kazamastudio.github.io/bill/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Sometype+Mono:wght@500;700&family=Courier+Prime:wght@400;700&family=Old+Standard+TT:wght@400;700&display=swap" rel="stylesheet" id="fonts" media="print" onload="this.media='all'">
+<style>
+:root{--ground:#a9c6e6;--ink:#16213d;--key:#f6f7f4;--edge:#b3bccb;--on:#c9d3e2;--fn:#33426a;--red:#d1401a;--red2:#8f2a0f;--lcd:#d3e2c4;--lcd2:#a3b692}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--ground);color:var(--ink);font:500 16px/1.25 "Inter Tight",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{height:100dvh;display:flex;flex-direction:column;align-items:center}
+
+/* the paper climbs up out of the till; older lines leave through the top */
+.feed{flex:1;min-height:0;width:100%;display:flex;flex-direction:column-reverse;align-items:center;overflow:hidden auto;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.window{flex:none;width:min(80vw,350px);overflow:hidden;padding:18px 14px 0;margin:0 -14px;box-sizing:content-box}
+.paper{position:relative;filter:drop-shadow(0 1px 1px #10203030) drop-shadow(7px 9px 0 #10203021);will-change:transform}
+.paper canvas{display:block;width:100%;cursor:pointer}
+/* the till */
+.till{position:relative;z-index:2;flex:none;width:min(100%,660px);background:var(--ink);border-radius:14px 14px 0 0;padding:0 14px max(14px,env(safe-area-inset-bottom));transition:transform .55s cubic-bezier(.6,0,.8,.3)}
+.till::before{content:"";display:block;height:9px;width:min(calc(80vw + 26px),376px);margin:0 auto;background:#080d1c;border-radius:0 0 5px 5px;box-shadow:0 1px 0 #3b4a74}
+.lcd{display:flex;align-items:center;height:100px;margin:11px 0 11px;padding:0 8px 0 14px;background:var(--lcd);border-radius:4px;box-shadow:inset 0 3px 0 var(--lcd2);font:500 17px "Sometype Mono",monospace}
+.lcd label{white-space:nowrap}
+.lcd input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;padding:0 8px;font-weight:700;border-radius:0;font-size:17px}
+.lcd input::placeholder{color:#16213d99;font-weight:500}
+.lcd button{flex:none;height:38px;min-width:38px;font-weight:700;font-size:20px;border-radius:3px}
+.lcd button:hover{background:#16213d1a}
+.lcd .ok{font-size:17px;padding:0 16px;height:48px;background:var(--ink);color:#fff}.lcd .ok:hover{background:var(--fn)}
+#line{display:none;flex:1;min-width:0;height:100%;grid-template:46px 46px/1fr auto;align-content:center;align-items:center}
+.lcd[data-mode=line]{padding:0 4px 0 6px}.lcd[data-mode=line] #line{display:grid}
+.lcd[data-mode=line] #ask,.lcd[data-mode=gone] #ask{display:none}
+#line p{min-width:0;padding-left:8px;line-height:1.2}#what{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:18px}#ask2{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#line div{grid-column:span 2;display:flex;align-items:center;gap:4px}
+.lcd #line button{height:44px;min-width:44px}
+.lcd #less,.lcd #plus{font-size:24px;box-shadow:inset 0 0 0 2px #16213d}
+.lcd #qty{flex:none;width:6.2ch;height:44px;text-align:center;font-weight:700;padding:0;font-size:18px;border-bottom:2px dotted var(--ink)}
+.lcd .word{font-size:15px;padding:0 9px;display:flex;align-items:center;gap:7px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.lcd #cam{margin-left:auto}#cam svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#cam i{display:none;width:30px;height:30px;border-radius:3px;background:center/cover}#cam.has svg{display:none}#cam.has i{display:block}
+#gone{display:none;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:10px}.lcd[data-mode=gone] #gone{display:flex}
+#gone p{overflow:hidden;text-overflow:ellipsis;font-weight:700}.lcd #undo{height:48px;padding:0 16px;font-size:17px;background:var(--ink);color:#fff}.lcd #undo:hover{background:var(--fn)}
+@media(max-width:379px){#cam.has i{display:none}.lcd .word{padding:0 6px}#line div{gap:2px}}
+@media(max-width:349px){#cam svg{display:none}.lcd #qty{width:5.4ch;font-size:16px}.acts .big{padding:0 13px!important}.acts:has(.big){gap:6px!important}}
+#ask{display:flex;flex:1;min-width:0;height:100%;align-items:center}
+
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 8px}
+.key{height:clamp(40px,6.4dvh,58px);padding:2px 6px 4px;background:var(--key);border-radius:5px;box-shadow:0 4px 0 var(--edge);font-weight:600;font-size:15px;line-height:1.05;letter-spacing:-.01em;transition:transform .06s,box-shadow .06s}
+.key:active,.key.down{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.key.on{background:var(--on);transform:translateY(3px);box-shadow:0 1px 0 #8794ab}
+.key.fn{background:var(--fn);color:#fff;box-shadow:0 4px 0 #222d4d}
+.key.fn:active{box-shadow:0 1px 0 #222d4d}
+.key i{display:block;font-style:normal;font-size:12px;font-weight:500;color:#c3cde4;margin-top:3px}
+.key.total{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2);font-size:19px}
+.key.total:active{box-shadow:0 1px 0 var(--red2)}
+.till :focus-visible{outline-color:#fff}
+.lcd:has(input:focus){box-shadow:inset 0 3px 0 var(--lcd2),0 0 0 2px #fff}
+.lcd :focus-visible{outline:2px solid var(--ink);outline-offset:-2px}.lcd input:focus-visible{outline:0}
+@media(min-width:620px){.keys{grid-template-columns:repeat(4,1fr)}.key.total{grid-column:span 2}.till{padding-inline:20px}.key{font-size:16px}}
+
+.plate{display:flex;justify-content:space-between;margin:4px 2px -10px}
+.plate a,.plate button{color:#aab6d3;font-size:13px;font-weight:600;text-decoration:none;padding:12px 0;line-height:1.2}
+.plate :hover{color:#fff}
+
+/* the cheers */
+.cheer{position:fixed;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 16vh;transition:opacity .25s,transform .25s;cursor:pointer}
+body.cheering .cheer{display:flex}.cheer.bye{opacity:0;transform:translateY(-22px)}
+.cheer canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cheer p{position:relative;font-weight:600;font-size:clamp(33px,9.6vw,76px);line-height:1.06;letter-spacing:-.035em;max-width:13em}
+.cheer .l{display:block;text-wrap:balance}.cheer .l+.l{margin-top:.12em}
+.cheer .l>span{display:inline-block;animation:word .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes word{from{opacity:0;transform:translateY(.5em)}}
+.cheer img{position:absolute;bottom:-6px;width:clamp(120px,30vw,190px);animation:hop .5s .1s cubic-bezier(.2,1.4,.4,1) both,bob .42s .75s ease-in-out 4 alternate}
+@keyframes hop{from{transform:translateY(100%)}}@keyframes bob{to{transform:translateY(-14px)}}
+.cheer.calmly img{animation:hop .9s .1s ease-out both}
+
+/* the finished bill */
+.done{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:6px 16px max(12px,env(safe-area-inset-bottom))}
+.pic{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
+.pic img{cursor:zoom-in;flex:none;height:110%;max-width:none;object-fit:contain;clip-path:inset(5% 0);-webkit-touch-callout:default}
+.side{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:9px;width:100%;max-width:430px;text-align:center}
+
+.done p{font-size:14px}.done .by a{display:inline-block;padding:8px}.done a{color:inherit;text-underline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 20px}
+.acts button{min-height:44px;padding:0;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.acts:has(.big){gap:8px}
+.acts .big{background:var(--ink);color:#fff;text-decoration:none;padding:0 20px;border-radius:5px;height:48px}
+.acts .soc{width:48px;height:48px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center}
+.acts .soc svg{width:21px;height:21px;fill:var(--ink)}
+.acts .soc:hover{background:var(--ink)}.acts .soc:hover svg{fill:#fff}
+.looks{display:flex;border-radius:5px;box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden}
+.looks button{height:44px;padding:0 17px;font-weight:600;font-size:16px}
+.looks button+button{border-left:2px solid var(--ink)}.looks [aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-height:660px) and (max-width:859px){.by{display:none}}
+#hint:empty{display:none}#hint button{font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:12px 4px;margin:-10px 0}
+@media(min-width:860px),(min-width:600px) and (max-height:520px){
+  .done{flex-direction:row;justify-content:center;gap:clamp(40px,6vw,96px);padding:0 40px}
+  .pic{flex:none;width:auto;height:100%}.pic img{height:112%}
+  .side{align-items:flex-start;text-align:left;gap:20px;width:400px}.side .acts{justify-content:flex-start}
+
+}
+/* the bill, big enough to read */
+#big{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--ground);overflow:auto;overscroll-behavior:contain}
+#big img{display:block;width:min(100%,640px);margin:0 auto}
+#big button{position:sticky;float:right;top:12px;margin:12px 12px -60px;z-index:1;height:48px;padding:0 20px;border-radius:5px;background:var(--ink);color:#fff;font-weight:600}
+/* a phone on its side, or a zoomed page: paper on the left, till on the right */
+@media(min-width:600px) and (max-height:520px){
+  main{flex-direction:row}.feed{height:100%;width:auto}.window{width:min(36vw,330px)}
+  .till{align-self:flex-end;width:58%;max-width:600px;max-height:100dvh;overflow-y:auto;border-radius:14px 0 0 0;padding-inline:14px}.till::before{display:none}
+  .lcd{margin:12px 0 10px}.key{height:clamp(36px,10dvh,46px);font-size:14px}.keys{gap:8px 7px}
+  .done{gap:32px;padding:0 20px}.side{gap:9px;width:auto;max-width:360px}.by{display:none}
+}
+@media(min-width:680px) and (max-width:859px) and (min-height:521px) and (max-height:760px){.done{flex-direction:row;justify-content:center;gap:36px;padding:0 24px}.pic{flex:none;width:auto;height:100%}.pic img{height:112%}.side{align-items:flex-start;text-align:left;gap:16px;width:auto;max-width:340px}.side .acts{justify-content:flex-start}}
+/* zoomed in so far that nothing fits: let the page scroll */
+@media(max-width:599px) and (max-height:460px){body{overflow:auto}main{height:auto;min-height:100dvh}.feed{flex:none;height:230px}.done{position:static;width:100%}.pic{flex:none;height:300px}body.fin .feed,body.fin .till{display:none}}
+/* the phone's keyboard is up: hide the keys, keep the paper in view */
+body.typing .keys,body.typing .plate{display:none}
+@media(forced-colors:active){button,.lcd{border:1px solid ButtonText}[aria-pressed=true]{border-width:3px}}
+body.fin .till,body.cheering .till{transform:translateY(105%)}
+body.fin .feed,body.cheering .feed{visibility:hidden}
+body.fin .done{display:flex}
+body.fin .pic img{animation:tear .6s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes tear{from{transform:translateY(45px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr">My 2026 Bill. Press what your year was made of and get the bill.</h1>
+  <div class="feed" tabindex="0" role="region" aria-label="The paper so far"><div class="window"><div class="paper"><canvas aria-hidden="true"></canvas></div></div></div>
+  <section class="till" aria-label="Till">
+    <form class="lcd" data-mode="name" autocomplete="off">
+      <div id="ask"><label for="field">name:</label><input id="field" maxlength="18" placeholder="who’s paying?" enterkeyhint="done"><button class="ok">ok</button></div>
+      <div id="line"><p><b id="what"></b><span id="ask2">how many this year?</span></p><button type="button" id="off" aria-label="Take this line off the bill">✕</button>
+        <div><button type="button" id="less" aria-label="One less">−</button><input id="qty" inputmode="numeric" maxlength="6" aria-label="How many this year"><button type="button" id="plus" aria-label="One more">+</button><button type="button" id="cam" class="word"></button><button type="button" id="words" class="word" aria-label="Change the words">edit</button><input type="file" id="pick" accept="image/*" hidden></div></div>
+      <div id="gone"><p></p><button type="button" id="undo">undo</button></div>
+    </form>
+    <div class="keys"></div>
+    <div class="plate"><a href="../">Made by Kazama Studio</a><button id="sound" aria-pressed="true">Sound on</button></div>
+  </section>
+  <section class="done" aria-label="Your bill"><div class="pic"><img alt=""></div><div class="side"><div class="acts"><button class="big" id="save">Save picture</button><button class="soc" data-to="instagram" aria-label="Share on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></button><button class="soc" data-to="whatsapp" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button><button class="soc" data-to="x" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></button></div>
+    <p id="hint"></p>
+    <div class="looks" role="group" aria-label="Style of the bill"><button data-s="modern">Modern</button><button data-s="vintage">Vintage</button></div>
+    <div class="acts"><button id="swap">Print it differently</button><button id="see">View bigger</button><button id="back">Edit or add photos</button><button id="fresh">New bill</button></div>
+    <p class="by"><a href="../">A small website by Kazama Studio</a></p></div></section>
+  <div class="cheer" aria-hidden="true"><canvas></canvas><p></p><img alt=""></div>
+  <ul class="sr" id="read" aria-label="Your bill"></ul>
+  <p class="sr" aria-live="polite" id="say"></p>
+  <dialog id="big" aria-label="Your bill, full size"><button type="button">Close</button><img alt=""></dialog>
+  <noscript><p style="position:fixed;inset:0;padding:30vh 24px;background:#a9c6e6;text-align:center">This page prints your bill with JavaScript. Please turn it on and reload.</p></noscript>
+</main>
+<script src="gubbis.js"></script>
+<script src="gubbi-says.js"></script>
+<script>
+/* ------------------------------------------------------------------
+   Everything you may want to change is here.
+   key    what the key says
+   line   what gets printed
+   n      how many, to begin with (people can type over it)
+   note   the verdict on the right
+   mood   1 nice, -1 rough, 0 neither: decides the total
+   paid   optional, "paid with ..."
+   doodle optional, a drawing that prints under the line. Black pen on
+          white paper, cropped, e.g. doodle:'doodles/chai.jpg'
+------------------------------------------------------------------- */
+const ITEMS=[
+{key:'chai',line:'chai',n:212,note:'WORTH IT',mood:1},
+{key:'“i’ll start monday”',line:'“i’ll start monday”',n:47,note:'PENDING',mood:-1,paid:'good intentions'},
+{key:'heartbreak',line:'heartbreak',n:1,note:'NO REFUNDS',mood:-1,paid:'one good hoodie'},
+{key:'goa plans',line:'goa plans',n:9,note:'ALL CANCELLED',mood:0},
+{key:'3 am thoughts',line:'3 am thoughts',n:163,note:'UNSOLVED',mood:-1,paid:'sleep'},
+{key:'“on my way”',line:'“on my way”',n:88,note:'WAS IN BED',mood:0},
+{key:'gym',line:'gym membership',n:1,note:'USED TWICE',mood:0},
+{key:'a brave thing',line:'very brave thing',n:1,note:'PROUD',mood:1,paid:'shaky hands'},
+{key:'calls to mum',line:'calls to mum',n:140,note:'NOT ENOUGH',mood:1},
+{key:'a new friend',line:'new friend',n:1,note:'KEEPING',mood:1},
+{key:'crying',line:'cry in the bathroom',n:6,note:'ON THE HOUSE',mood:-1},
+{key:'screenshots',line:'screenshots',n:2304,note:'NEVER OPENED',mood:0},
+
+{key:'“last episode”',line:'“last episode, promise”',n:96,note:'LIES',mood:0,paid:'sleep'},
+{key:'exams',line:'exams',n:6,note:'DON’T ASK',mood:-1,paid:'highlighters'},
+{key:'job interviews',line:'job interviews',n:7,note:'“WE’LL CALL YOU”',mood:-1,paid:'one ironed shirt'},
+{key:'2 am orders',line:'things ordered at 2 am',n:34,note:'NO REGRETS',mood:0,paid:'next month’s salary'},
+{key:'plants',line:'plants',n:4,note:'1 STILL ALIVE',mood:0},
+{key:'“beta, shaadi?”',line:'“beta, shaadi kab?”',n:31,note:'NEXT QUESTION',mood:-1,paid:'a polite smile'},
+{key:'weddings',line:'weddings',n:8,note:'WENT FOR FOOD',mood:1},
+{key:'books',line:'books bought',n:11,note:'READ: 2',mood:0},
+{key:'maggi',line:'maggi for dinner',n:73,note:'NO COMMENT',mood:1},
+{key:'“per my last mail”',line:'“as per my last mail”',n:52,note:'STAYED CALM',mood:-1,paid:'patience'},
+{key:'leaving a job',line:'job i left',n:1,note:'FINALLY',mood:1,paid:'notice period'},
+{key:'good days',line:'really good days',n:118,note:'MORE OF THESE',mood:1},
+
+{key:'naps',line:'naps',n:64,note:'BEST PART',mood:1},
+{key:'“let’s meet soon”',line:'“let’s meet soon”',n:29,note:'WE DIDN’T',mood:0},
+{key:'traffic',line:'hours in traffic',n:310,note:'STILL IN IT',mood:-1,paid:'the horn'},
+{key:'dogs',line:'dogs i said hi to',n:203,note:'ALL GOOD',mood:1},
+{key:'family forwards',line:'good morning forwards',n:365,note:'WITH ROSES',mood:0},
+{key:'moving house',line:'house move',n:1,note:'BOX 4 MISSING',mood:0,paid:'my back'},
+{key:'cooking',line:'meals i cooked',n:41,note:'2 WERE GOOD',mood:1},
+{key:'therapy',line:'therapy',n:12,note:'IT’S HELPING',mood:1,paid:'honesty'},
+{key:'falling in love',line:'fell in love',n:1,note:'STILL FALLING',mood:1,paid:'butterflies'},
+{key:'sunsets',line:'sunsets i stopped for',n:17,note:'FREE',mood:1},
+{key:'lost umbrellas',line:'umbrellas lost',n:3,note:'BYE',mood:0},
+{key:'missing someone',line:'someone i miss',n:1,note:'EVERY DAY',mood:-1,paid:'old photos'},
+];
+const TOTALS={rough:['SURVIVED','STILL HERE','SEND CHAI','PAID IN FULL','DONE WITH IT'],nice:['WORTH IT','AGAIN, PLEASE','NOT BAD','WOULD REPEAT','GOOD VALUE'],even:['STILL HERE','FAIR ENOUGH','CALL IT EVEN','SURVIVED','A BIT MUCH'],heavy:['STILL HERE','GOT THROUGH IT']};
+const YEAR=2026,HANDLE='@kazama_studio',LINK='kazamastudio.github.io/bill',MAX=14;
+
+const $=q=>document.querySelector(q),W=576,PAD=30,COLS=36,CW=(W-PAD*2)/COLS;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let ready=false,name='',bill=[],sel=null,page=0,rows=[],finished=false,totalAt=0,printed=0,height=0,raf=0;
+const paper=$('.paper'),canvas=$('canvas'),lcd=$('.lcd'),field=$('#field'),pics={};
+const birds={};for(const k in GUBBIS){const i=birds[k]=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(GUBBIS[k])}
+const wait=i=>i.decode().catch(()=>{});
+
+/* ---------- no two bills alike: one number picks the look, the picks weave the pattern ---------- */
+const PAPER=[[253,253,250],[253,226,226],[255,241,196],[218,234,250],[222,240,219],[234,226,250],[255,227,206],[231,212,184],
+  [240,241,243],[27,27,32],[248,226,96],[243,232,206],[232,205,190],[214,218,200],[23,66,54],[33,54,142]]; // 8-10 and 14-15 modern, 11-13 aged
+const INKS=[[34,32,40],[32,46,110],[112,30,48],[20,74,58],[88,34,96],[74,48,34]];
+const SPOT=['#cf3f22','#2456c0','#17704d','#a32a78','#6b3db8','#8c5300','#ff7a4d','#ffd84d','#8fc2ff']; // the second ink
+/* The table colour follows the slip. Colours are compared in OKLab, where equal numbers look equally different to the eye.
+   1. a table is only allowed if the slip clearly stands out on it, and the navy buttons and words stay easy to read
+   2. tables whose hue sits well away from the slip's get extra points
+   3. the pattern is the table colour pushed a small, fixed distance towards the slip colour, so it always
+      matches the slip and is never louder on one table than on another */
+const GROUND=['#a9c6e6','#b3cba4','#c5b4e6','#f3b78b','#efcb6b','#eda7ab','#8fcac3','#d3b48c','#a7b1ea','#c9cf8a','#e3a3cd','#b9c3cd','#c4ad88','#a5b196','#c79f86','#9db0b3'],NAVY=[22,33,61];
+const rgb=c=>typeof c=='string'?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):c,lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+const lab=c=>{const[R,G,B]=rgb(c).map(lin),l=Math.cbrt(.4122214708*R+.5363325363*G+.0514459929*B),m=Math.cbrt(.2119034982*R+.6806995451*G+.1073969566*B),s=Math.cbrt(.0883024619*R+.2817188376*G+.6299787005*B);return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
+const apart=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const bright=c=>{const[R,G,B]=rgb(c).map(lin);return .2126*R+.7152*G+.0722*B},readable=(a,b)=>{const x=bright(a)+.05,y=bright(b)+.05;return Math.max(x,y)/Math.min(x,y)};
+const turn=(a,b)=>{const p=lab(a),q=lab(b);if(Math.hypot(p[1],p[2])<.012)return .8;const h=Math.abs(Math.atan2(p[2],p[1])-Math.atan2(q[2],q[1]))/Math.PI;return h>1?2-h:h}; // 0 same hue, 1 opposite. white goes with everything
+const SUITS=PAPER.map(p=>GROUND.map(g=>apart(p,g)<.115||readable(g,NAVY)<6?0:.35+Math.min(.65,turn(p,g))));
+const dark=p=>bright(p)<.2,inkOn=(p,i)=>dark(PAPER[p])?[246,246,242]:INKS[i];
+const SPOTS=(p,i,s)=>readable(PAPER[p],SPOT[s])>=3.6&&apart(inkOn(p,i),SPOT[s])>.14;
+const mix=(a,b,k)=>{const x=rgb(a),y=rgb(b);return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*k))})`};
+const towards=(from,to,step)=>{let a=0,b=1;for(let i=0;i<12;i++){const k=(a+b)/2;apart(from,mix(from,to,k).match(/\d+/g).map(Number))<step?a=k:b=k}return mix(from,to,(a+b)/2)};
+const CHANGE=['a little','two coins, one button','keep it','one toffee','more than you think','ask again in march','good stories','a new haircut','three lemons','see over there'];
+const dice=n=>()=>{n=n+0x6D2B79F5|0;let v=Math.imul(n^n>>>15,1|n);v=v+Math.imul(v^v>>>7,61|v)^v;return((v^v>>>14)>>>0)/4294967296};
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0};
+/* How a look is chosen, inside the style you picked. Plain dice repeat themselves, so this works more like a person dealing cards:
+   1. it remembers the last bills on this phone (nothing leaves it)
+   2. it draws 900 possible looks and drops the ones that are hard to read or too close to the last bill
+   3. the rest get points for every part that hasn't been seen for a while, more for the parts you notice first
+   4. pairs count too, so pink paper doesn't keep turning up with the same Gubbi
+   The number after each part is how much people notice it. */
+const PARTS={paper:[PAPER,5],bird:[['plain','side','artist','laptop','pencil','pair','tiny'],5],weave:[['stitch','arcs','shapes','scales','kolam','ikat','ripple','checks','vine','jaali'],4],head:[['mbig','mrow','mstack','memo','crest','arch','mband','match'],3],sum:[['mword','mblock','mline','box','bare','stamp'],2.5],
+  side:[['','line','corners','frame'],2],ink:[INKS,2],spot:[SPOT,2.5],rule:[['hair','thick','double','diamonds'],1.5],change:[CHANGE,1],ground:[GROUND,4],back:[['plain','gingham','stripes','dots','tiles','petals'],3],edge:[['zig','flat'],.5],
+  frame:[['corners','stamp','deckle','film','keyline','jharokha','tape','plain','round','offset','arch','ticket','leaf','tab'],4],table:[['ledger','leaders','boxed','ruled','lines','open','zebra','big','chips'],3],info:[['rows','cols','words'],2],talk:[['under','left','right','bubble'],2.5],foot:[['left','right','stub','mid'],2],mark:[['rosette','barcode','rangoli','flower','postmark','dots','sun'],3.5]};
+const STYLES={
+  modern:{frame:['plain','round','offset','arch','ticket','leaf','tab'],table:['lines','open','zebra','big','chips'],mark:['rosette','barcode','rangoli','flower','dots','sun'],talk:['left','right','bubble'],paper:[0,8,9,10,5,14,15],ink:[0,1],ground:[0,2,3,4,5,6,8,10,11],head:['mbig','mrow','mstack','mband'],sum:['mword','mblock','mline'],side:[''],rule:['hair','thick'],weave:['shapes','arcs','ripple','checks','scales'],bird:['plain','artist','laptop','pencil','side'],edge:['flat'],back:['plain','stripes','dots','tiles']},
+  vintage:{frame:['corners','stamp','deckle','film','keyline','jharokha','tape'],table:['ledger','leaders','boxed','ruled'],paper:[7,11,12,13],ink:[1,2,3,5],ground:[7,11,12,13,14,15],head:['memo','crest','arch','match'],sum:['stamp','stamp','box','bare'],side:['frame','frame','corners','line'],rule:['double','diamonds','hair'],weave:['vine','jaali','scales','ikat','kolam','stitch'],bird:['plain','artist','pencil','side','pair','tiny'],edge:['flat','zig'],back:['gingham','petals','tiles','stripes','plain']}};
+for(const s in STYLES)for(const n in PARTS){const o=PARTS[n][0],a=STYLES[s][n];STYLES[s][n]=a?a.map(v=>typeof v=='number'?v:o.indexOf(v)):o.map((_,i)=>i)}
+let style='modern';try{const s=localStorage.getItem('style');if(STYLES[s])style=s}catch(e){}
+const NAMES=Object.keys(PARTS),PAIRS=[['paper','bird'],['paper','ground'],['bird','weave'],['paper','weave'],['head','sum'],['frame','table'],['paper','frame']],LOUD=['paper','ground','bird','weave','head','frame','table','mark'],KEEP=60;
+let past=[];try{past=JSON.parse(localStorage.getItem('looks'))||[]}catch(e){}
+if(!Array.isArray(past)||past.some(p=>!p||NAMES.some(n=>!(p[n]<PARTS[n][0].length))))past=[];
+/* The parts know about each other:
+   KIN    parts from the same world. A bill leans towards one world, so the pieces look chosen, not shuffled
+   LOAD   how much noise a part makes. A bill has to land between dull and loud, and a sad bill has to stay quiet
+   CLASH  pairs that never go together
+   wrong  also looks at what is actually on the bill: long bills get the short parts */
+const KIN={post:{mark:['postmark','barcode'],frame:['stamp','tape'],sum:['stamp'],foot:['stub'],edge:['zig'],back:['stripes'],head:['memo'],table:['ruled']},
+  album:{mark:['rosette','flower'],frame:['corners','deckle','tape'],weave:['vine','scales'],side:['corners'],table:['leaders'],info:['words'],back:['petals'],head:['arch']},
+  matchbox:{mark:['rangoli','flower','sun'],frame:['jharokha'],head:['match','crest'],weave:['jaali','kolam','ikat'],side:['frame'],rule:['diamonds'],back:['tiles'],talk:['under']},
+  office:{mark:['rosette','barcode'],frame:['keyline','film'],head:['memo'],table:['ledger','boxed'],rule:['double'],sum:['box','stamp'],info:['cols'],side:['line']},
+  soft:{mark:['flower','dots'],frame:['round','arch','leaf'],weave:['shapes','arcs','scales'],table:['chips','open'],talk:['bubble'],sum:['mword'],back:['dots'],head:['mstack']},
+  sharp:{mark:['barcode','dots','rangoli'],frame:['plain','offset','tab','ticket'],weave:['checks','ripple'],table:['lines','big','zebra'],sum:['mblock','mline'],rule:['thick'],back:['stripes','plain'],head:['mbig','mband'],foot:['stub'],info:['cols']}};
+const LOAD={head:{mband:1,match:1,crest:.4},side:{frame:1,corners:.5,line:.2},table:{boxed:1,ruled:.6,zebra:.5,chips:1,big:.5,ledger:.3},frame:{stamp:1,film:1,jharokha:1,tape:.6,offset:1,tab:.6,ticket:.5,leaf:.3},sum:{mblock:1,box:.7,stamp:.7},talk:{bubble:.7},rule:{diamonds:.3},back:{tiles:.4,gingham:.4,petals:.3}};
+const CLASH=[['head','mband','sum','mblock'],['head','mband','table','zebra'],['table','boxed','side','frame'],['table','boxed','side','line'],['table','boxed','sum','box'],['talk','bubble','sum','box'],['side','frame','frame','keyline'],['head','match','frame','film'],['talk','left','foot','left'],['bird','pair','talk','left'],['bird','pair','talk','right'],['bird','pair','talk','bubble']];
+const part=(c,n)=>PARTS[n][0][c[n]],load=c=>{let s=0;for(const n in LOAD)s+=LOAD[n][part(c,n)]||0;return s};
+const kin=c=>{let top=0;for(const k in KIN){let s=0;for(const n in KIN[k])if(KIN[k][n].includes(part(c,n)))s++;if(s>top)top=s}return top};
+function wrong(c){const n=bill.length,p=bill.filter(b=>photos[b.photo]).length,l=load(c),sad=heavy(bill);
+  return CLASH.some(([a,x,b,y])=>part(c,a)==x&&part(c,b)==y)||part(c,'table')=='chips'&&readable(PAPER[c.paper],SPOT[c.spot])<4.5||l>(sad?2:3.5)||!sad&&l<.9||sad&&(part(c,'table')=='chips'||part(c,'frame')=='film')||n+p>9&&(part(c,'table')=='big'||part(c,'talk')=='under'&&part(c,'info')=='rows')||n+p>12&&part(c,'info')=='rows'}
+// parts you can already see while you are adding things. These stay when the total is pressed, the rest is chosen then, for what's on the bill
+const SEEN=['paper','ink','spot','ground','back','head','rule','side','edge','table'];
+function deal(d,keep){
+  const old=keep?past.slice(0,-1):past,last=old[old.length-1],ago=test=>{for(let i=old.length-1,k=0;i>=0;i--,k++)if(test(old[i]))return k;return 99},loud=LOUD.filter(n=>!keep||!SEEN.includes(n));
+  let best,top=-1;const S=STYLES[keep?keep.style:style];
+  for(let i=0;i<900;i++){const c={style:keep?keep.style:style};for(const n of NAMES)c[n]=keep&&SEEN.includes(n)?keep[n]:S[n][Math.floor(d()*S[n].length)];
+    if(last&&loud.some(n=>c[n]==last[n])||wrong(c)||!keep&&(!SUITS[c.paper][c.ground]||!SPOTS(c.paper,c.ink,c.spot)))continue;
+    let s=d()*3+3*SUITS[c.paper][c.ground]+1.5*kin(c);for(const n of NAMES)s+=PARTS[n][1]*Math.min(1,ago(p=>p[n]==c[n])/Math.max(1,S[n].length-1));
+    for(const[a,b]of PAIRS)s+=2.5*Math.min(1,ago(p=>p[a]==c[a]&&p[b]==c[b])/(S[a].length*S[b].length*.7));
+    if(s>top){top=s;best=c}}
+  return best||keep||deal(d)}
+let seed,look;
+const wear=c=>{look={style:STYLES[c.style]?c.style:'modern'};for(const n of NAMES)look[n]=PARTS[n][0][c[n]];look.ink=inkOn(c.paper,c.ink)},keepLooks=()=>{past=past.slice(-KEEP);try{localStorage.setItem('looks',JSON.stringify(past))}catch(e){}};
+function restyle(again){const z=crypto.getRandomValues(new Uint32Array(2));seed=again||z[0]*2**20+(z[1]&0xfffff);if(!again){const c=deal(dice(seed));if(finished)c.fit=1;past.push(c);keepLooks()}wear(past[past.length-1])}
+// the total was pressed: now it's known what is on the bill, so the unseen parts are picked to suit it
+function suit(){const c=past[past.length-1];if(c.fit&&!wrong(c))return;const n={...deal(dice(seed+1),c),fit:1};past[past.length-1]=n;keepLooks();wear(n)}
+/* The bill's own number: 10 letters and digits (about a thousand million million possibilities) made from a random seed,
+   the name and the lines. No I, L, O or U, so it can be read out loud. The seal below is drawn from it and from nothing else */
+const code=()=>{const s=seed+'|'+name+'|'+JSON.stringify(bill.map(b=>[b.line,b.n])),A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',a=hash(s),b=hash('gubbi'+s);let o='';for(const h of[a,b])for(let i=0;i<5;i++)o+=A[h>>>i*5&31];return o.slice(0,5)+'-'+o.slice(5)};
+// a banknote rosette: rings of fine lines, each swinging in and out as it goes round
+function seal(g,cx,cy,R,id){const d=dice(hash(id)),n=(a,b)=>a+Math.floor(d()*(b-a+1));g.save();g.translate(cx,cy);g.rotate(d()*6.3);g.strokeStyle='#000';g.lineWidth=1.5;
+  const rings=n(2,3),hole=.1+d()*.14,step=(1-hole)/rings;
+  for(let r=0;r<rings;r++){const p=n(5,r?16:9),q=p*n(2,3),lines=n(3,r?5:4),m=hole+step*(r+.5),amp=step*(.42+d()*.16),b=d()*.45,ph=d()*6.3;
+    for(let l=0;l<lines;l++){g.beginPath();for(let i=0;i<=420;i++){const a=i/420*Math.PI*2,s=l/lines*Math.PI*2,v=R*Math.min(1,m+amp*(Math.sin(p*a+s)*(1-b)+Math.sin(q*a-s+ph)*b));g.lineTo(Math.cos(a)*v,Math.sin(a)*v)}g.stroke()}}
+  g.restore()}
+// the other marks. All of them are drawn from the number alone, so the same number always gives the same mark
+const MARKS={rosette:seal,
+  rangoli(g,cx,cy,R,id){const d=dice(hash(id)),n=11,c=R*2/n,m=5,on={};for(let a=0;a<=m;a++)for(let b=0;b<=a;b++)on[a+','+b]=a+b<=7&&d()<(a==0?1:.56);g.fillStyle='#000';for(let x=-m;x<=m;x++)for(let y=-m;y<=m;y++){const a=Math.abs(x),b=Math.abs(y);if(on[Math.max(a,b)+','+Math.min(a,b)]){g.save();g.translate(cx+x*c,cy+y*c);g.rotate(Math.PI/4);const s=c*.36;g.fillRect(-s,-s,s*2,s*2);g.restore()}}},
+  flower(g,cx,cy,R,id){const d=dice(hash(id)),n=5+Math.floor(d()*6),q=2+Math.floor(d()*2),k=.8+d()*.5;g.save();g.translate(cx,cy);g.rotate(-Math.PI/2);for(let l=0;l<q;l++){const s=R*(1-l*.3);for(let i=0;i<n;i++){g.save();g.rotate((i+l%2/2)*Math.PI*2/n);g.beginPath();g.moveTo(s*.12,0);const w=s*Math.sin(Math.PI/n)*k;g.bezierCurveTo(s*.45,-w*1.25,s*.9,-w*.95,s,0);g.bezierCurveTo(s*.9,w*.95,s*.45,w*1.25,s*.12,0);g.fillStyle=l%2?'#000':'#fff';g.fill();g.strokeStyle=l%2?'#fff':'#000';g.lineWidth=2.2;g.stroke();if(!l){g.beginPath();g.moveTo(s*.7,0);g.lineTo(s*.86,0);g.stroke()}g.restore()}}g.fillStyle='#fff';g.beginPath();g.arc(0,0,R*.17,0,7);g.fill();g.fillStyle='#000';g.beginPath();g.arc(0,0,R*(.08+d()*.06),0,7);g.fill();g.restore()},
+  sun(g,cx,cy,R,id){const d=dice(hash(id)),n=40+Math.floor(d()*4)*8,r=R*(.3+d()*.12);g.save();g.translate(cx,cy);g.strokeStyle='#000';g.lineCap='round';g.lineWidth=Math.min(4,R*2.1/n*1.3);for(let i=0;i<n;i++){const a=i/n*Math.PI*2,l=r+6+(R-r-8)*(.12+d()*.88);g.beginPath();g.moveTo(Math.cos(a)*(r+4),Math.sin(a)*(r+4));g.lineTo(Math.cos(a)*l,Math.sin(a)*l);g.stroke()}g.fillStyle='#000';g.beginPath();g.arc(0,0,r-5,0,7);g.fill();g.restore()},
+  dots(g,cx,cy,R,id){const d=dice(hash(id)),n=11,m=5,c=R*2/n,a=d()*6.3,f=.7+d()*1.1,q=3+Math.floor(d()*4),b=.6+d()*1.5,z=d()*6.3;g.fillStyle='#000';for(let x=0;x<n;x++)for(let y=0;y<n;y++){const X=x-m,Y=y-m,e=Math.hypot(X,Y),s=.5+.5*Math.sin(e*f+Math.cos(Math.atan2(Y,X)*q+z)*b+a);if(e>5.4)continue;g.beginPath();g.arc(cx+X*c,cy+Y*c,c*(.09+s*.37),0,7);g.fill()}},
+  postmark(g,cx,cy,R,id){const d=dice(hash(id));g.save();g.translate(cx,cy);g.rotate(-.35+d()*.5);g.strokeStyle=g.fillStyle='#000';for(const[q,l]of[[R-1.5,3],[R*.6,1.8]]){g.lineWidth=l;g.beginPath();g.arc(0,0,q,0,7);g.stroke()}g.textAlign='center';g.font='700 14px "Old Standard TT",serif';const s=[...'KAZAMA STUDIO \u2022 '+id.slice(0,5)+' \u2022 '];s.forEach((c,i)=>{g.save();g.rotate(i/s.length*Math.PI*2-1.9);g.fillText(c,0,-R*.7);g.restore()});const D=stamp().split(' ');g.font='700 17px "Old Standard TT",serif';g.fillText(D[0]+' '+D[1].toUpperCase(),0,-1);g.fillText(YEAR,0,17);g.restore()}};
+function bars(g,x,y,w,h,id){const d=dice(hash(id)),B=[];let s=0;while(s<150){const a=1+Math.floor(d()*d()*4.4),b=1+Math.floor(d()*d()*4);B.push([s,a]);s+=a+b}const e=B[B.length-1],k=w/(e[0]+e[1]);g.fillStyle='#000';for(const[a,b]of B)g.fillRect(x+a*k,y,b*k,h)}
+function rules(g,Y,kind){g.save();g.fillStyle=g.strokeStyle='#000';g.lineWidth=3;const a=PAD,b=W-PAD;
+  if(kind=='hair')g.fillRect(a,Y,b-a,1.6);if(kind=='thick')g.fillRect(a,Y-1,b-a,5);
+  if(kind=='double'){g.fillRect(a,Y-3,b-a,2.5);g.fillRect(a,Y+3,b-a,2.5)}
+  if(kind=='diamonds')for(let x=a+6;x<b;x+=21){g.beginPath();g.moveTo(x-6,Y);g.lineTo(x,Y-5);g.lineTo(x+6,Y);g.lineTo(x,Y+5);g.fill();if(x+13<b)g.fillRect(x+9,Y-1,3,3)}
+  g.restore()}
+// a woven band. Every one mirrors itself, like embroidery on a border
+function weave(g,x0,y0,w,h,kind,d){g.save();g.beginPath();g.rect(x0,y0,w,h);g.clip();g.translate(x0,y0);g.fillStyle=g.strokeStyle='#000';
+  if(kind=='stitch'){const c=h>60?7.4:5.7,rows=Math.floor((h-1)/c)-(Math.floor((h-1)/c)%2?0:1),hr=rows>>1,k=hr+1+Math.floor(d()*2),cols=Math.floor(w/c)|1,mid=cols>>1,top=(h-rows*c)/2,left=(w-cols*c)/2;
+    const ring=[],kindof=Math.floor(d()*3),core=Math.floor(d()*3),tip=d()<.6,gap=2+Math.floor(d()*2);for(let i=0,v=d()<.5;i<=2*k;v=!v)for(let e=v?(d()<.3?2:1):1+(d()<gap*.2);e--;)ring[i++]=v; // diamonds inside diamonds, with a flower or a cross in the middle
+    const on=(u,v)=>{const s=u+v,m=Math.max(u,v);if(s<=2)return core==0?s<2:core==1?u==v||s==2&&m==2:s==1||s==0;if(kindof==0)return ring[s];if(kindof==1)return s<=hr?ring[s]:u==k||(u+v)%2==0&&tip;return u==v||s==hr||s==hr+1&&tip||u==k&&v%2==0};
+    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let u=Math.abs(x-mid)%(2*k);if(u>k)u=2*k-u;if(on(u,Math.abs(y-hr)))g.fillRect(left+x*c+.6,top+y*c+.6,c-1.3,c-1.3)}}
+  if(kind=='arcs'){const n=h>60?3:1,c=h/n,cols=Math.round(w/c),C=w/cols,k=2+Math.floor(d()*3),m=[...Array(n*k)].map(()=>d()<.5),rings=d()<.5?[.5]:[.3,.7];g.lineWidth=rings.length>1?4:7;
+    for(let y=0;y<n;y++)for(let x=0;x<cols;x++){let u=x%(2*k),f=u>=k;if(f)u=2*k-1-u;const v=m[y*k+u]!=f;g.save();g.translate(x*C+C/2,y*c+c/2);if(v)g.scale(-1,1);for(const s of rings){g.beginPath();g.ellipse(-C/2,-c/2,C*s,c*s,0,0,Math.PI/2);g.stroke();g.beginPath();g.ellipse(C/2,c/2,C*s,c*s,0,Math.PI,Math.PI*1.5);g.stroke()}g.restore()}}
+  if(kind=='shapes'){const n=h>60?2:1,c=h/n,cols=Math.round(w/c)|1,C=w/cols,set=[0,1,2,3,4,5].sort(()=>d()-.5),one=(v,R)=>{g.beginPath();
+      if(v==0){g.arc(0,0,R,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(0,0,R*.45,0,7);g.fill();g.fillStyle='#000'}
+      if(v==1){g.moveTo(0,-R);g.lineTo(R,0);g.lineTo(0,R);g.lineTo(-R,0);g.fill()}
+      if(v==2){for(let i=0;i<4;i++){g.beginPath();g.ellipse(Math.cos(i*Math.PI/2)*R*.5,Math.sin(i*Math.PI/2)*R*.5,R*.5,R*.27,i*Math.PI/2,0,7);g.fill()}}
+      if(v==3){g.arc(0,R*.5,R,Math.PI,0);g.fill()}
+      if(v==4){g.lineWidth=4;g.arc(0,0,R*.85,0,7);g.stroke();g.beginPath();g.arc(0,0,R*.3,0,7);g.fill()}
+      if(v==5){for(let i=0;i<8;i++){g.save();g.rotate(i*Math.PI/4);g.fillRect(-2,R*.25,4,R*.75);g.restore()}}};
+    for(let y=0;y<n;y++)for(let x=0;x<cols;x++){g.save();g.translate(x*C+C/2,y*c+c/2);one(set[(Math.abs(x-(cols>>1))+y)%3],Math.min(C,c)/2-4);g.restore()}}
+  if(kind=='scales'){const n=h>60?4:2,R=h/n*1.02,cols=Math.round(w/(2*R)),X=w/cols/2,rg=2+Math.floor(d()*2),solid=Math.floor(d()*3);
+    for(let y=1;y<=n+1;y++)for(let x=-1;x<=cols;x++){const cx=(x*2+1+y%2)*X,cy=y*h/n;for(let q=rg;q>0;q--){g.beginPath();g.arc(cx,cy,X*q/rg-1,Math.PI,0);g.closePath();g.fillStyle='#fff';g.fill();g.lineWidth=3;if(q==1&&(x+y+9)%3==solid){g.fillStyle='#000';g.fill()}g.stroke()}}}
+  if(kind=='kolam'){const n=h>60?2:1,c=h/n,cols=Math.round(w/c)|1,C=w/cols,k=2+Math.floor(d()*2),m=[...Array(k+1)].map(()=>Math.floor(d()*4)),R=Math.min(C,c)/2; // loops drawn round dots, like at a front door
+    g.lineWidth=3.6;for(let y=0;y<n;y++)for(let x=0;x<cols;x++){g.save();g.translate(x*C+C/2,y*c+c/2);const v=m[(Math.abs(x-(cols>>1))+y)%(k+1)];
+      g.beginPath();g.arc(0,0,3.6,0,7);g.fill();for(let q=0;q<4;q++){g.save();g.rotate(q*Math.PI/2);g.beginPath();
+        if(v==0){g.moveTo(0,0);g.bezierCurveTo(R*.9,-R*.9,R*1.25,R*.1,0,0)}if(v==1){g.arc(R*.52,0,R*.36,0,7)}if(v==2){g.moveTo(R*.95,0);g.quadraticCurveTo(R*.25,R*.25,0,R*.95)}if(v==3){g.moveTo(R*.85,0);g.quadraticCurveTo(R*.75,R*.75,0,R*.85);g.stroke();g.beginPath();g.arc(R*.45,R*.45,2.6,0,7);g.fill();g.beginPath()}
+        g.stroke();g.restore()}g.restore()}}
+  if(kind=='ikat'){const s=h>60?6:4,rows=Math.floor(h/s),mid=(rows-1)/2,P=10+Math.floor(d()*7),a=2+Math.floor(d()*2),b=a+3+Math.floor(d()*2),e=d()<.5; // stepped diamonds with soft, dyed edges
+    for(let x=0;x*s<w;x++){const u=Math.abs((x-Math.round(w/s/2))%(2*P)),X=u>P?2*P-u:u;for(let y=0;y<rows;y++){const q=Math.round(X*1.0+Math.abs(y-mid)*(e?1:.7)),z=q%(b+2);if(z<a||z==b)g.fillRect(x*s,y*s+(X%2)*2,s+.4,s+.4)}}}
+  if(kind=='ripple'){const n=h>60?9:4,f1=1+Math.floor(d()*4),f2=f1+2+Math.floor(d()*4),A=h>60?13:5,q=d(); // lines pushed about by two waves
+    g.lineWidth=h>60?5:3.4;for(let i=-3;i<n+3;i++){g.beginPath();for(let x=0;x<=w;x+=3){const u=(x/w-.5)*Math.PI*2,v=i*h/n+Math.cos(u*f1)*A+Math.cos(u*f2)*A*.5*(.4+q);x?g.lineTo(x,v):g.moveTo(x,v)}g.stroke()}}
+  if(kind=='checks'){const n=h>60?5:3,c=h/n,cols=Math.round(w/c/(1+d()*.5))|1,C=w/cols,a=Math.floor(d()*3),z=5.5+d()*2; // a tablecloth
+    for(let y=0;y<n;y++)for(let x=0;x<cols;x++){const X=x*C,Y=y*c,A=x%2==0,B=y%2==0;if(A&&B)g.fillRect(X,Y,C+.3,c+.3);else if(A||B){g.save();g.beginPath();g.rect(X,Y,C,c);g.clip();g.lineWidth=2.7;
+      if(a==2)for(let q=z/2;q<C;q+=z)for(let k=z/2;k<c;k+=z)g.fillRect(X+q-1.6,Y+k-1.6,3.2,3.2);
+      else for(let q=0;q<C+c;q+=z){const s=a==1&&x>cols>>1;g.beginPath();g.moveTo(s?X+C-q:X+q,Y);g.lineTo(s?X+C-q+c:X+q-c,Y+c);g.stroke()}g.restore()}}}
+  if(kind=='vine'){const m=h/2,A=h*.17,L=w/(3+Math.floor(d()*3)),b=d()<.5,s=h>60?1:.42; // a creeper, with fruit or without
+    const Yv=x=>m+Math.sin((x-w/2)/L*Math.PI*2)*A;g.lineWidth=h>60?4:2.6;g.beginPath();for(let x=0;x<=w;x+=3)x?g.lineTo(x,Yv(x)):g.moveTo(x,Yv(x));g.stroke();
+    for(let x=L/12,i=0;x<w;x+=L/6,i++){const up=i%2?1:-1;g.save();g.translate(x,Yv(x));g.scale(s,s);g.rotate(up*.95+(up>0?0:0));
+      if(b&&i%3==2){g.lineWidth=3.4;g.beginPath();g.moveTo(0,0);g.lineTo(20,0);g.stroke();g.beginPath();g.arc(27,0,7,0,7);g.fill()}
+      else{g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(17,-15,36,0);g.quadraticCurveTo(17,15,0,0);g.fill();g.strokeStyle='#fff';g.lineWidth=2.4;g.beginPath();g.moveTo(8,0);g.lineTo(27,0);g.stroke();g.strokeStyle='#000'}g.restore()}}
+  if(kind=='jaali'){const n=h>60?2:1,c=h/n,cols=Math.round(w/c),C=w/cols,p=d()<.5?8:6,k=.38+d()*.2,full=d()<.5; // a carved stone window
+    g.fillRect(0,0,w,h);for(let y=0;y<n;y++)for(let x=0;x<cols;x++){g.save();g.translate(x*C+C/2,y*c+c/2);g.scale(C/c,1);const R=c/2-(h>60?3:2);g.fillStyle='#fff';g.beginPath();for(let q=0;q<p*2;q++){const e=q*Math.PI/p,z=q%2?R*(k+.25):R;g.lineTo(Math.cos(e)*z,Math.sin(e)*z)}g.fill();g.fillStyle='#000';g.beginPath();if(full)for(let q=0;q<p*2;q++){const e=q*Math.PI/p,z=q%2?R*k*.5:R*k;g.lineTo(Math.cos(e)*z,Math.sin(e)*z)}else g.arc(0,0,R*k*.6,0,7);g.fill();g.restore();
+      if(x){g.fillStyle='#fff';g.save();g.translate(x*C,y*c+(n>1?(y?0:c):0));g.rotate(Math.PI/4);const z=c*.09;if(n>1)g.fillRect(-z,-z,z*2,z*2);g.restore()}}}
+  g.restore()}
+
+/* ---------- printing: drawn at a real 80 mm printer's 576 dots, in pure black or nothing ---------- */
+// the tablecloth under the bill
+const T=120;
+function cloth(){const c=document.createElement('canvas');c.width=c.height=T;const g=c.getContext('2d'),k=look.back,G=look.ground,small=['dots','petals'].includes(k),lite=towards(G,look.paper,small?.05:.038),deep=towards(G,NAVY,.025);g.fillStyle=G;g.fillRect(0,0,T,T);g.fillStyle=g.strokeStyle=lite;g.lineCap='round';
+  if(k=='gingham'){g.globalAlpha=.62;g.fillRect(0,0,60,T);g.fillRect(0,0,T,60);g.globalAlpha=1}
+  if(k=='stripes'){g.fillRect(0,0,60,T);g.fillStyle=deep;g.fillRect(88,0,4,T)}
+  if(k=='dots')for(const[x,y]of[[30,30],[90,90]]){g.beginPath();g.arc(x,y,9,0,7);g.fill()}
+  if(k=='tiles'){g.lineWidth=5;g.strokeRect(0,0,T,T);g.beginPath();g.moveTo(60,26);g.lineTo(94,60);g.lineTo(60,94);g.lineTo(26,60);g.closePath();g.fill()}
+  if(k=='petals')for(const[X,Y]of[[30,30],[90,90]])for(let q=0;q<4;q++){g.save();g.translate(X,Y);g.rotate(q*Math.PI/2+Math.PI/4);g.beginPath();g.ellipse(13,0,10,5.5,0,0,7);g.fill();g.restore()}
+  return c}
+// the page and the picture share one cloth, so the picture has no visible edge
+function lay(){const s=document.body.style,i=$('.done img'),b=i.getBoundingClientRect(),fin=document.body.classList.contains('fin')&&b.height,k=fin?Math.min(b.width/1080,b.height/1920):.33,x=fin?b.left+(b.width-1080*k)/2:0,y=fin?b.top-new DOMMatrix(getComputedStyle(i).transform).m42+(b.height-1920*k)/2:0;
+  document.documentElement.style.setProperty('--ground',look.ground);$('meta[name=theme-color]').content=look.ground;
+  s.backgroundImage=`url(${cloth().toDataURL()})`;s.backgroundSize=T*k+'px';s.backgroundPosition=`${x}px ${y}px`}
+let roast=''; // the one-liner on the bill, see gubbi-says.js
+function speak(){roast=gubbiRoasts(bill).replace(/(\d) (am|pm)\b/g,'$1\u00a0$2')}
+/* ---------- photos: any line can carry one. They are shrunk and printed in the bill's own ink, and never leave the phone ---------- */
+const photos={},SHOTS=6,crops=new Map();
+async function develop(id,url){
+  const i=new Image();i.src=url;await i.decode();const k=Math.min(1,1000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));
+  const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);const small=c.toDataURL('image/jpeg',.82);
+  // black and white, darkest to darkest and lightest to lightest, with dim photos lifted a little
+  const D=g.getImageData(0,0,c.width,c.height),p=D.data,n=p.length/4,H=new Uint32Array(256);let sum=0;for(let q=0;q<p.length;q+=4){const v=p[q]=Math.round(p[q]*.3+p[q+1]*.59+p[q+2]*.11);H[v]++}
+  const at=f=>{let s=0;for(let v=0;v<256;v++){s+=H[v];if(s>=n*f)return v}return 255},lo=at(.01),hi=Math.max(lo+40,at(.99)),to=v=>Math.min(1,Math.max(0,(v-lo)/(hi-lo)));for(let v=0;v<256;v++)sum+=to(v)*H[v];
+  const e=Math.min(1.15,Math.max(.62,Math.log(.52)/Math.log(Math.min(.95,Math.max(.05,sum/n))))),L=Uint8Array.from({length:256},(_,v)=>Math.round(to(v)**e*255));for(let q=0;q<p.length;q+=4)p[q]=p[q+1]=p[q+2]=L[p[q]];g.putImageData(D,0,0);
+  photos[id]={c,url:small,ar:c.width/c.height}}
+// filled edge to edge, keeping a bit more of the top, where faces are. inside out for dark paper
+function crop(id,w,h,k,night){const key=[id,w,h,k,night].join();if(crops.has(key))return crops.get(key);const s=photos[id].c,c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d'),z=Math.max(w/s.width,h/s.height),sw=w/z,sh=h/z;g.imageSmoothingQuality='high';g.drawImage(s,(s.width-sw)/2,(s.height-sh)*.38,sw,sh,0,0,c.width,c.height);
+  if(night){g.globalCompositeOperation='difference';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}if(crops.size>40)crops.clear();crops.set(key,c);return c}
+function keepPhotos(){const o={};for(const b of bill)if(photos[b.photo])o[b.photo]=photos[b.photo].url;for(const id in photos)if(!o[id])delete photos[id];try{localStorage.setItem('photos',JSON.stringify(o))}catch(e){}}
+
+let typing=null; // {it, n}: the line being typed right now, letter by letter
+const FACE={modern:{f:'"Inter Tight",sans-serif',z:28,w:[500,700]},vintage:{f:'"Courier Prime",monospace',z:25,w:[400,700],pitch:CW}},SERIF='"Old Standard TT",serif';
+const ruler=document.createElement('canvas').getContext('2d');
+function compose(){
+  const ops=[],shots=[],R=W-PAD,M=look.style=='modern',V=look.style=='vintage',F=FACE[look.style];let y=40,left=1e9,layer=0;rows=[];const d=dice(hash(code()));
+  const put=f=>ops.push([layer,f]),spot=f=>{layer=1;f();layer=0}; // spot: printed in the second ink
+  const X=c=>PAD+c*CW,font=o=>`${F.w[o.b?1:0]} ${o.z||F.z}px ${o.f||F.f}`,even1=o=>F.pitch&&!o.f&&!o.z;
+  const wide=(s,o={})=>{if(even1(o))return seg(s).length*CW*(o.sx||1);ruler.font=font(o);ruler.letterSpacing=(o.ls||0)+'px';return ruler.measureText(s).width*(o.sx||1)};
+  const t=(s,x,o={})=>put(g=>{g.save();g.translate(x,o.y);g.scale(o.sx||1,o.sy||1);g.font=font(o);g.fillStyle=o.inv?'#fff':'#000';if(even1(o)){let k=0;for(const ch of seg(s)){g.fillText(ch,k,0);k+=CW}}else{g.letterSpacing=(o.ls||0)+'px';g.fillText(s,0,0)}g.restore()});
+  const mid=(s,o={})=>t(s,M?PAD:(W-wide(s,o))/2,o),end=(s,o={})=>t(s,R-wide(s,o),o);
+  const rule=(k=look.rule)=>{const Y=y;put(g=>rules(g,Y,k));y+=22};
+  const block=(x,Y)=>put(g=>{g.fillStyle='#000';g.fillRect(x+1,Y-20,CW-2,25)});
+  // prints only the letters that have been typed so far, with a block where the next one lands
+  const live=(s,x,o)=>{const n=seg(s).length,k=Math.max(0,Math.min(n,left)),a=seg(s).slice(0,k).join('');if(k)t(a,x,o);if(left>=0&&left<n)block(x+wide(a,o),o.y);left-=n};
+  const mode=lcd.dataset.mode,said=field.value.trimStart(),pic=(k,w,cx,Y,fx=1,fy=1)=>{const i=birds[k],h=w*i.height/i.width;put(g=>{g.save();g.translate(cx,Y+h/2);g.scale(fx,fy);g.drawImage(i,-w/2,-h/2,w,h);g.restore()});return h};
+
+  /* the title */
+  // a bill with photos has its own layout: a shorter title, the photos first with their words under them, then only the lines that have none
+  const P6=bill.filter(b=>photos[b.photo]),album=finished&&P6.length;
+  const H0=!album?look.head:look.head=='mstack'?'mline1':look.head=='mbig'&&P6.length>2?'mrow':look.head;
+  if(H0=='mbig'){t('My bill',PAD-1,{y:66,z:34,b:1,ls:-1});t(''+YEAR,PAD-10,{y:254,z:226,b:1,ls:-12});y=314}
+  else if(H0=='mrow'){t('My bill',PAD-4,{y:98,z:78,b:1,ls:-3.5});end(''+YEAR,{y:98,z:78,ls:-3.5});y=156}
+  else if(H0=='mstack'){['My','year,','billed.'].forEach((s,i)=>t(s,PAD-6,{y:112+i*96,z:112,b:1,ls:-6}));end(''+YEAR,{y:64,z:34,b:1,ls:-1});y=364}
+  else if(H0=='mline1'){t('My year, billed.',PAD-4,{y:92,z:69,b:1,ls:-3.2});y=150}
+  else if(H0=='mband'){spot(()=>{put(g=>{g.fillStyle='#000';g.fillRect(0,0,W,132)});t('My bill',PAD-4,{y:94,z:78,b:1,ls:-3.5,inv:1});end(''+YEAR,{y:94,z:78,ls:-3.5,inv:1})});y=178}
+  else if(H0=='match'){put(g=>{g.fillStyle='#000';const n=23;for(let i=0;i<n;i+=1){if(i%2)continue;const a=Math.PI+i/n*Math.PI,b=a+Math.PI/n;g.beginPath();for(const[q,s]of[[a,60],[a,i%4?96:106],[b,i%4?96:106],[b,60]])g.lineTo(W/2+Math.cos(q)*s,138+Math.sin(q)*s);g.fill()}g.fillRect(PAD+60,142,W-PAD*2-120,2.4)});pic('side',88,W/2,74);mid('My '+YEAR+' Bill',{y:194,f:SERIF,z:54,b:1});y=232}
+  else if(H0=='memo'){mid('CASH MEMO',{y:62,f:SERIF,z:23,b:1,ls:7});mid('My '+YEAR+' Bill',{y:126,f:SERIF,z:66,b:1});put(g=>rules(g,152,'diamonds'));y=196}
+  else if(H0=='crest'){pic('side',92,W/2,34);mid('GUBBI & SONS',{y:154,f:SERIF,z:48,b:1,ls:2});mid('dealers in the year '+YEAR,{y:186,f:SERIF,z:24});y=226}
+  else if(H0=='arch'){put(g=>{const s=seg('MY '+YEAR+' BILL'),rad=560;g.fillStyle='#000';g.font=`700 60px ${SERIF}`;const w=s.map(c=>g.measureText(c).width+5),all=w.reduce((a,b)=>a+b,0);let k=-all/2;s.forEach((c,i)=>{const a=(k+w[i]/2)/rad;k+=w[i];g.save();g.translate(W/2+Math.sin(a)*rad,88+rad-Math.cos(a)*rad);g.rotate(a);g.fillText(c,-g.measureText(c).width/2,0);g.restore()})});mid('all sorts of days, sold loose',{y:142,f:SERIF,z:24});y=186}
+
+  /* who and when */
+  const who=mode=='name'?said:name,on=mode=='name'&&said&&!finished,lab=(s,o)=>t(s,PAD,V?{...o,f:SERIF,z:25}:o);
+  if(who){lab(V?'M/s.':'customer',{y});t(who,R-wide(who,{b:1})-(on?CW:0),{y,b:1});if(on)block(R-CW,y);y+=36}
+  lab(V?'Date':'printed',{y});end(stamp(),{y});y+=26;rule();
+
+  /* the photo frames. 'nothing' marks the paper around a cut-out shape, see draw() */
+  const nothing='#0f0',shot=(b,x,Y,w,h,first)=>{const night=M&&dark(look.paper),K=finished?look.frame:V?'corners':'plain',dd=dice(hash(b.line)),im=(w,h)=>crop(b.photo,w,h,M?2:1,night);
+    const e={corners:7,stamp:13,deckle:10,keyline:10,tape:8}[K]||0;
+    if(M){const cutout={round:g=>g.roundRect(x,Y,w,h,24),leaf:g=>{const q=Math.min(w,h)*.36;g.roundRect(x,Y,w,h,[q,0,q,0])},arch:g=>{const q=Math.min(w/2,h*.5);g.roundRect(x,Y,w,h,[q,q,0,0])},
+        ticket:g=>{const q=11,n=Math.max(3,Math.round(h/46)),s=h/n;g.moveTo(x,Y);g.lineTo(x+w,Y);for(let i=0;i<n;i++)g.arc(x+w,Y+s*(i+.5),q,-Math.PI/2,Math.PI/2,true);g.lineTo(x+w,Y+h);g.lineTo(x,Y+h);for(let i=n-1;i>=0;i--)g.arc(x,Y+s*(i+.5),q,Math.PI/2,-Math.PI/2,true);g.closePath()}}[K],o=K=='offset'?11:0;
+      if(o)spot(()=>put(g=>{g.fillStyle='#000';g.fillRect(x+o,Y+o,w-o,h-o);g.fillStyle='#fff';g.fillRect(x,Y,w-o,h-o)}));
+      put(g=>{g.save();if(cutout){g.beginPath();cutout(g);g.clip()}g.drawImage(im(w-o,h-o),x,Y,w-o,h-o);g.restore()});
+      if(K=='tab'){const q=b.n.toLocaleString('en-IN')+'×',o={z:27,b:1},cw=wide(q,o)+22;put(g=>{g.fillStyle='#fff';g.fillRect(x,Y+h-40,cw,40)});spot(()=>{put(g=>{g.fillStyle='#000';g.fillRect(x,Y+h-40,cw,40)});t(q,x+11,{...o,y:Y+h-10,inv:1})})}}
+    else{
+      put(g=>{g.save();g.fillStyle=nothing;g.fillRect(x,Y,w,h);const mount=()=>{g.fillStyle='#fff';g.fillRect(x,Y,w,h)},photo=()=>g.drawImage(im(w-e*2,h-e*2),x+e,Y+e,w-e*2,h-e*2),line=(q,l)=>{g.strokeStyle='#000';g.lineWidth=l;g.strokeRect(x+q,Y+q,w-q*2,h-q*2)};
+        if(K=='corners'){mount();photo();g.fillStyle='#000';const c=finished?20:10;for(const[X,Z,a,s]of[[x,Y,1,1],[x+w,Y,-1,1],[x,Y+h,1,-1],[x+w,Y+h,-1,-1]]){g.beginPath();g.moveTo(X-3*a,Z-3*s);g.lineTo(X+c*a,Z-3*s);g.lineTo(X-3*a,Z+c*s);g.fill()}}
+        if(K=='tape'){mount();photo()}
+        if(K=='stamp'){mount();photo();line(e-1,1.6);g.fillStyle=nothing;const a=Math.round(w/15),b=Math.round(h/15),c=(X,Z)=>{g.beginPath();g.arc(X,Z,4.7,0,7);g.fill()};for(let i=0;i<=a;i++){c(x+w*i/a,Y);c(x+w*i/a,Y+h)}for(let i=0;i<=b;i++){c(x,Y+h*i/b);c(x+w,Y+h*i/b)}}
+        if(K=='deckle'){const P=[],j=()=>dd()*4.6;for(let i=0;i<w;i+=6)P.push([x+i,Y+j()]);for(let i=0;i<h;i+=6)P.push([x+w-j(),Y+i]);for(let i=w;i>0;i-=6)P.push([x+i,Y+h-j()]);for(let i=h;i>0;i-=6)P.push([x+j(),Y+i]);g.fillStyle='#fff';g.beginPath();P.forEach(p=>g.lineTo(...p));g.fill();photo()}
+        if(K=='keyline'){photo();line(e,1.6);line(3,3);g.fillStyle='#000';for(const X of[x+1.5,x+w-10.5])for(const Z of[Y+1.5,Y+h-10.5])g.fillRect(X,Z,9,9)}
+        if(K=='film'){g.fillStyle='#000';g.fillRect(x,Y,w,h);const n=Math.round(w/21),s=w/n;g.fillStyle='#fff';for(let i=0;i<n;i++)for(const Z of[Y+6,Y+h-16]){g.beginPath();g.roundRect(x+s*(i+.5)-5.5,Z,11,10,2.5);g.fill()}g.drawImage(im(w-10,h-44),x+5,Y+22,w-10,h-44)}
+        if(K=='jharokha'){const a=x+3,b=x+w-3,m=(a+b)/2,rx=(b-a)/2,ry=Math.min(rx,h*.42),n=7,top=Y+9,s=q=>{const A=Math.PI+q*Math.PI;return[m+Math.cos(A)*rx,top+ry+Math.sin(A)*ry]},way=()=>{g.beginPath();g.moveTo(a,Y+h-3);g.lineTo(...s(0));for(let i=0;i<n;i++){const p=s(i/n),q=s((i+1)/n),c=s((i+.5)/n),k=1.16;g.quadraticCurveTo(m+(c[0]-m)*k,top+ry+(c[1]-top-ry)*k,...q)}g.lineTo(b,Y+h-3);g.closePath()};
+          g.save();way();g.fillStyle='#fff';g.fill();g.clip();g.drawImage(im(w,h),x,Y,w,h);way();g.strokeStyle='#fff';g.lineWidth=15;g.stroke();g.restore();way();g.strokeStyle='#000';g.lineWidth=3.6;g.stroke()}
+        g.restore()});shots.push([x,Y,x+w,Y+h]);
+      if(K=='tape')spot(()=>put(g=>{for(const X of w>300?[x+46,x+w-46]:[x+w/2]){g.save();g.translate(X,Y+2);g.rotate((dd()-.5)*.16);g.beginPath();g.rect(-33,-10,66,21);g.clip();g.strokeStyle='#000';g.lineWidth=3.4;for(let i=-60;i<60;i+=6.6){g.beginPath();g.moveTo(i,12);g.lineTo(i+24,-12);g.stroke()}g.restore()}}));
+      if(K=='stamp'&&first)spot(()=>put(g=>{g.save();g.translate(x+w-34,Y+34);g.rotate(-.2);g.strokeStyle=g.fillStyle='#000';for(const[q,l]of[[30,2.6],[20,1.6]]){g.lineWidth=l;g.beginPath();g.arc(0,0,q,0,7);g.stroke()}g.font=`700 15px ${SERIF}`;g.textAlign='center';g.fillText(YEAR,0,5);g.lineWidth=2.4;for(let i=-2;i<3;i++){g.beginPath();for(let q=0;q<=58;q+=2)g.lineTo(-34-q,i*9+Math.sin(q/6)*2.6);g.stroke()}g.restore()}))}
+    rows.push([Y,Y+h,b,x,x+w])};
+  if(album){const n=P6.length,gap=M?12:16,all=R-PAD,ar=b=>photos[b.photo].ar;
+    /* the arrangement. Every way to lay out this many photos is tried, the widest photo goes to the widest place, and each is
+       marked by how much would be cropped away and how tall it gets. One of the good ones is picked, not always the best one */
+    const WAYS={1:[[[1]]],2:[[[1,1]],[[1],[1]],[[1.6,1]],[[1,1.6]]],3:[[[1],[1,1]],[[1,1],[1]],[[1,1,1]],[[1],[1.6,1]],[[1,1.6],[1]]],4:[[[1,1],[1,1]],[[1.6,1],[1,1.6]],[[1,1.6],[1.6,1]],[[1],[1,1,1]],[[1,1,1],[1]]],5:[[[1,1],[1,1,1]],[[1,1,1],[1,1]],[[1.6,1],[1,1,1]],[[1,1,1],[1,1.6]]],6:[[[1,1,1],[1,1,1]],[[1,1.5,1],[1,1,1]],[[1.5,1,1],[1,1,1.5]],[[1,1],[1.6,1],[1,1]]]};
+    const tries=WAYS[n].map(way=>{const cells=way.flatMap((q,i)=>{const s=q.reduce((a,b)=>a+b),A=all-gap*(q.length-1);return q.map(v=>({i,w:Math.floor(A*v/s)}))});
+      const order=cells.map((_,i)=>i).sort((a,b)=>cells[b].w-cells[a].w||a-b),list=[...P6].sort((a,b)=>ar(b)-ar(a));order.forEach((q,i)=>cells[q].b=list[i]);let cost=0,tall=0;
+      const R2=way.map((q,i)=>{const row=cells.filter(c=>c.i==i),k=q.length,want=row.reduce((s,c)=>s+c.w/ar(c.b),0)/k,h=Math.round(Math.min(n==1?430:k==1?270:k==2?(way.length==1?320:235):205,Math.max(k==1?235:k==2?185:165,want)));for(const c of row)cost+=Math.abs(Math.log(c.w/h/ar(c.b)))/n;tall+=h+70;return{h,row}});
+      return{R2,cost:cost+tall/2600}}).sort((a,b)=>a.cost-b.cost),good=tries.filter(q=>q.cost<tries[0].cost+.22),plan=good[Math.floor(dice(seed+7)()*good.length)].R2,own=look.frame=='tab';let first=1;
+    y+=M?4:0;
+    for(const{h,row}of plan){const c=row.length;let low=0,x=PAD;
+      for(const{b,w}of row){const o=V?{f:SERIF,z:w<220?23:25}:{z:w<220?23:25},v=V?{f:SERIF,z:19,ls:.8}:{z:18,ls:.4},q=b.n.toLocaleString('en-IN')+'×',L=[];shot(b,x,y,w,h,first);first=0;
+        // the words wrap to the width of the photo. nothing is cut off, this is the only place they appear
+        let l=own?'':q;for(const word of b.line.split(' ')){if(l&&wide(l+' '+word,o)+(M?7:0)>w){L.push(l);l=word}else l+=(l?' ':'')+word}L.push(l);
+        const oneRow=c==1&&L.length==1&&b.note&&wide(l,o)+30+wide(b.note,v)<w;let Y=y+h+(V?32:29);const x0=x;
+        const at=(s,o)=>{const k=Math.min(1,w/wide(s,o)),W2=wide(s,o)*k;t(s,V&&!oneRow?x0+(w-W2)/2:x0,{...o,y:Y,sx:k})};
+        L.forEach((s,j)=>{if(j)Y+=26;if(M&&!j&&!own){t(q,x0,{...o,y:Y,b:1});const r0=s.slice(q.length+1),X0=x0+wide(q,{...o,b:1})+7,k=Math.min(1,(x0+w-X0)/wide(r0,o));t(r0,X0,{...o,y:Y,sx:k})}else at(s,o)});
+        if(b.note){if(oneRow)end(b.note,{...v,y:Y});else{Y+=23;at(b.note,v)}}low=Math.max(low,Y);x+=w+gap}
+      y=low+(V?26:28)}
+    y-=V?8:12}
+
+  /* the lines */
+  const draft=mode=='own'&&said&&!finished?{line:said,n:1,note:'',draft:1}:null,list=album?bill.filter(b=>!photos[b.photo]):draft?[...bill,draft]:bill,NX=M?Math.max(X(6.2),PAD+16+Math.max(0,...list.map(b=>wide(b.n.toLocaleString('en-IN')+'×',{b:1})))):X(7);
+  if(!list.length&&album);else if(!list.length){y+=36;mid('press what your year was made of',{y});y+=42}
+  else{const tb=look.table=='big'&&list.length>6?'lines':look.table,cols=tb!='leaders',tint=f=>tb=='ruled'?spot(f):f();if(album)y+=V&&cols?30:2;const top0=y-22;if(V&&cols){if(album)put(g=>{g.fillStyle='#000';g.fillRect(PAD,top0,R-PAD,1.6)});y+=8;t('Qty.',X(1.6),{y,f:SERIF,z:21});t('Particulars',NX,{y,f:SERIF,z:21});end('Remarks',{y,f:SERIF,z:21});const Y=y+11;put(g=>{g.fillStyle='#000';g.fillRect(PAD,Y,R-PAD,1.6)});y+=8}else y+=14;
+    const BQ=tb=='big'?PAD+20+Math.max(...list.map(b=>wide(b.n.toLocaleString('en-IN'),{z:54,b:1,ls:-2}))):0;let odd=0;
+    for(const it of list){const top=y,slot=ops.length;odd^=1;left=typing&&typing.it==it?typing.n:1e9;y+=32;const asking=mode=='verdict'&&it==sel&&!finished,q=it.n.toLocaleString('en-IN')+(V?'':'×');
+      if(tb=='big'){const n=it.n.toLocaleString('en-IN'),L=[];let l='';for(const w of it.line.split(' '))if(l&&wide(l+' '+w,{b:1})>R-BQ){L.push(l);l=w}else l+=(l?' ':'')+w;L.push(l);y-=6;live(n,PAD-2,{y:y+24,z:54,b:1,ls:-2});L.forEach((l,i)=>{if(i)y+=30;live(l,BQ,{y,b:1})});if(it.draft)block(BQ+wide(L[L.length-1],{b:1})+3,y);y+=27;if(it.note||asking){live(it.note||'',BQ,{y,z:20,ls:.6});if(asking)block(BQ+wide(it.note||'',{z:20,ls:.6})+3,y)}y+=19;const Y=y;put(g=>{g.fillStyle='#000';g.fillRect(PAD,Y,R-PAD,1)});y+=8;if(!it.draft)rows.push([top,y,it]);continue}
+      live(q,M?PAD:Math.max(PAD,X(V?5:6)-wide(q,{b:1})),{y,b:1});
+      const L=wrap(it.line,COLS-8);L.forEach((l,i)=>{if(i)y+=34;live(l,NX,{y})});const last=NX+wide(L[L.length-1]);
+      if(it.draft)block(last,y);
+      if(it.note){const o=M?{z:21,ls:.6}:{},w=wide(it.note,o);const chip=tb=='chips'&&!asking;let broke=0;if(last+CW*1.8+w+(chip?18:0)>R){y+=32;broke=1}
+        if(chip){if(left>=0){const Y=y;put(g=>{g.fillStyle='#fff';g.fillRect(R-w-22,Y-22,w+22,30)});spot(()=>{put(g=>{g.fillStyle='#000';g.beginPath();g.roundRect(R-w-22,Y-22,w+22,30,15);g.fill()});t(it.note,R-w-11,{...o,y:Y,inv:1})})}left-=seg(it.note).length}
+        else{live(it.note,R-w-(asking?CW:0),{...o,y});if(asking)block(R-CW,y)}
+        if(tb=='leaders'&&left>=0){const Y=y-3,a=broke?NX:last+12,b=R-w-12;put(g=>{g.fillStyle='#000';for(let x=b;x>a;x-=9)g.fillRect(x,Y,2.4,2.4)})}}
+      const p=pics[it.doodle];if(p){const w=240,h=w*p.height/p.width,Y=y+14;if(left>=0)put(g=>g.drawImage(p,(W-w)/2,Y,w,h));y+=h+14}
+      y+=16;const Y=y-1;
+      if(M){if(tb=='lines'||tb=='chips'){put(g=>{g.fillStyle='#000';g.fillRect(PAD,Y,R-PAD,1)});y+=4}else if(tb=='zebra'){y+=2;const Z=y;if(odd)ops.splice(slot,0,[0,g=>{g.fillStyle=dark(look.paper)?'#c6c6c6':'#e2e2e2';g.fillRect(PAD-12,top+4,R-PAD+24,Z-top-2)}])}else y-=4}
+      else if(cols)tint(()=>put(g=>{g.fillStyle='#000';if(tb=='ledger')for(let x=PAD;x<R;x+=6)g.fillRect(x,Y,2,1.6);else g.fillRect(tb=='boxed'?PAD-7:PAD,Y,R-PAD+(tb=='boxed'?14:0),1.5)}));else y-=6;
+      if(!it.draft)rows.push([top,y,it])}
+    if(V&&cols){const a=top0,b=y;tint(()=>put(g=>{g.fillStyle='#000';g.fillRect(NX-CW*.75,a,1.6,b-a);if(tb=='ruled')g.fillRect(NX-CW*.75-5,a,1.6,b-a);if(tb=='boxed'){g.lineWidth=3;g.strokeStyle='#000';g.strokeRect(PAD-7,a,R-PAD+14,b-a)}}));if(tb=='boxed')y+=6}}
+
+  // while you are still adding things: just a small strip
+  if(P6.length&&!finished){y+=18;P6.forEach((b,i)=>shot(b,PAD+i*88,y,76,76));y+=82}
+
+  if(finished){y+=M?18:10;if(!M)rule();y+=26;
+    const top=[...bill].sort((a,b)=>b.n-a.n)[0],w=top.k||top.line,P=[...new Set(bill.map(b=>b.paid).filter(Boolean))],hv=mood()=='heavy';
+    const I3=[...(bill.length>2&&seg(w).length<27?[['mostly',w]]:[]),['paid with',hv?'love':P.length?P[seed%P.length]:'loose change'],['change',hv?'a little':look.change]],n3=I3.length,cw=(R-PAD)/n3,small=V?{f:SERIF,z:21}:{z:19},val=V?{f:SERIF,z:26,b:1}:{z:23,b:1};
+    if(look.info=='words'){const o=V?{f:SERIF,z:28}:{z:29},L=[];let l='';for(const s of I3.map(([a,b])=>a=='change'?`change: ${b}.`:`${a} ${b}${a=='mostly'?',':'.'}`).join(' ').split(' '))if(l&&wide(l+' '+s,o)>R-PAD-(V?50:20)){L.push(l);l=s}else l+=(l?' ':'')+s;L.push(l);y+=2;L.forEach(s=>{mid(s,{...o,y});y+=35});y-=4}
+    else if(look.info=='cols'&&I3.every(i=>wide(i[1],val)*.86<cw-16)){I3.forEach(([a,b],i)=>{const x=PAD+i*cw,k=Math.min(1,(cw-16)/wide(b,val)),c=(s,o,k=1)=>t(s,V?x+(cw-wide(s,o)*k)/2:x,{...o,sx:k});c(a,{...small,y});c(b,{...val,y:y+30},k);if(V&&i){const Y=y;put(g=>{g.fillStyle='#000';g.fillRect(x,Y-20,1.5,56)})}});y+=66}
+    else I3.forEach(([a,b])=>{lab(a,{y});end(b,{y});y+=36});y-=8;
+
+    /* the total */
+    const word=total(),Y=y,S=look.sum;
+    spot(()=>{
+      if(M){const small=o=>t('Total',o.x,{y:o.y,b:1,inv:o.inv}),nice=word[0]+word.slice(1).toLowerCase(),fit=(max,lim)=>{let z=max;while(z>30&&wide(nice,{z,b:1,ls:-z*.045})>lim)z-=2;return z};
+        if(S=='mblock'){const z=fit(112,R-PAD-40);put(g=>{g.fillStyle='#000';g.fillRect(0,Y,W,z+100)});small({x:PAD,y:Y+46,inv:1});t(nice,PAD-3,{y:Y+62+z*.86,z,b:1,ls:-z*.045,inv:1});y+=z+100}
+        else{const z=fit(126,R-PAD);if(S=='mline')put(g=>{g.fillStyle='#000';g.fillRect(PAD,Y,R-PAD,8)});small({x:PAD,y:Y+48});t(nice,PAD-5,{y:Y+60+z*.86,z,b:1,ls:-z*.045});y+=z+76}}
+      else{const tight=S=='stamp',o={f:SERIF,z:70,b:1,ls:2};
+        put(g=>{g.fillStyle='#000';const a=PAD-8,w=W-PAD*2+16;if(S=='stamp'){g.save();g.translate(W/2,Y+71);g.rotate(-.045);g.translate(-W/2,-Y-71);g.strokeStyle='#000';for(const[q,l]of[[14,6],[24,2.4]]){g.lineWidth=l;g.beginPath();g.roundRect(a+q,Y+q-4,w-q*2,150-q*2,16);g.stroke()}}else if(S=='box'){g.fillRect(a,Y,w,142);g.fillStyle='#fff';g.fillRect(a+4,Y+4,w-8,134);g.fillStyle='#000';g.fillRect(a+9,Y+9,w-18,124);g.fillStyle='#fff';g.fillRect(a+11,Y+11,w-22,120)}else{g.fillRect(a,Y,w,5);g.fillRect(a,Y+137,w,5)}});
+        t('Total',X(tight?2.4:1),{y:y+(tight?46:38),f:SERIF,z:25});
+        const k=Math.min(1,(R-PAD-(tight?70:30))/wide(word,o));t(word,(W-wide(word,o)*k)/2,{...o,y:y+(tight?112:118),sx:k});
+        if(S=='stamp')put(g=>g.restore());y+=142}});
+
+    /* gubbi and her roast */
+    const Q=y+26,B0=look.bird;
+    if(look.talk!='under'){const rt=look.talk=='right',bub=look.talk=='bubble',o=V?{f:SERIF,z:28}:{b:1},L=even(roast,24),w={plain:104,artist:142,laptop:158,pencil:132,side:132,tiny:62}[B0]||110,bw=Math.max(...L.map(s=>wide(s,o))),lh=36,H1=w*birds[B0=='tiny'?'plain':B0].height/birds[B0=='tiny'?'plain':B0].width,hh=Math.max(H1,L.length*lh+(bub?30:0)),block0=w+(bub?48:28)+bw,x0=V?Math.max(PAD,(W-block0)/2):rt?R-block0:PAD;
+      pic(B0=='tiny'?'plain':B0,w,rt?x0+block0-w/2:x0+w/2,Q+6+(hh-H1)/2,rt&&B0=='side'?-1:1);let v=Q+6+(hh-L.length*lh)/2+27;const tx=rt?x0:x0+w+(bub?44:28);
+      if(bub){const a=tx-18,b=Math.min(R+6,tx+bw+18),c=v-38,e=c+L.length*lh+22,m=(c+e)/2;put(g=>{g.strokeStyle='#000';g.lineWidth=3;g.lineJoin='round';g.beginPath();g.moveTo(a+16,c);g.arcTo(b,c,b,e,16);g.arcTo(b,e,a,e,16);g.arcTo(a,e,a,c,16);g.lineTo(a,m+9);g.lineTo(a-15,m);g.lineTo(a,m-9);g.arcTo(a,c,b,c,16);g.closePath();g.stroke()})}
+      L.forEach(s=>{t(s,tx,{...o,y:v});v+=lh});y=Q+hh+40}
+    else{if(B0=='pair'){pic('side',124,W/2-74,Q);y=Q+pic('side',124,W/2+74,Q,-1)+12}
+      else if(B0=='tiny')y=Q+pic('plain',46,W/2+(seed%2?70:-70),Q)+12;
+      else y=Q+pic(B0,{plain:104,artist:150,laptop:166,pencil:134,side:134}[B0],W/2,Q)+12;
+      y+=32;even(roast,33).forEach(s=>{mid(s,V?{y,f:SERIF,z:28}:{y});y+=34});y+=4}
+    if(album)y+=M?4:14;else{const B=y;spot(()=>put(g=>weave(g,M?0:PAD,B,M?W:W-PAD*2,96,look.weave,d)));y+=96+40}
+    // the seal, the number, and where to get one
+    /* the bill's own mark, its number, and where to get one */
+    const id=code(),bar=look.mark=='barcode',Z=bar?0:122,ft=look.foot,o=V?{z:22}:{z:25},no=V?{f:SERIF,z:23}:{z:21};
+    if(ft=='stub'){const Y=y-(album?0:12);put(g=>{g.fillStyle='#000';for(let x=0;x<W;x+=17)g.fillRect(x,Y,10,2.4)});y+=album?42:30}
+    if(bar){const Y=y-8;spot(()=>put(g=>bars(g,PAD,Y,R-PAD,62,id)));y+=82;t('No. '+id,PAD,{...o,y,b:1});end(HANDLE,{...o,y});y+=30;t(LINK,PAD,{...o,y})}
+    else if(ft=='mid'&&!album){const cy=y+Z/2-14;spot(()=>put(g=>MARKS[look.mark](g,W/2,cy,Z/2,id)));y+=Z+14;const c=(s,q)=>t(s,(W-wide(s,q))/2,{...q,y});c('No. '+id,{...o,b:1});y+=30;c(LINK,o);y+=28;c(HANDLE,o)}
+    else{const rt=ft!='left',sx=rt?R-Z/2:PAD+Z/2,cy=y+38,tx=rt?PAD:PAD+Z+18;spot(()=>put(g=>MARKS[look.mark](g,sx,cy,Z/2,id)));
+      t('Bill no.',tx,{...no,y:y+8});t(id,tx,{...o,y:y+38,z:o.z+3,b:1});t(LINK,tx,{...o,y:y+72});t(HANDLE,tx,{...o,y:y+100});y+=104}}
+  y+=finished?46:30;
+  if(look.side)put(g=>{const s=look.side;g.fillStyle=g.strokeStyle='#000';
+    if(s=='frame'){for(const[q,l]of[[9,3.4],[16,1.4]]){g.lineWidth=l;const n=13;g.beginPath();g.moveTo(q+n,q+8);g.lineTo(W-q-n,q+8);g.lineTo(W-q-n,q+8+n);g.lineTo(W-q,q+8+n);g.lineTo(W-q,y-q-8-n);g.lineTo(W-q-n,y-q-8-n);g.lineTo(W-q-n,y-q-8);g.lineTo(q+n,y-q-8);g.lineTo(q+n,y-q-8-n);g.lineTo(q,y-q-8-n);g.lineTo(q,q+8+n);g.lineTo(q+n,q+8+n);g.closePath();g.stroke()}return}
+    if(s=='corners'){g.lineWidth=3;for(const sx of[1,-1])for(const sy of[1,-1]){g.save();g.translate(sx>0?11:W-11,sy>0?20:y-20);g.scale(sx,sy);g.beginPath();g.moveTo(0,64);g.lineTo(0,0);g.lineTo(64,0);g.stroke();g.beginPath();g.arc(7,7,3,0,7);g.fill();g.restore()}return}
+    for(const x of[11,W-11])g.fillRect(x-1.2,24,2.4,y-46)});
+  return{ops,shots,h:Math.ceil(y)};
+}
+const seg=s=>[...s];
+// lines of about the same length, so no word is left alone at the end
+const even=(s,w)=>{const n=wrap(s,w).length;while(w>12&&wrap(s,w-1).length==n)w--;return wrap(s,w)};
+const stamp=()=>{const n=new Date(),h=n.getHours();return`${n.getDate()} ${'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ')[n.getMonth()]} ${n.getFullYear()}, ${h%12||12}:${String(n.getMinutes()).padStart(2,'0')} ${h<12?'am':'pm'}`};
+function wrap(s,w){const o=[];let l='';for(const x of s.split(' ')){if(l&&seg(l+' '+x).length>w){o.push(l);l=x}else l=l?l+' '+x:x}o.push(l);return o.flatMap(v=>{const c=seg(v),r=[];while(c.length)r.push(c.splice(0,w).join(''));return r.length?r:['']})}
+const mood=()=>{if(heavy(bill)||urgent(bill))return'heavy';const m=bill.reduce((a,b)=>a+(b.mood||0),0);return m>0?'nice':m<0?'rough':'even'};
+const total=()=>{const l=TOTALS[mood()];return l[totalAt%l.length]};
+const GRAIN=Float32Array.from({length:131071},(_,i)=>{const v=Math.sin(i%576*12.9898+(i/576|0)*78.233)*43758.5453;return v-Math.floor(v)});
+let H=0; // how tall the bill is, in printer dots
+function sheet(ops,h,k,which){const c=document.createElement('canvas');c.width=W*k;c.height=h*k;const g=c.getContext('2d',{willReadFrequently:k==1});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.scale(k,k);ops.forEach(([l,f])=>l==which&&f(g));g.setTransform(1,0,0,1,0,0);return[c,g]}
+function draw(){
+  readOut();
+  const{ops,shots,h}=compose(),P=look.paper,I=look.ink,A=rgb(look.spot),k=look.style=='modern'?2:1,two=ops.some(o=>o[0]);H=h;
+  const[c,g]=sheet(ops,h,k,0),[c2,g2]=two?sheet(ops,h,k,1):[];
+  if(ready)try{localStorage.setItem('bill',JSON.stringify({name,bill,seed}))}catch(e){}
+  canvas.width=W*k;canvas.height=h*k;const out=canvas.getContext('2d');
+  if(k==2){ // modern: clean edges, flat colour. dark paper is the same picture turned inside out
+    const all=(x,mode,col)=>{x.globalCompositeOperation=mode;x.fillStyle=typeof col=='string'?col:`rgb(${col})`;x.fillRect(0,0,W*k,h*k)},night=dark(P);
+    if(night){all(g,'difference','#fff');all(g,'multiply',I);all(g,'lighten',P);if(two){all(g2,'difference','#fff');all(g2,'multiply',look.spot);g.globalCompositeOperation='lighten';g.drawImage(c2,0,0)}}
+    else{all(g,'lighten',I);if(two){all(g2,'lighten',look.spot);g.globalCompositeOperation='multiply';g.drawImage(c2,0,0)}all(g,'multiply',P)}
+    out.drawImage(c,0,0);return h}
+  // vintage: ink that didn't quite take, sun at the edges, one fold. Photos keep their greys, on old photo paper
+  const D=g.getImageData(0,0,W,h),p=D.data,p2=two&&g2.getImageData(0,0,W,h).data,ink=(q,i)=>q[i]*.3+q[i+1]*.59+q[i+2]*.11<150,fold=Math.round(h*.52),cut=x=>look.edge=='zig'?8-Math.abs(x%16-8):x%9<3?4:0,age=new Float32Array(W),OLD=[250,243,226];
+  for(let y=0,i=0,n=0;y<h;y++){
+    if(y%4==0)for(let x=0;x<W;x++)age[x]=(Math.sin(y/170)+1)*1.4+(x<20?(20-x)*.35:0)+(x>W-24?(x-W+24)*.5:0)+(Math.sin(x/61+y/97)+Math.sin(x/33-y/71))*2;
+    const row=shots.filter(s=>y>=s[1]&&y<s[3]),crease=finished&&Math.abs(y-fold)<3?(y<fold?-7:9):0;
+    for(let x=0;x<W;x++,i+=4,n++){
+      const e=Math.min(x,W-x,y,h-y),dim=age[x]+crease+(e<70?(70-e)**2/330:0),grain=GRAIN[n%131071];
+      if(row.length&&p[i+1]-p[i]<40&&!(p2&&ink(p2,i))&&row.some(s=>x>=s[0]&&x<s[2])){const m=Math.min(1,.05+p[i]/255*.95+(grain-.5)*.07);for(let q=0;q<3;q++)p[i+q]=I[q]+(OLD[q]-dim*.6-I[q])*m}
+      else{const b=p2&&ink(p2,i),m=(b||p[i+1]-p[i]<40&&ink(p,i))&&grain>.022?GRAIN[(n*7+31)%131071]*.22:1,K=b?A:I;for(let q=0;q<3;q++)p[i+q]=K[q]+(P[q]-dim*(q==2?1.5:1)-K[q])*m}
+      if(y<12&&y<cut(x)||finished&&y>h-12&&y>h-1-cut(x))p[i+3]=0}}
+  out.putImageData(D,0,0);return h}
+let readAs='';function readOut(){const L=bill.map(b=>`${num(b.n)} times ${b.line}${b.note?', '+b.note.toLowerCase():''}${photos[b.photo]?', with a photo':''}`);if(finished)L.push('Total: '+total().toLowerCase(),roast);const s=L.join('|');if(s==readAs)return;readAs=s;$('#read').replaceChildren(...L.map(x=>{const e=document.createElement('li');e.textContent=x;return e}))}
+function place(){const k=canvas.clientWidth/W;paper.style.transform=`translateY(${(height-printed)*k}px)`}
+function print(then){
+  height=draw();cancelAnimationFrame(raf);$('.feed').scrollTop=0;
+  if(calm){typing=null;height=draw();printed=height;place();then&&then();return}
+  let last=0;const step=now=>{if(now-last>26){const gone=last?now-last:0;last=now;
+      if(printed<height){printed=Math.min(height,printed+(height-printed>300?26:15));place();if(!typing)tick()}
+      if(typing){typing.n+=Math.min(12,Math.max(2,Math.round(gone/14)));if(typing.n>typing.len)typing=null;draw();tick()}}
+    if(printed<height||typing)raf=requestAnimationFrame(step);else then&&then()};raf=requestAnimationFrame(step);
+}
+// what you write lands on the paper as you write it
+function mirror(){height=draw();if(printed>height||calm)printed=height;print();tick()}
+
+/* ---------- sound ---------- */
+let ac,loud=true;
+function noise(len,freq,vol){if(!loud||!ac)return;const b=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=2;v.gain.value=vol;s.connect(f).connect(v).connect(ac.destination);s.start()}
+const tick=()=>noise(.022,2300+Math.random()*250,.16),clack=()=>noise(.035,900,.5),rip=()=>noise(.28,3200,.5);
+addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}},true);
+const hush=()=>{$('#sound').textContent='Sound '+(loud?'on':'off');$('#sound').setAttribute('aria-pressed',loud)};
+try{loud=localStorage.getItem('sound')!='off'}catch(e){}hush();
+$('#sound').onclick=()=>{loud=!loud;hush();try{localStorage.setItem('sound',loud?'on':'off')}catch(e){}};
+
+/* ---------- the till ---------- */
+const say=s=>$('#say').textContent=s;
+const ASKS={name:['name:','who’s paying?',18],own:['1 ×','what else happened?',42],verdict:['verdict:','',16],edit:['words:','',42]},SPOKEN={name:'Your name',own:'What else happened? Write your own line',verdict:'Your verdict on it',edit:'Change the words'};
+let redo=null; // the line as it was, while its words are being changed
+function ask(mode){const[l,h,m]=ASKS[mode];lcd.dataset.mode=mode;$('#ask label').textContent=l;field.maxLength=m;field.value=mode=='name'?name:mode=='edit'?sel.line:mode=='verdict'&&redo?sel.note:'';field.setAttribute('aria-label',SPOKEN[mode]);field.placeholder=mode=='verdict'?sel.note:h;hint(field.placeholder)}
+const mine=line=>({line,n:1,note:verdict(line),mood:HEAVY.test(line)||URGENT.test(line)?-1:0});
+// the display types its own hint
+let hinting;function hint(s){clearInterval(hinting);if(calm)return;let i=0;field.placeholder='';hinting=setInterval(()=>{field.placeholder=seg(s).slice(0,++i).join('')+(i<seg(s).length?'▮':'');if(i>=seg(s).length)clearInterval(hinting)},45)}
+// nothing typed gets lost if you press a key before ok
+function settle(){const v=field.value.trim(),m=lcd.dataset.mode;reworded();if(m=='name')name=v;else if(m=='own'&&v&&bill.length<MAX)bill.push(mine(v));field.value=''}
+function show(it){sel=it;lcd.dataset.mode='line';if(document.activeElement!=$('#qty'))$('#qty').value=num(it.n);$('#what').textContent=it.line;$('#ask2').textContent='how many this year?';camera()}
+function note(s){lcd.dataset.mode='own';field.value='';$('#ask label').textContent='';hint(s);say(s)}
+function add(it,own){
+  if(bill.length>=MAX)return note('the roll is full. press total');
+  bill.push(it);typing={it,n:0,len:seg(it.n.toLocaleString('en-IN')+'×'+it.line+(it.note||'')).length+(own?-1e9:0)};if(own)typing=null;show(it);keys();print();say(`${it.n} ${it.line}. ${it.note||''}`)}
+let gone=null;
+function remove(){if(!sel)return;gone={it:sel,at:bill.indexOf(sel),pic:photos[sel.photo]};bill=bill.filter(b=>b!==sel);keepPhotos();typing=null;sel=null;const held=document.activeElement==$('#off');lcd.dataset.mode='gone';$('#gone p').textContent=gone.it.line+' is off';keys();height=draw();printed=height;place();rip();say(gone.it.line+' is off the bill. Undo is the next button');if(held)$('#undo').focus()}
+$('#undo').onclick=()=>{if(!gone)return;const{it,at,pic}=gone;gone=null;bill.splice(at,0,it);if(pic)photos[it.photo]=pic;keepPhotos();show(it);keys();print();say(it.line+' is back');$('#off').focus({preventScroll:true})};
+// changing the words of a line: first the words, then the verdict. A changed line stops being the one from the key
+function reworded(){if(!redo||!sel){redo=null;return}const was=redo;redo=null;sel.line=sel.line.trim()||was.line;if(sel.line!=was.line&&sel.k){delete sel.k;delete sel.paid;keys()}if(sel.line!=was.line)sel.mood=HEAVY.test(sel.line)||URGENT.test(sel.line)?-1:sel.mood}
+$('#words').onclick=()=>{if(!sel)return;clack();typing=null;redo={line:sel.line,note:sel.note};ask('edit');field.focus();field.setSelectionRange(99,99);mirror()};
+lcd.addEventListener('keydown',e=>{if(e.key!='Escape')return;const m=lcd.dataset.mode;if(redo&&sel){Object.assign(sel,redo);redo=null}else if(m!='own'&&m!='verdict')return;field.value='';sel?show(sel):ask('name');mirror();$(sel?'#words':'#field').focus()});
+function change(by){if(sel)count(Math.max(1,sel.n+by))}
+function count(n){sel.n=Math.min(99999,Math.max(1,n));typing=null;show(sel);height=draw();printed=height;place();tick();clearTimeout(saying);saying=setTimeout(()=>say(num(sel?sel.n:0)),500)}
+let saying;
+// one button: a camera when the line has no photo, the photo itself when it has one (tap to take it off)
+function camera(){const e=$('#cam'),p=sel&&photos[sel.photo];e.classList.toggle('has',!!p);$('#cam i').style.backgroundImage=p?`url(${p.url})`:'';$('#cam span').textContent=p?'take off':'photo';e.setAttribute('aria-label',p?'Take the photo off':'Add a photo')}
+$('#cam').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.4"/></svg><i></i><span>photo</span>';
+$('#cam').onclick=()=>{if(!sel)return;clack();if(photos[sel.photo]){delete sel.photo;keepPhotos();camera();height=draw();printed=height;place();say('Photo taken off');return}
+  if(bill.filter(b=>photos[b.photo]).length>=SHOTS)return told('six photos is all that fits');$('#pick').value='';$('#pick').click()};
+let telling;function told(s){const e=$('#ask2');e.textContent=s;say(s);clearTimeout(telling);telling=setTimeout(()=>e.textContent='how many this year?',5000)}
+$('#pick').onchange=async e=>{const f=e.target.files[0],it=sel;if(!f||!it)return;const u=URL.createObjectURL(f),id='p'+Date.now().toString(36);told('printing…');
+  try{await develop(id,u)}catch(x){told('can’t open that one. try a jpg');return}finally{URL.revokeObjectURL(u)}
+  if(!bill.includes(it)){delete photos[id];return}it.photo=id;keepPhotos();told('added. it stays on your phone');if(sel==it)camera();if(finished){draw();reveal()}else print()};
+$('#off').onclick=remove;
+$('#qty').onfocus=e=>e.target.select();
+$('#qty').oninput=e=>{const n=parseInt(e.target.value.replace(/\D/g,''),10);if(sel&&n)count(n)};
+$('#qty').onblur=()=>{if(sel)$('#qty').value=num(sel.n)};
+function keys(){
+  const k=$('.keys'),had=document.activeElement&&document.activeElement.dataset.k;k.textContent='';
+  const b=(txt,cls,fn,id)=>{const e=document.createElement('button');e.type='button';e.className='key '+cls;e.textContent=txt;e.dataset.k=id;e.onclick=()=>{clack();navigator.vibrate&&navigator.vibrate(8);settle();fn()};k.append(e);if(had==id)e.focus({preventScroll:true});return e};
+  ITEMS.slice(page*12,page*12+12).forEach(it=>{const on=bill.find(x=>x.k===it.key);b(it.key,on?'on':'',()=>{if(on)show(on);else add({...it,k:it.key})},it.key).setAttribute('aria-pressed',!!on)});
+  b('write my own','fn',()=>{ask('own');field.focus();mirror()},'own');
+  {const P=Math.ceil(ITEMS.length/12),e=b('more keys','fn',()=>{page=(page+1)%P;keys()},'more'),i=document.createElement('i');i.textContent=`${page+1} of ${P}`;e.append(i)}
+  b('total','total',finish,'total');
+}
+lcd.onsubmit=e=>{e.preventDefault();const v=field.value.trim(),m=lcd.dataset.mode;
+  if(m=='own'&&v){field.value='';add(mine(v),true);if(sel&&sel.line==v&&!URGENT.test(v)){ask('verdict');field.focus()}return}
+  if(m=='edit'&&sel){const was=redo;reworded();if(URGENT.test(sel.line)){document.activeElement.blur();show(sel);mirror();return}redo=was;ask('verdict');field.select();mirror();return}
+  document.activeElement.blur();redo=null;if(m=='name'){name=v;mirror()}else if(sel){show(sel);mirror()}else{ask('name');mirror()}};
+field.oninput=()=>{if(lcd.dataset.mode=='edit'&&sel)sel.line=field.value||redo.line;if(lcd.dataset.mode=='verdict'&&sel)sel.note=field.value.trim().toUpperCase()||verdict(sel.line);mirror()};
+// hold - or + and the number runs
+for(const[id,by]of[['#less',-1],['#plus',1]]){let h,n;const el=$(id),stop=()=>clearTimeout(h);
+  el.onpointerdown=()=>{n=0;const run=()=>{change(by*(n>45?25:n>18?5:1));n++;h=setTimeout(run,n<2?380:60)};run()};
+  el.onpointerup=el.onpointerleave=el.onpointercancel=stop;el.onclick=e=>{if(!e.detail)change(by)};el.oncontextmenu=e=>e.preventDefault()}
+canvas.onclick=e=>{const r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)*W/r.width,x=(e.clientX-r.left)*W/r.width,hit=rows.find(a=>y>=a[0]&&y<a[1]&&(a.length<4||x>=a[3]&&x<a[4]));if(hit)show(hit[2]);else if(y<230){ask('name');field.focus()}};
+
+/* ---------- the finished bill, as a 1080 x 1920 story ---------- */
+let blob,chat;
+async function picture(tight){ // a story by default. tight: just the bill with a margin, for chats and posts
+  const k=tight?1.5:Math.min(1080*.8/W,1920*(H>1900?.88:.81)/H),pw=Math.round(W*k),ph=Math.round(H*k),w=tight?pw+220:1080,h=tight?ph+220:1920,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+  g.fillStyle=g.createPattern(cloth(),'repeat');g.fillRect(0,0,w,h);g.imageSmoothingQuality='high';g.shadowColor='#10203038';g.shadowOffsetX=18;g.shadowOffsetY=22;g.drawImage(canvas,Math.round((w-pw)/2),Math.round((h-ph)/2),pw,ph);
+  return new Promise(r=>c.toBlob(r,'image/png'))}
+let turnNo=0;
+async function reveal(){const me=++turnNo,both=await Promise.all([picture(),picture(true)]);if(me!=turnNo)return;[blob,chat]=both;const i=$('.done img');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(blob);i.alt=`${name||'My'} ${YEAR} bill: `+bill.map(b=>`${b.n} × ${b.line}`).join(', ')+`. Total: ${total()}.`;await wait(i);lay()}
+/* the cheers: comes up when the bill has printed, says one thing, and goes. Tap to skip it */
+function cheer(then){
+  const e=$('.cheer'),[a,b]=gubbiToasts(bill,name),calmly=heavy(bill);say(`${a} ${b} Your total: ${total()}. ${roast}`);
+  $('.cheer p').innerHTML='';let n=0;for(const[line,cls]of[[a,'hey'],[b,'']]){const l=document.createElement('span');l.className='l '+cls;for(const w of line.split(' ')){const s=document.createElement('span');s.textContent=w;s.style.animationDelay=.12+n++*.07+'s';l.append(s,' ')}$('.cheer p').append(l)}
+  $('.cheer img').src=birds[calmly?'side':'plain'].src;document.body.classList.add('cheering');e.classList.toggle('calmly',calmly);if(!calmly&&!calm)bits();
+  let over;const stop=()=>{if(over)return;over=true;clearTimeout(t);removeEventListener('pointerdown',stop);removeEventListener('keydown',stop);e.classList.add('bye');setTimeout(()=>{document.body.classList.remove('cheering');e.classList.remove('bye');then()},calm?0:260)};
+  const t=setTimeout(stop,1700+n*130+(calmly?900:0));setTimeout(()=>{if(!over){addEventListener('pointerdown',stop);addEventListener('keydown',stop)}},350)}
+// little bits of bill paper, thrown once
+function bits(){const c=$('.cheer canvas'),g=c.getContext('2d'),k=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;c.width=w*k;c.height=h*k;g.scale(k,k);
+  const P=[...Array(w<600?34:60)].map((_,i)=>{const s=i%2?1:-1;return{x:s>0?-10:w+10,y:h*(.55+Math.random()*.25),vx:s*w*(.25+Math.random()*.75),vy:-h*(.75+Math.random()*.75),a:Math.random()*6,s:(Math.random()-.5)*9,z:7+Math.random()*7,f:Math.random()<.18?'#f0552d':`rgb(${PAPER[i%8]})`}});
+  let t0;const go=now=>{t0=t0||now;const t=(now-t0)/1000;g.clearRect(0,0,w,h);let live=false;for(const p of P){const drag=(1-Math.exp(-1.6*t))/1.6,x=p.x+p.vx*drag,y=p.y+p.vy*drag+h*.42*t*t;if(y<h+20)live=true;g.save();g.translate(x,y);g.rotate(p.a+p.s*t);g.scale(1,Math.cos(p.a+t*7)*.8);g.fillStyle=p.f;g.fillRect(-p.z/2,-p.z*.8,p.z,p.z*1.6);g.restore()}
+    if(live&&t<4&&document.body.classList.contains('cheering'))requestAnimationFrame(go);else g.clearRect(0,0,w,h)};requestAnimationFrame(go)}
+const shut=on=>{$('.till').inert=on;$('#read').hidden=false};
+function finish(){if(!bill.length)return note('press a few things first');
+  if(finished)return;finished=true;shut(true);suit();typing=null;totalAt=seed%60;speak();document.querySelectorAll('.key').forEach(k=>k.disabled=true);
+  print(async()=>{await reveal();setTimeout(()=>{rip();cheer(()=>{document.body.classList.add('fin');lay();tell(urgent(bill)?urgentWords:inApp?'Hold the picture to save it. This app can block the buttons.':'');$('#save').focus({preventScroll:true})})},calm?0:450)})}
+const file=b=>new File([b],`my-${YEAR}-bill.png`,{type:'image/png'}),inApp=/Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent);
+const caption=()=>`my ${YEAR} came to: ${total().toLowerCase()}. what did yours come to?\nhttps://${LINK}`;
+function tell(s,withCaption){const h=$('#hint');h.textContent=s;if(withCaption){const b=document.createElement('button');b.type='button';b.textContent='Copy a caption';b.onclick=async()=>{try{await navigator.clipboard.writeText(caption());tell('Caption copied. Paste it in your post.')}catch(e){tell(caption())}};h.append(' ',b)}}
+// phones: the share menu, with the picture. computers: the picture is copied, the site opens, you paste
+const canShare=(()=>{try{return matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[new File(['x'],'x.png',{type:'image/png'})]})}catch(e){return false}})();
+const APPS={instagram:'Instagram',whatsapp:'WhatsApp',x:'X'},keep=b=>{const a=document.createElement('a'),u=a.href=URL.createObjectURL(b);a.download=`my-${YEAR}-bill.png`;a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3)};
+document.querySelectorAll('.soc').forEach(e=>e.onclick=async()=>{const to=e.dataset.to,app=APPS[to],pic=to=='instagram'?blob:chat;
+  if(canShare){tell(`Choose ${app} in the menu.`);try{await navigator.share({files:[file(pic)]});tell('Shared.',true)}catch(x){tell(x.name=='AbortError'?'':'That didn’t open. Hold the picture to save it.',x.name!='AbortError')}return}
+  if(to=='instagram'){keep(blob);tell('Saved, story size. Add it from the Instagram app.',true);return}
+  let copied=true;try{await navigator.clipboard.write([new ClipboardItem({'image/png':pic})])}catch(x){copied=false;keep(pic)}
+  open(to=='x'?'https://x.com/intent/post?text='+encodeURIComponent(caption()):'https://wa.me/?text='+encodeURIComponent(caption()),'_blank','noopener');
+  tell(copied?`Picture copied. Paste it into ${app}.`:`Picture saved. Add it to ${app}.`)});
+$('#save').onclick=()=>{keep(blob);tell(matchMedia('(pointer:coarse)').matches?'Not in your photos? Hold the picture to save it.':'Saved.',true)};
+const looks=document.querySelectorAll('.looks button'),mark=()=>looks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==style));mark();
+const type=()=>Promise.all((style=='modern'?['500 28px "Inter Tight"','700 28px "Inter Tight"']:style=='vintage'?['400 25px "Courier Prime"','700 25px "Courier Prime"','400 25px "Old Standard TT"','700 25px "Old Standard TT"']:[]).map(f=>document.fonts.load(f).catch(()=>{})));
+looks.forEach(b=>b.onclick=async()=>{style=b.dataset.s;try{localStorage.setItem('style',style)}catch(e){}mark();await type();$('#swap').click()});
+$('#swap').onclick=()=>{totalAt++;restyle();speak();draw();reveal();clack();tell('');say(`Total: ${total()}. ${roast}`)};
+function reopen(){finished=false;shut(false);document.body.classList.remove('fin');lay();keys();height=draw();printed=height;place()}
+$('#back').onclick=()=>{reopen();show(bill[bill.length-1]);$('#cam').focus({preventScroll:true})};
+// full size, to read it
+const big=$('#big');function see(){if(!chat)return;const i=$('#big img');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(chat);i.alt=$('.done img').alt;big.showModal();big.scrollTop=0}
+$('#see').onclick=$('.done img').onclick=see;$('#big button').onclick=$('#big img').onclick=()=>big.close();
+let sure;$('#fresh').onclick=e=>{const b=e.currentTarget;if(!sure){b.textContent='Sure? Tap again';sure=setTimeout(()=>{sure=0;b.textContent='New bill'},6000);return}clearTimeout(sure);sure=0;b.textContent='New bill';bill=[];keepPhotos();sel=null;name='';page=0;typing=null;restyle();reopen();ask('name');printed=0;print();field.focus({preventScroll:true})};
+// the phone's keyboard: fit the page into what is left above it
+const vv=window.visualViewport;function room(){const up=!!vv&&vv.scale<1.05&&innerHeight-vv.height>130&&[field,$('#qty')].includes(document.activeElement),m=$('main');document.body.classList.toggle('typing',up);m.style.height=up?vv.height+'px':'';m.style.transform=up?`translateY(${vv.offsetTop}px)`:'';place()}
+if(vv){vv.addEventListener('resize',room);vv.addEventListener('scroll',room)}
+addEventListener('resize',()=>{place();lay()});new ResizeObserver(()=>document.body.classList.contains('fin')&&lay()).observe($('.pic img'));
+
+(async()=>{
+  let old={};try{old=JSON.parse(localStorage.getItem('bill'))||{}}catch(e){}
+  if(Array.isArray(old.bill)&&old.bill.length&&old.bill.every(b=>b&&typeof b.line=='string'&&b.n>0)){bill=old.bill.slice(0,MAX);name=String(old.name||'');past.length?restyle(Number.isSafeInteger(old.seed)&&old.seed>0?old.seed:1):restyle()}else restyle();
+  try{const o=JSON.parse(localStorage.getItem('photos'))||{};await Promise.all(bill.filter(b=>typeof o[b.photo]=='string').map(b=>develop(b.photo,o[b.photo]).catch(()=>{})))}catch(e){}
+  ready=true;lay();keys();bill.length?show(bill[bill.length-1]):ask('name');
+  // the letters come from Google. The page never waits for them for long
+  const css=$('#fonts');if(!css.sheet)await Promise.race([new Promise(r=>{css.addEventListener('load',r);css.addEventListener('error',r)}),new Promise(r=>setTimeout(r,1500))]);css.media='all';
+  const letters=()=>Promise.all([type(),document.fonts.load('500 27px "Sometype Mono"'),document.fonts.load('700 27px "Sometype Mono"')]);
+  const late=Promise.all([letters(),...Object.values(birds).map(wait),
+    ...ITEMS.filter(i=>i.doodle).map(async i=>{const p=new Image();p.src=i.doodle;await wait(p);if(p.width)pics[i.doodle]=p})].map(p=>Promise.resolve(p).catch(()=>{})));
+  let inTime=false;await Promise.race([late.then(()=>inTime=true),new Promise(r=>setTimeout(r,1500))]);
+  print();const again=()=>letters().then(()=>{if(typing)return setTimeout(again,400);height=draw();if(finished)reveal();else{printed=Math.min(printed,height);print()}});
+  if(!css.sheet)css.addEventListener('load',()=>setTimeout(again,60));else if(!inTime)late.then(again)})();
+</script>
+</body>
+</html>

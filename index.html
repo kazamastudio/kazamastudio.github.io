@@ -182,6 +182,12 @@ nav .btn{min-height:44px;padding:8px 20px}
 #look[aria-pressed=true]{cursor:zoom-out;border-radius:24px}#look[aria-pressed=true] img{transform:scale(2.2)}
 
 /* instagram */
+#bill{background:#f6b3cf;min-height:0;padding-bottom:0}#bill>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,90px);align-items:center}
+#bill .sub{color:var(--ink);margin:14px 0 24px;max-width:32ch;font-size:clamp(18px,1.5vw,21px)}#bill .tx{padding-bottom:clamp(20px,5svh,50px)}
+.slips{display:flex;align-items:flex-start;gap:clamp(12px,1.8vw,26px);height:clamp(380px,72svh,640px);overflow:hidden;padding:12px 14px 0 4px}
+.slips img{width:clamp(200px,21vw,290px);height:auto;filter:drop-shadow(7px 9px 0 #12121224);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}.slips img+img{margin-top:clamp(40px,9svh,90px)}
+.slips:hover img{transform:translateY(-10px)}.slips:hover img+img{transform:translateY(-26px)}
+@media(max-width:860px){#bill>div{grid-template-columns:minmax(0,1fr);gap:22px}#bill .tx{padding:0}#bill .sub{margin:8px 0 16px}.slips{height:clamp(300px,50svh,440px);justify-content:center}.slips img{width:min(43vw,250px)}}
 #insta{background:#a9d3f2;padding-bottom:0;border-bottom:5px solid var(--ink)}
 #insta>div{flex:1;max-height:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,70px);align-items:end}
 #insta .tx{align-self:center;padding-bottom:6svh}#insta .sub{color:var(--ink);margin:14px 0 24px;max-width:30ch;font-size:clamp(18px,1.500vw,21px)}#insta .btn{gap:10px}
@@ -353,6 +359,11 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
   </ul>
 </section>
 
+<section class="s" id="bill">
+  <div><div class="tx"><h2>What did your year come to?</h2><p class="sub">Press what 2026 was made of, add a few photos, and get the bill. It’s free, and every one prints differently.</p><a class="btn" href="bill/">Print my 2026 bill</a></div>
+    <a class="slips" href="bill/" tabindex="-1" aria-hidden="true"><img src="assets/bill-vintage.webp" alt="" width="720" height="1743" loading="lazy"><img src="assets/bill-modern.webp" alt="" width="720" height="1778" loading="lazy"></a></div>
+</section>
+
 <section class="s" id="services">
   <div class="top"><h2>What I can make for you</h2></div>
   <div class="serv">
@@ -431,7 +442,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 
 <footer class="s" id="bye">
   <div class="links"><p>Small websites with big personality, made by Gubbi, a small sparrow.</p>
-    <div id="fl"><b>Look around</b><a href="#why">Why a website</a><a href="#work">Our sites</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#who">About</a><a href="#money">Prices</a><a href="#ask">Questions</a><a href="#art">Drawings</a><a href="#insta">Instagram</a></div>
+    <div id="fl"><b>Look around</b><a href="#why">Why a website</a><a href="#work">Our sites</a><a href="bill/">My 2026 Bill</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#who">About</a><a href="#money">Prices</a><a href="#ask">Questions</a><a href="#art">Drawings</a><a href="#insta">Instagram</a></div>
     <div id="fc"><b>Get in touch</b><a href="#hello">Write me a note</a></div></div>
   <div class="word">
     <i class="bk" style="--x:9%;--h:22cqw;--r:-7deg"><img src="assets/cover-dog.svg" alt=""></i>
