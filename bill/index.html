@@ -761,7 +761,7 @@ function compose(){
       const L=even(fine,22);let v=Y-((L.length-1)*28)/2+6;L.forEach(s=>{t(s,PAD,{...so,y:v});v+=28});y+=170}
     else if(fine&&!signs&&roomy.lite<2){even(fine,40).forEach(s=>{mid(s,{...so,y});y+=27});y+=12}
     /* a wide bill has a whole page on the right: the year in figures, the top three, and a coupon to cut out */
-    if(finished&&shape=='wide'&&!album&&bill.length&&spreadLv){mk('spread');const goal=!!KK.check,hd=V?{f:SERIF,z:24,b:1}:{z:18,b:1,ls:1.6},cap=s=>V?s:s.toUpperCase(),gp=18,tw=(R-PAD-gp*2)/3,TH=92,
+    if(finished&&shape=='wide'&&bill.length&&spreadLv){mk('spread');const goal=!!KK.check,hd=V?{f:SERIF,z:24,b:1}:{z:18,b:1,ls:1.6},cap=s=>V?s:s.toUpperCase(),gp=18,tw=(R-PAD-gp*2)/3,TH=92,
       cut=(s,o,w)=>{if(wide(s,o)<=w)return s;let x=s;while(x.length>2&&wide(x+'…',o)>w)x=x.slice(0,-1);return x.trimEnd()+'…'},box=(x,Y,w,h,dash)=>put(g=>{g.strokeStyle='#000';g.lineWidth=V?2:2.6;if(dash)g.setLineDash(V?[9,7]:[12,8]);g.beginPath();g.roundRect(x,Y,w,h,V?2:14);g.stroke();g.setLineDash([])});
       const sum=bill.reduce((a,b)=>a+(+b.n||0),0),fmt=n=>n.toLocaleString('en-IN'),day=sum/365;
       const tiles=goal?[[''+bill.length,'goals'],['','ticked'],[YR||'','for']]:[[''+bill.length,'lines'],[fmt(sum),'counted in all'],[day>=10?fmt(Math.round(day)):day>=.1?day.toFixed(1):'<0.1','a day']];
@@ -827,8 +827,8 @@ function fit(){roomy={s:1,lite:0};if(!finished||!bill.length)return;
   // as many extras on the right as keep the sheet landscape, then the lines grow (a little) to match
   if(shape=='wide'){roomy.pad=1;const go=s=>{roomy.s=s;marks={};gap={};const h=compose().h,L=marks.info+30,Rt=h-marks.info+46;return{L,Rt,top:Math.max(L,Rt)}};
     for(let lv=3;lv>=0;lv--){spreadLv=lv;let m=go(1);if(m.L<m.Rt){const hi=go(1.6);if(hi.L<hi.Rt)m=hi;else{let a=1,b=1.6;for(let i=0;i<5;i++){const c=(a+b)/2,q=go(c);if(q.L<q.Rt)a=c;else b=c}m=go(a)}}
-      if(m.top<=W*1.9||!lv)return}return}const share=()=>{marks={};gap={};const h=compose().h;return(marks.info-marks.items)/h};
-  const MAXS=2.6;for(let lite=0;lite<=4;lite++){roomy.lite=lite;roomy.s=1;for(let i=0;i<4;i++){const r=share();if(r>=.6||roomy.s>=MAXS)break;roomy.s=Math.min(MAXS,roomy.s*Math.min(1.5,.6/r*(1-r)/(1-.6)))}
+      if(m.top<=Math.max(W*1.9,m.L*1.02)||!lv)return}return}const share=()=>{marks={};gap={};const h=compose().h;return(marks.info-marks.items)/h};
+  const MAXS=1.22;roomy.pad=look.style=='vintage'?1:0;for(let lite=0;lite<=4;lite++){roomy.lite=lite;roomy.s=1;for(let i=0;i<4;i++){const r=share();if(r>=.6||roomy.s>=MAXS)break;roomy.s=Math.min(MAXS,roomy.s*Math.min(1.5,.6/r*(1-r)/(1-.6)))}
     if(share()>=.595)return}}
 function draw(){fit();const wide=finished&&shape=='wide',sd=look.side;art=null;if(wide){look.side='';plan()}else gap={};const h=paint();if(wide){look.side=sd;if(gap.cut)spread();gap={}}return h}
 function paint(){
