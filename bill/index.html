@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z97HCDQPYJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-Z97HCDQPYJ");
+</script>
+
 <title>My 2026 Bill</title>
 <meta name="description" content="Write what your year was made of and get the bill. Free, made by Kazama Studio.">
 <meta name="theme-color" content="#a9c6e6">
@@ -16,7 +25,7 @@
 <link rel="icon" href="../assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Sometype+Mono:wght@500;700&family=Courier+Prime:wght@400;700&family=Old+Standard+TT:wght@400;700&display=swap" rel="stylesheet" id="fonts" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Courier+Prime:wght@400;700&family=Old+Standard+TT:wght@400;700&display=swap" rel="stylesheet" id="fonts" media="print" onload="this.media='all'">
 <style>
 :root{--ground:#a9c6e6;--ink:#16213d;--key:#f6f7f4;--edge:#b3bccb;--on:#c9d3e2;--fn:#33426a;--red:#d1401a;--red2:#8f2a0f;--lcd:#d3e2c4;--lcd2:#a3b692}
 *{box-sizing:border-box;margin:0}
@@ -28,6 +37,14 @@ button{border:0;background:none;cursor:pointer;touch-action:manipulation;user-se
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 main{position:relative;z-index:1;height:100dvh;display:flex;flex-direction:column;align-items:center}
 .veil{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .5s ease}.veil.gone{opacity:0}
+/* before the first line: what this is, quietly, where the paper will go */
+.intro{position:absolute;z-index:0;top:max(8dvh,calc(env(safe-area-inset-top) + 28px));left:0;right:0;padding:0 28px;text-align:center;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.intro .i1{font:700 clamp(32px,9vw,46px)/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.intro .i2{margin-top:14px;font-size:17px;line-height:1.4;opacity:.78}
+.intro .i3{margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.55}
+body[data-style=vintage] .intro .i1{font-family:"Old Standard TT",Georgia,serif;font-weight:700;letter-spacing:-.01em}
+body.begun .intro,body.typing .intro,body.fin .intro{opacity:0;transform:translateY(-10px)}
+@media(max-height:700px){.intro .i3{display:none}}@media(max-height:620px){.intro{display:none}}
 .window,.pic{transition:transform .42s cubic-bezier(.2,1.25,.4,1),opacity .3s ease}
 .window.away{transform:translateY(55%);opacity:0;transition:transform .19s cubic-bezier(.5,0,.9,.4),opacity .19s ease-in}
 .pic.away{transform:translateY(30px) scale(.97);opacity:0;transition:transform .19s ease-in,opacity .19s ease-in}
@@ -147,6 +164,46 @@ body.cheering .cheer{display:flex}.cheer.bye{opacity:0;transform:translateY(-22p
 @media(min-width:860px),(min-width:600px) and (max-height:520px){.done.wide .pic{flex:1 1 0;width:auto;min-width:0;height:100%}.done.wide{padding:0 32px;gap:clamp(24px,3vw,48px)}}
 @media(min-width:680px) and (max-width:859px) and (min-height:521px) and (max-height:760px){.done.wide .pic{flex:1 1 0;width:auto;min-width:0}}
 /* the bill, big enough to read */
+/* make it yours: a sheet over the bottom on a phone, a panel on the right on a computer. The bill stays in sight above it */
+.pic{position:relative}
+#see{position:absolute;top:4px;right:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fbfaf7d9;box-shadow:0 1px 3px #10203026}
+#see svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sheet{--sh:#fbfaf7;--tx:#16213d;position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,560px);max-width:none;height:min(54dvh,520px);max-height:none;border:0;padding:0;border-radius:22px 22px 0 0;background:var(--sh);color:var(--tx);box-shadow:0 -14px 40px -18px #10203070;overflow:hidden;flex-direction:column}
+.sheet[open]{display:flex;animation:sheet .34s cubic-bezier(.2,1,.35,1)}@keyframes sheet{from{transform:translateY(48px);opacity:0}}
+.sheet::backdrop{background:transparent}
+.sheet header{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px 20px;border-bottom:1px solid #16213d14}
+.sheet h2{font:700 19px/1.2 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em}
+.sheet .x{height:40px;padding:0 20px;border-radius:999px;background:var(--tx);color:#fff;font-weight:600}
+.sheet .rows{flex:1;overflow:auto;padding:0 0 max(18px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sheet h3{font:700 11px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b6275;padding:18px 20px 8px}
+.sheet .mkshape{margin:0 20px;--ink:var(--tx);--h:42px}
+.opt{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;min-height:50px}
+.opt>span{padding-left:20px;font-weight:600;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:5px 24px 5px 10px;margin-left:-8px;scrollbar-width:none;scroll-padding-inline:12px 28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 26px),transparent)}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:38px;padding:0 14px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:6px;box-shadow:inset 0 0 0 1.5px #16213d2b}
+.chips button:hover{background:#16213d0d}.chips [hidden]{display:none}
+.chips .own{position:relative;flex:none;width:38px;height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:conic-gradient(from 90deg,#ff6a5c,#ffd84d,#62d38a,#4dc3ff,#7a62ff,#ff62b8,#ff6a5c);box-shadow:inset 0 0 0 1px #16213d33}
+.chips .own::after{content:'+';font:700 21px/1 "Inter Tight",system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #0007;pointer-events:none}
+.chips .own.on{background:var(--c);box-shadow:inset 0 0 0 1px #16213d33,0 0 0 2px var(--sh),0 0 0 4px var(--tx)}.chips .own.on::after{content:none}
+.chips .own input,.chips .up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+.chips .own:focus-within,.chips .up:focus-within{outline:3px solid var(--tx);outline-offset:2px}
+.chips .up{position:relative;flex:none;height:38px;padding:0 14px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:4px;cursor:pointer;box-shadow:inset 0 0 0 1.5px #16213d2b}
+.chips .up:hover{background:#16213d0d}.chips [data-mine] img{border-radius:6px}
+.sheet .warn{margin:4px 20px 0;padding:9px 12px;border-radius:10px;background:#fff1d1;color:#6a4200;font-size:13px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--tx);color:#fff;box-shadow:none}
+.chips .sw,.chips .sw:hover,.chips .sw[aria-pressed=true]{width:38px;padding:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #16213d33}
+.chips .sw[aria-pressed=true]{box-shadow:inset 0 0 0 1px #16213d33,0 0 0 2px var(--sh),0 0 0 4px var(--tx)}
+.chips img{height:26px;width:auto}.chips .bd{padding:0 12px 0 6px}
+.chips .bd[aria-pressed=true] img{filter:invert(1) hue-rotate(180deg) brightness(1.1)}
+.says{display:flex;gap:8px;padding:5px 20px 5px 2px}
+.says input{flex:1;min-width:0;height:40px;border:0;border-radius:10px;padding:0 12px;background:#fff;font-size:16px;box-shadow:inset 0 0 0 1.5px #16213d2b}
+.says input:focus{outline:2px solid var(--tx);outline-offset:1px}
+.says button{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #16213d2b;font-size:19px}
+body.making .done .side{display:none}
+
+@media(max-width:859px){.done.wide #see{display:none}}
+body.making .done{padding-bottom:calc(min(54dvh,520px) + 8px)}
+@media(min-width:860px){.sheet{inset:20px 20px 20px auto;margin:0;width:400px;height:auto;border-radius:20px}body.making .done{padding:20px 440px 20px 20px}}
 #big{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--ground);overflow:auto;overscroll-behavior:contain}
 #big img{display:block;width:min(100%,640px);margin:0 auto}
 #big button{position:sticky;float:right;top:12px;margin:12px 12px -60px;z-index:1;height:48px;padding:0 20px;border-radius:5px;background:var(--ink);color:#fff;font-weight:600}
@@ -174,6 +231,7 @@ body.fin .pic img{animation:tear .6s cubic-bezier(.2,1.2,.4,1) both}
 <div class="veil" aria-hidden="true"></div>
 <main>
   <h1 class="sr">My 2026 Bill. Write what your year was made of and get the bill.</h1>
+  <div class="intro" aria-hidden="true"><p class="i1">Your year, itemised.</p><p class="i2">A name, then one thing per line.<br>Hit Total, get the bill.</p><p class="i3">Free · no login · nothing is uploaded</p></div>
   <div class="feed" tabindex="0" role="region" aria-label="The paper so far"><div class="window"><div class="paper"><canvas aria-hidden="true"></canvas></div></div></div>
   <section class="till" aria-label="Write your bill">
     <form class="pad lcd" data-mode="name" autocomplete="off" novalidate>
@@ -188,15 +246,17 @@ body.fin .pic img{animation:tear .6s cubic-bezier(.2,1.2,.4,1) both}
       <div class="foot" data-in="line"><div class="note"><input id="note" maxlength="16" enterkeyhint="done" aria-label="The verdict on this line"><button type="button" id="shuffle" aria-label="Another verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15m0 5v-5h5"/></svg></button></div><button type="button" class="ico" id="cam"></button><button type="button" class="ico" id="off" aria-label="Take this line off the bill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></svg></button><button type="button" class="big2" id="done">Done</button><input type="file" id="pick" accept="image/*" hidden></div>
     </form>
   </section>
-  <section class="done" aria-label="Your bill"><div class="pic"><img alt=""></div><div class="side"><div class="acts"><button class="big" id="save">Save picture</button><button class="soc" data-to="instagram" aria-label="Share on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></button><button class="soc" data-to="whatsapp" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button><button class="soc" data-to="x" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></button></div>
+  <section class="done" aria-label="Your bill"><div class="pic"><img alt=""><button type="button" id="see" aria-label="View bigger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div><div class="side"><div class="acts"><button class="big" id="save">Save picture</button><button class="soc" data-to="instagram" aria-label="Share on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></button><button class="soc" data-to="whatsapp" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button><button class="soc" data-to="x" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></button></div>
     <p id="hint"></p>
     <div class="looks pick" role="group" aria-label="Style of the bill"><button data-s="modern">Modern</button><button data-s="vintage">Vintage</button></div>
-    <div class="shape pick" role="group" aria-label="Shape of the bill"><button data-sh="tall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.5"/></svg>Vertical</button><button data-sh="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M12 6v12" stroke-dasharray="2 2"/></svg>Horizontal</button></div>
-    <div class="acts"><button id="swap">Print it differently</button><button id="see">View bigger</button><button id="back">Edit or add photos</button><button id="fresh">New bill</button></div>
+    <div class="acts"><button id="swap">Print it differently</button><button id="make" aria-haspopup="dialog">Make it yours</button><button id="back">Edit or add photos</button><button id="fresh">New bill</button></div>
     <p class="by"><a href="../">A small website by Kazama Studio</a></p></div></section>
   <div class="cheer" aria-hidden="true"><canvas></canvas><p></p><img alt=""></div>
   <ul class="sr" id="read" aria-label="Your bill"></ul>
   <p class="sr" aria-live="polite" id="say"></p>
+  <dialog id="mk" class="sheet" aria-labelledby="mkt"><header><h2 id="mkt">Make it yours</h2><button type="button" class="x">Done</button></header><div class="rows"><h3>Shape</h3>
+    <div class="shape pick mkshape" role="group" aria-label="Shape of the bill"><button data-sh="tall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.5"/></svg>Vertical</button><button data-sh="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M12 6v12" stroke-dasharray="2 2"/></svg>Horizontal</button></div>
+<div class="opts"></div></div></dialog>
   <dialog id="big" aria-label="Your bill, full size"><button type="button">Close</button><img alt=""></dialog>
   <noscript><p style="position:fixed;inset:0;padding:30vh 24px;background:#a9c6e6;text-align:center">This page prints your bill with JavaScript. Please turn it on and reload.</p></noscript>
 </main>
@@ -263,6 +323,7 @@ let ITEMS=LIFE,kind='year',ready=false,name='',bill=[],sel=null,page=0,rows=[],f
 const paper=$('.paper'),canvas=$('canvas'),lcd=$('.pad'),field=$('#field'),pics={};
 const birds={};for(const k in GUBBIS){const i=birds[k]=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(GUBBIS[k])}
 const wait=i=>i.decode().catch(()=>{});
+try{const m=localStorage.getItem('mascot');if(m){const i=new Image();i.src=m;birds.own=i}}catch(e){}
 
 /* ---------- no two bills alike: one number picks the look, the picks weave the pattern ---------- */
 const PAPER=[[253,253,250],[253,226,226],[255,241,196],[218,234,250],[222,240,219],[234,226,250],[255,227,206],[231,212,184],
@@ -281,7 +342,8 @@ const apart=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1
 const bright=c=>{const[R,G,B]=rgb(c).map(lin);return .2126*R+.7152*G+.0722*B},readable=(a,b)=>{const x=bright(a)+.05,y=bright(b)+.05;return Math.max(x,y)/Math.min(x,y)};
 const turn=(a,b)=>{const p=lab(a),q=lab(b);if(Math.hypot(p[1],p[2])<.012)return .8;const h=Math.abs(Math.atan2(p[2],p[1])-Math.atan2(q[2],q[1]))/Math.PI;return h>1?2-h:h}; // 0 same hue, 1 opposite. white goes with everything
 const SUITS=PAPER.map(p=>GROUND.map(g=>apart(p,g)<.115||readable(g,NAVY)<6?0:.35+Math.min(.65,turn(p,g))));
-const dark=p=>bright(p)<.2,inkOn=(p,i)=>dark(PAPER[p])?[246,246,242]:INKS[i];
+const dark=p=>bright(p)<.2,inkOn=(p,i)=>dark(PAPER[p])?[246,246,242]:INKS[i],LIGHT=[246,246,242],
+  inkFor=(P,i)=>dark(P)||readable(P,INKS[i])<4.5&&readable(P,LIGHT)>readable(P,INKS[i])?LIGHT:INKS[i],hexRgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),rgbHex=a=>'#'+rgb(a).map(v=>v.toString(16).padStart(2,'0')).join('');
 const SPOTS=(p,i,s)=>readable(PAPER[p],SPOT[s])>=3.6&&apart(inkOn(p,i),SPOT[s])>.14;
 const mix=(a,b,k)=>{const x=rgb(a),y=rgb(b);return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*k))})`};
 const towards=(from,to,step)=>{let a=0,b=1;for(let i=0;i<12;i++){const k=(a+b)/2;apart(from,mix(from,to,k).match(/\d+/g).map(Number))<step?a=k:b=k}return mix(from,to,(a+b)/2)};
@@ -438,10 +500,12 @@ function deal(d,keep,loose){
     if(s>top){top=s;best=c}}
   return best||keep||deal(d,undefined,true)}
 let seed,look;
-const wear=c=>{look={style:STYLES[c.style]?c.style:'modern'};document.body.dataset.style=look.style;for(const n of NAMES)look[n]=PARTS[n][0][c[n]];look.ink=inkOn(c.paper,c.ink)},keepLooks=()=>{past=past.slice(-KEEP);try{localStorage.setItem('looks',JSON.stringify(past))}catch(e){}};
+const wear=c=>{look={style:STYLES[c.style]?c.style:'modern'};document.body.dataset.style=look.style;for(const n of NAMES)look[n]=PARTS[n][0][c[n]];
+  // your own colours win over the dealt ones; the ink follows the paper so the words stay readable
+  const o=c.own||{};if(o.paper)look.paper=o.paper;if(o.spot)look.spot=o.spot;if(o.ground)look.ground=o.ground;look.ink=o.paper?inkFor(o.paper,c.ink):inkOn(c.paper,c.ink);if(c.ownBird&&birds.own)look.bird='own';look.mine=!!c.mine;look.fx=c.fx||'print';look.ext=c.ext||{}},keepLooks=()=>{past=past.slice(-KEEP);try{localStorage.setItem('looks',JSON.stringify(past))}catch(e){}};
 function restyle(again){const z=crypto.getRandomValues(new Uint32Array(2));seed=again||z[0]*2**20+(z[1]&0xfffff);if(!again){const c=deal(dice(seed));if(finished)c.fit=1;past.push(c);keepLooks()}wear(past[past.length-1])}
 // the total was pressed: now it's known what is on the bill, so the unseen parts are picked to suit it
-function suit(){const c=past[past.length-1];if(c.fit&&!wrong(c))return;const n={...deal(dice(seed+1),c),fit:1};past[past.length-1]=n;keepLooks();wear(n)}
+function suit(){const c=past[past.length-1];if(c.mine||c.fit&&!wrong(c))return;const n={...deal(dice(seed+1),c),fit:1};past[past.length-1]=n;keepLooks();wear(n)}
 /* The bill's own number: 10 letters and digits (about a thousand million million possibilities) made from a random seed,
    the name and the lines. No I, L, O or U, so it can be read out loud. The seal below is drawn from it and from nothing else */
 const code=()=>{const s=seed+'|'+name+'|'+JSON.stringify(bill.map(b=>[b.line,b.n])),A='0123456789ABCDEFGHJKMNPQRSTVWXYZ',a=hash(s),b=hash('gubbi'+s);let o='';for(const h of[a,b])for(let i=0;i<5;i++)o+=A[h>>>i*5&31];return o.slice(0,5)+'-'+o.slice(5)};
@@ -560,10 +624,12 @@ function cloth(){const c=document.createElement('canvas');c.width=c.height=T;con
   if(k=='confetti')for(const[x,y,a,s]of[[18,20,.5,0],[64,14,-.4,1],[100,48,.9,0],[34,72,-.8,1],[82,98,.3,0],[10,106,1.2,1],[58,52,0,2],[108,10,0,2]]){g.save();g.translate(x,y);g.rotate(a);if(s==2){g.beginPath();g.arc(0,0,4,0,7);g.fill()}else g.fillRect(-7,-2.6,14,5.2);g.restore()}
   return c}
 // the page and the picture share one cloth, so the picture has no visible edge
+let clothKey='',clothURL='';
 function lay(){const s=document.body.style,i=$('.done img'),b=i.getBoundingClientRect(),fin=document.body.classList.contains('fin')&&b.height,nw=i.naturalWidth||1080,nh=i.naturalHeight||1920,k=fin?Math.min(b.width/nw,b.height/nh):.33,x=fin?b.left+(b.width-nw*k)/2:0,y=fin?b.top-new DOMMatrix(getComputedStyle(i).transform).m42+(b.height-nh*k)/2:0;
   document.documentElement.style.setProperty('--ground',look.ground);$('meta[name=theme-color]').content=look.ground;
-  s.backgroundImage=`url(${cloth().toDataURL()})`;s.backgroundSize=T*k+'px';s.backgroundPosition=`${x}px ${y}px`}
-let roast=''; // the one-liner on the bill, see gubbi-says.js
+  // the cloth tile is only drawn again when what it is made of changes
+  const ck=look.back+look.ground+look.paper;if(ck!=clothKey){clothKey=ck;clothURL=cloth().toDataURL()}s.backgroundImage=`url(${clothURL})`;s.backgroundSize=T*k+'px';s.backgroundPosition=`${x}px ${y}px`}
+let roast='',heading=''; // the one-liner on the bill (see gubbi-says.js), and your own words for the title
 function speak(){roast=gubbiRoasts(bill).replace(/(\d) (am|pm)\b/g,'$1\u00a0$2')}
 /* ---------- photos: any line can carry one. They are shrunk and printed in the bill's own ink, and never leave the phone ---------- */
 const photos={},SHOTS=6,crops=new Map();
@@ -576,15 +642,33 @@ async function develop(id,url){
   const e=Math.min(1.15,Math.max(.62,Math.log(.52)/Math.log(Math.min(.95,Math.max(.05,sum/n))))),L=Uint8Array.from({length:256},(_,v)=>Math.round(to(v)**e*255));for(let q=0;q<p.length;q+=4)p[q]=p[q+1]=p[q+2]=L[p[q]];g.putImageData(D,0,0);
   photos[id]={c,url:small,ar:c.width/c.height}}
 // filled edge to edge, keeping a bit more of the top, where faces are. inside out for dark paper
-function crop(id,w,h,k,night){const key=[id,w,h,k,night].join();if(crops.has(key))return crops.get(key);const s=photos[id].c,c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d'),z=Math.max(w/s.width,h/s.height),sw=w/z,sh=h/z;g.imageSmoothingQuality='high';g.drawImage(s,(s.width-sw)/2,(s.height-sh)*.38,sw,sh,0,0,c.width,c.height);
-  if(night){g.globalCompositeOperation='difference';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}if(crops.size>40)crops.clear();crops.set(key,c);return c}
+let photoMode='';
+function crop(id,w,h,k,night){const fx=photoMode&&(photoMode=='key'?'key':look.fx),key=[id,w,h,k,night,fx].join();if(crops.has(key))return crops.get(key);const s=photos[id].c,c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d',{willReadFrequently:!!fx}),z=Math.max(w/s.width,h/s.height),sw=w/z,sh=h/z;g.imageSmoothingQuality='high';g.drawImage(s,(s.width-sw)/2,(s.height-sh)*.38,sw,sh,0,0,c.width,c.height);
+  if(fx=='key'){g.fillStyle='#f0f';g.fillRect(0,0,c.width,c.height)}else if(fx)look2(c,fx);else if(night){g.globalCompositeOperation='difference';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}if(crops.size>60)crops.clear();crops.set(key,c);return c}
+// the photo looks, done by hand so they work in every browser
+function look2(c,fx){const g=c.getContext('2d',{willReadFrequently:true}),w=c.width,h=c.height;
+  if(fx=='soft'){const q=Math.max(2,Math.round(Math.min(w,h)/70)),s=document.createElement('canvas'),sg=s.getContext('2d');s.width=Math.max(1,Math.round(w/q));s.height=Math.max(1,Math.round(h/q));sg.imageSmoothingQuality='high';sg.drawImage(c,0,0,s.width,s.height);
+    g.save();g.globalAlpha=.72;g.imageSmoothingQuality='high';g.drawImage(s,0,0,w,h);g.restore()}
+  if(fx=='natural')return;const d=g.getImageData(0,0,w,h),p=d.data;
+  for(let i=0;i<p.length;i+=4){const r=p[i],gr=p[i+1],b=p[i+2],l=r*.299+gr*.587+b*.114;
+    if(fx=='bw'){const v=Math.max(0,Math.min(255,(l-128)*1.12+128));p[i]=p[i+1]=p[i+2]=v}
+    else if(fx=='faded'){const sr=r*.393+gr*.769+b*.189,sg=r*.349+gr*.686+b*.168,sb=r*.272+gr*.534+b*.131,m=(a,x)=>Math.min(255,(a*.55+x*.45)*.82+34);p[i]=m(sr,r);p[i+1]=m(sg,gr);p[i+2]=m(sb*.92,b)}
+    else if(fx=='soft'){p[i]=Math.min(255,r*1.04+6);p[i+1]=Math.min(255,gr*1.04+6);p[i+2]=Math.min(255,b*1.02+8)}}
+  g.putImageData(d,0,0)}
+// the real photos go on top of the printed bill: a pass with every photo as a key colour finds exactly what shows of each, frame and all
+function fxOver(out,ops,h,k,shots){if(!shots.length||look.fx=='print')return;let x0=1e9,y0=1e9,x1=0,y1=0;for(const s of shots){x0=Math.min(x0,s[0]);y0=Math.min(y0,s[1]);x1=Math.max(x1,s[2]);y1=Math.max(y1,s[3])}
+  x0=Math.max(0,Math.floor(x0*k)-2);y0=Math.max(0,Math.floor(y0*k)-2);x1=Math.min(W*k,Math.ceil(x1*k)+2);y1=Math.min(h*k,Math.ceil(y1*k)+2);const bw=x1-x0,bh=y1-y0;if(bw<=0||bh<=0)return;
+  photoMode='key';const[kc]=sheet(ops,h,k,0);photoMode='fx';const[fc]=sheet(ops,h,k,0);photoMode='';
+  const kg=kc.getContext('2d',{willReadFrequently:true}),d=kg.getImageData(x0,y0,bw,bh),p=d.data;for(let i=0;i<p.length;i+=4){const m=p[i]>190&&p[i+2]>190&&p[i+1]<80;p[i+3]=m?255:0}
+  const m=document.createElement('canvas');m.width=bw;m.height=bh;m.getContext('2d').putImageData(d,0,0);const pc=document.createElement('canvas');pc.width=bw;pc.height=bh;const pg=pc.getContext('2d');
+  pg.drawImage(fc,x0,y0,bw,bh,0,0,bw,bh);pg.globalCompositeOperation='destination-in';pg.drawImage(m,0,0);out.drawImage(pc,x0,y0)}
 function keepPhotos(){const o={};for(const b of bill)if(photos[b.photo])o[b.photo]=photos[b.photo].url;for(const id in photos)if(!o[id])delete photos[id];try{localStorage.setItem('photos',JSON.stringify(o))}catch(e){}}
 
 let typing=null; // {it, n}: the line being typed right now, letter by letter
 const FACE={modern:{f:'"Inter Tight",sans-serif',z:28,w:[500,700]},vintage:{f:'"Courier Prime",monospace',z:25,w:[400,700],pitch:CW}},SERIF='"Old Standard TT",serif';
 const ruler=document.createElement('canvas').getContext('2d');
 function compose(){
-  const ops=[],shots=[],R=W-PAD,M=look.style=='modern',V=look.style=='vintage',F=FACE[look.style];let y=40,left=1e9,layer=0;rows=[];const d=dice(hash(code()));
+  const ops=[],shots=[],R=W-PAD,M=look.style=='modern',V=look.style=='vintage',F=FACE[look.style];let y=40,left=1e9,layer=0;rows=[];brk=0;const d=dice(hash(code()));
   const put=f=>ops.push([layer,f]),spot=f=>{layer=1;f();layer=0},mk=n=>{marks[n]=y;if(gap.at==n){y+=gap.by;gap.cut=y;y+=gap.top}if(gap.at2==n)y+=gap.by2}; // spot: printed in the second ink
   const X=c=>PAD+c*CW,font=o=>`${F.w[o.b?1:0]} ${o.z||F.z}px ${o.f||F.f}`,even1=o=>F.pitch&&!o.f&&!o.z;
   const wide=(s,o={})=>{if(even1(o))return seg(s).length*CW*(o.sx||1);ruler.font=font(o);ruler.letterSpacing=(o.ls||0)+'px';return ruler.measureText(s).width*(o.sx||1)};
@@ -595,22 +679,23 @@ function compose(){
   const block=(x,Y)=>put(g=>{g.fillStyle='#000';g.fillRect(x+1,Y-20,CW-2,25)});
   // prints only the letters that have been typed so far, with a block where the next one lands
   const live=(s,x,o)=>{const n=seg(s).length,k=Math.max(0,Math.min(n,left)),a=seg(s).slice(0,k).join('');if(k)t(a,x,o);if(left>=0&&left<n)block(x+wide(a,o),o.y);left-=n};
-  const mode=lcd.dataset.mode,said=field.value.trimStart(),pic=(k,w,cx,Y,fx=1,fy=1)=>{const i=birds[k],h=w*i.height/i.width;put(g=>{g.save();g.translate(cx,Y+h/2);g.scale(fx,fy);g.drawImage(i,-w/2,-h/2,w,h);g.restore()});return h};
+  const mode=lcd.dataset.mode,said=field.value.trimStart(),pic=(k,w,cx,Y,fx=1,fy=1)=>{const i=birds[k]||birds.plain,h=w*i.height/i.width;put(g=>{g.save();g.translate(cx,Y+h/2);g.scale(fx,fy);g.drawImage(i,-w/2,-h/2,w,h);g.restore()});return h};
 
   /* the title */
   // a bill with photos has its own layout: a shorter title, the photos first with their words under them, then only the lines that have none
   const P6=bill.filter(b=>photos[b.photo]),album=finished&&P6.length;
-  const H0=!album?look.head:look.head=='mstack'?'mline1':look.head=='mbig'&&P6.length>2?'mrow':look.head;
+  const H0=!album||look.mine?look.head:look.head=='mstack'?'mline1':look.head=='mbig'&&P6.length>2?'mrow':look.head;
   const YR=kind=='goals'?(more()?''+more():''):''+YEAR;
-  const KK=kind=='goals'&&YR?{...K(),title:YR+' Goals',line1:`My ${YR} goals.`}:K(),fz=(s,o,lim=R-PAD)=>{let z=o.z;while(z>20&&wide(s,{...o,z})>lim)z-=2;return{...o,z}};
+  const KK0=kind=='goals'&&YR?{...K(),title:YR+' Goals',line1:`My ${YR} goals.`}:K(),
+    KK=heading?{...KK0,row:heading,title:heading,line1:heading,short:heading,stack:(()=>{const w=heading.split(' ');if(w.length<=3)return w;const L=['','',''],per=heading.length/3;let j=0;for(const x of w){if(L[j]&&(L[j]+' '+x).length>per+3&&j<2)j++;L[j]+=(L[j]?' ':'')+x}return L.filter(Boolean)})()}:KK0,fz=(s,o,lim=R-PAD)=>{let z=o.z;while(z>20&&wide(s,{...o,z})>lim)z-=2;return{...o,z}};
   if(H0=='mbig'){const big=YR||KK.short;t(YR?KK.short:'my',PAD-1,{y:66,z:34,b:1,ls:-1});t(big,PAD-10,fz(big,{y:254,z:226,b:1,ls:-12},R-PAD+20));y=314}
   else if(H0=='mrow'){t(KK.row,PAD-4,fz(KK.row,{y:98,z:78,b:1,ls:-3.5},R-PAD-wide(YR,{z:78,ls:-3.5})-28));end(YR,{y:98,z:78,ls:-3.5});y=156}
-  else if(H0=='mstack'){KK.stack.forEach((s,i)=>t(s,PAD-6,{y:112+i*96,z:112,b:1,ls:-6}));end(YR,{y:64,z:34,b:1,ls:-1});y=364}
+  else if(H0=='mstack'){KK.stack.forEach((s,i)=>t(s,PAD-6,fz(s,{y:112+i*96,z:112,b:1,ls:-6},R-PAD+6)));end(YR,{y:64,z:34,b:1,ls:-1});y=364}
   else if(H0=='mline1'){t(KK.line1,PAD-4,fz(KK.line1,{y:92,z:69,b:1,ls:-3.2}));y=150}
   else if(H0=='mband'){spot(()=>{put(g=>{g.fillStyle='#000';g.fillRect(0,0,W,132)});t(KK.row,PAD-4,fz(KK.row,{y:94,z:78,b:1,ls:-3.5,inv:1},R-PAD-wide(YR,{z:78,ls:-3.5})-28));end(YR,{y:94,z:78,ls:-3.5,inv:1})});y=178}
-  else if(H0=='match'){put(g=>{g.fillStyle='#000';const n=23;for(let i=0;i<n;i+=1){if(i%2)continue;const a=Math.PI+i/n*Math.PI,b=a+Math.PI/n;g.beginPath();for(const[q,s]of[[a,60],[a,i%4?96:106],[b,i%4?96:106],[b,60]])g.lineTo(W/2+Math.cos(q)*s,138+Math.sin(q)*s);g.fill()}g.fillRect(PAD+60,142,W-PAD*2-120,2.4)});pic('side',88,W/2,74);mid(KK.title,fz(KK.title,{y:194,f:SERIF,z:54,b:1}));y=232}
+  else if(H0=='match'){put(g=>{g.fillStyle='#000';const n=23;for(let i=0;i<n;i+=1){if(i%2)continue;const a=Math.PI+i/n*Math.PI,b=a+Math.PI/n;g.beginPath();for(const[q,s]of[[a,60],[a,i%4?96:106],[b,i%4?96:106],[b,60]])g.lineTo(W/2+Math.cos(q)*s,138+Math.sin(q)*s);g.fill()}g.fillRect(PAD+60,142,W-PAD*2-120,2.4)});pic(look.bird=='own'?'own':'side',88,W/2,74);mid(KK.title,fz(KK.title,{y:194,f:SERIF,z:54,b:1}));y=232}
   else if(H0=='memo'){mid(KK.memo,{y:62,f:SERIF,z:23,b:1,ls:7});mid(KK.title,fz(KK.title,{y:126,f:SERIF,z:66,b:1}));put(g=>rules(g,152,'diamonds'));y=196}
-  else if(H0=='crest'){pic('side',92,W/2,34);mid('GUBBI & SONS',{y:154,f:SERIF,z:48,b:1,ls:2});mid(KK.crest,{y:186,f:SERIF,z:24});y=226}
+  else if(H0=='crest'){pic(look.bird=='own'?'own':'side',92,W/2,34);{const cn=heading?heading.toUpperCase():'GUBBI & SONS';mid(cn,fz(cn,{y:154,f:SERIF,z:48,b:1,ls:2}))}mid(KK.crest,{y:186,f:SERIF,z:24});y=226}
   else if(H0=='arch'){put(g=>{const s=seg(KK.title.toUpperCase()),rad=560;g.fillStyle='#000';let fs=60;g.font=`700 ${fs}px ${SERIF}`;while(fs>36&&s.reduce((a,c)=>a+g.measureText(c).width+5,0)>470)g.font=`700 ${fs-=2}px ${SERIF}`;const w=s.map(c=>g.measureText(c).width+5),all=w.reduce((a,b)=>a+b,0);let k=-all/2;s.forEach((c,i)=>{const a=(k+w[i]/2)/rad;k+=w[i];g.save();g.translate(W/2+Math.sin(a)*rad,88+rad-Math.cos(a)*rad);g.rotate(a);g.fillText(c,-g.measureText(c).width/2,0);g.restore()})});mid(KK.arch,{y:142,f:SERIF,z:24});y=186}
 
   /* who and when */
@@ -635,7 +720,7 @@ function compose(){
     if(M){const cutout={round:g=>g.roundRect(x,Y,w,h,24),leaf:g=>{const q=Math.min(w,h)*.36;g.roundRect(x,Y,w,h,[q,0,q,0])},arch:g=>{const q=Math.min(w/2,h*.5);g.roundRect(x,Y,w,h,[q,q,0,0])},
         ticket:g=>{const q=11,n=Math.max(3,Math.round(h/46)),s=h/n;g.moveTo(x,Y);g.lineTo(x+w,Y);for(let i=0;i<n;i++)g.arc(x+w,Y+s*(i+.5),q,-Math.PI/2,Math.PI/2,true);g.lineTo(x+w,Y+h);g.lineTo(x,Y+h);for(let i=n-1;i>=0;i--)g.arc(x,Y+s*(i+.5),q,Math.PI/2,-Math.PI/2,true);g.closePath()}}[K],o=K=='offset'?11:0;
       if(o)spot(()=>put(g=>{g.fillStyle='#000';g.fillRect(x+o,Y+o,w-o,h-o);g.fillStyle='#fff';g.fillRect(x,Y,w-o,h-o)}));
-      put(g=>{g.save();if(cutout){g.beginPath();cutout(g);g.clip()}g.drawImage(im(w-o,h-o),x,Y,w-o,h-o);g.restore()});
+      put(g=>{g.save();if(cutout){g.beginPath();cutout(g);g.clip()}g.drawImage(im(w-o,h-o),x,Y,w-o,h-o);g.restore()});shots.push([x,Y,x+w-o,Y+h-o]);
       if(K=='tab'){const q=b.n.toLocaleString('en-IN')+'×',o={z:27,b:1},cw=wide(q,o)+22;put(g=>{g.fillStyle='#fff';g.fillRect(x,Y+h-40,cw,40)});spot(()=>{put(g=>{g.fillStyle='#000';g.fillRect(x,Y+h-40,cw,40)});t(q,x+11,{...o,y:Y+h-10,inv:1})})}}
     else{
       put(g=>{g.save();g.fillStyle=nothing;g.fillRect(x,Y,w,h);const mount=()=>{g.fillStyle='#fff';g.fillRect(x,Y,w,h)},photo=()=>g.drawImage(im(w-e*2,h-e*2),x+e,Y+e,w-e*2,h-e*2),line=(q,l)=>{g.strokeStyle='#000';g.lineWidth=l;g.strokeRect(x+q,Y+q,w-q*2,h-q*2)};
@@ -682,7 +767,7 @@ function compose(){
       if(KK.check){const bx=Math.round(30*S),Y=y-bx*.78;put(g=>{g.strokeStyle='#000';g.lineWidth=V?2.4:2.8;g.beginPath();g.roundRect(PAD+1,Y,bx,bx,M?bx*.2:2);g.stroke()})}else live(q,M?PAD:Math.max(PAD,(S>1.01?NX-CW*1.6:X(V?5:6))-wide(q,{b:1,...IZ})),{y,b:1,...IZ});
       const L=S>1.01?fold(it.line,R-NX-CW,IZ):wrap(it.line,COLS-8);L.forEach((l,i)=>{if(i)y+=Math.round(34*S);live(l,NX,{y,...IZ})});const last=NX+wide(L[L.length-1],IZ);
       if(it.draft)block(last,y);
-      if(it.note){const o=NZ||(M?{z:21,ls:.6}:{}),w=wide(it.note,o);const chip=tb=='chips'&&!asking;let broke=0;if(last+CW*1.8+w+(chip?18:0)>R){y+=PY(32);broke=1}
+      if(it.note){const o=NZ||(M?{z:21,ls:.6}:{}),w=wide(it.note,o);const chip=tb=='chips'&&!asking;let broke=0;if(last+CW*1.8+w+(chip?18:0)>R){y+=PY(32);broke=1;brk++}
         if(chip){if(left>=0){const Y=y;put(g=>{g.fillStyle='#fff';g.fillRect(R-w-22,Y-22,w+22,30)});spot(()=>{put(g=>{g.fillStyle='#000';g.beginPath();g.roundRect(R-w-22,Y-22,w+22,30,15);g.fill()});t(it.note,R-w-11,{...o,y:Y,inv:1})})}left-=seg(it.note).length}
         else{live(it.note,R-w-(asking?CW:0),{...o,y});if(asking)block(R-CW,y)}
         if(tb=='leaders'&&left>=0){const Y=y-3,a=broke?NX:last+12,b=R-w-12;put(g=>{g.fillStyle='#000';for(let x=b;x>a;x-=9)g.fillRect(x,Y,2.4,2.4)})}}
@@ -699,7 +784,10 @@ function compose(){
   if(finished){mk('info');y+=M?18:10;if(!M)rule();y+=26;
     const top=[...bill].sort((a,b)=>b.n-a.n)[0],w=top.k||top.line,P=[...new Set(bill.map(b=>b.paid).filter(Boolean))],hv=mood()=='heavy';
     const I3=roomy.lite>2||KK.noinfo?[]:[[KK.info[0],hv?'love':KK.mine&&P.length?P[seed%P.length]:Array.isArray(KK.paid)?KK.paid[seed%KK.paid.length]:KK.paid],[KK.info[1],hv?'a little':KK.change?KK.change[Math.max(0,CHANGE.indexOf(look.change))%KK.change.length]:look.change]],n3=I3.length,cw=(R-PAD)/n3,small=V?{f:SERIF,z:19}:{z:17},val=V?{f:SERIF,z:22,b:1}:{z:20,b:1};
-    if(!I3.length)y-=26;else if(look.info=='words'){const o=V?{f:SERIF,z:28}:{z:29},L=[];let l='';for(const s of I3.map(([a,b])=>a=='mostly'?`${a} ${b},`:a=='paid with'?`${a} ${b}.`:`${a}: ${b}.`).join(' ').split(' '))if(l&&wide(l+' '+s,o)>R-PAD-(V?50:20)){L.push(l);l=s}else l+=(l?' ':'')+s;L.push(l);y+=2;L.forEach(s=>{mid(s,{...o,y});y+=35});y-=4}
+    if(!I3.length)y-=26;else if(look.info=='words'){const o=V?{f:SERIF,z:28}:{z:29},ws=I3.map(([a,b])=>a=='mostly'?`${a} ${b},`:a=='paid with'?`${a} ${b}.`:`${a}: ${b}.`).join(' ').split(' '),
+      go=lim=>{const L=[];let l='';for(const s of ws)if(l&&wide(l+' '+s,o)>lim){L.push(l);l=s}else l+=(l?' ':'')+s;L.push(l);return L};
+    // lines of even length: no word left alone on the last one
+    let lim=R-PAD-(V?50:20),L=go(lim);if(L.length>1){while(lim>200&&go(lim-8).length==L.length)lim-=8;L=go(lim)}y+=2;L.forEach(s=>{mid(s,{...o,y});y+=35});y-=4}
     else if(look.info=='cols'&&I3.every(i=>wide(i[1],val)*.86<cw-16)){I3.forEach(([a,b],i)=>{const x=PAD+i*cw,k=Math.min(1,(cw-16)/wide(b,val)),c=(s,o,k=1)=>t(s,V?x+(cw-wide(s,o)*k)/2:x,{...o,sx:k});c(a,{...small,y});c(b,{...val,y:y+30},k);if(V&&i){const Y=y;put(g=>{g.fillStyle='#000';g.fillRect(x,Y-20,1.5,56)})}});y+=66}
     else I3.forEach(([a,b])=>{const q=V?{f:SERIF,z:21}:{z:20};t(a,PAD,{...q,y});end(b,{...q,y});y+=30});y-=8;
     /* a little maths, or a little review: only some kinds */
@@ -741,7 +829,7 @@ function compose(){
       L.forEach(s=>{t(s,tx,{...o,y:v});v+=lh});y=Q+hh+40}
     else{if(B0=='pair'){pic('side',124,W/2-74,Q);y=Q+pic('side',124,W/2+74,Q,-1)+12}
       else if(B0=='tiny')y=Q+pic('plain',46,W/2+(seed%2?70:-70),Q)+12;
-      else y=Q+pic(B0,{plain:104,artist:150,laptop:166,pencil:134,side:134}[B0],W/2,Q)+12;
+      else y=Q+pic(B0,{plain:104,artist:150,laptop:166,pencil:134,side:134}[B0]||124,W/2,Q)+12;
       y+=32;even(roast,33).forEach(s=>{mid(s,V?{y,f:SERIF,z:28}:{y});y+=34});y+=4}
     /* only on some kinds: two lines to sign, a manager who never approves, the small print */
     const so=V?{f:SERIF,z:22}:{z:19},FINE=[].concat(KK.fine||[]),fine=FINE.length?FINE[seed%FINE.length]:'';
@@ -761,32 +849,41 @@ function compose(){
       const L=even(fine,22);let v=Y-((L.length-1)*28)/2+6;L.forEach(s=>{t(s,PAD,{...so,y:v});v+=28});y+=170}
     else if(fine&&!signs&&roomy.lite<2){even(fine,40).forEach(s=>{mid(s,{...so,y});y+=27});y+=12}
     /* a wide bill has a whole page on the right: the year in figures, the top three, and a coupon to cut out */
-    if(finished&&shape=='wide'&&bill.length&&spreadLv){mk('spread');const goal=!!KK.check,hd=V?{f:SERIF,z:24,b:1}:{z:18,b:1,ls:1.6},cap=s=>V?s:s.toUpperCase(),gp=18,tw=(R-PAD-gp*2)/3,TH=92,
-      cut=(s,o,w)=>{if(wide(s,o)<=w)return s;let x=s;while(x.length>2&&wide(x+'…',o)>w)x=x.slice(0,-1);return x.trimEnd()+'…'},box=(x,Y,w,h,dash)=>put(g=>{g.strokeStyle='#000';g.lineWidth=V?2:2.6;if(dash)g.setLineDash(V?[9,7]:[12,8]);g.beginPath();g.roundRect(x,Y,w,h,V?2:14);g.stroke();g.setLineDash([])});
-      const sum=bill.reduce((a,b)=>a+(+b.n||0),0),fmt=n=>n.toLocaleString('en-IN'),day=sum/365;
+    const E=look.ext||{},want=(q,lv)=>E[q]=='off'?0:E[q]?1:spreadLv>=lv,sF=want('fig',1),sC=want('cpn',2),sT=want('top',3);
+    if(finished&&shape=='wide'&&bill.length&&(sF||sC||sT)){mk('spread');const goal=!!KK.check,hd=V?{f:SERIF,z:24,b:1}:{z:18,b:1,ls:1.6},cap=s=>V?s:s.toUpperCase(),gp=18,tw=(R-PAD-gp*2)/3,TH=92,ink=g=>{g.fillStyle=g.strokeStyle='#000'},
+      cut=(s,o,w)=>{if(wide(s,o)<=w)return s;let x=s;while(x.length>2&&wide(x+'…',o)>w)x=x.slice(0,-1);return x.trimEnd()+'…'},box=(x,Y,w,h,dash,lw)=>put(g=>{ink(g);g.lineWidth=lw||(V?2:2.6);if(dash)g.setLineDash(V?[9,7]:[12,8]);g.beginPath();g.roundRect(x,Y,w,h,V?2:14);g.stroke();g.setLineDash([])}),
+      leader=(a,b,Y)=>put(g=>{ink(g);for(let x=a;x<b;x+=9)g.fillRect(x,Y,2.4,2.4)});
+      const sum=bill.reduce((a,b)=>a+(+b.n||0),0),fmt=n=>n.toLocaleString('en-IN'),day=sum/365,big={z:V?38:42,b:1,ls:V?0:-1.2,...(V?{f:SERIF}:{})},vo=V?{f:SERIF,z:24,b:1}:{z:22,b:1};
       const tiles=goal?[[''+bill.length,'goals'],['','ticked'],[YR||'','for']]:[[''+bill.length,'lines'],[fmt(sum),'counted in all'],[day>=10?fmt(Math.round(day)):day>=.1?day.toFixed(1):'<0.1','a day']];
-      y+=20;t(cap(goal?'at a glance':'in figures'),PAD,{...hd,y});y+=22;
-      tiles.forEach(([v,l],i)=>{const x=PAD+i*(tw+gp),Y=y,big={z:V?38:42,b:1,ls:V?0:-1.2,...(V?{f:SERIF}:{})};box(x,Y,tw,TH);
-        if(v){let z=big.z;while(z>22&&wide(v,{...big,z})>tw-32)z-=2;t(v,x+16,{...big,z,y:Y+50})}else put(g=>{g.fillStyle='#000';g.fillRect(x+16,Y+52,tw-32,2)});
-        t(cut(l,so,tw-32),x+16,{...so,y:Y+TH-16})});y+=TH+40;
-      if(spreadLv<3);else if(goal){t(cap('notes'),PAD,{...hd,y});y+=24;for(let i=0;i<3;i++){const Y=y+i*46+30;put(g=>{g.fillStyle='#000';g.fillRect(PAD,Y,R-PAD,1.6)})}y+=3*46+40}
-      else if(bill.length>=3){const top=[...bill].filter(b=>+b.n>0).sort((a,b)=>b.n-a.n).slice(0,3),mx=Math.log10(top[0].n+1),nw=Math.round((R-PAD)*.38),vo=V?{f:SERIF,z:24,b:1}:{z:22,b:1},vw=Math.max(...top.map(b=>wide(fmt(b.n),vo)))+14,bw=R-PAD-nw-vw;
-        t(cap('top three'),PAD,{...hd,y});y+=22;
-        top.forEach(b=>{const Y=y,k=Math.max(.06,Math.log10(+b.n+1)/mx),L=Math.max(10,Math.round(bw*k)),bx=PAD+nw,bh=V?16:20;
+      if(sF){const fs=E.fig||'boxes';y+=20;t(cap(goal?'at a glance':'in figures'),PAD,{...hd,y});y+=22;
+        if(fs=='rows'){y+=6;tiles.forEach(([v,l])=>{const val=v||'______',lw=wide(l,so),vw=wide(val,vo);t(l,PAD,{...so,y:y+26});leader(PAD+lw+12,R-vw-12,y+22);t(val,R-vw,{...vo,y:y+26});y+=42});y+=30}
+        else{tiles.forEach(([v,l],i)=>{const x=PAD+i*(tw+gp),Y=y,ix=fs=='boxes'?x+16:x+(i?6:0),iw=fs=='boxes'?tw-32:tw-10;if(fs=='boxes')box(x,Y,tw,TH);else if(i)put(g=>{ink(g);g.fillRect(x-gp/2-1,Y+4,2,TH-8)});
+          if(v){let z=big.z+(fs=='cols'?6:0);while(z>22&&wide(v,{...big,z})>iw)z-=2;t(v,ix,{...big,z,y:Y+50})}else put(g=>{ink(g);g.fillRect(ix,Y+52,iw,2)});
+          t(cut(l,so,iw),ix,{...so,y:Y+TH-16})});y+=TH+40}}
+      if(!sT);else if(goal){t(cap('notes'),PAD,{...hd,y});y+=24;for(let i=0;i<3;i++){const Y=y+i*46+30;put(g=>{ink(g);g.fillRect(PAD,Y,R-PAD,1.6)})}y+=3*46+40}
+      else if(bill.length>=2){const ts=E.top||'bars',top=[...bill].filter(b=>+b.n>0).sort((a,b)=>b.n-a.n).slice(0,3),mx=Math.log10(top[0].n+1),nw=Math.round((R-PAD)*.38),vw=Math.max(...top.map(b=>wide(fmt(b.n),vo)))+14,bw=R-PAD-nw-vw;
+        t(cap(top.length==3?'top three':'top two'),PAD,{...hd,y});y+=22;
+        top.forEach((b,j)=>{const Y=y,k=Math.max(.06,Math.log10(+b.n+1)/mx),bx=PAD+nw,val=fmt(+b.n);
+          if(ts=='ranked'){const ro=V?{f:SERIF,z:34,b:1}:{z:34,b:1,ls:-1};spot(()=>t(''+(j+1),PAD,{...ro,y:Y+34}));const nm=cut(b.line,{...so,z:so.z+3},R-PAD-60-vw);t(nm,PAD+46,{...so,z:so.z+3,y:Y+30});t(val,R-wide(val,vo),{...vo,y:Y+30});if(j<top.length-1)put(g=>{ink(g);g.fillRect(PAD,Y+48,R-PAD,1.2)});y+=56;return}
           t(cut(b.line,so,nw-14),PAD,{...so,y:Y+24});
-          spot(()=>put(g=>{g.fillStyle='#000';if(V){for(let x=0;x<L;x+=10)g.fillRect(bx+x,Y+10,Math.min(7,L-x),bh)}else{g.beginPath();g.roundRect(bx,Y+8,L,bh,bh/2);g.fill()}}));
-          t(fmt(+b.n),R-wide(fmt(+b.n),vo),{...vo,y:Y+26});y+=44});y+=24}
-      if(spreadLv>=2){const NEXT=goal&&YR?+YR:YEAR+1,deal2={year:'one more year like this.',friends:'one more trip, together.',trip:'one more window seat.',love:'one hug, no expiry.',work:'one day off. no questions.',goals:'one fresh start, any monday.'}[kind]||'one more year like this.',CH=138,Y=y;
-      box(PAD,Y,R-PAD,CH,1);t(cap('coupon'),PAD+22,{...hd,y:Y+38});const vt=`valid all of ${NEXT}`;t(vt,R-22-wide(vt,so),{...so,y:Y+38});
-      const co=V?{f:SERIF,z:34,b:1}:{z:34,b:1,ls:-.8};let cz=co.z;while(cz>20&&wide(deal2,{...co,z:cz})>R-PAD-44)cz-=2;spot(()=>t(deal2,PAD+22,{...co,z:cz,y:Y+90}));
-      t(V?'cut along the line':'cut along the line ✂',PAD+22,{...so,z:16,y:Y+CH-16});y+=CH+36}}
+          if(ts=='dots'){const n=Math.max(1,Math.round(12*k)),st=Math.min(19,bw/12);spot(()=>put(g=>{ink(g);for(let q=0;q<n;q++){g.beginPath();g.arc(bx+7+q*st,Y+18,6.2,0,7);g.fill()}}))}
+          else{const L=Math.max(10,Math.round(bw*k)),bh=V?16:20;spot(()=>put(g=>{ink(g);if(V){for(let x=0;x<L;x+=10)g.fillRect(bx+x,Y+10,Math.min(7,L-x),bh)}else{g.beginPath();g.roundRect(bx,Y+8,L,bh,bh/2);g.fill()}}))}
+          t(val,R-wide(val,vo),{...vo,y:Y+26});y+=44});y+=24}
+      if(sC){const cs=E.cpn||'dashed',NEXT=goal&&YR?+YR:YEAR+1,deal2=E.words||{year:'one more year like this.',friends:'one more trip, together.',trip:'one more window seat.',love:'one hug, no expiry.',work:'one day off. no questions.',goals:'one fresh start, any monday.'}[kind]||'one more year like this.',CH=138,Y=y,X0=PAD,X1=R;
+        if(cs=='dashed')box(X0,Y,X1-X0,CH,1);
+        else if(cs=='ticket'){box(X0,Y,X1-X0,CH,0);put(g=>{for(const X of[X0,X1]){g.fillStyle='#fff';g.beginPath();g.arc(X,Y+CH/2,15,0,7);g.fill();g.save();g.beginPath();g.rect(X0,Y,X1-X0,CH);g.clip();ink(g);g.lineWidth=V?2:2.6;g.beginPath();g.arc(X,Y+CH/2,15,0,7);g.stroke();g.restore()}ink(g);g.setLineDash([3,7]);g.lineWidth=2;g.beginPath();g.moveTo(X1-86,Y+12);g.lineTo(X1-86,Y+CH-12);g.stroke();g.setLineDash([])})}
+        else if(cs=='stamp'){put(g=>{ink(g);g.fillRect(X0,Y,X1-X0,CH);g.fillStyle='#fff';g.fillRect(X0+7,Y+7,X1-X0-14,CH-14);ink(g);g.lineWidth=1.6;g.strokeRect(X0+13,Y+13,X1-X0-26,CH-26);g.fillStyle='#fff';const a=Math.round((X1-X0)/16),b=Math.round(CH/16),c=(X,Z)=>{g.beginPath();g.arc(X,Z,4.4,0,7);g.fill()};for(let i=0;i<=a;i++){c(X0+(X1-X0)*i/a,Y);c(X0+(X1-X0)*i/a,Y+CH)}for(let i=0;i<=b;i++){c(X0,Y+CH*i/b);c(X1,Y+CH*i/b)}})}
+        const inR=cs=='ticket'?X1-102:X1-22,inL=X0+(cs=='stamp'?26:22);
+        t(cap('coupon'),inL,{...hd,y:Y+40});const vt=`valid all of ${NEXT}`;if(cs=='ticket'){const vz={...so,z:15},yz={...vo,z:18},sx=X1-51;t('valid',sx-wide('valid',vz)/2,{...vz,y:Y+CH/2-20});t(''+NEXT,sx-wide(''+NEXT,yz)/2,{...yz,y:Y+CH/2+30})}else t(vt,inR-wide(vt,so),{...so,y:Y+40});
+        const co=V?{f:SERIF,z:34,b:1}:{z:34,b:1,ls:-.8};let cz=co.z;while(cz>18&&wide(deal2,{...co,z:cz})>inR-inL)cz-=2;spot(()=>t(deal2,inL,{...co,z:cz,y:Y+90}));
+        t(V||cs!='dashed'?'cut along the line':'cut along the line ✂',inL,{...so,z:16,y:Y+CH-(cs=='stamp'?22:16)});y+=CH+36}}
     mk('weave');
-    if(album||roomy.lite||(finished&&shape=='wide'&&spreadLv>=2))y+=M?4:14;else{const B=y;spot(()=>put(g=>weave(g,M?0:PAD,B,M?W:W-PAD*2,60,look.weave,d)));y+=60+34}
+    if(album||roomy.lite||(finished&&shape=='wide'&&sC))y+=M?4:14;else{const B=y;spot(()=>put(g=>weave(g,M?0:PAD,B,M?W:W-PAD*2,60,look.weave,d)));y+=60+34}
     // the seal, the number, and where to get one
     /* the bill's own mark, its number, and where to get one */
     const id=code(),bar=look.mark=='barcode',Z=bar?0:104,ft=look.foot,o=V?{z:22}:{z:25},no=V?{f:SERIF,z:23}:{z:21};
     if(ft=='stub'){const Y=y-(album?0:12);put(g=>{g.fillStyle='#000';for(let x=0;x<W;x+=17)g.fillRect(x,Y,10,2.4)});y+=album?42:30}
-    if(bar){const Y=y-8;spot(()=>put(g=>bars(g,PAD,Y,R-PAD,62,id)));y+=82;t('No. '+id,PAD,{...o,y,b:1});end(HANDLE,{...o,y});y+=30;t(LINK,PAD,{...o,y})}
+    if(bar){const Y=y-8;spot(()=>put(g=>bars(g,PAD,Y,R-PAD,40,id)));y+=60;t('No. '+id,PAD,{...o,y,b:1});end(HANDLE,{...o,y});y+=30;t(LINK,PAD,{...o,y})}
     else if(ft=='mid'&&!album){const cy=y+Z/2-14;spot(()=>put(g=>MARKS[look.mark](g,W/2,cy,Z/2,id)));y+=Z+14;const c=(s,q)=>t(s,(W-wide(s,q))/2,{...q,y});c('No. '+id,{...o,b:1});y+=30;c(LINK,o);y+=28;c(HANDLE,o)}
     else{const rt=ft!='left',sx=rt?R-Z/2:PAD+Z/2,cy=y+38,tx=rt?PAD:PAD+Z+18;spot(()=>put(g=>MARKS[look.mark](g,sx,cy,Z/2,id)));
       t('Bill no.',tx,{...no,y:y+8});t(id,tx,{...o,y:y+38,z:o.z+3,b:1});t(LINK,tx,{...o,y:y+72});t(HANDLE,tx,{...o,y:y+100});y+=104}}
@@ -805,7 +902,7 @@ function wrap(s,w){const o=[];let l='';for(const x of s.split(' ')){if(l&&seg(l+
 const mood=()=>{if(heavy(bill)||urgent(bill))return'heavy';const m=bill.reduce((a,b)=>a+(b.mood||0),0);return m>0?'nice':m<0?'rough':'even'};
 const total=()=>{const l=K().totals[mood()];return l[totalAt%l.length]};
 const GRAIN=Float32Array.from({length:131071},(_,i)=>{const v=Math.sin(i%576*12.9898+(i/576|0)*78.233)*43758.5453;return v-Math.floor(v)});
-let H=0; // how tall the bill is, in printer dots
+let H=0,brk=0; // how tall the bill is, in printer dots; rows whose verdict had to go under
 function sheet(ops,h,k,which){const c=document.createElement('canvas');c.width=W*k;c.height=h*k;const g=c.getContext('2d',{willReadFrequently:k==1});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.scale(k,k);ops.forEach(([l,f])=>l==which&&f(g));g.setTransform(1,0,0,1,0,0);return[c,g]}
 /* a wide bill is the same bill in two halves, side by side: the lines on the left, the total and the rest on the right.
    it picks the cut that makes the halves closest, then adds paper so they match */
@@ -828,31 +925,42 @@ function fit(){roomy={s:1,lite:0};if(!finished||!bill.length)return;
   if(shape=='wide'){roomy.pad=1;const go=s=>{roomy.s=s;marks={};gap={};const h=compose().h,L=marks.info+30,Rt=h-marks.info+46;return{L,Rt,top:Math.max(L,Rt)}};
     for(let lv=3;lv>=0;lv--){spreadLv=lv;let m=go(1);if(m.L<m.Rt){const hi=go(1.6);if(hi.L<hi.Rt)m=hi;else{let a=1,b=1.6;for(let i=0;i<5;i++){const c=(a+b)/2,q=go(c);if(q.L<q.Rt)a=c;else b=c}m=go(a)}}
       if(m.top<=Math.max(W*1.9,m.L*1.02)||!lv)return}return}const share=()=>{marks={};gap={};const h=compose().h;return(marks.info-marks.items)/h};
-  const MAXS=1.22;roomy.pad=look.style=='vintage'?1:0;for(let lite=0;lite<=4;lite++){roomy.lite=lite;roomy.s=1;for(let i=0;i<4;i++){const r=share();if(r>=.6||roomy.s>=MAXS)break;roomy.s=Math.min(MAXS,roomy.s*Math.min(1.5,.6/r*(1-r)/(1-.6)))}
-    if(share()>=.595)return}}
+  const MAXS=1.22,run=pad=>{roomy.pad=pad;for(let lite=0;lite<=4;lite++){roomy.lite=lite;roomy.s=1;for(let i=0;i<4;i++){const r=share();if(r>=.6||roomy.s>=MAXS)break;roomy.s=Math.min(MAXS,roomy.s*Math.min(1.5,.6/r*(1-r)/(1-.6)))}
+    if(share()>=.595)return}};
+  // bigger letters only while no verdict has to drop under its line because of them; otherwise only the rows get roomier
+  roomy.pad=1;share();const b0=brk;run(look.style=='vintage'?1:0);share();if(brk>b0&&!roomy.pad)run(1)}
 function draw(){fit();const wide=finished&&shape=='wide',sd=look.side;art=null;if(wide){look.side='';plan()}else gap={};const h=paint();if(wide){look.side=sd;if(gap.cut)spread();gap={}}return h}
 function paint(){
   readOut();
-  const{ops,shots,h}=compose(),P=look.paper,I=look.ink,A=rgb(look.spot),k=look.style=='modern'?2:1,two=ops.some(o=>o[0]);H=h;
+  let band=null;const{ops,shots,h}=compose(),P=look.paper,I=look.ink,A=rgb(look.spot),k=look.style=='modern'?2:1,two=ops.some(o=>o[0]);H=h;
   const[c,g]=sheet(ops,h,k,0),[c2,g2]=two?sheet(ops,h,k,1):[];
-  if(ready)try{localStorage.setItem('bill',JSON.stringify({name,bill,seed,kind,extra}))}catch(e){}
-  canvas.width=W*k;canvas.height=h*k;const out=canvas.getContext('2d');
+  if(ready)try{localStorage.setItem('bill',JSON.stringify({name,bill,seed,kind,extra,heading}))}catch(e){}
+  // typing a line in vintage: if the paper is the same size, age again only the strip around that line
+  if(k==1&&typing&&!finished&&canvas.width==W&&canvas.height==h){const r=rows.find(r=>r[2]===typing.it);if(r)band=[r[0]-48,r[1]+56]}
+  if(!band){canvas.width=W*k;canvas.height=h*k}const out=canvas.getContext('2d');
   if(k==2){ // modern: clean edges, flat colour. dark paper is the same picture turned inside out
     const all=(x,mode,col)=>{x.globalCompositeOperation=mode;x.fillStyle=typeof col=='string'?col:`rgb(${col})`;x.fillRect(0,0,W*k,h*k)},night=dark(P);
     if(night){all(g,'difference','#fff');all(g,'multiply',I);all(g,'lighten',P);if(two){all(g2,'difference','#fff');all(g2,'multiply',look.spot);g.globalCompositeOperation='lighten';g.drawImage(c2,0,0)}}
     else{all(g,'lighten',I);if(two){all(g2,'lighten',look.spot);g.globalCompositeOperation='multiply';g.drawImage(c2,0,0)}all(g,'multiply',P)}
-    out.drawImage(c,0,0);return h}
+    out.drawImage(c,0,0);fxOver(out,ops,h,k,shots);return h}
   // vintage: ink that didn't quite take, sun at the edges, one fold. Photos keep their greys, on old photo paper
-  const D=g.getImageData(0,0,W,h),p=D.data,p2=two&&g2.getImageData(0,0,W,h).data,ink=(q,i)=>q[i]*.3+q[i+1]*.59+q[i+2]*.11<150,fold=Math.round(h*.52),cut=x=>look.edge=='zig'?8-Math.abs(x%16-8):x%9<3?4:0,age=new Float32Array(W),OLD=[250,243,226];
-  for(let y=0,i=0,n=0;y<h;y++){
-    if(y%4==0)for(let x=0;x<W;x++)age[x]=(Math.sin(y/170)+1)*1.4+(x<20?(20-x)*.35:0)+(x>W-24?(x-W+24)*.5:0)+(Math.sin(x/61+y/97)+Math.sin(x/33-y/71))*2;
-    const row=shots.filter(s=>y>=s[1]&&y<s[3]),crease=finished&&Math.abs(y-fold)<3?(y<fold?-7:9):0;
+  // while a line is being typed only that strip of the paper is aged again: the rest is already on the canvas
+  const y0=band?Math.max(0,band[0]):0,y1=band?Math.min(h,band[1]):h,bh=y1-y0;if(bh<=0)return h;
+  const D=g.getImageData(0,y0,W,bh),p=D.data,p2=two&&g2.getImageData(0,y0,W,bh).data,fold=Math.round(h*.52),zig=look.edge=='zig',age=new Float32Array(W),OLD=[250,243,226],
+    I0=I[0],I1=I[1],I2=I[2],A0=A[0],A1=A[1],A2=A[2],P0=P[0],P1=P[1],P2=P[2],cut=x=>zig?8-Math.abs(x%16-8):x%9<3?4:0,G=GRAIN,GN=131071;
+  for(let y=y0,i=0,n=y0*W;y<y1;y++){
+    if(y%4==0||y==y0){const sy=(Math.sin(y/170)+1)*1.4;for(let x=0;x<W;x++)age[x]=sy+(x<20?(20-x)*.35:0)+(x>W-24?(x-W+24)*.5:0)+(Math.sin(x/61+y/97)+Math.sin(x/33-y/71))*2}
+    const row=shots.length?shots.filter(s=>y>=s[1]&&y<s[3]):null,crease=finished&&Math.abs(y-fold)<3?(y<fold?-7:9):0,ey=Math.min(y,h-y),edgeY=y<12||finished&&y>h-12;
+    let gi=n%GN,gj=(n*7+31)%GN;
     for(let x=0;x<W;x++,i+=4,n++){
-      const e=Math.min(x,W-x,y,h-y),dim=age[x]+crease+(e<70?(70-e)**2/330:0),grain=GRAIN[n%131071];
-      if(row.length&&p[i+1]-p[i]<40&&!(p2&&ink(p2,i))&&row.some(s=>x>=s[0]&&x<s[2])){const m=Math.min(1,.05+p[i]/255*.95+(grain-.5)*.07);for(let q=0;q<3;q++)p[i+q]=I[q]+(OLD[q]-dim*.6-I[q])*m}
-      else{const b=p2&&ink(p2,i),m=(b||p[i+1]-p[i]<40&&ink(p,i))&&grain>.022?GRAIN[(n*7+31)%131071]*.22:1,K=b?A:I;for(let q=0;q<3;q++)p[i+q]=K[q]+(P[q]-dim*(q==2?1.5:1)-K[q])*m}
-      if(y<12&&y<cut(x)||finished&&y>h-12&&y>h-1-cut(x))p[i+3]=0}}
-  out.putImageData(D,0,0);return h}
+      const e=x<ey?(x<W-x?x:W-x):(ey<W-x?ey:W-x),ed=e<70?(70-e)*(70-e)/330:0,dim=age[x]+crease+ed,grain=G[gi],r=p[i],gg=p[i+1],bb=p[i+2];
+      const inkB=p2&&(p2[i]*77+p2[i+1]*151+p2[i+2]*28)<38400,flat=gg-r<40;
+      if(row&&row.length&&flat&&!inkB&&row.some(s=>x>=s[0]&&x<s[2])){const m=Math.min(1,.05+r/255*.95+(grain-.5)*.07);p[i]=I0+(OLD[0]-dim*.6-I0)*m;p[i+1]=I1+(OLD[1]-dim*.6-I1)*m;p[i+2]=I2+(OLD[2]-dim*.6-I2)*m}
+      else{const m=(inkB||flat&&(r*77+gg*151+bb*28)<38400)&&grain>.022?G[gj]*.22:1;
+        if(inkB){p[i]=A0+(P0-dim-A0)*m;p[i+1]=A1+(P1-dim-A1)*m;p[i+2]=A2+(P2-dim*1.5-A2)*m}else{p[i]=I0+(P0-dim-I0)*m;p[i+1]=I1+(P1-dim-I1)*m;p[i+2]=I2+(P2-dim*1.5-I2)*m}}
+      if(edgeY&&(y<12&&y<cut(x)||finished&&y>h-12&&y>h-1-cut(x)))p[i+3]=0;
+      if(++gi==GN)gi=0;gj+=7;if(gj>=GN)gj-=GN}}
+  out.putImageData(D,0,y0);if(!band)fxOver(out,ops,h,k,shots);return h}
 let readAs='';function readOut(){const L=bill.map(b=>`${num(b.n)} times ${b.line}${b.note?', '+b.note.toLowerCase():''}${photos[b.photo]?', with a photo':''}`);if(finished)L.push('Total: '+total().toLowerCase(),roast);const s=L.join('|');if(s==readAs)return;readAs=s;$('#read').replaceChildren(...L.map(x=>{const e=document.createElement('li');e.textContent=x;return e}))}
 function place(){const k=canvas.clientWidth/W;paper.style.transform=`translateY(${(height-printed)*k}px)`}
 function print(then){
@@ -897,7 +1005,8 @@ function mine(v){if(K().check){const line=v.replace(/[\s.]+$/,'').trim(),urgent=
   const o={...it,n,line:norm(it.key)==w?it.line:line};if(!bill.some(b=>b.k===it.key))o.k=it.key;if(o.line!=it.line){delete o.paid;delete o.doodle}return o}
 // the pad types its own hint
 let hinting;function hint(s,on=field){clearInterval(hinting);if(calm){on.placeholder=s;return}let i=0;on.placeholder='';hinting=setInterval(()=>{on.placeholder=seg(s).slice(0,++i).join('');if(i>=seg(s).length)clearInterval(hinting)},38)}
-function sync(){const m=lcd.dataset.mode,n=bill.length,i=bill.indexOf(sel);
+const INTRO={year:'Your year, itemised.',friends:'Your friendship, itemised.',trip:'Your trip, itemised.',love:'The two of you, itemised.',work:'Your job, itemised.',goals:'Your goals, on one list.'};
+function sync(){const m=lcd.dataset.mode,n=bill.length,i=bill.indexOf(sel);document.body.classList.toggle('begun',n>0||finished);$('.intro .i1').textContent=INTRO[kind]||INTRO.year;
   const k=K();$('#step').textContent=m=='name'?k.ask:m=='line'?`Line ${i+1} of ${n}`:n?k.more:k.what;
   $('#lines').hidden=!n||!!gone;$('#lines').textContent=n==1?'1 line. Tap to change':`${n} lines. Tap to change`;
   $('#tip').hidden=!!n&&m=='own'||!!gone;$('#tip').textContent=m=='name'?'Then press Enter':'One thing, Enter, then the next';
@@ -960,12 +1069,16 @@ for(const[id,by]of[['#less',-1],['#plus',1]]){let h,n;const el=$(id),stop=()=>cl
 canvas.onclick=e=>{const r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)*W/r.width,x=(e.clientX-r.left)*W/r.width,hit=rows.find(a=>y>=a[0]&&y<a[1]&&(a.length<4||x>=a[3]&&x<a[4]));if(hit){show(hit[2]);$('#words').focus({preventScroll:true})}else if(y<230){ask('name');field.focus()}};
 /* ---------- the finished bill, as a 1080 x 1920 story ---------- */
 let blob,chat;
-async function picture(tight){ // a story by default. tight: just the bill with a margin, for chats and posts
+function frame(tight){ // a story by default. tight: just the bill with a margin, for chats and posts
   const A=art||{c:canvas,w:W,h:H},k=tight?1.5:Math.min(1080*(A.w>W?.86:.8)/A.w,1920*(A.h>1900?.88:.81)/A.h),pw=Math.round(A.w*k),ph=Math.round(A.h*k),w=tight?pw+220:1080,h=tight?ph+220:1920,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
-  g.fillStyle=g.createPattern(cloth(),'repeat');g.fillRect(0,0,w,h);g.imageSmoothingQuality='high';g.shadowColor='#10203038';g.shadowOffsetX=18;g.shadowOffsetY=22;g.drawImage(A.c,Math.round((w-pw)/2),Math.round((h-ph)/2),pw,ph);
-  return new Promise(r=>c.toBlob(r,'image/png'))}
+  g.fillStyle=g.createPattern(cloth(),'repeat');g.fillRect(0,0,w,h);g.imageSmoothingQuality='high';g.shadowColor='#10203038';g.shadowOffsetX=18;g.shadowOffsetY=22;g.drawImage(A.c,Math.round((w-pw)/2),Math.round((h-ph)/2),pw,ph);return c}
+const picture=tight=>new Promise(r=>frame(tight).toBlob(r,'image/png'));
+// both pictures, for the buttons that need the one not on screen. It is made just after the one you see
+let later=Promise.resolve();const both=async()=>{for(let i=0;i<60&&!(blob&&chat);i++){await later;if(!(blob&&chat))await new Promise(r=>setTimeout(r,40))}};
 let turnNo=0;
-async function reveal(){const me=++turnNo,both=await Promise.all([picture(),picture(true)]);if(me!=turnNo)return;[blob,chat]=both;const i=$('.done img');URL.revokeObjectURL(i.src);$('.done').classList.toggle('wide',!!art);i.src=URL.createObjectURL(art?chat:blob);i.alt=`${kind=='year'?(name||'My')+' '+YEAR+' bill':K().title+(name?', '+name:'')}: `+bill.map(b=>`${b.n} × ${b.line}`).join(', ')+`. Total: ${total()}.`;await wait(i);lay()}
+async function reveal(){const me=++turnNo,tight=!!art,shown=await picture(tight);if(me!=turnNo)return;if(tight){chat=shown;blob=null}else{blob=shown;chat=null}
+  later=new Promise(r=>setTimeout(r,30)).then(()=>me==turnNo&&picture(!tight)).then(o=>{if(o&&me==turnNo){if(tight)blob=o;else chat=o}});
+  const i=$('.done img');URL.revokeObjectURL(i.src);$('.done').classList.toggle('wide',tight);i.src=URL.createObjectURL(shown);i.alt=`${kind=='year'?(name||'My')+' '+YEAR+' bill':K().title+(name?', '+name:'')}: `+bill.map(b=>`${b.n} × ${b.line}`).join(', ')+`. Total: ${total()}.`;await wait(i);lay()}
 /* the cheers: comes up when the bill has printed, says one thing, and goes. Tap to skip it */
 function cheer(then){
   const e=$('.cheer'),[a,b]=gubbiToasts(bill,name),calmly=heavy(bill);say(`${a} ${b} Your total: ${total()}. ${roast}`);
@@ -983,12 +1096,12 @@ function finish(){if(!bill.length)return told('write one thing first');
   if(finished)return;finished=true;shut(true);suit();typing=null;totalAt=seed%60;speak();
   print(async()=>{await reveal();setTimeout(()=>{rip();cheer(()=>{document.body.classList.add('fin');lay();tell(urgent(bill)?urgentWords:inApp?'Hold the picture to save it. This app can block the buttons.':'');$('#save').focus({preventScroll:true})})},calm?0:450)})}
 const file=b=>new File([b],`my-${YEAR}-bill.png`,{type:'image/png'}),inApp=/Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent);
-const caption=()=>`${K().cap()}: ${total().toLowerCase()}. what did yours come to?\nhttps://${LINK}`;
+const caption=()=>`${K().cap()}: ${total().toLowerCase()}. ${K().check?'what’s on yours?':'what did yours come to?'}\nhttps://${LINK}`;
 function tell(s,withCaption){const h=$('#hint');h.textContent=s;if(withCaption){const b=document.createElement('button');b.type='button';b.textContent='Copy a caption';b.onclick=async()=>{try{await navigator.clipboard.writeText(caption());tell('Caption copied. Paste it in your post.')}catch(e){tell(caption())}};h.append(' ',b)}}
 // phones: the share menu, with the picture. computers: the picture is copied, the site opens, you paste
 const canShare=(()=>{try{return matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[new File(['x'],'x.png',{type:'image/png'})]})}catch(e){return false}})();
 const APPS={instagram:'Instagram',whatsapp:'WhatsApp',x:'X'},keep=b=>{const a=document.createElement('a'),u=a.href=URL.createObjectURL(b);a.download=`my-${YEAR}-bill.png`;a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3)};
-document.querySelectorAll('.soc').forEach(e=>e.onclick=async()=>{const to=e.dataset.to,app=APPS[to],pic=to=='instagram'?blob:chat;
+document.querySelectorAll('.soc').forEach(e=>e.onclick=async()=>{await both();const to=e.dataset.to,app=APPS[to],pic=to=='instagram'?blob:chat;
   if(canShare){tell(`Choose ${app} in the menu.`);try{await navigator.share({files:[file(pic)]});tell('Shared.',true)}catch(x){tell(x.name=='AbortError'?'':'That didn’t open. Hold the picture to save it.',x.name!='AbortError')}return}
   if(to=='instagram'){keep(blob);tell('Saved, story size. Add it from the Instagram app.',true);return}
   let copied=true;try{await navigator.clipboard.write([new ClipboardItem({'image/png':pic})])}catch(x){copied=false;keep(pic)}
@@ -1006,16 +1119,93 @@ let swapNo=0;const veil=()=>{const v=$('.veil'),s=document.body.style;v.style.ba
 async function swap(work,el=$('.window')){const me=++swapNo;if(calm){await type();work();return}
   veil();el.classList.add('away');await Promise.all([type(),new Promise(r=>setTimeout(r,190))]);if(me!=swapNo)return;
   await work();if(me!=swapNo)return;requestAnimationFrame(()=>{el.classList.remove('away');$('.veil').classList.add('gone')})}
-const reprint=()=>swap(async()=>{totalAt++;restyle();speak();draw();await reveal();tell('');say(`Total: ${total()}. ${roast}`)},$('.pic'));
+const reprint=()=>swap(async()=>{totalAt++;const o=now(),keep={ownBird:o.ownBird&&birds.own?1:0,fx:o.fx,ext:o.ext};restyle();{const n=now();for(const k in keep)if(keep[k])n[k]=keep[k];keepLooks();wear(n)}speak();draw();await reveal();tell('');say(`Total: ${total()}. ${roast}`)},$('.pic'));
 $('#swap').onclick=()=>{clack();reprint()};
 const shapes=document.querySelectorAll('.shape button'),form=()=>shapes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh==shape));form();
-shapes.forEach(b=>b.onclick=()=>{if(shape==b.dataset.sh)return;shape=b.dataset.sh;try{localStorage.setItem('shape',shape)}catch(e){}form();clack();swap(async()=>{draw();await reveal();say(shape=='wide'?'Horizontal bill':'Vertical bill')},$('.pic'))});
+function setShape(s){if(shape==s)return Promise.resolve();shape=s;try{localStorage.setItem('shape',shape)}catch(e){}form();clack();return swap(async()=>{draw();await reveal();say(shape=='wide'?'Horizontal bill':'Vertical bill')},$('.pic'))}
 function reopen(){finished=false;shut(false);document.body.classList.remove('fin');lay();sync();height=draw();printed=height;place()}
 $('#back').onclick=()=>{reopen();show(bill[bill.length-1]);$('#cam').focus({preventScroll:true})};
 // full size, to read it
-const big=$('#big');function see(){if(!chat)return;const i=$('#big img');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(chat);i.alt=$('.done img').alt;big.showModal();big.scrollTop=0}
-$('#see').onclick=$('.done img').onclick=see;$('#big button').onclick=$('#big img').onclick=()=>big.close();
-let sure;$('#fresh').onclick=e=>{const b=e.currentTarget;if(!sure){b.textContent='Sure? Tap again';sure=setTimeout(()=>{sure=0;b.textContent='New bill'},6000);return}clearTimeout(sure);sure=0;b.textContent='New bill';bill=[];keepPhotos();sel=null;name='';extra='';page=0;typing=null;restyle();reopen();ask('name');printed=0;print();field.focus({preventScroll:true})};
+const big=$('#big');async function see(){await both();if(!chat)return;const i=$('#big img');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(chat);i.alt=$('.done img').alt;big.showModal();big.scrollTop=0}
+$('#see').onclick=$('.done img').onclick=see;
+/* make it yours: every part you can see, chosen by you. Only colours that stay readable are offered,
+   and a part that clashes with your pick is quietly changed for one that doesn't */
+const NICE={paper:'Paper',spot:'Colour',ground:'Background',back:'Pattern',bird:'Gubbi',head:'Title',table:'Lines',sum:'Total',mark:'Seal',frame:'Photo frame',weave:'Band',
+  names:{head:{mbig:'Big year',mrow:'One line',mstack:'Stacked',mband:'Banner',memo:'Cash memo',crest:'Crest',arch:'Arch',match:'Matchbox'},sum:{mword:'Word',mblock:'Block',mline:'Line',box:'Box',bare:'Plain',stamp:'Stamp'},
+   table:{ledger:'Ledger',leaders:'Dotted',boxed:'Boxed',ruled:'Ruled',lines:'Lines',open:'Open',zebra:'Striped',big:'Big numbers',chips:'Chips'},
+   back:{plain:'Plain',gingham:'Gingham',stripes:'Stripes',dots:'Dots',tiles:'Tiles',petals:'Petals',hearts:'Hearts',routes:'Routes',confetti:'Confetti',graph:'Graph'},
+   mark:{rosette:'Rosette',barcode:'Barcode',rangoli:'Rangoli',flower:'Flower',postmark:'Postmark',dots:'Dots',sun:'Sun',heart:'Heart',compass:'Compass',smile:'Smile',approved:'Approved',target:'Target'},
+   frame:{corners:'Corners',stamp:'Stamp',deckle:'Deckle',film:'Film',keyline:'Keyline',jharokha:'Jharokha',tape:'Tape',plain:'Plain',round:'Round',offset:'Offset',arch:'Arch',ticket:'Ticket',leaf:'Leaf',tab:'Tab'},
+   weave:{stitch:'Stitch',arcs:'Arcs',shapes:'Shapes',scales:'Scales',kolam:'Kolam',ikat:'Ikat',ripple:'Ripple',checks:'Checks',vine:'Vine',jaali:'Jaali',hearts:'Hearts',planes:'Planes',confetti:'Confetti',grid:'Grid',ticks:'Ticks'},
+   bird:{plain:'Gubbi',side:'Side',artist:'Artist',laptop:'Laptop',pencil:'Pencil',pair:'Pair',tiny:'Tiny'}}};
+const mkd=$('#mk'),now=()=>past[past.length-1],choices=n=>[...new Set([...lookSet(look.style)[n],...STYLES[look.style][n]])];
+let mkStale=0,mkRaf=0,typeT=0;
+// while the sheet is open the bill is drawn straight onto the screen. No picture file is made per tap (that was the lag); the files are made once, when you close it
+let mkJob=0;function redo(){if(mkRaf)return;mkRaf=requestAnimationFrame(()=>{mkRaf=0;draw();mkStale=1;fresh();const me=++mkJob,tight=!!art;
+  frame(tight).toBlob(async b=>{if(me!=mkJob||!b)return;const i=$('.done img');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b);await wait(i);if(me!=mkJob)return;$('.done').classList.toggle('wide',tight);lay()},'image/jpeg',.9)})}
+function warn(){const P=look.paper,w=$('#mkwarn');if(!w)return;const s=readable(P,look.ink)<4.5?'The words are hard to read on this paper.':readable(P,look.spot)<2.6?'That colour is hard to read on this paper.':apart(P,look.ground)<.05?'The paper blends into the background.':'';w.textContent=s;w.hidden=!s}
+const hex=v=>typeof v=='string'?v:rgbHex(v);
+function fresh(){const c=now(),o=c.own||{};mkd.querySelectorAll('[data-n]').forEach(b=>{const n=b.dataset.n,i=+b.dataset.i;
+    b.setAttribute('aria-pressed',n=='bird'?!(c.ownBird&&birds.own)&&c[n]==i:!o[n]&&c[n]==i);
+    if(n=='ground')b.hidden=!o.paper&&!SUITS[c.paper][i];if(n=='spot')b.hidden=!o.paper&&!SPOTS(c.paper,c.ink,i)});
+  mkd.querySelectorAll('.own').forEach(l=>{const n=l.dataset.for,v=o[n];l.classList.toggle('on',!!v);l.style.setProperty('--c',v?hex(v):'transparent');const x=l.querySelector('input');if(document.activeElement!=x)x.value=hex(v||look[n])});
+  const m=mkd.querySelector('[data-mine]');if(m)m.setAttribute('aria-pressed',!!c.ownBird);
+  mkd.querySelectorAll('[data-sh]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh==shape));
+  mkd.querySelectorAll('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',(c.fx||'print')==b.dataset.fx));
+  const E=c.ext||{},auto={fig:spreadLv>=1?'boxes':'off',top:spreadLv>=3?'bars':'off',cpn:spreadLv>=2?'dashed':'off'};mkd.querySelectorAll('[data-x]').forEach(b=>b.setAttribute('aria-pressed',(E[b.dataset.x]||auto[b.dataset.x])==b.dataset.v));warn()}
+function build(){const css=a=>typeof a=='string'?a:`rgb(${a.join(',')})`,pics=bill.some(b=>photos[b.photo]),X0=now().ext||{},cpnOn=X0.cpn=='off'?0:X0.cpn?1:spreadLv>=2,band=finished&&!pics&&(shape=='tall'?roomy.lite<1:!cpnOn),q=s=>String(s).replace(/[&<>"]/g,ch=>`&#${ch.charCodeAt(0)};`);
+  const chip=(n,i,body,cls,st,lab)=>`<button type="button" data-n="${n}" data-i="${i}"${cls?` class="${cls}"`:''}${st?` style="${st}"`:''}${lab?` aria-label="${lab}"`:''}>${body}</button>`;
+  const row=(n,items,lab=NICE[n])=>`<div class="opt"><span id="mk-${n}">${lab}</span><div class="chips" role="group" aria-labelledby="mk-${n}">${items}</div></div>`;
+  const words=n=>row(n,choices(n).map(i=>{const k=PARTS[n][0][i];return chip(n,i,NICE.names[n][k]||k)}).join(''));
+  const own=n=>`<label class="own" data-for="${n}" title="Your own colour"><input type="color" data-own="${n}" aria-label="Your own ${NICE[n].toLowerCase()} colour"></label>`;
+  const sw=(n,list)=>row(n,own(n)+choices(n).map((i,j)=>chip(n,i,'','sw','--c:'+css(list[i]),NICE[n]+' '+(j+1))).join(''));
+  const gb=row('bird',choices('bird').map(i=>{const k=PARTS.bird[0][i],src=birds[k=='pair'?'side':k=='tiny'?'plain':k].src;return chip('bird',i,`<img src="${src}" alt="">${NICE.names.bird[k]}`,'bd')}).join('')
+    +(birds.own?`<button type="button" class="bd" data-mine="1"><img src="${birds.own.src}" alt="">Yours</button>`:'')+`<label class="up"><input type="file" accept="image/*" id="mkup" aria-label="Upload your own mascot"><span aria-hidden="true">＋</span> ${birds.own?'New one':'Your own'}</label>`);
+  const field=(id,lab,max,ph)=>`<div class="opt"><span id="${id}-l">${lab}</span><div class="says"><input id="${id}" maxlength="${max}" enterkeyhint="done" autocomplete="off" aria-labelledby="${id}-l"${ph?` placeholder="${q(ph)}"`:''}>${id=='mksay'?'<button type="button" id="mknew" aria-label="Another line">↻</button>':''}</div></div>`;
+  mkd.querySelector('.opts').innerHTML='<h3>Colours</h3>'+sw('paper',PAPER)+sw('spot',SPOT)+sw('ground',GROUND)+words('back')+'<p class="warn" id="mkwarn" role="status" hidden></p>'
+    +'<h3>Gubbi</h3>'+gb+field('mksay','Says',64)
+    +'<h3>Details</h3>'+field('mkhead','Heading',24,K().row)+words('head')+words('table')+words('sum')+words('mark')+(band?words('weave'):'')
+    +(pics?'<h3>Photos</h3>'+row('fx',[['print','Print'],['natural','Natural'],['bw','Black & white'],['soft','Soft focus'],['faded','Faded']].map(([v,l])=>`<button type="button" data-fx="${v}">${l}</button>`).join(''),'Look')+words('frame'):'')
+    +(shape=='wide'?'<h3>Right page</h3>'+[['fig','Figures',[['boxes','Boxes'],['cols','Columns'],['rows','Receipt']]],['top',kind=='goals'?'Notes':'Top three',kind=='goals'?[['bars','Show']]:[['bars','Bars'],['dots','Dots'],['ranked','Ranked']]],['cpn','Coupon',[['dashed','Dashed'],['ticket','Ticket'],['stamp','Stamp']]]]
+      .map(([k,l,o])=>row('x-'+k,[...o,['off','Off']].map(([v,n])=>`<button type="button" data-x="${k}" data-v="${v}">${n}</button>`).join(''),l)).join('')+field('mkcpn','Coupon says',40,'one more year like this.'):'');
+  $('#mksay').value=roast;$('#mkhead').value=heading;const cp=$('#mkcpn');if(cp)cp.value=(now().ext||{}).words||'';fresh()}
+function choose(n,i){const c=now(),o=c.own||(c.own={});if(c[n]==i&&!o[n]&&!(n=='bird'&&c.ownBird))return;c[n]=i;c.fit=1;c.mine=1;delete o[n];if(n=='bird')c.ownBird=0;
+  if(n=='paper'&&!o.ground&&!SUITS[i][c.ground]){const g=choices('ground').filter(g=>SUITS[i][g]).sort((a,b)=>SUITS[i][b]-SUITS[i][a])[0];if(g!=null)c.ground=g}
+  if(n=='paper'&&!o.spot&&!SPOTS(i,c.ink,c.spot)){const s=choices('spot').find(s=>SPOTS(i,c.ink,s));if(s!=null)c.spot=s}
+  // a part that clashes with what you picked gives way (never the part you picked)
+  const clash=x=>CLASH.find(([a,p,b,v])=>part(x,a)==p&&part(x,b)==v);let k,m=0;while((k=clash(c))&&m++<8){const other=k[0]==n?k[2]:k[0],alt=choices(other).find(v=>!clash({...c,[other]:v}));if(alt==null)break;c[other]=alt}
+  keepLooks();wear(c);fresh();clack();redo()}
+function ownColour(n,v){const c=now(),o=c.own||(c.own={});o[n]=n=='paper'?hexRgb(v):v;c.fit=1;c.mine=1;keepLooks();wear(c);fresh();redo()}
+// your own mascot: any picture, made into a four-tone stamp so it prints in the bill's own ink, like Gubbi does. It never leaves the phone
+async function adopt(file){if(!file||!/^image\//.test(file.type))return say('That is not a picture');
+  let src=null;try{src=await createImageBitmap(file)}catch(e){src=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=URL.createObjectURL(file)})}
+  if(!src)return say('That picture could not be opened');
+  const s=Math.min(1,320/Math.max(src.width,src.height)),w=Math.max(1,Math.round(src.width*s)),h=Math.max(1,Math.round(src.height*s)),c=document.createElement('canvas');c.width=w;c.height=h;
+  const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,0,0,w,h);const d=g.getImageData(0,0,w,h),p=d.data,n=w*h,L=new Float32Array(n),hist=new Uint32Array(256);
+  for(let i=0,j=0;j<n;i+=4,j++){const a=p[i+3]/255,l=(p[i]*.299+p[i+1]*.587+p[i+2]*.114)*a+255*(1-a);L[j]=l;hist[l|0]++}
+  let lo=0,hi=255,acc=0;for(let v=0;v<256;v++){acc+=hist[v];if(acc>n*.02){lo=v;break}}acc=0;for(let v=255;v>=0;v--){acc+=hist[v];if(acc>n*.02){hi=v;break}}if(hi-lo<40){lo=Math.max(0,lo-30);hi=Math.min(255,hi+30)}
+  for(let i=0,j=0;j<n;i+=4,j++){const v=Math.min(1,Math.max(0,(L[j]-lo)/(hi-lo))),t4=Math.round(v**1.15*3)/3;p[i]=p[i+1]=p[i+2]=Math.round(t4*255);p[i+3]=255}
+  g.putImageData(d,0,0);const url=c.toDataURL('image/png'),im=new Image();im.src=url;await wait(im);birds.own=im;try{localStorage.setItem('mascot',url)}catch(e){}
+  const k=now();k.ownBird=1;k.mine=1;k.fit=1;keepLooks();wear(k);build();clack();redo();say('Your mascot is on the bill')}
+mkd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('x'))return mkd.close();
+  if(b.id=='mknew'){speak();$('#mksay').value=roast;clack();return redo()}
+  if(b.dataset.sh){if(shape!=b.dataset.sh){shape=b.dataset.sh;try{localStorage.setItem('shape',shape)}catch(x){}form();clack();draw();build();redo();say(shape=='wide'?'Horizontal bill':'Vertical bill')}return fresh()}
+  if(b.dataset.fx){const c=now();c.fx=b.dataset.fx;c.mine=1;keepLooks();wear(c);fresh();clack();return redo()}
+  if(b.dataset.x){const c=now();c.ext={...(c.ext||{}),[b.dataset.x]:b.dataset.v};c.mine=1;keepLooks();wear(c);if(b.dataset.x=='cpn'){const sc=mkd.querySelector('.rows'),st=sc.scrollTop;draw();build();sc.scrollTop=st;const nb=mkd.querySelector(`[data-x=cpn][data-v=${b.dataset.v}]`);nb&&nb.focus()}fresh();clack();return redo()}
+  if(b.dataset.mine){const c=now();if(!c.ownBird){c.ownBird=1;c.mine=1;keepLooks();wear(c);fresh();clack();redo()}return}
+  if(b.dataset.n)choose(b.dataset.n,+b.dataset.i)});
+mkd.addEventListener('input',e=>{const x=e.target;if(x.dataset.own)return ownColour(x.dataset.own,x.value);
+  const v=x.value.replace(/\s+/g,' ').trim();
+  if(x.id=='mkhead'){heading=v.slice(0,24);clearTimeout(typeT);typeT=setTimeout(redo,90);return}
+  if(x.id=='mkcpn'){const c=now();c.ext={...(c.ext||{}),words:v.slice(0,40)};if(!v)delete c.ext.words;c.mine=1;keepLooks();wear(c);clearTimeout(typeT);typeT=setTimeout(redo,90);return}
+  if(x.id=='mksay'&&v){roast=v;clearTimeout(typeT);typeT=setTimeout(redo,90)}});
+mkd.addEventListener('change',e=>{if(e.target.id=='mkup'){adopt(e.target.files[0]);e.target.value=''}});
+mkd.addEventListener('keydown',e=>{if(e.key=='Enter'&&['mksay','mkhead','mkcpn'].includes(e.target.id)){e.preventDefault();e.target.blur()}});
+mkd.addEventListener('close',()=>{document.body.classList.remove('making');cancelAnimationFrame(mkRaf);mkRaf=0;$('#make').focus({preventScroll:true});
+  mkJob++;if(mkStale){mkStale=0;draw();reveal()}else requestAnimationFrame(lay)});
+$('#make').onclick=()=>{build();document.body.classList.add('making');mkd.showModal();mkd.querySelector('.rows').scrollTop=0;requestAnimationFrame(lay)};
+let sure;$('#fresh').onclick=e=>{const b=e.currentTarget;if(!sure){b.textContent='Sure? Tap again';sure=setTimeout(()=>{sure=0;b.textContent='New bill'},6000);return}clearTimeout(sure);sure=0;b.textContent='New bill';bill=[];keepPhotos();sel=null;name='';extra='';heading='';page=0;typing=null;restyle();reopen();ask('name');printed=0;print();field.focus({preventScroll:true})};
 // the phone's keyboard: fit the page into what is left above it
 const vv=window.visualViewport;function room(){const up=!!vv&&vv.scale<1.05&&innerHeight-vv.height>130&&[field,$('#qty'),$('#many'),$('#words'),$('#note')].includes(document.activeElement),m=$('main');document.body.classList.toggle('typing',up);m.style.height=up?vv.height+'px':'';m.style.transform=up?`translateY(${vv.offsetTop}px)`:'';place()}
 if(vv){vv.addEventListener('resize',room);vv.addEventListener('scroll',room)}
@@ -1028,12 +1218,12 @@ addEventListener('resize',()=>{place();lay()});new ResizeObserver(()=>document.b
   Object.entries(KINDS).forEach(([k,v])=>{const e=document.createElement('button');e.type='button';e.setAttribute('role','radio');e.dataset.k=k;e.textContent=v.tab;e.onclick=()=>{if(kind!=k)setKind(k)};$('.kinds').append(e)});
   $('.kinds').onkeydown=e=>{const ks=Object.keys(KINDS),d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const k=ks[(ks.indexOf(kind)+d+ks.length)%ks.length];setKind(k);$(`.kinds [data-k=${k}]`).focus()};
   setKind(asked&&KINDS[asked]?asked:was,true);
-  if(Array.isArray(old.bill)&&old.bill.length&&old.bill.every(b=>b&&typeof b.line=='string'&&b.n>0)){bill=old.bill.slice(0,MAX);name=String(old.name||'');extra=String(old.extra||'');past.length?restyle(Number.isSafeInteger(old.seed)&&old.seed>0?old.seed:1):restyle()}else restyle();
+  if(Array.isArray(old.bill)&&old.bill.length&&old.bill.every(b=>b&&typeof b.line=='string'&&b.n>0)){bill=old.bill.slice(0,MAX);name=String(old.name||'');extra=String(old.extra||'');heading=String(old.heading||'').slice(0,24);past.length?restyle(Number.isSafeInteger(old.seed)&&old.seed>0?old.seed:1):restyle()}else restyle();
   try{const o=JSON.parse(localStorage.getItem('photos'))||{};await Promise.all(bill.filter(b=>typeof o[b.photo]=='string').map(b=>develop(b.photo,o[b.photo]).catch(()=>{})))}catch(e){}
   ready=true;lay();ask(bill.length?'own':'name');
   // the letters come from Google. The page never waits for them for long
   const css=$('#fonts');if(!css.sheet)await Promise.race([new Promise(r=>{css.addEventListener('load',r);css.addEventListener('error',r)}),new Promise(r=>setTimeout(r,1500))]);css.media='all';
-  const letters=()=>Promise.all([type(),document.fonts.load('500 27px "Sometype Mono"'),document.fonts.load('700 27px "Sometype Mono"')]);
+  const letters=()=>type();
   const late=Promise.all([letters(),...Object.values(birds).map(wait),
     ...ITEMS.filter(i=>i.doodle).map(async i=>{const p=new Image();p.src=i.doodle;await wait(p);if(p.width)pics[i.doodle]=p})].map(p=>Promise.resolve(p).catch(()=>{})));
   let inTime=false;await Promise.race([late.then(()=>inTime=true),new Promise(r=>setTimeout(r,1500))]);
