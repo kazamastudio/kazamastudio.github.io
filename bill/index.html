@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My 2026 Bill</title>
-<meta name="description" content="Press what your year was made of and get the bill. Free, made by Kazama Studio.">
+<meta name="description" content="Write what your year was made of and get the bill. Free, made by Kazama Studio.">
 <meta name="theme-color" content="#a9c6e6">
 <meta property="og:title" content="My 2026 Bill">
 <meta property="og:description" content="47 × “i’ll start monday”. 212 × chai. What did your year come to?">
@@ -26,7 +26,11 @@ button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-main{height:100dvh;display:flex;flex-direction:column;align-items:center}
+main{position:relative;z-index:1;height:100dvh;display:flex;flex-direction:column;align-items:center}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity .5s ease}.veil.gone{opacity:0}
+.window,.pic{transition:transform .42s cubic-bezier(.2,1.25,.4,1),opacity .3s ease}
+.window.away{transform:translateY(55%);opacity:0;transition:transform .19s cubic-bezier(.5,0,.9,.4),opacity .19s ease-in}
+.pic.away{transform:translateY(30px) scale(.97);opacity:0;transition:transform .19s ease-in,opacity .19s ease-in}
 
 /* the paper climbs up out of the till; older lines leave through the top */
 .feed{flex:1;min-height:0;width:100%;display:flex;flex-direction:column-reverse;align-items:center;overflow:hidden auto;scrollbar-width:none}
@@ -34,50 +38,70 @@ main{height:100dvh;display:flex;flex-direction:column;align-items:center}
 .window{flex:none;width:min(80vw,350px);overflow:hidden;padding:18px 14px 0;margin:0 -14px;box-sizing:content-box}
 .paper{position:relative;filter:drop-shadow(0 1px 1px #10203030) drop-shadow(7px 9px 0 #10203021);will-change:transform}
 .paper canvas{display:block;width:100%;cursor:pointer}
-/* the till */
-.till{position:relative;z-index:2;flex:none;width:min(100%,660px);background:var(--ink);border-radius:14px 14px 0 0;padding:0 14px max(14px,env(safe-area-inset-bottom));transition:transform .55s cubic-bezier(.6,0,.8,.3)}
-.till::before{content:"";display:block;height:9px;width:min(calc(80vw + 26px),376px);margin:0 auto;background:#080d1c;border-radius:0 0 5px 5px;box-shadow:0 1px 0 #3b4a74}
-.lcd{display:flex;align-items:center;height:100px;margin:11px 0 11px;padding:0 8px 0 14px;background:var(--lcd);border-radius:4px;box-shadow:inset 0 3px 0 var(--lcd2);font:500 17px "Sometype Mono",monospace}
-.lcd label{white-space:nowrap}
-.lcd input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;padding:0 8px;font-weight:700;border-radius:0;font-size:17px}
-.lcd input::placeholder{color:#16213d99;font-weight:500}
-.lcd button{flex:none;height:38px;min-width:38px;font-weight:700;font-size:20px;border-radius:3px}
-.lcd button:hover{background:#16213d1a}
-.lcd .ok{font-size:17px;padding:0 16px;height:48px;background:var(--ink);color:#fff}.lcd .ok:hover{background:var(--fn)}
-#line{display:none;flex:1;min-width:0;height:100%;grid-template:46px 46px/1fr auto;align-content:center;align-items:center}
-.lcd[data-mode=line]{padding:0 4px 0 6px}.lcd[data-mode=line] #line{display:grid}
-.lcd[data-mode=line] #ask,.lcd[data-mode=gone] #ask{display:none}
-#line p{min-width:0;padding-left:8px;line-height:1.2}#what{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:18px}#ask2{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#line div{grid-column:span 2;display:flex;align-items:center;gap:4px}
-.lcd #line button{height:44px;min-width:44px}
-.lcd #less,.lcd #plus{font-size:24px;box-shadow:inset 0 0 0 2px #16213d}
-.lcd #qty{flex:none;width:6.2ch;height:44px;text-align:center;font-weight:700;padding:0;font-size:18px;border-bottom:2px dotted var(--ink)}
-.lcd .word{font-size:15px;padding:0 9px;display:flex;align-items:center;gap:7px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
-.lcd #cam{margin-left:auto}#cam svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#cam i{display:none;width:30px;height:30px;border-radius:3px;background:center/cover}#cam.has svg{display:none}#cam.has i{display:block}
-#gone{display:none;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:10px}.lcd[data-mode=gone] #gone{display:flex}
-#gone p{overflow:hidden;text-overflow:ellipsis;font-weight:700}.lcd #undo{height:48px;padding:0 16px;font-size:17px;background:var(--ink);color:#fff}.lcd #undo:hover{background:var(--fn)}
-@media(max-width:379px){#cam.has i{display:none}.lcd .word{padding:0 6px}#line div{gap:2px}}
-@media(max-width:349px){#cam svg{display:none}.lcd #qty{width:5.4ch;font-size:16px}.acts .big{padding:0 13px!important}.acts:has(.big){gap:6px!important}}
-#ask{display:flex;flex:1;min-width:0;height:100%;align-items:center}
-
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 8px}
-.key{height:clamp(40px,6.4dvh,58px);padding:2px 6px 4px;background:var(--key);border-radius:5px;box-shadow:0 4px 0 var(--edge);font-weight:600;font-size:15px;line-height:1.05;letter-spacing:-.01em;transition:transform .06s,box-shadow .06s}
-.key:active,.key.down{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
-.key.on{background:var(--on);transform:translateY(3px);box-shadow:0 1px 0 #8794ab}
-.key.fn{background:var(--fn);color:#fff;box-shadow:0 4px 0 #222d4d}
-.key.fn:active{box-shadow:0 1px 0 #222d4d}
-.key i{display:block;font-style:normal;font-size:12px;font-weight:500;color:#c3cde4;margin-top:3px}
-.key.total{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2);font-size:19px}
-.key.total:active{box-shadow:0 1px 0 var(--red2)}
-.till :focus-visible{outline-color:#fff}
-.lcd:has(input:focus){box-shadow:inset 0 3px 0 var(--lcd2),0 0 0 2px #fff}
-.lcd :focus-visible{outline:2px solid var(--ink);outline-offset:-2px}.lcd input:focus-visible{outline:0}
-@media(min-width:620px){.keys{grid-template-columns:repeat(4,1fr)}.key.total{grid-column:span 2}.till{padding-inline:20px}.key{font-size:16px}}
-
-.plate{display:flex;justify-content:space-between;margin:4px 2px -10px}
-.plate a,.plate button{color:#aab6d3;font-size:13px;font-weight:600;text-decoration:none;padding:12px 0;line-height:1.2}
-.plate :hover{color:#fff}
-
+/* the pad you write on. Quiet on purpose: the paper is the star.
+   one line to write in, Enter, and the next. Tap a line on the paper to change it */
+.till{--sh:#fbfaf7;--tx:#16213d;--mu:#5b6275;--ru:#16213d;--ru2:#d5d8de;--ac:#16213d;--act:#fff;--hov:#16213d0d;--ff:"Inter Tight",system-ui,sans-serif;--fi:600 21px/1.2 var(--ff);--fs:600 14px/1.25 var(--ff);--fn:600 13px var(--ff);--ft:700 16px var(--ff);
+  position:relative;z-index:2;flex:none;width:min(100%,540px);background:var(--sh);color:var(--tx);border-radius:22px 22px 0 0;padding:12px 18px max(14px,env(safe-area-inset-bottom));box-shadow:0 -1px 0 #1020301a,0 -14px 34px -22px #10203059;transition:transform .55s cubic-bezier(.6,0,.8,.3)}
+/* the slot the paper comes out of */
+.till::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(calc(80vw + 14px),364px);height:5px;border-radius:0 0 5px 5px;background:#10203026}
+.till button{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;color:var(--tx)}
+.till button:not(:disabled):hover{background:var(--hov)}
+.till button:disabled{opacity:.3;cursor:default}
+.till svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.till [hidden]{display:none!important}
+.till :focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+.top{display:flex;align-items:center;gap:6px;min-height:34px}
+#step{flex:1;min-width:0;font:var(--fs);color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .nav{width:36px;height:36px}
+.mode{display:flex;padding:2px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--ru2)}
+.till .mode button{height:30px;padding:0 11px;font:var(--fn);color:var(--mu)}
+.till .mode [aria-pressed=true]{background:var(--tx);color:var(--sh)}
+.till .mode [aria-pressed=true]:hover{background:var(--tx)}.till .kinds [aria-checked=true]:hover{background:var(--sh)}
+#sound{width:36px;height:36px;color:var(--mu)}#sound[aria-pressed=false] .on,#sound[aria-pressed=true] .off{display:none}
+/* the line you write on */
+.row{display:flex;align-items:center;gap:6px;height:56px;border-bottom:2px solid var(--ru)}
+.row:focus-within{border-bottom-width:3px;margin-bottom:-1px}
+.row input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;padding:0;border-radius:0;font:var(--fi);color:var(--tx);caret-color:var(--tx)}
+.row input:focus-visible,.note input:focus-visible{outline:0}.row #many:focus-visible{outline:2px solid var(--tx);outline-offset:0}
+.row input::placeholder{color:var(--mu);opacity:.7}
+.times{flex:none;display:flex;align-items:center;gap:2px;font:var(--fs);color:var(--mu)}
+.row #many{flex:none;width:4.4ch;text-align:center;font:var(--fi);font-size:18px;border-radius:8px;background:var(--hov);height:40px}
+#go{width:44px;height:44px;background:var(--ac);color:var(--act)}.till #go:hover{background:var(--ac);filter:brightness(1.25)}
+#go svg{width:21px;height:21px}
+.count{flex:none;display:flex;align-items:center}
+.count button{width:40px;height:40px;font-size:22px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ru2)}
+.row #qty{flex:none;width:5.2ch;height:40px;text-align:center;font:var(--fi);font-size:18px}
+/* under the line */
+.foot{display:flex;align-items:center;gap:6px;min-height:48px;margin-top:10px}
+.foot>p,#lines,#gone{flex:1;min-width:0;font:var(--fs);color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.till #lines{justify-content:flex-start;height:44px;padding:0;border-radius:0;text-decoration:underline;text-underline-offset:4px;color:var(--tx)}.till #lines:hover{background:none;text-decoration-thickness:2px}
+#gone{display:flex;align-items:center;gap:4px}#gone span{overflow:hidden;text-overflow:ellipsis}
+.till #undo{height:40px;padding:0 12px;font:var(--ft);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.big2{height:48px;padding:0 22px;background:var(--ac);color:var(--act)!important;font:var(--ft)}.till .big2:not(:disabled):hover{background:var(--ac);filter:brightness(1.25)}
+.note{flex:1;min-width:0;display:flex;align-items:center;height:44px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--ru2);padding-left:14px}
+.note input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font:var(--fn);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--tx)}
+.note input::placeholder{color:var(--tx);opacity:1}
+.note:focus-within{box-shadow:inset 0 0 0 2px var(--tx)}
+.note button,.foot .ico{width:44px;height:44px}
+#cam i{display:none;width:26px;height:26px;border-radius:5px;background:center/cover}#cam.has svg{display:none}#cam.has i{display:block}
+.kinds{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:3px;margin:0 -4px 8px;border-radius:14px;background:var(--hov)}
+.till .kinds button{height:38px;border-radius:11px;font:var(--fn);font-size:14px;color:var(--mu)}
+.till .kinds [aria-checked=true]{background:var(--sh);color:var(--tx);box-shadow:0 1px 3px #10203026,0 0 0 1px #10203012}
+.pad:not([data-mode=name]) [data-in=name]{display:none!important}
+.extra{flex:none;display:flex;align-items:center;gap:6px;font:var(--fs);color:var(--mu)}
+.row #extra{flex:none;width:4.6ch;text-align:center;font:var(--fi);font-size:18px;border-radius:8px;background:var(--hov);height:40px}.row #extra:focus-visible{outline:2px solid var(--tx);outline-offset:0}
+.pad:not([data-mode=name]) .extra,body[data-kind=year] .extra{display:none!important}body[data-kind=goals] .pad .times,body[data-kind=goals] .pad .count,body[data-kind=goals] .pad .note{display:none!important}
+.pad[data-mode=name] .times,.pad:not([data-mode=line]) [data-in=line],.pad[data-mode=line] [data-in=add]{display:none!important}
+@media(min-width:600px){.till{margin-bottom:18px;border-radius:22px;padding:14px 22px 16px}.till::before{display:none}}
+@media(max-width:359px){.till{padding-inline:14px}.till .mode button{padding:0 9px}.big2{padding:0 16px}.count button{width:36px}.row #qty{width:4.4ch}}
+@media(max-width:349px){.done .side{--g:8px}.done .acts:has(.big){grid-template-columns:1fr repeat(3,44px)}}
+body[data-style=vintage] .till{--sh:#f3ebd7;--tx:#1d1912;--mu:#6b5b43;--ru:#1d1912;--ru2:#cdbf9f;--ac:#a3321d;--act:#fff8ea;--hov:#4a35180f;--fi:700 20px/1.2 "Courier Prime",monospace;--fs:italic 400 16px/1.2 "Old Standard TT",serif;--fn:700 13px "Courier Prime",monospace;--ft:700 15px "Old Standard TT",serif;
+  background:var(--sh) linear-gradient(#0000 0 0);box-shadow:0 -1px 0 #4a35182e,0 -14px 34px -22px #3a2a1066}
+body[data-style=vintage] .row{border-bottom-style:dashed}
+body[data-kind=friends] .till{--ac:#b4410f}body[data-kind=trip] .till{--ac:#1f4fbf}body[data-kind=love] .till{--ac:#b0235a}body[data-kind=work] .till{--ac:#1d6b45}body[data-kind=goals] .till{--ac:#5a33b0}
+body[data-style=vintage][data-kind=friends] .till{--ac:#9a4a0b}body[data-style=vintage][data-kind=trip] .till{--ac:#22477a}body[data-style=vintage][data-kind=love] .till{--ac:#9b1d4a}body[data-style=vintage][data-kind=work] .till{--ac:#2f5a3a}body[data-style=vintage][data-kind=goals] .till{--ac:#4b2d86}
+.till .kinds [aria-checked=true]{color:var(--ac)}
+body[data-style=vintage] .big2{letter-spacing:.14em;text-transform:uppercase}
 /* the cheers */
 .cheer{position:fixed;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px 16vh;transition:opacity .25s,transform .25s;cursor:pointer}
 body.cheering .cheer{display:flex}.cheer.bye{opacity:0;transform:translateY(-22px)}
@@ -94,27 +118,34 @@ body.cheering .cheer{display:flex}.cheer.bye{opacity:0;transform:translateY(-22p
 .done{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:6px 16px max(12px,env(safe-area-inset-bottom))}
 .pic{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center}
 .pic img{cursor:zoom-in;flex:none;height:110%;max-width:none;object-fit:contain;clip-path:inset(5% 0);-webkit-touch-callout:default}
-.side{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:9px;width:100%;max-width:430px;text-align:center}
-
-.done p{font-size:14px}.done .by a{display:inline-block;padding:8px}.done a{color:inherit;text-underline-offset:3px}
-.acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 20px}
-.acts button{min-height:44px;padding:0;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-.acts:has(.big){gap:8px}
-.acts .big{background:var(--ink);color:#fff;text-decoration:none;padding:0 20px;border-radius:5px;height:48px}
-.acts .soc{width:48px;height:48px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center}
+/* one column: every row the same width, the same height, the same gaps */
+.side{--h:48px;--g:10px;position:relative;flex:none;display:grid;gap:var(--g);width:min(100%,400px);text-align:center}
+.done p{font-size:14px}.done .by{margin-top:4px}.done .by a{display:inline-block;padding:8px 0}.done a{color:inherit;text-underline-offset:3px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.acts:has(.big){grid-template-columns:1fr repeat(3,var(--h))}
+.acts button{height:var(--h);min-width:0;padding:0 8px;border-radius:6px;font-weight:600;font-size:16px;background:#16213d12;box-shadow:inset 0 0 0 1.5px #16213d30}
+.acts button:hover{background:#16213d22}
+.acts .big{background:var(--ink);color:#fff;box-shadow:none}.acts .big:hover{background:var(--ink);filter:brightness(1.35)}
+.acts .soc{padding:0;background:none;box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center}
 .acts .soc svg{width:21px;height:21px;fill:var(--ink)}
 .acts .soc:hover{background:var(--ink)}.acts .soc:hover svg{fill:#fff}
-.looks{display:flex;border-radius:5px;box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden}
-.looks button{height:44px;padding:0 17px;font-weight:600;font-size:16px}
-.looks button+button{border-left:2px solid var(--ink)}.looks [aria-pressed=true]{background:var(--ink);color:#fff}
+.pick{display:grid;grid-template-columns:1fr 1fr;border-radius:6px;box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden}
+.pick button{height:var(--h);padding:0;font-weight:600;font-size:16px}
+.pick button{display:flex;align-items:center;justify-content:center;gap:8px}.pick svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
+.pick button+button{border-left:2px solid var(--ink)}.pick [aria-pressed=true]{background:var(--ink);color:#fff}
 @media(max-height:660px) and (max-width:859px){.by{display:none}}
 #hint:empty{display:none}#hint button{font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:12px 4px;margin:-10px 0}
 @media(min-width:860px),(min-width:600px) and (max-height:520px){
   .done{flex-direction:row;justify-content:center;gap:clamp(40px,6vw,96px);padding:0 40px}
   .pic{flex:none;width:auto;height:100%}.pic img{height:112%}
-  .side{align-items:flex-start;text-align:left;gap:20px;width:400px}.side .acts{justify-content:flex-start}
+  .side{--h:54px;--g:12px;text-align:left;width:380px}
 
 }
+/* a wide bill on the finished screen: as big as the room allows */
+.done.wide .pic img{width:100%;height:auto;max-height:100%;clip-path:none}
+.done.wide{justify-content:center;gap:22px}.done.wide .pic{flex:0 1 auto;min-height:0}
+@media(min-width:860px),(min-width:600px) and (max-height:520px){.done.wide .pic{flex:1 1 0;width:auto;min-width:0;height:100%}.done.wide{padding:0 32px;gap:clamp(24px,3vw,48px)}}
+@media(min-width:680px) and (max-width:859px) and (min-height:521px) and (max-height:760px){.done.wide .pic{flex:1 1 0;width:auto;min-width:0}}
 /* the bill, big enough to read */
 #big{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--ground);overflow:auto;overscroll-behavior:contain}
 #big img{display:block;width:min(100%,640px);margin:0 auto}
@@ -122,17 +153,16 @@ body.cheering .cheer{display:flex}.cheer.bye{opacity:0;transform:translateY(-22p
 /* a phone on its side, or a zoomed page: paper on the left, till on the right */
 @media(min-width:600px) and (max-height:520px){
   main{flex-direction:row}.feed{height:100%;width:auto}.window{width:min(36vw,330px)}
-  .till{align-self:flex-end;width:58%;max-width:600px;max-height:100dvh;overflow-y:auto;border-radius:14px 0 0 0;padding-inline:14px}.till::before{display:none}
-  .lcd{margin:12px 0 10px}.key{height:clamp(36px,10dvh,46px);font-size:14px}.keys{gap:8px 7px}
-  .done{gap:32px;padding:0 20px}.side{gap:9px;width:auto;max-width:360px}.by{display:none}
+  .till{align-self:flex-end;width:56%;max-width:540px;max-height:100dvh;overflow-y:auto;margin:0;border-radius:18px 0 0 0;padding:10px 16px 12px}.till::before{display:none}
+  .done{gap:32px;padding:0 20px}.side{--h:44px;--g:8px;width:330px}.by{display:none}
 }
-@media(min-width:680px) and (max-width:859px) and (min-height:521px) and (max-height:760px){.done{flex-direction:row;justify-content:center;gap:36px;padding:0 24px}.pic{flex:none;width:auto;height:100%}.pic img{height:112%}.side{align-items:flex-start;text-align:left;gap:16px;width:auto;max-width:340px}.side .acts{justify-content:flex-start}}
+@media(min-width:680px) and (max-width:859px) and (min-height:521px) and (max-height:760px){.done{flex-direction:row;justify-content:center;gap:36px;padding:0 24px}.pic{flex:none;width:auto;height:100%}.pic img{height:112%}.side{--h:48px;text-align:left;width:330px}}
 /* zoomed in so far that nothing fits: let the page scroll */
 @media(max-width:599px) and (max-height:460px){body{overflow:auto}main{height:auto;min-height:100dvh}.feed{flex:none;height:230px}.done{position:static;width:100%}.pic{flex:none;height:300px}body.fin .feed,body.fin .till{display:none}}
 /* the phone's keyboard is up: hide the keys, keep the paper in view */
-body.typing .keys,body.typing .plate{display:none}
-@media(forced-colors:active){button,.lcd{border:1px solid ButtonText}[aria-pressed=true]{border-width:3px}}
-body.fin .till,body.cheering .till{transform:translateY(105%)}
+body.typing .top .mode,body.typing #sound{display:none}
+@media(forced-colors:active){button,.row{border:1px solid ButtonText}[aria-pressed=true]{border-width:3px}}
+body.fin .till,body.cheering .till{transform:translateY(calc(100% + 40px))}
 body.fin .feed,body.cheering .feed{visibility:hidden}
 body.fin .done{display:flex}
 body.fin .pic img{animation:tear .6s cubic-bezier(.2,1.2,.4,1) both}
@@ -141,22 +171,27 @@ body.fin .pic img{animation:tear .6s cubic-bezier(.2,1.2,.4,1) both}
 </style>
 </head>
 <body>
+<div class="veil" aria-hidden="true"></div>
 <main>
-  <h1 class="sr">My 2026 Bill. Press what your year was made of and get the bill.</h1>
+  <h1 class="sr">My 2026 Bill. Write what your year was made of and get the bill.</h1>
   <div class="feed" tabindex="0" role="region" aria-label="The paper so far"><div class="window"><div class="paper"><canvas aria-hidden="true"></canvas></div></div></div>
-  <section class="till" aria-label="Till">
-    <form class="lcd" data-mode="name" autocomplete="off">
-      <div id="ask"><label for="field">name:</label><input id="field" maxlength="18" placeholder="who’s paying?" enterkeyhint="done"><button class="ok">ok</button></div>
-      <div id="line"><p><b id="what"></b><span id="ask2">how many this year?</span></p><button type="button" id="off" aria-label="Take this line off the bill">✕</button>
-        <div><button type="button" id="less" aria-label="One less">−</button><input id="qty" inputmode="numeric" maxlength="6" aria-label="How many this year"><button type="button" id="plus" aria-label="One more">+</button><button type="button" id="cam" class="word"></button><button type="button" id="words" class="word" aria-label="Change the words">edit</button><input type="file" id="pick" accept="image/*" hidden></div></div>
-      <div id="gone"><p></p><button type="button" id="undo">undo</button></div>
+  <section class="till" aria-label="Write your bill">
+    <form class="pad lcd" data-mode="name" autocomplete="off" novalidate>
+      <div class="kinds" data-in="name" role="radiogroup" aria-label="What is the bill for?"></div>
+      <div class="top"><p id="step" aria-live="polite">Who’s paying?</p>
+        <button type="button" class="nav" id="prev" data-in="line" aria-label="Line before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="nav" id="next" data-in="line" aria-label="Line after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="mode looks" data-in="add" role="group" aria-label="Style of the bill"><button type="button" data-s="modern">Modern</button><button type="button" data-s="vintage">Vintage</button></div>
+        <button type="button" id="sound" data-in="add" aria-pressed="true" aria-label="Sound"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6m0-6-5 6"/></svg></button></div>
+      <div class="row" data-in="add"><input id="field" maxlength="18" enterkeyhint="next" aria-label="Your name"><label class="extra"><span id="extraT">since</span><input id="extra" inputmode="numeric" maxlength="4"></label><label class="times"><span aria-hidden="true">×</span><input id="many" inputmode="numeric" maxlength="6" placeholder="1" aria-label="How many times. Leave it for one"></label><button type="submit" id="go" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v7a3 3 0 0 1-3 3H5m4-4-4 4 4 4"/></svg></button></div>
+      <div class="row" data-in="line"><input id="words" maxlength="48" enterkeyhint="done" aria-label="The words on this line"><div class="count"><button type="button" id="less" aria-label="One less">−</button><input id="qty" inputmode="numeric" maxlength="6" aria-label="How many this year"><button type="button" id="plus" aria-label="One more">+</button></div></div>
+      <div class="foot" data-in="add"><p id="tip">Then press Enter</p><button type="button" id="lines" hidden></button><div id="gone" hidden><span></span><button type="button" id="undo">Undo</button></div><button type="button" class="big2" id="total">Total</button></div>
+      <div class="foot" data-in="line"><div class="note"><input id="note" maxlength="16" enterkeyhint="done" aria-label="The verdict on this line"><button type="button" id="shuffle" aria-label="Another verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15m0 5v-5h5"/></svg></button></div><button type="button" class="ico" id="cam"></button><button type="button" class="ico" id="off" aria-label="Take this line off the bill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></svg></button><button type="button" class="big2" id="done">Done</button><input type="file" id="pick" accept="image/*" hidden></div>
     </form>
-    <div class="keys"></div>
-    <div class="plate"><a href="../">Made by Kazama Studio</a><button id="sound" aria-pressed="true">Sound on</button></div>
   </section>
   <section class="done" aria-label="Your bill"><div class="pic"><img alt=""></div><div class="side"><div class="acts"><button class="big" id="save">Save picture</button><button class="soc" data-to="instagram" aria-label="Share on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></button><button class="soc" data-to="whatsapp" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button><button class="soc" data-to="x" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></button></div>
     <p id="hint"></p>
-    <div class="looks" role="group" aria-label="Style of the bill"><button data-s="modern">Modern</button><button data-s="vintage">Vintage</button></div>
+    <div class="looks pick" role="group" aria-label="Style of the bill"><button data-s="modern">Modern</button><button data-s="vintage">Vintage</button></div>
+    <div class="shape pick" role="group" aria-label="Shape of the bill"><button data-sh="tall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.5"/></svg>Vertical</button><button data-sh="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M12 6v12" stroke-dasharray="2 2"/></svg>Horizontal</button></div>
     <div class="acts"><button id="swap">Print it differently</button><button id="see">View bigger</button><button id="back">Edit or add photos</button><button id="fresh">New bill</button></div>
     <p class="by"><a href="../">A small website by Kazama Studio</a></p></div></section>
   <div class="cheer" aria-hidden="true"><canvas></canvas><p></p><img alt=""></div>
@@ -179,7 +214,7 @@ body.fin .pic img{animation:tear .6s cubic-bezier(.2,1.2,.4,1) both}
    doodle optional, a drawing that prints under the line. Black pen on
           white paper, cropped, e.g. doodle:'doodles/chai.jpg'
 ------------------------------------------------------------------- */
-const ITEMS=[
+const LIFE=[
 {key:'chai',line:'chai',n:212,note:'WORTH IT',mood:1},
 {key:'“i’ll start monday”',line:'“i’ll start monday”',n:47,note:'PENDING',mood:-1,paid:'good intentions'},
 {key:'heartbreak',line:'heartbreak',n:1,note:'NO REFUNDS',mood:-1,paid:'one good hoodie'},
@@ -224,8 +259,8 @@ const YEAR=2026,HANDLE='@kazama_studio',LINK='kazamastudio.github.io/bill',MAX=1
 
 const $=q=>document.querySelector(q),W=576,PAD=30,COLS=36,CW=(W-PAD*2)/COLS;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let ready=false,name='',bill=[],sel=null,page=0,rows=[],finished=false,totalAt=0,printed=0,height=0,raf=0;
-const paper=$('.paper'),canvas=$('canvas'),lcd=$('.lcd'),field=$('#field'),pics={};
+let ITEMS=LIFE,kind='year',ready=false,name='',bill=[],sel=null,page=0,rows=[],finished=false,totalAt=0,printed=0,height=0,raf=0;
+const paper=$('.paper'),canvas=$('canvas'),lcd=$('.pad'),field=$('#field'),pics={};
 const birds={};for(const k in GUBBIS){const i=birds[k]=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(GUBBIS[k])}
 const wait=i=>i.decode().catch(()=>{});
 
@@ -251,6 +286,108 @@ const SPOTS=(p,i,s)=>readable(PAPER[p],SPOT[s])>=3.6&&apart(inkOn(p,i),SPOT[s])>
 const mix=(a,b,k)=>{const x=rgb(a),y=rgb(b);return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*k))})`};
 const towards=(from,to,step)=>{let a=0,b=1;for(let i=0;i<12;i++){const k=(a+b)/2;apart(from,mix(from,to,k).match(/\d+/g).map(Number))<step?a=k:b=k}return mix(from,to,(a+b)/2)};
 const CHANGE=['a little','two coins, one button','keep it','one toffee','more than you think','ask again in march','good stories','a new haircut','three lemons','see over there'];
+
+/* ---------- kinds of bill ----------
+   Each kind has its own words on the paper, its own things it knows, its own totals,
+   and one thing printed only on it. Cheers and roasts for each kind live in gubbi-says.js */
+const it=(key,line,n,note,mood,paid)=>({key,line,n,note,mood,...(paid?{paid}:{})});
+const KINDS={
+ year:{tab:'Year',short:'My bill',row:'My bill',stack:['My','year,','billed.'],line1:'My year, billed.',title:`My ${YEAR} Bill`,memo:'CASH MEMO',crest:`dealers in the year ${YEAR}`,arch:'all sorts of days, sold loose',
+  who:['customer','M/s.'],ask:'Who’s paying?',ph:'your name',len:18,what:`What was ${YEAR} made of?`,more:`What else was in ${YEAR}?`,empty:'write what your year was made of',
+  info:['paid with','change'],paid:'loose change',mine:1,maths:1,change:null,cap:()=>`my ${YEAR} came to`,items:LIFE,totals:TOTALS},
+ friends:{tab:'Friends',short:'Friendship bill',row:'Friends',stack:['Us','two,','billed.'],line1:'Us two, billed.',title:'Friendship Bill',memo:'OPEN TAB',crest:'dealers in old friends',arch:'inside jokes, sold in bulk',
+  who:['between','Between'],ask:'Who’s it between?',ph:'you & riya',len:28,what:'What’s the friendship made of?',more:'What else?',empty:'write what your friendship runs on',
+  info:['split','owed'],paid:['50/50, as always','you, mostly','them, mostly','whoever lost the bet','turns. nobody counts'],change:['one chai','a call back','that 200 rupees','a proper hug','the hoodie','a small sorry','a trip, finally','nothing. ever.'],
+  fine:'non-refundable. non-transferable. valid for life.',sign:1,punch:1,extra:{label:'since',ph:'2014',min:1950,max:YEAR,say:'Friends since which year? You can leave it'},hue:{spot:[6,7,0],ground:[4,3,9],weave:['shapes','checks','kolam']},back:'confetti',look:{modern:{paper:[10,0,6,2,9,5],ink:[0,1,4],spot:[6,7,0,3,4],ground:[4,3,9,6,2],weave:['confetti','shapes','checks','arcs'],mark:['smile','dots','sun','rangoli'],back:['confetti','dots','gingham'],rule:['stars','thick','hair']},vintage:{paper:[11,12,7],ink:[2,5,1],spot:[0,5,3],ground:[4,3,9,14,10],weave:['confetti','kolam','checks','stitch'],mark:['smile','rangoli','rosette'],back:['confetti','gingham','petals'],rule:['stars','diamonds','double']}},cap:()=>'our friendship came to',
+  items:[it('voice notes','voice notes, 4 min each',1240,'PLAYED AT 2×',1),it('inside jokes','inside jokes',37,'ONLY WE GET IT',1),it('“reached?”','“reached?” texts',88,'ALWAYS',1),
+   it('3 am calls','3 am calls',9,'PICKED UP',1,'sleep'),it('memes sent','memes sent',2190,'HALF OPENED',0),it('borrowed clothes','borrowed clothes',6,'NEVER RETURNED',0,'one good jacket'),
+   it('chai','chai together',96,'SAME ORDER',1),it('plans cancelled','plans cancelled',14,'BOTH RELIEVED',0),it('fights','fights',2,'SORTED',-1),it('“let’s meet soon”','“let’s meet soon”',23,'MET ONCE',0),
+   it('secrets kept','secrets kept',41,'TO THE GRAVE',1),it('bad advice','bad advice',17,'TAKEN ANYWAY',0),it('road trips','road trips',2,'ONE FLAT TYRE',1,'petrol money'),
+   it('birthdays','birthday surprises',1,'GUESSED IT',1),it('gossip','gossip sessions',52,'FOR RESEARCH',0),it('missing them','missing them',1,'EVERY DAY',-1,'old photos')],
+  totals:{nice:['KEEPING THEM','FRIENDS FOR LIFE','NO RETURNS','STUCK WITH YOU'],rough:['STILL FRIENDS','STILL HERE','WORTH IT ANYWAY','PAID IN FULL'],even:['CALL IT EVEN','FAIR SPLIT','STUCK WITH YOU','SAME TIME NEXT YEAR'],heavy:['STILL HERE','ALWAYS']}},
+ trip:{tab:'Trip',short:'Trip bill',row:'Trip',stack:['The','trip,','billed.'],line1:'The trip, billed.',title:'Trip Bill',memo:'TRAVEL VOUCHER',crest:'dealers in long journeys',arch:'miles and memories, sold loose',
+  who:['trip to','Bound for'],ask:'Where did you go?',ph:'goa, paris, nani’s house',len:24,what:'What was the trip made of?',more:'What else happened?',empty:'write what the trip was made of',
+  info:['souvenirs','baggage'],paid:['a fridge magnet','sand, everywhere','one keychain','spices for mum','a seashell','postcards, never sent'],change:['one bag too many','sand, mostly','a tan line','a new playlist','one wet towel','100 photos, 1 good','someone’s charger','a very full heart'],
+  fine:'no refunds on sunburn. valid till the next trip.',strip:1,stamp:1,extra:{label:'days',ph:'5',min:1,max:365,say:'How many days? You can leave it'},hue:{spot:[1,2,8],ground:[0,6,8,15],weave:['ripple','ikat','stitch']},back:'routes',look:{modern:{paper:[0,3,8,10,15,14],ink:[0,1,3],spot:[1,2,8,7],ground:[0,6,8,15,11,9],weave:['planes','ripple','checks','arcs'],mark:['compass','postmark','barcode','sun'],back:['routes','stripes','dots'],rule:['dash','hair','thick']},vintage:{paper:[11,7,13],ink:[1,3,5],spot:[1,2,0],ground:[0,6,15,11,7],weave:['planes','ripple','ikat','stitch'],mark:['compass','postmark','barcode'],back:['routes','stripes','tiles'],rule:['dash','double','diamonds']}},cap:()=>`my trip${name?' to '+name:''} came to`,
+  items:[it('photos','photos of the same view',340,'ALL NEEDED',1),it('wrong turns','wrong turns',12,'SCENIC ROUTE',0),it('street food','street food',31,'NO REGRETS',1,'my stomach'),
+   it('sunsets','sunsets',5,'FREE',1),it('“5 more minutes”','“5 more minutes” at the beach',18,'WAS 2 HOURS',1),it('packing','things packed',46,'USED 6',0),it('missed bus','missed bus',1,'WE RAN',-1),
+   it('souvenirs','souvenirs',9,'ALL MAGNETS',0),it('early mornings','5 am alarms',3,'WORTH IT',0,'sleep'),it('getting lost','got lost',4,'FOUND A CAFE',1),it('sunburn','sunburn',1,'STILL PEELING',-1,'aloe vera'),
+   it('train chai','train chai',14,'BEST CHAI',1),it('locals','locals who helped',7,'ANGELS',1),it('budget','budget',1,'GONE BY DAY 2',-1),it('naps','naps on the way',11,'MOUTH OPEN',0)],
+  totals:{nice:['BOOK IT AGAIN','TAKE ME BACK','10/10 TRIP','WORTH EVERY RUPEE'],rough:['NEED A HOLIDAY','HOME, AT LAST','SURVIVED IT','GOOD STORIES'],even:['WORTH THE TRIP','HOME SAFE','BACK TO WORK','CALL IT A TRIP'],heavy:['HOME SAFE','STILL HERE']}},
+ love:{tab:'Love',short:'Love bill',row:'Us',stack:['Our','love,','billed.'],line1:'Our love, billed.',title:'Love Bill',memo:'SWEET MEMO',crest:'dealers in soft feelings',arch:'feelings, sold by the dozen',
+  who:['between','Between'],ask:'Who’s it between?',ph:'you & aarav',len:28,what:'What are you two made of?',more:'What else?',empty:'write what you two are made of',
+  info:['paid in','tip'],paid:'forehead kisses',mine:1,change:['one more hug','the last bite','the window seat','the good pillow','a long walk','all the fries','a slow dance','first pick of the movie'],
+  fine:'no returns. no exchanges. no one else.',sign:1,heart:1,extra:{label:'since',ph:'2021',min:1950,max:YEAR,say:'Together since which year? You can leave it'},hue:{spot:[0,3,6],ground:[5,10,3],weave:['vine','arcs','scales']},back:'hearts',look:{modern:{paper:[0,1,6,5,9,8],ink:[0,2,4],spot:[0,3,6],ground:[5,10,3,2,14],weave:['hearts','arcs','scales','shapes'],mark:['heart','flower','rosette'],back:['hearts','dots','petals'],rule:['hearts','hair']},vintage:{paper:[11,12,7],ink:[2,4,5],spot:[0,3,6],ground:[5,10,14,12,3],weave:['hearts','vine','scales','jaali'],mark:['heart','flower','rosette'],back:['hearts','petals','gingham'],rule:['hearts','double','hair'],bird:['pair','side','plain','tiny']}},cap:()=>'us two came to',
+  items:[it('“what do you want to eat?”','“what do you want to eat?”',365,'STILL NO ANSWER',0),it('good morning texts','good morning texts',311,'EVEN BAD DAYS',1),it('stolen fries','fries stolen',212,'ALLOWED',1),
+   it('fights','fights about nothing',9,'MADE UP',-1,'one long walk'),it('movie nights','movie nights',48,'SLEPT IN 40',1),it('hoodies','hoodies taken',3,'NOT RETURNING',1),
+   it('“no, you hang up”','“no, you hang up”',57,'NOBODY DID',1),it('dates','dates',26,'ALL TOO SHORT',1),it('inside jokes','inside jokes',44,'ONLY WE GET IT',1),
+   it('long distance','km apart',1400,'STILL CLOSE',-1,'video calls'),it('surprises','surprises',4,'GUESSED 3',1),it('cooking','meals cooked for you',19,'ATE THEM ALL',1),
+   it('pet names','silly pet names',12,'TOP SECRET',1),it('apologies','“sorry”s',31,'MOSTLY MINE',0)],
+  totals:{nice:['STILL FALLING','KEEPING YOU','YOURS','WORTH IT, ALWAYS'],rough:['STILL US','WORTH IT ANYWAY','WE’RE OK','HOLDING ON'],even:['STILL US','FAIR AND SQUARE','CALL IT LOVE','SAME TIME TOMORROW'],heavy:['STILL US','ALWAYS']}},
+ work:{tab:'Work',short:'Office bill',row:'Work',stack:['My','job,','billed.'],line1:'My job, billed.',title:'Office Bill',memo:'TIMESHEET',crest:'dealers in office hours',arch:'hours, sold cheap',
+  who:['billed to','Firm'],ask:'Where do you work?',ph:'the company',len:24,what:'What was the job made of?',more:'What else?',empty:'write what the job was made of',
+  info:['paid in','leave left'],paid:'exposure',mine:1,change:['2 days','half a day','one sick day','none, somehow','all of it, unused','“we’ll see”','one long weekend','ask hr'],
+  fine:'reply all at your own risk.',approve:1,review:1,extra:{label:'since',ph:'2021',min:1950,max:YEAR,say:'Working there since which year? You can leave it'},hue:{spot:[2,4,5],ground:[11,13,1,15],weave:['checks','stitch','jaali']},back:'graph',look:{modern:{paper:[0,8,4,3,9,14],ink:[0,1,3],spot:[2,4,5,1],ground:[11,13,1,15,12],weave:['grid','checks','scales','shapes'],mark:['approved','barcode','dots'],back:['graph','stripes','tiles'],rule:['hair','thick','dash']},vintage:{paper:[13,11,7],ink:[3,1,5],spot:[2,4,0],ground:[11,13,1,15],weave:['grid','jaali','stitch','checks'],mark:['approved','barcode','postmark'],back:['graph','stripes','tiles'],rule:['double','hair','dash']}},cap:()=>'my job came to',
+  items:[it('meetings','meetings',412,'COULD BE A MAIL',-1,'patience'),it('“quick call?”','“quick call?”',96,'WAS 1 HOUR',-1),it('“per my last email”','“per my last email”',38,'POLITE RAGE',0),
+   it('chai breaks','chai breaks',480,'ESSENTIAL',1),it('deadlines','deadlines',60,'MET 58',0),it('“you’re on mute”','“you’re on mute”',73,'STILL MUTED',0),it('appraisal','appraisal',1,'“NEXT YEAR”',-1),
+   it('office birthdays','office birthday cakes',22,'ATE ALL 22',1),it('mondays','mondays',52,'SURVIVED',-1,'coffee'),it('tabs open','tabs open',84,'ALL NEEDED',0),
+   it('good work friends','work friends',3,'REAL ONES',1),it('overtime','hours overtime',190,'UNPAID',-1,'weekends'),it('“let’s take this offline”','“let’s take this offline”',15,'NEVER DID',0),
+   it('promotion','promotion',1,'FINALLY',1,'5 years'),it('leaving a job','resignation drafts',7,'SENT 0',0)],
+  totals:{nice:['PROMOTED','GOOD YEAR','RAISE, PLEASE','WORTH THE SALARY'],rough:['OVERTIME','SEND LEAVE','STILL EMPLOYED','LOGGING OFF'],even:['STILL EMPLOYED','CLOCKING OUT','COULD BE A MAIL','FAIR PAY? NO'],heavy:['STILL HERE','LOGGING OFF']}},
+ goals:{tab:'Goals',short:'Goals',row:'Goals',stack:['My','goals,','listed.'],line1:'My goals, listed.',title:'Goals List',memo:'TO DO, FOR REAL',crest:'dealers in fresh starts',arch:'one box at a time',
+  who:['goals of','Kept by'],ask:'Whose goals are these?',ph:'your name',len:24,what:'What do you want to tick off?',more:'Next goal?',empty:'write the goals you want to tick off',
+  info:['',''],noinfo:1,check:1,fine:['tick each box when it’s done.','keep this where you’ll see it every day.','one box at a time.'],pledge:1,
+  extra:{label:'for',ph:'year',min:YEAR-1,max:YEAR+30,say:'Which year are these goals for? You can leave it'},hue:{spot:[7,1,4],ground:[4,8,2],weave:['ticks','checks','arcs']},back:'dots',
+  look:{modern:{paper:[0,2,8,15,5,10],ink:[0,1,4],spot:[1,4,0,7,2],ground:[4,8,0,2,10,6],weave:['ticks','checks','arcs','shapes'],mark:['target','sun','dots','barcode'],back:['dots','stripes','graph'],rule:['thick','dash','stars'],table:['lines','open','ruled']},vintage:{paper:[11,13,7],ink:[1,3,5],spot:[2,0,1],ground:[4,8,0,1,13],weave:['ticks','stitch','checks','ikat'],mark:['target','rosette','postmark'],back:['stripes','tiles','graph'],rule:['double','dash','hair'],table:['ledger','ruled','lines','open']}},
+  cap:()=>{const y=more();return`my ${y?y+' ':''}goals`},
+  items:['read 12 books','run a 5k','learn to swim','save for a trip','call home every sunday','sleep before midnight','learn to cook 5 dishes','travel somewhere new','drink more water','walk 8,000 steps a day',
+   'learn a new language','start a side project','take a photo every day','go to the gym 3 times a week','learn to drive','spend less time on my phone','visit grandparents','plant something and keep it alive',
+   'learn an instrument','write in a journal','go on a solo trip','pay off a loan','get a new job','see the sea','watch a sunrise','make one new friend','fix my sleep','cook more, order less'].map(s=>it(s,s,1,'',0)),
+  totals:{nice:['LET’S GO','ONE BOX AT A TIME','THIS IS THE YEAR','WATCH ME','GO GET IT'],rough:['ONE BOX AT A TIME','LET’S GO','SMALL STEPS','GO GET IT'],even:['LET’S GO','ONE BOX AT A TIME','THIS IS THE YEAR','ON IT'],heavy:['ONE DAY AT A TIME','SMALL STEPS']}}};
+/* ---------- the catalogue, part two ----------
+   more things each kind knows, more totals, more small print. Added to the lists above */
+const MORE={
+ year:{items:[it('reels','reels watched',8760,'BRAIN: ROTTED',0),it('online shopping','parcels delivered',62,'DOORMAN KNOWS',0,'next month’s salary'),it('new hobby','new hobbies started',5,'1 SURVIVED',0),
+   it('rent','rent paid',12,'PAINFUL',-1,'my savings'),it('haircut','bad haircut',1,'GREW BACK',-1),it('auto fights','auto drivers argued with',23,'LOST ALL',0),it('“5 minutes”','“5 minutes away”',64,'WAS AT HOME',0),
+   it('passwords','passwords forgotten',19,'RESET AGAIN',0),it('power cuts','power cuts',41,'INVERTER HERO',0),it('biryani','biryani',38,'NO NOTES',1),it('rain','times caught in rain',9,'NO UMBRELLA',0),
+   it('concert','concert',1,'LOST MY VOICE',1,'a whole paycheck'),it('bills on time','bills paid on time',3,'ADULTING',1),it('new city','moved to a new city',1,'BRAVE',1,'everything'),
+   it('kindness','strangers who were kind',11,'KEEPING THEM',1),it('saying no','times i said no',8,'GROWTH',1),it('dark circles','dark circles',2,'PERMANENT',-1,'sleep'),
+   it('cricket','cricket matches watched',30,'SHOUTED A LOT',1),it('sick days','days sick in bed',6,'MUM’S SOUP',-1),it('glow up','glow up',1,'LOADING…',1)],
+  totals:{rough:['HANG IN THERE','NEXT YEAR, THEN','ON THE HOUSE'],nice:['TOP SHELF','A KEEPER','10/10'],even:['NOT TOO BAD','MOSTLY FINE','ROUND IT OFF'],heavy:['WITH YOU','ONE DAY AT A TIME']},
+  paid:['loose change','good vibes','exact change','an IOU','one smile'],change:['a bus ticket','one hair tie','a lucky coin','half a samosa','a wrong number']},
+ friends:{items:[it('late replies','late replies',300,'SEEN, NO REPLY',0),it('food stolen','food off my plate',74,'EXPECTED',0),it('“one last drink”','“just one more”',19,'WAS FOUR',0),
+   it('photos','bad photos of me',112,'POSTED ANYWAY',0),it('crying','crying on their sofa',3,'TISSUES GIVEN',-1,'tissues'),it('movie marathons','movie marathons',7,'SLEPT IN ALL',1),
+   it('advice ignored','advice ignored',23,'THEY WERE RIGHT',0),it('group chat','group chat messages',18400,'MUTED',0),it('airport pickups','airport pickups',2,'AT 4 AM',1,'sleep'),
+   it('hype','times they hyped me up',96,'NEEDED IT',1),it('silence','comfortable silences',40,'THE BEST KIND',1),it('bill fights','fights over the bill',11,'SPLIT ANYWAY',0),it('reunions','reunions',1,'NOTHING CHANGED',1)],
+  totals:{nice:['BEST FRIENDS','RIDE OR DIE','PRICELESS'],rough:['STILL HERE FOR YOU','WE’LL BE FINE'],even:['GOOD ENOUGH','SAME AS EVER']},
+  paid:['whoever reached first','the birthday person, never'],change:['one more voice note','that book you borrowed'],
+  fine:['no returns. you’re stuck with each other.','terms: show up. conditions: bring snacks.']},
+ trip:{items:[it('window seat','window seat fights',2,'WON ONE',0),it('selfies','selfies',88,'SAME POSE',0),it('charger','chargers forgotten',2,'BOUGHT NEW',-1),it('bargaining','bargaining',14,'GOT CHEATED',0),
+   it('maps','“are we there yet?”',37,'NO',0),it('hotel','hotel vs the photos',1,'NOT THE SAME',-1),it('beach','beach days',3,'SAND EVERYWHERE',1),it('rain','rain on the trip',2,'TOOK SHELTER',0),
+   it('night drives','night drives',2,'BEST SONGS',1),it('postcards','postcards written',6,'NEVER SENT',0),it('mountains','mountain views',1,'SPEECHLESS',1),it('delays','delays',4,'“10 MINUTES”',-1,'patience'),
+   it('local food','dishes i can’t pronounce',9,'ATE THEM ALL',1),it('home','missed home',1,'A LITTLE',0)],
+  totals:{nice:['PURE MAGIC','NO REGRETS','SEND MORE'],rough:['NEVER AGAIN (AGAIN)','WORTH THE STORY'],even:['GOOD TRIP','MILES WELL SPENT']},
+  paid:['postcards, never sent','a bag of chips from the train'],change:['an extra bag','a sea breeze','one more stamp in the passport'],
+  fine:['sand not included. it comes anyway.','memories non-returnable. photos: too many.']},
+ love:{items:[it('cuddles','cuddles',900,'UNLIMITED',1),it('waiting','waiting while they got ready',70,'WORTH IT',0),it('laughs','laughing at nothing',400,'STILL FUNNY',1),
+   it('songs','songs that are ours',14,'ON REPEAT',1),it('anniversaries','anniversaries',1,'REMEMBERED',1),it('jealousy','tiny jealousies',6,'ALL CUTE',0),it('blanket','blanket stolen',180,'EVERY NIGHT',0),
+   it('“you choose”','“you choose” the movie',52,'THEN VETOED',0),it('shared dessert','“just one bite”',88,'ATE HALF',0),it('meeting parents','meeting the parents',1,'SURVIVED',0,'good manners'),
+   it('letters','love notes',23,'KEPT ALL',1),it('missing you','missing each other',1,'ALL THE TIME',-1,'video calls'),it('tea','chai made for me',210,'PERFECT',1)],
+  totals:{nice:['HEAD OVER HEELS','FOREVER, THEN','THE ONE'],rough:['STILL CHOOSING YOU','WORTH THE FIGHT'],even:['US, AS USUAL','STILL CUTE']},
+  paid:['bad jokes','long hugs','three “i love you”s'],change:['a kiss on the cheek','the last samosa'],
+  fine:['handle with care. contents: two hearts.','valid forever. renew with chai.']},
+ work:{items:[it('emails','emails',9400,'UNREAD: 312',0),it('“circle back”','“let’s circle back”',41,'NEVER DID',0),it('lunch','sad desk lunches',140,'COLD',-1),it('commute','hours commuting',410,'PODCASTS',-1,'my mornings'),
+   it('ppt','slides made',380,'3 WERE READ',0),it('wfh','work from home days',96,'IN PYJAMAS',1),it('salary','salary credited',12,'GONE BY 5TH',-1),it('excel','excel crashes',17,'NOT SAVED',-1),
+   it('compliments','compliments from the boss',2,'FRAMED',1),it('standups','standups that sat down',200,'ALWAYS',0),it('weekend calls','weekend calls',9,'UNPAID',-1,'my sunday'),
+   it('team lunch','team lunches',4,'FREE FOOD',1),it('learning','things i learnt',30,'WORTH IT',1)],
+  totals:{nice:['EMPLOYEE OF THE YEAR','BONUS, PLEASE','NAILED IT'],rough:['PLEASE HOLD','OUT OF OFFICE','NEED A RAISE'],even:['PER MY LAST BILL','AS DISCUSSED','NOTED']},
+  paid:['free pizza','“great job” emails','a mug with the logo','experience'],change:['comp off, maybe','one wfh day','a free t-shirt'],
+  fine:['this bill has been cc’d to your manager.','sent from my phone. please excuse typos.']}};
+for(const[k,m]of Object.entries(MORE)){const o=KINDS[k];o.items.push(...m.items);for(const x in m.totals)o.totals[x].push(...m.totals[x]);
+  if(m.paid)o.paid=[...[].concat(o.paid),...m.paid];if(m.change)(o.change||CHANGE).push(...m.change);if(m.fine)o.fine=[...[].concat(o.fine||[]),...m.fine]}
+const K=()=>KINDS[kind];
+// the optional number from the first step: a year for friends, love and work, how many days for a trip
+let extra='';const more=()=>{const e=K().extra,v=parseInt(lcd&&lcd.dataset.mode=='name'?$('#extra').value:extra,10);return e&&v>=e.min&&v<=e.max?v:0};
 const dice=n=>()=>{n=n+0x6D2B79F5|0;let v=Math.imul(n^n>>>15,1|n);v=v+Math.imul(v^v>>>7,61|v)^v;return((v^v>>>14)>>>0)/4294967296};
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0};
 /* How a look is chosen, inside the style you picked. Plain dice repeat themselves, so this works more like a person dealing cards:
@@ -259,12 +396,12 @@ const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),
    3. the rest get points for every part that hasn't been seen for a while, more for the parts you notice first
    4. pairs count too, so pink paper doesn't keep turning up with the same Gubbi
    The number after each part is how much people notice it. */
-const PARTS={paper:[PAPER,5],bird:[['plain','side','artist','laptop','pencil','pair','tiny'],5],weave:[['stitch','arcs','shapes','scales','kolam','ikat','ripple','checks','vine','jaali'],4],head:[['mbig','mrow','mstack','memo','crest','arch','mband','match'],3],sum:[['mword','mblock','mline','box','bare','stamp'],2.5],
-  side:[['','line','corners','frame'],2],ink:[INKS,2],spot:[SPOT,2.5],rule:[['hair','thick','double','diamonds'],1.5],change:[CHANGE,1],ground:[GROUND,4],back:[['plain','gingham','stripes','dots','tiles','petals'],3],edge:[['zig','flat'],.5],
-  frame:[['corners','stamp','deckle','film','keyline','jharokha','tape','plain','round','offset','arch','ticket','leaf','tab'],4],table:[['ledger','leaders','boxed','ruled','lines','open','zebra','big','chips'],3],info:[['rows','cols','words'],2],talk:[['under','left','right','bubble'],2.5],foot:[['left','right','stub','mid'],2],mark:[['rosette','barcode','rangoli','flower','postmark','dots','sun'],3.5]};
+const PARTS={paper:[PAPER,5],bird:[['plain','side','artist','laptop','pencil','pair','tiny'],5],weave:[['stitch','arcs','shapes','scales','kolam','ikat','ripple','checks','vine','jaali','hearts','planes','confetti','grid','ticks'],4],head:[['mbig','mrow','mstack','memo','crest','arch','mband','match'],3],sum:[['mword','mblock','mline','box','bare','stamp'],2.5],
+  side:[['','line','corners','frame'],2],ink:[INKS,2],spot:[SPOT,2.5],rule:[['hair','thick','double','diamonds','hearts','dash','stars'],1.5],change:[CHANGE,1],ground:[GROUND,4],back:[['plain','gingham','stripes','dots','tiles','petals','hearts','routes','confetti','graph'],3],edge:[['zig','flat'],.5],
+  frame:[['corners','stamp','deckle','film','keyline','jharokha','tape','plain','round','offset','arch','ticket','leaf','tab'],4],table:[['ledger','leaders','boxed','ruled','lines','open','zebra','big','chips'],3],info:[['rows','cols','words'],2],talk:[['under','left','right','bubble'],2.5],foot:[['left','right','stub','mid'],2],mark:[['rosette','barcode','rangoli','flower','postmark','dots','sun','heart','compass','smile','approved','target'],3.5]};
 const STYLES={
   modern:{frame:['plain','round','offset','arch','ticket','leaf','tab'],table:['lines','open','zebra','big','chips'],mark:['rosette','barcode','rangoli','flower','dots','sun'],talk:['left','right','bubble'],paper:[0,8,9,10,5,14,15],ink:[0,1],ground:[0,2,3,4,5,6,8,10,11],head:['mbig','mrow','mstack','mband'],sum:['mword','mblock','mline'],side:[''],rule:['hair','thick'],weave:['shapes','arcs','ripple','checks','scales'],bird:['plain','artist','laptop','pencil','side'],edge:['flat'],back:['plain','stripes','dots','tiles']},
-  vintage:{frame:['corners','stamp','deckle','film','keyline','jharokha','tape'],table:['ledger','leaders','boxed','ruled'],paper:[7,11,12,13],ink:[1,2,3,5],ground:[7,11,12,13,14,15],head:['memo','crest','arch','match'],sum:['stamp','stamp','box','bare'],side:['frame','frame','corners','line'],rule:['double','diamonds','hair'],weave:['vine','jaali','scales','ikat','kolam','stitch'],bird:['plain','artist','pencil','side','pair','tiny'],edge:['flat','zig'],back:['gingham','petals','tiles','stripes','plain']}};
+  vintage:{frame:['corners','stamp','deckle','film','keyline','jharokha','tape'],table:['ledger','leaders','boxed','ruled'],paper:[7,11,12,13],ink:[1,2,3,5],ground:[7,11,12,13,14,15],head:['memo','crest','arch','match'],sum:['stamp','stamp','box','bare'],side:['frame','frame','corners','line'],rule:['double','diamonds','hair'],weave:['vine','jaali','scales','ikat','kolam','stitch'],bird:['plain','artist','pencil','side','pair','tiny'],mark:['rosette','barcode','rangoli','flower','postmark','dots','sun'],edge:['flat','zig'],back:['gingham','petals','tiles','stripes','plain']}};
 for(const s in STYLES)for(const n in PARTS){const o=PARTS[n][0],a=STYLES[s][n];STYLES[s][n]=a?a.map(v=>typeof v=='number'?v:o.indexOf(v)):o.map((_,i)=>i)}
 let style='modern';try{const s=localStorage.getItem('style');if(STYLES[s])style=s}catch(e){}
 const NAMES=Object.keys(PARTS),PAIRS=[['paper','bird'],['paper','ground'],['bird','weave'],['paper','weave'],['head','sum'],['frame','table'],['paper','frame']],LOUD=['paper','ground','bird','weave','head','frame','table','mark'],KEEP=60;
@@ -289,17 +426,19 @@ function wrong(c){const n=bill.length,p=bill.filter(b=>photos[b.photo]).length,l
   return CLASH.some(([a,x,b,y])=>part(c,a)==x&&part(c,b)==y)||part(c,'table')=='chips'&&readable(PAPER[c.paper],SPOT[c.spot])<4.5||l>(sad?2:3.5)||!sad&&l<.9||sad&&(part(c,'table')=='chips'||part(c,'frame')=='film')||n+p>9&&(part(c,'table')=='big'||part(c,'talk')=='under'&&part(c,'info')=='rows')||n+p>12&&part(c,'info')=='rows'}
 // parts you can already see while you are adding things. These stay when the total is pressed, the rest is chosen then, for what's on the bill
 const SEEN=['paper','ink','spot','ground','back','head','rule','side','edge','table'];
-function deal(d,keep){
+const SETS={};function lookSet(st,loose){const lk=!loose&&K().look&&K().look[st];if(!lk)return STYLES[st];const key=kind+st;if(SETS[key])return SETS[key];
+  const o={};for(const n in STYLES[st]){const a=lk[n];o[n]=a?a.map(v=>typeof v=='number'?v:PARTS[n][0].indexOf(v)).filter(i=>i>=0):STYLES[st][n]}return SETS[key]=o}
+function deal(d,keep,loose){
   const old=keep?past.slice(0,-1):past,last=old[old.length-1],ago=test=>{for(let i=old.length-1,k=0;i>=0;i--,k++)if(test(old[i]))return k;return 99},loud=LOUD.filter(n=>!keep||!SEEN.includes(n));
-  let best,top=-1;const S=STYLES[keep?keep.style:style];
+  let best,top=-1;const S=lookSet(keep?keep.style:style,loose);
   for(let i=0;i<900;i++){const c={style:keep?keep.style:style};for(const n of NAMES)c[n]=keep&&SEEN.includes(n)?keep[n]:S[n][Math.floor(d()*S[n].length)];
     if(last&&loud.some(n=>c[n]==last[n])||wrong(c)||!keep&&(!SUITS[c.paper][c.ground]||!SPOTS(c.paper,c.ink,c.spot)))continue;
-    let s=d()*3+3*SUITS[c.paper][c.ground]+1.5*kin(c);for(const n of NAMES)s+=PARTS[n][1]*Math.min(1,ago(p=>p[n]==c[n])/Math.max(1,S[n].length-1));
+    const hu=K().hue;let s=d()*3+3*SUITS[c.paper][c.ground]+1.5*kin(c)+(hu?2.5*hu.spot.includes(c.spot)+2.5*hu.ground.includes(c.ground)+2*hu.weave.includes(PARTS.weave[0][c.weave]):0);for(const n of NAMES)s+=PARTS[n][1]*Math.min(1,ago(p=>p[n]==c[n])/Math.max(1,S[n].length-1));
     for(const[a,b]of PAIRS)s+=2.5*Math.min(1,ago(p=>p[a]==c[a]&&p[b]==c[b])/(S[a].length*S[b].length*.7));
     if(s>top){top=s;best=c}}
-  return best||keep||deal(d)}
+  return best||keep||deal(d,undefined,true)}
 let seed,look;
-const wear=c=>{look={style:STYLES[c.style]?c.style:'modern'};for(const n of NAMES)look[n]=PARTS[n][0][c[n]];look.ink=inkOn(c.paper,c.ink)},keepLooks=()=>{past=past.slice(-KEEP);try{localStorage.setItem('looks',JSON.stringify(past))}catch(e){}};
+const wear=c=>{look={style:STYLES[c.style]?c.style:'modern'};document.body.dataset.style=look.style;for(const n of NAMES)look[n]=PARTS[n][0][c[n]];look.ink=inkOn(c.paper,c.ink)},keepLooks=()=>{past=past.slice(-KEEP);try{localStorage.setItem('looks',JSON.stringify(past))}catch(e){}};
 function restyle(again){const z=crypto.getRandomValues(new Uint32Array(2));seed=again||z[0]*2**20+(z[1]&0xfffff);if(!again){const c=deal(dice(seed));if(finished)c.fit=1;past.push(c);keepLooks()}wear(past[past.length-1])}
 // the total was pressed: now it's known what is on the bill, so the unseen parts are picked to suit it
 function suit(){const c=past[past.length-1];if(c.fit&&!wrong(c))return;const n={...deal(dice(seed+1),c),fit:1};past[past.length-1]=n;keepLooks();wear(n)}
@@ -314,6 +453,25 @@ function seal(g,cx,cy,R,id){const d=dice(hash(id)),n=(a,b)=>a+Math.floor(d()*(b-
   g.restore()}
 // the other marks. All of them are drawn from the number alone, so the same number always gives the same mark
 const MARKS={rosette:seal,
+  target(g,cx,cy,R,id){const d=dice(hash(id)),a=-.6-d()*.5,hit=(d()-.5)*R*.16;g.save();g.translate(cx,cy);g.fillStyle=g.strokeStyle='#000';
+    for(const[r,f]of[[.92,1],[.74,0],[.56,1],[.38,0],[.2,1]]){g.fillStyle=f?'#000':'#fff';g.beginPath();g.arc(0,0,R*r,0,7);g.fill()}
+    g.translate(hit,-hit*.6);g.rotate(a);g.fillStyle=g.strokeStyle='#000';g.lineCap='round';g.lineWidth=R*.1;g.strokeStyle='#fff';g.beginPath();g.moveTo(0,0);g.lineTo(R*1.02,0);g.stroke();
+    g.strokeStyle='#000';g.lineWidth=R*.055;g.beginPath();g.moveTo(0,0);g.lineTo(R*1.02,0);g.stroke();for(const s of[1,-1]){g.beginPath();g.moveTo(R*.78,0);g.lineTo(R*1.04,R*.17*s);g.lineTo(R*1.12,R*.17*s);g.lineTo(R*.9,0);g.fill()}g.restore()},
+  heart(g,cx,cy,R,id){const d=dice(hash(id)),n=10+Math.floor(d()*8);g.save();g.fillStyle=g.strokeStyle='#000';g.lineWidth=3.2;heartAt(g,cx,cy+R*.06,R*.6,0);heartAt(g,cx,cy+R*.06,R*.38,1);
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2+d()*.1;heartAt(g,cx+Math.cos(a)*R*.9,cy+Math.sin(a)*R*.9,R*.085,1)}g.restore()},
+  compass(g,cx,cy,R,id){const d=dice(hash(id));g.save();g.translate(cx,cy);g.rotate((d()-.5)*.6);g.fillStyle=g.strokeStyle='#000';g.lineWidth=3;g.beginPath();g.arc(0,0,R*.94,0,7);g.stroke();g.lineWidth=1.4;g.beginPath();g.arc(0,0,R*.8,0,7);g.stroke();
+    for(let i=0;i<32;i++){g.save();g.rotate(i/32*Math.PI*2);g.fillRect(-1,-R*.8,2,R*(i%8==0?.12:i%4==0?.08:.045));g.restore()}
+    for(let i=0;i<8;i++){const L=i%2?R*.42:R*.74;g.save();g.rotate(i*Math.PI/4);g.beginPath();g.moveTo(0,-L);g.lineTo(R*.1,0);g.lineTo(-R*.1,0);g.closePath();g.lineWidth=2;i%2?g.stroke():g.fill();g.restore()}
+    g.fillStyle='#fff';g.beginPath();g.arc(0,0,R*.08,0,7);g.fill();g.restore()},
+  smile(g,cx,cy,R,id){const d=dice(hash(id)),n=14+Math.floor(d()*8),wink=d()<.4;g.save();g.translate(cx,cy);g.rotate((d()-.5)*.5);g.fillStyle=g.strokeStyle='#000';
+    g.beginPath();for(let i=0;i<=n*10;i++){const a=i/(n*10)*Math.PI*2,r=R*(.88+.07*Math.cos(a*n));g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();
+    g.fillStyle='#fff';g.beginPath();g.arc(0,0,R*.66,0,7);g.fill();g.fillStyle=g.strokeStyle='#000';g.lineCap='round';g.lineWidth=R*.08;
+    g.beginPath();g.arc(-R*.22,-R*.14,R*.075,0,7);g.fill();if(wink){g.beginPath();g.moveTo(R*.12,-R*.14);g.lineTo(R*.32,-R*.14);g.stroke()}else{g.beginPath();g.arc(R*.22,-R*.14,R*.075,0,7);g.fill()}
+    g.beginPath();g.arc(0,R*.02,R*.32,.18*Math.PI,.82*Math.PI);g.stroke();g.restore()},
+  approved(g,cx,cy,R,id){const d=dice(hash(id)),w=R*1.92,h=R*.92,f=look.style=='vintage'?SERIF:'"Inter Tight",sans-serif';g.save();g.translate(cx,cy);g.rotate(-.2+d()*.12);g.strokeStyle=g.fillStyle='#000';
+    g.lineWidth=4;g.beginPath();g.roundRect(-w/2,-h/2,w,h,8);g.stroke();g.lineWidth=1.6;g.beginPath();g.roundRect(-w/2+7,-h/2+7,w-14,h-14,5);g.stroke();
+    g.textAlign='center';let z=Math.round(R*.34);g.font=`700 ${z}px ${f}`;while(z>10&&g.measureText('APPROVED').width>w-30)g.font=`700 ${--z}px ${f}`;g.fillText('APPROVED',0,z*.18);
+    g.font=`700 ${Math.round(R*.13)}px ${f}`;g.fillText('NO. '+id.slice(0,5),0,h/2-13);g.restore()},
   rangoli(g,cx,cy,R,id){const d=dice(hash(id)),n=11,c=R*2/n,m=5,on={};for(let a=0;a<=m;a++)for(let b=0;b<=a;b++)on[a+','+b]=a+b<=7&&d()<(a==0?1:.56);g.fillStyle='#000';for(let x=-m;x<=m;x++)for(let y=-m;y<=m;y++){const a=Math.abs(x),b=Math.abs(y);if(on[Math.max(a,b)+','+Math.min(a,b)]){g.save();g.translate(cx+x*c,cy+y*c);g.rotate(Math.PI/4);const s=c*.36;g.fillRect(-s,-s,s*2,s*2);g.restore()}}},
   flower(g,cx,cy,R,id){const d=dice(hash(id)),n=5+Math.floor(d()*6),q=2+Math.floor(d()*2),k=.8+d()*.5;g.save();g.translate(cx,cy);g.rotate(-Math.PI/2);for(let l=0;l<q;l++){const s=R*(1-l*.3);for(let i=0;i<n;i++){g.save();g.rotate((i+l%2/2)*Math.PI*2/n);g.beginPath();g.moveTo(s*.12,0);const w=s*Math.sin(Math.PI/n)*k;g.bezierCurveTo(s*.45,-w*1.25,s*.9,-w*.95,s,0);g.bezierCurveTo(s*.9,w*.95,s*.45,w*1.25,s*.12,0);g.fillStyle=l%2?'#000':'#fff';g.fill();g.strokeStyle=l%2?'#fff':'#000';g.lineWidth=2.2;g.stroke();if(!l){g.beginPath();g.moveTo(s*.7,0);g.lineTo(s*.86,0);g.stroke()}g.restore()}}g.fillStyle='#fff';g.beginPath();g.arc(0,0,R*.17,0,7);g.fill();g.fillStyle='#000';g.beginPath();g.arc(0,0,R*(.08+d()*.06),0,7);g.fill();g.restore()},
   sun(g,cx,cy,R,id){const d=dice(hash(id)),n=40+Math.floor(d()*4)*8,r=R*(.3+d()*.12);g.save();g.translate(cx,cy);g.strokeStyle='#000';g.lineCap='round';g.lineWidth=Math.min(4,R*2.1/n*1.3);for(let i=0;i<n;i++){const a=i/n*Math.PI*2,l=r+6+(R-r-8)*(.12+d()*.88);g.beginPath();g.moveTo(Math.cos(a)*(r+4),Math.sin(a)*(r+4));g.lineTo(Math.cos(a)*l,Math.sin(a)*l);g.stroke()}g.fillStyle='#000';g.beginPath();g.arc(0,0,r-5,0,7);g.fill();g.restore()},
@@ -323,10 +481,31 @@ function bars(g,x,y,w,h,id){const d=dice(hash(id)),B=[];let s=0;while(s<150){con
 function rules(g,Y,kind){g.save();g.fillStyle=g.strokeStyle='#000';g.lineWidth=3;const a=PAD,b=W-PAD;
   if(kind=='hair')g.fillRect(a,Y,b-a,1.6);if(kind=='thick')g.fillRect(a,Y-1,b-a,5);
   if(kind=='double'){g.fillRect(a,Y-3,b-a,2.5);g.fillRect(a,Y+3,b-a,2.5)}
+  if(kind=='hearts'){g.fillRect(a,Y-.7,b-a,1.4);for(let x=a+14;x<b-8;x+=34){g.fillStyle='#fff';g.fillRect(x-9,Y-7,18,14);g.fillStyle='#000';g.beginPath();g.moveTo(x,Y+5);g.bezierCurveTo(x-8,Y-1,x-5,Y-8,x,Y-4);g.bezierCurveTo(x+5,Y-8,x+8,Y-1,x,Y+5);g.fill()}}
+  if(kind=='dash')for(let x=a;x<b;x+=20)g.fillRect(x,Y-1.2,Math.min(12,b-x),2.6);
+  if(kind=='stars')for(let x=a+6;x<b;x+=26){g.beginPath();for(const[p,q]of[[0,-7],[1.6,-1.6],[7,0],[1.6,1.6],[0,7],[-1.6,1.6],[-7,0],[-1.6,-1.6]])g.lineTo(x+p,Y+q);g.fill()}
   if(kind=='diamonds')for(let x=a+6;x<b;x+=21){g.beginPath();g.moveTo(x-6,Y);g.lineTo(x,Y-5);g.lineTo(x+6,Y);g.lineTo(x,Y+5);g.fill();if(x+13<b)g.fillRect(x+9,Y-1,3,3)}
   g.restore()}
 // a woven band. Every one mirrors itself, like embroidery on a border
+const plane=g=>{g.beginPath();g.roundRect(-13,-2.6,26,5.2,2.6);g.fill();for(const s of[1,-1]){g.beginPath();g.moveTo(3,0);g.lineTo(-4,12*s);g.lineTo(-8,12*s);g.lineTo(-4,0);g.fill();g.beginPath();g.moveTo(-9,0);g.lineTo(-12,6*s);g.lineTo(-14.5,6*s);g.lineTo(-13,0);g.fill()}};
+const heartAt=(g,x,y,z,fill)=>{g.beginPath();g.moveTo(x,y+z*.95);g.bezierCurveTo(x-z*1.5,y-z*.15,x-z*1.05,y-z*1.55,x,y-z*.75);g.bezierCurveTo(x+z*1.05,y-z*1.55,x+z*1.5,y-z*.15,x,y+z*.95);fill?g.fill():g.stroke()};
 function weave(g,x0,y0,w,h,kind,d){g.save();g.beginPath();g.rect(x0,y0,w,h);g.clip();g.translate(x0,y0);g.fillStyle=g.strokeStyle='#000';
+  if(kind=='hearts'){const rows=h>60?2:1,s=h>60?h/6:h/3,gp=s*2.6,off=d()*gp,solid=d()<.5;g.lineWidth=h>60?3.4:2.4; // a row of hearts, every other one open
+    for(let r=0;r<rows;r++){const cy=h*(rows==1?.56:r?.76:.3);for(let x=-gp+(r?gp/2:0)+off,i=0;x<w+gp;x+=gp,i++)heartAt(g,x,cy,s,solid||(i+r)%2==0)}}
+  if(kind=='planes'){const m=h/2,A=h*.2,L=w/(2+Math.floor(d()*2)),Y=x=>m+Math.sin(x/L*Math.PI*2)*A,s=h>60?1.5:.8; // a flight path
+    g.lineWidth=h>60?3.4:2.2;g.setLineDash([8*s,7*s]);g.beginPath();for(let x=0;x<=w;x+=3)x?g.lineTo(x,Y(x)):g.moveTo(x,Y(x));g.stroke();g.setLineDash([]);
+    for(let x=L*.25;x<w;x+=L*.5){const a=Math.atan2(Y(x+1)-Y(x-1),2);g.save();g.translate(x,Y(x));g.rotate(a);g.scale(s,s);g.fillStyle='#fff';g.beginPath();g.arc(0,0,16,0,7);g.fill();g.fillStyle='#000';plane(g);g.restore()}}
+  if(kind=='confetti'){const z=h>60?1:.6,rows=h>60?3:1,gp=26*z+8,ty=Math.floor(d()*4); // paper bits on a loose grid, tidy enough to read as a border
+    for(let r=0;r<rows;r++){const y=h*(rows==1?.5:(r+.5)/rows);for(let x=gp/2+(r%2?gp/2:0),i=0;x<w;x+=gp,i++){const t=(i+r+ty)%4,a=(d()-.5)*1.6,jx=(d()-.5)*5*z,jy=(d()-.5)*5*z;g.save();g.translate(x+jx,y+jy);g.rotate(a);g.scale(z,z);
+      if(t==0)g.fillRect(-8,-3,16,6);else if(t==1){g.beginPath();g.arc(0,0,5,0,7);g.fill()}else if(t==2){g.beginPath();g.moveTo(0,-7);g.lineTo(6.5,5);g.lineTo(-6.5,5);g.fill()}else{g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(-8,0);g.quadraticCurveTo(-4,-6,0,0);g.quadraticCurveTo(4,6,8,0);g.stroke()}g.restore()}}}
+  if(kind=='ticks'){const big=h>60,rows=big?2:1,s=big?h*.28:h*.6,gp=s*1.75,n=Math.floor(w/gp),x0=(w-n*gp)/2+gp/2,miss=Math.floor(d()*5);g.lineWidth=big?3:2.2;g.lineJoin=g.lineCap='round'; // a to-do list, mostly done
+    for(let r=0;r<rows;r++){const cy=h*(rows==1?.5:r?.73:.27);for(let i=0;i<n;i++){const x=x0+i*gp+(r?gp*.0:0),on=(i*7+r*3+miss)%5!=0;g.beginPath();g.roundRect(x-s/2,cy-s/2,s,s,s*.18);g.stroke();
+      if(on){g.lineWidth=big?4:3;g.beginPath();g.moveTo(x-s*.28,cy+s*.02);g.lineTo(x-s*.06,cy+s*.24);g.lineTo(x+s*.34,cy-s*.3);g.stroke();g.lineWidth=big?3:2.2}}}}
+  if(kind=='grid'){const c=h>60?16:10; // graph paper, and the year's numbers on it
+    for(let x=0;x<=w;x+=c)g.fillRect(x,0,1,h);for(let y=0;y<=h;y+=c)g.fillRect(0,y,w,1);g.fillRect(0,0,w,3);g.fillRect(0,h-3,w,3);
+    const n=Math.max(4,Math.round(w/(c*3))),P=[];let v=.35+d()*.2;for(let i=0;i<=n;i++){v+=i<n*.7?(d()-.55)*.24:.14+d()*.08;v=Math.max(.14,Math.min(.86,v));P.push([i/n*w,h-v*h])}
+    g.fillStyle='#fff';g.lineWidth=h>60?9:6;g.strokeStyle='#fff';g.lineJoin='round';g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
+    g.strokeStyle=g.fillStyle='#000';g.lineWidth=h>60?3.6:2.4;g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();P.forEach(([x,y])=>{g.beginPath();g.arc(x,y,h>60?4.6:3,0,7);g.fill()})}
   if(kind=='stitch'){const c=h>60?7.4:5.7,rows=Math.floor((h-1)/c)-(Math.floor((h-1)/c)%2?0:1),hr=rows>>1,k=hr+1+Math.floor(d()*2),cols=Math.floor(w/c)|1,mid=cols>>1,top=(h-rows*c)/2,left=(w-cols*c)/2;
     const ring=[],kindof=Math.floor(d()*3),core=Math.floor(d()*3),tip=d()<.6,gap=2+Math.floor(d()*2);for(let i=0,v=d()<.5;i<=2*k;v=!v)for(let e=v?(d()<.3?2:1):1+(d()<gap*.2);e--;)ring[i++]=v; // diamonds inside diamonds, with a flower or a cross in the middle
     const on=(u,v)=>{const s=u+v,m=Math.max(u,v);if(s<=2)return core==0?s<2:core==1?u==v||s==2&&m==2:s==1||s==0;if(kindof==0)return ring[s];if(kindof==1)return s<=hr?ring[s]:u==k||(u+v)%2==0&&tip;return u==v||s==hr||s==hr+1&&tip||u==k&&v%2==0};
@@ -369,15 +548,19 @@ function weave(g,x0,y0,w,h,kind,d){g.save();g.beginPath();g.rect(x0,y0,w,h);g.cl
 /* ---------- printing: drawn at a real 80 mm printer's 576 dots, in pure black or nothing ---------- */
 // the tablecloth under the bill
 const T=120;
-function cloth(){const c=document.createElement('canvas');c.width=c.height=T;const g=c.getContext('2d'),k=look.back,G=look.ground,small=['dots','petals'].includes(k),lite=towards(G,look.paper,small?.05:.038),deep=towards(G,NAVY,.025);g.fillStyle=G;g.fillRect(0,0,T,T);g.fillStyle=g.strokeStyle=lite;g.lineCap='round';
+function cloth(){const c=document.createElement('canvas');c.width=c.height=T;const g=c.getContext('2d'),k=look.back,G=look.ground,small=['dots','petals','hearts','confetti'].includes(k),lite=towards(G,look.paper,small?.05:k=='graph'||k=='routes'?.045:.038),deep=towards(G,NAVY,.025);g.fillStyle=G;g.fillRect(0,0,T,T);g.fillStyle=g.strokeStyle=lite;g.lineCap='round';
   if(k=='gingham'){g.globalAlpha=.62;g.fillRect(0,0,60,T);g.fillRect(0,0,T,60);g.globalAlpha=1}
   if(k=='stripes'){g.fillRect(0,0,60,T);g.fillStyle=deep;g.fillRect(88,0,4,T)}
   if(k=='dots')for(const[x,y]of[[30,30],[90,90]]){g.beginPath();g.arc(x,y,9,0,7);g.fill()}
   if(k=='tiles'){g.lineWidth=5;g.strokeRect(0,0,T,T);g.beginPath();g.moveTo(60,26);g.lineTo(94,60);g.lineTo(60,94);g.lineTo(26,60);g.closePath();g.fill()}
   if(k=='petals')for(const[X,Y]of[[30,30],[90,90]])for(let q=0;q<4;q++){g.save();g.translate(X,Y);g.rotate(q*Math.PI/2+Math.PI/4);g.beginPath();g.ellipse(13,0,10,5.5,0,0,7);g.fill();g.restore()}
+  if(k=='hearts')for(const[X,Y,s]of[[30,34,1.25],[90,94,1.25]]){g.beginPath();g.moveTo(X,Y+9*s);g.bezierCurveTo(X-15*s,Y-2*s,X-10*s,Y-16*s,X,Y-8*s);g.bezierCurveTo(X+10*s,Y-16*s,X+15*s,Y-2*s,X,Y+9*s);g.fill()}
+  if(k=='graph'){for(let i=0;i<=T;i+=20){g.lineWidth=i%60?1.2:2.6;g.beginPath();g.moveTo(i,0);g.lineTo(i,T);g.moveTo(0,i);g.lineTo(T,i);g.stroke()}}
+  if(k=='routes'){g.lineWidth=3;g.setLineDash([9,11]);g.beginPath();for(let x=0;x<=T;x+=2)g.lineTo(x,60+16*Math.sin(x/T*Math.PI*2));g.stroke();g.setLineDash([]);g.beginPath();g.arc(30,44,4.5,0,7);g.fill();g.beginPath();g.arc(90,76,4.5,0,7);g.fill()}
+  if(k=='confetti')for(const[x,y,a,s]of[[18,20,.5,0],[64,14,-.4,1],[100,48,.9,0],[34,72,-.8,1],[82,98,.3,0],[10,106,1.2,1],[58,52,0,2],[108,10,0,2]]){g.save();g.translate(x,y);g.rotate(a);if(s==2){g.beginPath();g.arc(0,0,4,0,7);g.fill()}else g.fillRect(-7,-2.6,14,5.2);g.restore()}
   return c}
 // the page and the picture share one cloth, so the picture has no visible edge
-function lay(){const s=document.body.style,i=$('.done img'),b=i.getBoundingClientRect(),fin=document.body.classList.contains('fin')&&b.height,k=fin?Math.min(b.width/1080,b.height/1920):.33,x=fin?b.left+(b.width-1080*k)/2:0,y=fin?b.top-new DOMMatrix(getComputedStyle(i).transform).m42+(b.height-1920*k)/2:0;
+function lay(){const s=document.body.style,i=$('.done img'),b=i.getBoundingClientRect(),fin=document.body.classList.contains('fin')&&b.height,nw=i.naturalWidth||1080,nh=i.naturalHeight||1920,k=fin?Math.min(b.width/nw,b.height/nh):.33,x=fin?b.left+(b.width-nw*k)/2:0,y=fin?b.top-new DOMMatrix(getComputedStyle(i).transform).m42+(b.height-nh*k)/2:0;
   document.documentElement.style.setProperty('--ground',look.ground);$('meta[name=theme-color]').content=look.ground;
   s.backgroundImage=`url(${cloth().toDataURL()})`;s.backgroundSize=T*k+'px';s.backgroundPosition=`${x}px ${y}px`}
 let roast=''; // the one-liner on the bill, see gubbi-says.js
@@ -402,12 +585,13 @@ const FACE={modern:{f:'"Inter Tight",sans-serif',z:28,w:[500,700]},vintage:{f:'"
 const ruler=document.createElement('canvas').getContext('2d');
 function compose(){
   const ops=[],shots=[],R=W-PAD,M=look.style=='modern',V=look.style=='vintage',F=FACE[look.style];let y=40,left=1e9,layer=0;rows=[];const d=dice(hash(code()));
-  const put=f=>ops.push([layer,f]),spot=f=>{layer=1;f();layer=0}; // spot: printed in the second ink
+  const put=f=>ops.push([layer,f]),spot=f=>{layer=1;f();layer=0},mk=n=>{marks[n]=y;if(gap.at==n){y+=gap.by;gap.cut=y;y+=gap.top}if(gap.at2==n)y+=gap.by2}; // spot: printed in the second ink
   const X=c=>PAD+c*CW,font=o=>`${F.w[o.b?1:0]} ${o.z||F.z}px ${o.f||F.f}`,even1=o=>F.pitch&&!o.f&&!o.z;
   const wide=(s,o={})=>{if(even1(o))return seg(s).length*CW*(o.sx||1);ruler.font=font(o);ruler.letterSpacing=(o.ls||0)+'px';return ruler.measureText(s).width*(o.sx||1)};
   const t=(s,x,o={})=>put(g=>{g.save();g.translate(x,o.y);g.scale(o.sx||1,o.sy||1);g.font=font(o);g.fillStyle=o.inv?'#fff':'#000';if(even1(o)){let k=0;for(const ch of seg(s)){g.fillText(ch,k,0);k+=CW}}else{g.letterSpacing=(o.ls||0)+'px';g.fillText(s,0,0)}g.restore()});
   const mid=(s,o={})=>t(s,M?PAD:(W-wide(s,o))/2,o),end=(s,o={})=>t(s,R-wide(s,o),o);
   const rule=(k=look.rule)=>{const Y=y;put(g=>rules(g,Y,k));y+=22};
+  const fold=(s,w,o)=>{const L=[];let l='';for(const x of s.split(' '))if(l&&wide(l+' '+x,o)>w){L.push(l);l=x}else l=l?l+' '+x:x;L.push(l);return L};
   const block=(x,Y)=>put(g=>{g.fillStyle='#000';g.fillRect(x+1,Y-20,CW-2,25)});
   // prints only the letters that have been typed so far, with a block where the next one lands
   const live=(s,x,o)=>{const n=seg(s).length,k=Math.max(0,Math.min(n,left)),a=seg(s).slice(0,k).join('');if(k)t(a,x,o);if(left>=0&&left<n)block(x+wide(a,o),o.y);left-=n};
@@ -417,21 +601,34 @@ function compose(){
   // a bill with photos has its own layout: a shorter title, the photos first with their words under them, then only the lines that have none
   const P6=bill.filter(b=>photos[b.photo]),album=finished&&P6.length;
   const H0=!album?look.head:look.head=='mstack'?'mline1':look.head=='mbig'&&P6.length>2?'mrow':look.head;
-  if(H0=='mbig'){t('My bill',PAD-1,{y:66,z:34,b:1,ls:-1});t(''+YEAR,PAD-10,{y:254,z:226,b:1,ls:-12});y=314}
-  else if(H0=='mrow'){t('My bill',PAD-4,{y:98,z:78,b:1,ls:-3.5});end(''+YEAR,{y:98,z:78,ls:-3.5});y=156}
-  else if(H0=='mstack'){['My','year,','billed.'].forEach((s,i)=>t(s,PAD-6,{y:112+i*96,z:112,b:1,ls:-6}));end(''+YEAR,{y:64,z:34,b:1,ls:-1});y=364}
-  else if(H0=='mline1'){t('My year, billed.',PAD-4,{y:92,z:69,b:1,ls:-3.2});y=150}
-  else if(H0=='mband'){spot(()=>{put(g=>{g.fillStyle='#000';g.fillRect(0,0,W,132)});t('My bill',PAD-4,{y:94,z:78,b:1,ls:-3.5,inv:1});end(''+YEAR,{y:94,z:78,ls:-3.5,inv:1})});y=178}
-  else if(H0=='match'){put(g=>{g.fillStyle='#000';const n=23;for(let i=0;i<n;i+=1){if(i%2)continue;const a=Math.PI+i/n*Math.PI,b=a+Math.PI/n;g.beginPath();for(const[q,s]of[[a,60],[a,i%4?96:106],[b,i%4?96:106],[b,60]])g.lineTo(W/2+Math.cos(q)*s,138+Math.sin(q)*s);g.fill()}g.fillRect(PAD+60,142,W-PAD*2-120,2.4)});pic('side',88,W/2,74);mid('My '+YEAR+' Bill',{y:194,f:SERIF,z:54,b:1});y=232}
-  else if(H0=='memo'){mid('CASH MEMO',{y:62,f:SERIF,z:23,b:1,ls:7});mid('My '+YEAR+' Bill',{y:126,f:SERIF,z:66,b:1});put(g=>rules(g,152,'diamonds'));y=196}
-  else if(H0=='crest'){pic('side',92,W/2,34);mid('GUBBI & SONS',{y:154,f:SERIF,z:48,b:1,ls:2});mid('dealers in the year '+YEAR,{y:186,f:SERIF,z:24});y=226}
-  else if(H0=='arch'){put(g=>{const s=seg('MY '+YEAR+' BILL'),rad=560;g.fillStyle='#000';g.font=`700 60px ${SERIF}`;const w=s.map(c=>g.measureText(c).width+5),all=w.reduce((a,b)=>a+b,0);let k=-all/2;s.forEach((c,i)=>{const a=(k+w[i]/2)/rad;k+=w[i];g.save();g.translate(W/2+Math.sin(a)*rad,88+rad-Math.cos(a)*rad);g.rotate(a);g.fillText(c,-g.measureText(c).width/2,0);g.restore()})});mid('all sorts of days, sold loose',{y:142,f:SERIF,z:24});y=186}
+  const YR=kind=='goals'?(more()?''+more():''):''+YEAR;
+  const KK=kind=='goals'&&YR?{...K(),title:YR+' Goals',line1:`My ${YR} goals.`}:K(),fz=(s,o,lim=R-PAD)=>{let z=o.z;while(z>20&&wide(s,{...o,z})>lim)z-=2;return{...o,z}};
+  if(H0=='mbig'){const big=YR||KK.short;t(YR?KK.short:'my',PAD-1,{y:66,z:34,b:1,ls:-1});t(big,PAD-10,fz(big,{y:254,z:226,b:1,ls:-12},R-PAD+20));y=314}
+  else if(H0=='mrow'){t(KK.row,PAD-4,fz(KK.row,{y:98,z:78,b:1,ls:-3.5},R-PAD-wide(YR,{z:78,ls:-3.5})-28));end(YR,{y:98,z:78,ls:-3.5});y=156}
+  else if(H0=='mstack'){KK.stack.forEach((s,i)=>t(s,PAD-6,{y:112+i*96,z:112,b:1,ls:-6}));end(YR,{y:64,z:34,b:1,ls:-1});y=364}
+  else if(H0=='mline1'){t(KK.line1,PAD-4,fz(KK.line1,{y:92,z:69,b:1,ls:-3.2}));y=150}
+  else if(H0=='mband'){spot(()=>{put(g=>{g.fillStyle='#000';g.fillRect(0,0,W,132)});t(KK.row,PAD-4,fz(KK.row,{y:94,z:78,b:1,ls:-3.5,inv:1},R-PAD-wide(YR,{z:78,ls:-3.5})-28));end(YR,{y:94,z:78,ls:-3.5,inv:1})});y=178}
+  else if(H0=='match'){put(g=>{g.fillStyle='#000';const n=23;for(let i=0;i<n;i+=1){if(i%2)continue;const a=Math.PI+i/n*Math.PI,b=a+Math.PI/n;g.beginPath();for(const[q,s]of[[a,60],[a,i%4?96:106],[b,i%4?96:106],[b,60]])g.lineTo(W/2+Math.cos(q)*s,138+Math.sin(q)*s);g.fill()}g.fillRect(PAD+60,142,W-PAD*2-120,2.4)});pic('side',88,W/2,74);mid(KK.title,fz(KK.title,{y:194,f:SERIF,z:54,b:1}));y=232}
+  else if(H0=='memo'){mid(KK.memo,{y:62,f:SERIF,z:23,b:1,ls:7});mid(KK.title,fz(KK.title,{y:126,f:SERIF,z:66,b:1}));put(g=>rules(g,152,'diamonds'));y=196}
+  else if(H0=='crest'){pic('side',92,W/2,34);mid('GUBBI & SONS',{y:154,f:SERIF,z:48,b:1,ls:2});mid(KK.crest,{y:186,f:SERIF,z:24});y=226}
+  else if(H0=='arch'){put(g=>{const s=seg(KK.title.toUpperCase()),rad=560;g.fillStyle='#000';let fs=60;g.font=`700 ${fs}px ${SERIF}`;while(fs>36&&s.reduce((a,c)=>a+g.measureText(c).width+5,0)>470)g.font=`700 ${fs-=2}px ${SERIF}`;const w=s.map(c=>g.measureText(c).width+5),all=w.reduce((a,b)=>a+b,0);let k=-all/2;s.forEach((c,i)=>{const a=(k+w[i]/2)/rad;k+=w[i];g.save();g.translate(W/2+Math.sin(a)*rad,88+rad-Math.cos(a)*rad);g.rotate(a);g.fillText(c,-g.measureText(c).width/2,0);g.restore()})});mid(KK.arch,{y:142,f:SERIF,z:24});y=186}
 
   /* who and when */
   const who=mode=='name'?said:name,on=mode=='name'&&said&&!finished,lab=(s,o)=>t(s,PAD,V?{...o,f:SERIF,z:25}:o);
-  if(who){lab(V?'M/s.':'customer',{y});t(who,R-wide(who,{b:1})-(on?CW:0),{y,b:1});if(on)block(R-CW,y);y+=36}
-  lab(V?'Date':'printed',{y});end(stamp(),{y});y+=26;rule();
+  if(who&&!(KK.strip&&!album)){lab(KK.who[V?1:0],{y});t(who,R-wide(who,{b:1})-(on?CW:0),{y,b:1});if(on)block(R-CW,y);y+=36}
+  lab(V?'Date':'printed',{y});end(stamp(),{y});
+  const ex=more(),yrs=ex?YEAR-ex:0,ago=n=>n<1?'this year':n==1?'1 year':n+' years';
+  const xrow=!ex||KK.strip?0:kind=='friends'?[V?'Friends since':'friends since',`${ex} · ${ago(yrs)}`]:kind=='love'?[V?'Together since':'together since',''+ex]:kind=='work'?[V?'In service since':'employee since',`${ex} · ${ago(yrs)} served`]:0;
+  if(xrow){y+=36;lab(xrow[0],{y});end(xrow[1],{y})}
+  y+=26;rule();
+  // a trip bill is also a boarding pass: from home, to wherever you went
+  if(KK.strip&&who.trim()&&!album){const to=who.trim().toUpperCase(),big=V?{f:SERIF,z:50,b:1}:{z:52,b:1,ls:-2},sm=V?{f:SERIF,z:21}:{z:19},half=(R-PAD)/2-46,o2=fz(to,big,half),hw=wide('HOME',big);
+    y+=34;t('from',PAD,{...sm,y});end('to',{...sm,y});y+=50;t('HOME',PAD,{...big,y});end(to,{...o2,y});
+    const a=PAD+hw+16,b=R-wide(to,o2)-16,cy=y-17,Y0=y;put(g=>{g.fillStyle='#000';for(let x=a;x<b-6;x+=13)g.fillRect(x,cy-1.2,7,2.4);const cx=(a+b)/2;g.fillStyle=V?'#000':'#000';g.save();g.translate(cx,cy);g.fillStyle='#fff';g.fillRect(-24,-20,48,40);g.fillStyle='#000';
+      g.beginPath();g.roundRect(-17,-3,34,6,3);g.fill();for(const s of[1,-1]){g.beginPath();g.moveTo(3,0);g.lineTo(-5,15*s);g.lineTo(-10,15*s);g.lineTo(-5,0);g.fill();g.beginPath();g.moveTo(-11,0);g.lineTo(-15,7*s);g.lineTo(-18,7*s);g.lineTo(-16,0);g.fill()}g.restore()});
+    y+=30;t(ex?`${ex} day${ex>1?'s':''}, window seat`:'seat 1A, by the window',PAD,{...sm,y:y-4});end('boarding: whenever',{...sm,y:y-4});y+=20;rule()}
 
+  mk('items');
   /* the photo frames. 'nothing' marks the paper around a cut-out shape, see draw() */
   const nothing='#0f0',shot=(b,x,Y,w,h,first)=>{const night=M&&dark(look.paper),K=finished?look.frame:V?'corners':'plain',dd=dice(hash(b.line)),im=(w,h)=>crop(b.photo,w,h,M?2:1,night);
     const e={corners:7,stamp:13,deckle:10,keyline:10,tape:8}[K]||0;
@@ -475,21 +672,22 @@ function compose(){
     y-=V?8:12}
 
   /* the lines */
-  const draft=mode=='own'&&said&&!finished?{line:said,n:1,note:'',draft:1}:null,list=album?bill.filter(b=>!photos[b.photo]):draft?[...bill,draft]:bill,NX=M?Math.max(X(6.2),PAD+16+Math.max(0,...list.map(b=>wide(b.n.toLocaleString('en-IN')+'×',{b:1})))):X(7);
-  if(!list.length&&album);else if(!list.length){y+=36;mid('press what your year was made of',{y});y+=42}
-  else{const tb=look.table=='big'&&list.length>6?'lines':look.table,cols=tb!='leaders',tint=f=>tb=='ruled'?spot(f):f();if(album)y+=V&&cols?30:2;const top0=y-22;if(V&&cols){if(album)put(g=>{g.fillStyle='#000';g.fillRect(PAD,top0,R-PAD,1.6)});y+=8;t('Qty.',X(1.6),{y,f:SERIF,z:21});t('Particulars',NX,{y,f:SERIF,z:21});end('Remarks',{y,f:SERIF,z:21});const Y=y+11;put(g=>{g.fillStyle='#000';g.fillRect(PAD,Y,R-PAD,1.6)});y+=8}else y+=14;
+  const S=roomy.pad?1:Math.min(roomy.s,M?1.65:1.55),IZ=S>1.01?{z:Math.round(F.z*S)}:{},NZ=S>1.01?(M?{z:Math.round(21*(1+(S-1)*.7)),ls:.6}:{z:Math.round(F.z*(1+(S-1)*.7))}):null,PY=v=>Math.round(v*roomy.s);
+  const draft=mode=='own'&&said&&!finished?{...parse(said),note:'',draft:1}:null,list=album?bill.filter(b=>!photos[b.photo]):draft?[...bill,draft]:bill,NX=KK.check?PAD+Math.round(34*S)+20:M?Math.max(X(6.2),PAD+16*S+Math.max(0,...list.map(b=>wide(b.n.toLocaleString('en-IN')+'×',{b:1,...IZ})))):Math.max(X(7),PAD+CW*1.6+Math.max(0,...list.map(b=>wide(b.n.toLocaleString('en-IN'),{b:1,...IZ}))));
+  if(!list.length&&album);else if(!list.length){y+=36;mid(KK.empty,{y});y+=42}
+  else{const tb=KK.check&&!['lines','open','ruled','ledger'].includes(look.table)?'lines':look.table=='big'&&list.length>6?'lines':look.table,cols=tb!='leaders',tint=f=>tb=='ruled'?spot(f):f();if(album)y+=V&&cols?30:2;const top0=y-22;if(V&&cols){if(album)put(g=>{g.fillStyle='#000';g.fillRect(PAD,top0,R-PAD,1.6)});y+=8;if(KK.check){t('Done',PAD,{y,f:SERIF,z:21});t('Goal',NX,{y,f:SERIF,z:21})}else{t('Qty.',X(1.6),{y,f:SERIF,z:21});t('Particulars',NX,{y,f:SERIF,z:21});end('Remarks',{y,f:SERIF,z:21})}const Y=y+11;put(g=>{g.fillStyle='#000';g.fillRect(PAD,Y,R-PAD,1.6)});y+=8}else y+=14;
     const BQ=tb=='big'?PAD+20+Math.max(...list.map(b=>wide(b.n.toLocaleString('en-IN'),{z:54,b:1,ls:-2}))):0;let odd=0;
-    for(const it of list){const top=y,slot=ops.length;odd^=1;left=typing&&typing.it==it?typing.n:1e9;y+=32;const asking=mode=='verdict'&&it==sel&&!finished,q=it.n.toLocaleString('en-IN')+(V?'':'×');
+    for(const it of list){const top=y,slot=ops.length;odd^=1;left=typing&&typing.it==it?typing.n:1e9;y+=PY(36);const asking=mode=='line'&&it==sel&&!finished,q=it.n.toLocaleString('en-IN')+(V?'':'×');
       if(tb=='big'){const n=it.n.toLocaleString('en-IN'),L=[];let l='';for(const w of it.line.split(' '))if(l&&wide(l+' '+w,{b:1})>R-BQ){L.push(l);l=w}else l+=(l?' ':'')+w;L.push(l);y-=6;live(n,PAD-2,{y:y+24,z:54,b:1,ls:-2});L.forEach((l,i)=>{if(i)y+=30;live(l,BQ,{y,b:1})});if(it.draft)block(BQ+wide(L[L.length-1],{b:1})+3,y);y+=27;if(it.note||asking){live(it.note||'',BQ,{y,z:20,ls:.6});if(asking)block(BQ+wide(it.note||'',{z:20,ls:.6})+3,y)}y+=19;const Y=y;put(g=>{g.fillStyle='#000';g.fillRect(PAD,Y,R-PAD,1)});y+=8;if(!it.draft)rows.push([top,y,it]);continue}
-      live(q,M?PAD:Math.max(PAD,X(V?5:6)-wide(q,{b:1})),{y,b:1});
-      const L=wrap(it.line,COLS-8);L.forEach((l,i)=>{if(i)y+=34;live(l,NX,{y})});const last=NX+wide(L[L.length-1]);
+      if(KK.check){const bx=Math.round(30*S),Y=y-bx*.78;put(g=>{g.strokeStyle='#000';g.lineWidth=V?2.4:2.8;g.beginPath();g.roundRect(PAD+1,Y,bx,bx,M?bx*.2:2);g.stroke()})}else live(q,M?PAD:Math.max(PAD,(S>1.01?NX-CW*1.6:X(V?5:6))-wide(q,{b:1,...IZ})),{y,b:1,...IZ});
+      const L=S>1.01?fold(it.line,R-NX-CW,IZ):wrap(it.line,COLS-8);L.forEach((l,i)=>{if(i)y+=Math.round(34*S);live(l,NX,{y,...IZ})});const last=NX+wide(L[L.length-1],IZ);
       if(it.draft)block(last,y);
-      if(it.note){const o=M?{z:21,ls:.6}:{},w=wide(it.note,o);const chip=tb=='chips'&&!asking;let broke=0;if(last+CW*1.8+w+(chip?18:0)>R){y+=32;broke=1}
+      if(it.note){const o=NZ||(M?{z:21,ls:.6}:{}),w=wide(it.note,o);const chip=tb=='chips'&&!asking;let broke=0;if(last+CW*1.8+w+(chip?18:0)>R){y+=PY(32);broke=1}
         if(chip){if(left>=0){const Y=y;put(g=>{g.fillStyle='#fff';g.fillRect(R-w-22,Y-22,w+22,30)});spot(()=>{put(g=>{g.fillStyle='#000';g.beginPath();g.roundRect(R-w-22,Y-22,w+22,30,15);g.fill()});t(it.note,R-w-11,{...o,y:Y,inv:1})})}left-=seg(it.note).length}
         else{live(it.note,R-w-(asking?CW:0),{...o,y});if(asking)block(R-CW,y)}
         if(tb=='leaders'&&left>=0){const Y=y-3,a=broke?NX:last+12,b=R-w-12;put(g=>{g.fillStyle='#000';for(let x=b;x>a;x-=9)g.fillRect(x,Y,2.4,2.4)})}}
       const p=pics[it.doodle];if(p){const w=240,h=w*p.height/p.width,Y=y+14;if(left>=0)put(g=>g.drawImage(p,(W-w)/2,Y,w,h));y+=h+14}
-      y+=16;const Y=y-1;
+      y+=PY(20);const Y=y-1;
       if(M){if(tb=='lines'||tb=='chips'){put(g=>{g.fillStyle='#000';g.fillRect(PAD,Y,R-PAD,1)});y+=4}else if(tb=='zebra'){y+=2;const Z=y;if(odd)ops.splice(slot,0,[0,g=>{g.fillStyle=dark(look.paper)?'#c6c6c6':'#e2e2e2';g.fillRect(PAD-12,top+4,R-PAD+24,Z-top-2)}])}else y-=4}
       else if(cols)tint(()=>put(g=>{g.fillStyle='#000';if(tb=='ledger')for(let x=PAD;x<R;x+=6)g.fillRect(x,Y,2,1.6);else g.fillRect(tb=='boxed'?PAD-7:PAD,Y,R-PAD+(tb=='boxed'?14:0),1.5)}));else y-=6;
       if(!it.draft)rows.push([top,y,it])}
@@ -498,13 +696,30 @@ function compose(){
   // while you are still adding things: just a small strip
   if(P6.length&&!finished){y+=18;P6.forEach((b,i)=>shot(b,PAD+i*88,y,76,76));y+=82}
 
-  if(finished){y+=M?18:10;if(!M)rule();y+=26;
+  if(finished){mk('info');y+=M?18:10;if(!M)rule();y+=26;
     const top=[...bill].sort((a,b)=>b.n-a.n)[0],w=top.k||top.line,P=[...new Set(bill.map(b=>b.paid).filter(Boolean))],hv=mood()=='heavy';
-    const I3=[...(bill.length>2&&seg(w).length<27?[['mostly',w]]:[]),['paid with',hv?'love':P.length?P[seed%P.length]:'loose change'],['change',hv?'a little':look.change]],n3=I3.length,cw=(R-PAD)/n3,small=V?{f:SERIF,z:21}:{z:19},val=V?{f:SERIF,z:26,b:1}:{z:23,b:1};
-    if(look.info=='words'){const o=V?{f:SERIF,z:28}:{z:29},L=[];let l='';for(const s of I3.map(([a,b])=>a=='change'?`change: ${b}.`:`${a} ${b}${a=='mostly'?',':'.'}`).join(' ').split(' '))if(l&&wide(l+' '+s,o)>R-PAD-(V?50:20)){L.push(l);l=s}else l+=(l?' ':'')+s;L.push(l);y+=2;L.forEach(s=>{mid(s,{...o,y});y+=35});y-=4}
+    const I3=roomy.lite>2||KK.noinfo?[]:[[KK.info[0],hv?'love':KK.mine&&P.length?P[seed%P.length]:Array.isArray(KK.paid)?KK.paid[seed%KK.paid.length]:KK.paid],[KK.info[1],hv?'a little':KK.change?KK.change[Math.max(0,CHANGE.indexOf(look.change))%KK.change.length]:look.change]],n3=I3.length,cw=(R-PAD)/n3,small=V?{f:SERIF,z:19}:{z:17},val=V?{f:SERIF,z:22,b:1}:{z:20,b:1};
+    if(!I3.length)y-=26;else if(look.info=='words'){const o=V?{f:SERIF,z:28}:{z:29},L=[];let l='';for(const s of I3.map(([a,b])=>a=='mostly'?`${a} ${b},`:a=='paid with'?`${a} ${b}.`:`${a}: ${b}.`).join(' ').split(' '))if(l&&wide(l+' '+s,o)>R-PAD-(V?50:20)){L.push(l);l=s}else l+=(l?' ':'')+s;L.push(l);y+=2;L.forEach(s=>{mid(s,{...o,y});y+=35});y-=4}
     else if(look.info=='cols'&&I3.every(i=>wide(i[1],val)*.86<cw-16)){I3.forEach(([a,b],i)=>{const x=PAD+i*cw,k=Math.min(1,(cw-16)/wide(b,val)),c=(s,o,k=1)=>t(s,V?x+(cw-wide(s,o)*k)/2:x,{...o,sx:k});c(a,{...small,y});c(b,{...val,y:y+30},k);if(V&&i){const Y=y;put(g=>{g.fillStyle='#000';g.fillRect(x,Y-20,1.5,56)})}});y+=66}
-    else I3.forEach(([a,b])=>{lab(a,{y});end(b,{y});y+=36});y-=8;
+    else I3.forEach(([a,b])=>{const q=V?{f:SERIF,z:21}:{z:20};t(a,PAD,{...q,y});end(b,{...q,y});y+=30});y-=8;
+    /* a little maths, or a little review: only some kinds */
+    const mo=V?{f:SERIF,z:24}:{z:22},say1=s=>{y+=10;even(s,40).forEach(l=>{mid(l,{...mo,y});y+=30});y+=6};
+    if(KK.maths&&top.n>=12){const n=top.n,line=top.k||top.line,per=n/365>=1.5?[Math.round(n/365),'a day']:n/52>=1.5?[Math.round(n/52),'a week']:n/12>=1?[Math.round(n/12),'a month']:0;if(per)say1(`that’s about ${per[0]} ${line} ${per[1]}.`)}
+    if(KK.stamp&&ex&&top.n/ex>=1.5)say1(`that’s about ${Math.round(top.n/ex)} ${top.k||top.line} a day.`);
+    if(KK.heart&&ex){const days=Math.max(1,Math.round((Date.now()-new Date(ex,0,1))/864e5));say1(`about ${num(days)} days together, give or take.`)}
+    if(KK.review){const has=k=>bill.some(b=>b.k==k),R5=[['work-life balance',bill.reduce((a,b)=>a+(b.mood||0),0)<0?1:2],['salary',has('promotion')?3:1+seed%2],['the people',has('good work friends')?5:3+seed%2],['the chai',has('chai breaks')?5:4]];
+      y+=24;if(V)t('Performance review',PAD,{f:SERIF,z:22,b:1,y}),y+=34;else t('performance review',PAD,{z:19,b:1,y}),y+=32;const ro=V?{f:SERIF,z:22}:{z:22};
+      R5.forEach(([a,n])=>{t(a,PAD,{...ro,y,z:V?20:19});const Y=y-8;put(g=>{g.fillStyle=g.strokeStyle='#000';g.lineWidth=2;for(let i=0;i<5;i++){const cx=R-9-(4-i)*23;g.beginPath();for(let j=0;j<10;j++){const q=-Math.PI/2+j*Math.PI/5,rr=j%2?3.8:9;g.lineTo(cx+Math.cos(q)*rr,Y+Math.sin(q)*rr)}g.closePath();i<n?g.fill():g.stroke()}});y+=26});y+=6}
 
+    if(KK.meter&&bill.length){const n=bill.length,how=b=>b.mood>0||/\b(DONE|PROUD|DID IT|GOT IT|NAILED|WENT|FINALLY|YES|ACHIEVED|DONE-ISH)\b/.test(b.note||'')&&!/ISH/.test(b.note||'')?1:b.mood<0||/NEXT YEAR|MONDAY|SNOOZ|ROLLED|SOMEDAY|NOPE|^HA$|NOT YET|SKIPPED/.test(b.note||'')?-1:0,done=bill.filter(b=>how(b)>0).length,half=bill.filter(b=>!how(b)).length,left=n-done-half,set=ex&&ex>=n?ex:0,pc=Math.round((done+half/2)/(set||n)*100),
+      lo=V?{f:SERIF,z:22,b:1}:{z:19,b:1},ro=V?{f:SERIF,z:22}:{z:22},BH=V?16:18;
+      y+=24;t(V?'Progress':'progress',PAD,{...lo,y});end(`${pc}% done`,{...lo,y});y+=16;const Y0=y,seg=set||n,gw=(R-PAD)/seg;
+      put(g=>{g.strokeStyle='#000';g.lineWidth=2.4;g.beginPath();g.roundRect(PAD,Y0,R-PAD,BH,V?2:BH/2);g.stroke()});
+      spot(()=>put(g=>{g.save();g.beginPath();g.roundRect(PAD,Y0,R-PAD,BH,V?2:BH/2);g.clip();g.fillStyle='#000';g.fillRect(PAD,Y0,(R-PAD)*(done/seg),BH);
+        for(let x=PAD+(R-PAD)*(done/seg);x<PAD+(R-PAD)*((done+half)/seg);x+=7)g.fillRect(x,Y0,3.5,BH);g.restore()}));
+      if(seg<=24)put(g=>{g.fillStyle='#000';for(let i=1;i<seg;i++)g.fillRect(PAD+i*gw-.8,Y0+3,1.6,BH-6)});
+      y+=BH+34;t(`done ${done} · halfway ${half} · next year ${left+(set?set-n:0)}`,PAD,{...ro,y});y+=8}
+    mk('total');
     /* the total */
     const word=total(),Y=y,S=look.sum;
     spot(()=>{
@@ -517,6 +732,7 @@ function compose(){
         const k=Math.min(1,(R-PAD-(tight?70:30))/wide(word,o));t(word,(W-wide(word,o)*k)/2,{...o,y:y+(tight?112:118),sx:k});
         if(S=='stamp')put(g=>g.restore());y+=142}});
 
+    mk('roast');
     /* gubbi and her roast */
     const Q=y+26,B0=look.bird;
     if(look.talk!='under'){const rt=look.talk=='right',bub=look.talk=='bubble',o=V?{f:SERIF,z:28}:{b:1},L=even(roast,24),w={plain:104,artist:142,laptop:158,pencil:132,side:132,tiny:62}[B0]||110,bw=Math.max(...L.map(s=>wide(s,o))),lh=36,H1=w*birds[B0=='tiny'?'plain':B0].height/birds[B0=='tiny'?'plain':B0].width,hh=Math.max(H1,L.length*lh+(bub?30:0)),block0=w+(bub?48:28)+bw,x0=V?Math.max(PAD,(W-block0)/2):rt?R-block0:PAD;
@@ -527,10 +743,48 @@ function compose(){
       else if(B0=='tiny')y=Q+pic('plain',46,W/2+(seed%2?70:-70),Q)+12;
       else y=Q+pic(B0,{plain:104,artist:150,laptop:166,pencil:134,side:134}[B0],W/2,Q)+12;
       y+=32;even(roast,33).forEach(s=>{mid(s,V?{y,f:SERIF,z:28}:{y});y+=34});y+=4}
-    if(album)y+=M?4:14;else{const B=y;spot(()=>put(g=>weave(g,M?0:PAD,B,M?W:W-PAD*2,96,look.weave,d)));y+=96+40}
+    /* only on some kinds: two lines to sign, a manager who never approves, the small print */
+    const so=V?{f:SERIF,z:22}:{z:19},FINE=[].concat(KK.fine||[]),fine=FINE.length?FINE[seed%FINE.length]:'';
+    const signs=roomy.lite<4&&((KK.sign&&KK.heart)||KK.pledge);if(signs){const ns=KK.pledge?['signed: me','witness: future me']:KK.approve?['approved by: nobody']:name.split(/\s*(?:&|\band\b|\+|,)\s*/i).filter(Boolean).slice(0,2),two=ns.length==2?ns:['you',ns[0]||'them'],L=KK.approve||KK.pledge?ns:two,gap=40,w2=(R-PAD-gap*(L.length-1))/L.length;
+      y+=18;L.forEach((s,i)=>{const x=PAD+i*(w2+gap),Y=y;put(g=>{g.fillStyle='#000';g.fillRect(x,Y,w2,2)});t(s,x,{...so,y:y+28})});y+=70}
+    // love: a small heart between the two lines
+    if(KK.heart&&signs){const Y=y-70,cx=W/2,s=1;spot(()=>put(g=>{g.fillStyle='#000';g.beginPath();g.moveTo(cx,Y+8);g.bezierCurveTo(cx-14,Y-2,cx-10,Y-16,cx,Y-9);g.bezierCurveTo(cx+10,Y-16,cx+14,Y-2,cx,Y+8);g.fill()}))}
+    // friends: a loyalty card, one hole punched for every year
+    if(KK.punch&&ex){const n=10,gp=(R-PAD)/n,f=Math.max(1,Math.min(n,yrs)),Y=y+14;t(V?'Loyalty card':'loyalty card',PAD,{...so,y});y+=30;
+      put(g=>{g.fillStyle=g.strokeStyle='#000';g.lineWidth=2.4;for(let i=0;i<n;i++){const cx=PAD+gp*(i+.5);g.beginPath();g.arc(cx,Y+16,gp*.32,0,7);i<f?g.fill():g.stroke()}});
+      y+=48;t(yrs>=10?`${yrs} years. every chai is on the house now.`:`${ago(yrs)} in. ${10-f} more and the next chai’s free.`,PAD,{...so,y});y+=40}
+    // a trip: a passport stamp beside the small print
+    if(KK.stamp&&!album){const place=(name||'somewhere').trim().toUpperCase(),Y=y+78,cx=R-82,when=stamp().split(',')[0].toUpperCase();
+      spot(()=>put(g=>{g.save();g.translate(cx,Y);g.rotate(-.18);g.strokeStyle=g.fillStyle='#000';g.lineWidth=4;g.beginPath();g.arc(0,0,70,0,7);g.stroke();g.lineWidth=1.6;g.beginPath();g.arc(0,0,61,0,7);g.stroke();
+        const ff=z=>`700 ${z}px ${V?SERIF:F.f}`;g.textAlign='center';g.font=ff(15);g.fillText('ARRIVED',0,-30);let z=30;g.font=ff(z);while(z>14&&g.measureText(place).width>104)g.font=ff(z-=2);g.fillText(place,0,z*.36);g.font=ff(13);g.fillText(when,0,36);
+        g.fillRect(-46,-22,92,2);g.fillRect(-46,20,92,2);g.restore()}));
+      const L=even(fine,22);let v=Y-((L.length-1)*28)/2+6;L.forEach(s=>{t(s,PAD,{...so,y:v});v+=28});y+=170}
+    else if(fine&&!signs&&roomy.lite<2){even(fine,40).forEach(s=>{mid(s,{...so,y});y+=27});y+=12}
+    /* a wide bill has a whole page on the right: the year in figures, the top three, and a coupon to cut out */
+    if(finished&&shape=='wide'&&!album&&bill.length&&spreadLv){mk('spread');const goal=!!KK.check,hd=V?{f:SERIF,z:24,b:1}:{z:18,b:1,ls:1.6},cap=s=>V?s:s.toUpperCase(),gp=18,tw=(R-PAD-gp*2)/3,TH=92,
+      cut=(s,o,w)=>{if(wide(s,o)<=w)return s;let x=s;while(x.length>2&&wide(x+'…',o)>w)x=x.slice(0,-1);return x.trimEnd()+'…'},box=(x,Y,w,h,dash)=>put(g=>{g.strokeStyle='#000';g.lineWidth=V?2:2.6;if(dash)g.setLineDash(V?[9,7]:[12,8]);g.beginPath();g.roundRect(x,Y,w,h,V?2:14);g.stroke();g.setLineDash([])});
+      const sum=bill.reduce((a,b)=>a+(+b.n||0),0),fmt=n=>n.toLocaleString('en-IN'),day=sum/365;
+      const tiles=goal?[[''+bill.length,'goals'],['','ticked'],[YR||'','for']]:[[''+bill.length,'lines'],[fmt(sum),'counted in all'],[day>=10?fmt(Math.round(day)):day>=.1?day.toFixed(1):'<0.1','a day']];
+      y+=20;t(cap(goal?'at a glance':'in figures'),PAD,{...hd,y});y+=22;
+      tiles.forEach(([v,l],i)=>{const x=PAD+i*(tw+gp),Y=y,big={z:V?38:42,b:1,ls:V?0:-1.2,...(V?{f:SERIF}:{})};box(x,Y,tw,TH);
+        if(v){let z=big.z;while(z>22&&wide(v,{...big,z})>tw-32)z-=2;t(v,x+16,{...big,z,y:Y+50})}else put(g=>{g.fillStyle='#000';g.fillRect(x+16,Y+52,tw-32,2)});
+        t(cut(l,so,tw-32),x+16,{...so,y:Y+TH-16})});y+=TH+40;
+      if(spreadLv<3);else if(goal){t(cap('notes'),PAD,{...hd,y});y+=24;for(let i=0;i<3;i++){const Y=y+i*46+30;put(g=>{g.fillStyle='#000';g.fillRect(PAD,Y,R-PAD,1.6)})}y+=3*46+40}
+      else if(bill.length>=3){const top=[...bill].filter(b=>+b.n>0).sort((a,b)=>b.n-a.n).slice(0,3),mx=Math.log10(top[0].n+1),nw=Math.round((R-PAD)*.38),vo=V?{f:SERIF,z:24,b:1}:{z:22,b:1},vw=Math.max(...top.map(b=>wide(fmt(b.n),vo)))+14,bw=R-PAD-nw-vw;
+        t(cap('top three'),PAD,{...hd,y});y+=22;
+        top.forEach(b=>{const Y=y,k=Math.max(.06,Math.log10(+b.n+1)/mx),L=Math.max(10,Math.round(bw*k)),bx=PAD+nw,bh=V?16:20;
+          t(cut(b.line,so,nw-14),PAD,{...so,y:Y+24});
+          spot(()=>put(g=>{g.fillStyle='#000';if(V){for(let x=0;x<L;x+=10)g.fillRect(bx+x,Y+10,Math.min(7,L-x),bh)}else{g.beginPath();g.roundRect(bx,Y+8,L,bh,bh/2);g.fill()}}));
+          t(fmt(+b.n),R-wide(fmt(+b.n),vo),{...vo,y:Y+26});y+=44});y+=24}
+      if(spreadLv>=2){const NEXT=goal&&YR?+YR:YEAR+1,deal2={year:'one more year like this.',friends:'one more trip, together.',trip:'one more window seat.',love:'one hug, no expiry.',work:'one day off. no questions.',goals:'one fresh start, any monday.'}[kind]||'one more year like this.',CH=138,Y=y;
+      box(PAD,Y,R-PAD,CH,1);t(cap('coupon'),PAD+22,{...hd,y:Y+38});const vt=`valid all of ${NEXT}`;t(vt,R-22-wide(vt,so),{...so,y:Y+38});
+      const co=V?{f:SERIF,z:34,b:1}:{z:34,b:1,ls:-.8};let cz=co.z;while(cz>20&&wide(deal2,{...co,z:cz})>R-PAD-44)cz-=2;spot(()=>t(deal2,PAD+22,{...co,z:cz,y:Y+90}));
+      t(V?'cut along the line':'cut along the line ✂',PAD+22,{...so,z:16,y:Y+CH-16});y+=CH+36}}
+    mk('weave');
+    if(album||roomy.lite||(finished&&shape=='wide'&&spreadLv>=2))y+=M?4:14;else{const B=y;spot(()=>put(g=>weave(g,M?0:PAD,B,M?W:W-PAD*2,60,look.weave,d)));y+=60+34}
     // the seal, the number, and where to get one
     /* the bill's own mark, its number, and where to get one */
-    const id=code(),bar=look.mark=='barcode',Z=bar?0:122,ft=look.foot,o=V?{z:22}:{z:25},no=V?{f:SERIF,z:23}:{z:21};
+    const id=code(),bar=look.mark=='barcode',Z=bar?0:104,ft=look.foot,o=V?{z:22}:{z:25},no=V?{f:SERIF,z:23}:{z:21};
     if(ft=='stub'){const Y=y-(album?0:12);put(g=>{g.fillStyle='#000';for(let x=0;x<W;x+=17)g.fillRect(x,Y,10,2.4)});y+=album?42:30}
     if(bar){const Y=y-8;spot(()=>put(g=>bars(g,PAD,Y,R-PAD,62,id)));y+=82;t('No. '+id,PAD,{...o,y,b:1});end(HANDLE,{...o,y});y+=30;t(LINK,PAD,{...o,y})}
     else if(ft=='mid'&&!album){const cy=y+Z/2-14;spot(()=>put(g=>MARKS[look.mark](g,W/2,cy,Z/2,id)));y+=Z+14;const c=(s,q)=>t(s,(W-wide(s,q))/2,{...q,y});c('No. '+id,{...o,b:1});y+=30;c(LINK,o);y+=28;c(HANDLE,o)}
@@ -549,15 +803,39 @@ const even=(s,w)=>{const n=wrap(s,w).length;while(w>12&&wrap(s,w-1).length==n)w-
 const stamp=()=>{const n=new Date(),h=n.getHours();return`${n.getDate()} ${'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ')[n.getMonth()]} ${n.getFullYear()}, ${h%12||12}:${String(n.getMinutes()).padStart(2,'0')} ${h<12?'am':'pm'}`};
 function wrap(s,w){const o=[];let l='';for(const x of s.split(' ')){if(l&&seg(l+' '+x).length>w){o.push(l);l=x}else l=l?l+' '+x:x}o.push(l);return o.flatMap(v=>{const c=seg(v),r=[];while(c.length)r.push(c.splice(0,w).join(''));return r.length?r:['']})}
 const mood=()=>{if(heavy(bill)||urgent(bill))return'heavy';const m=bill.reduce((a,b)=>a+(b.mood||0),0);return m>0?'nice':m<0?'rough':'even'};
-const total=()=>{const l=TOTALS[mood()];return l[totalAt%l.length]};
+const total=()=>{const l=K().totals[mood()];return l[totalAt%l.length]};
 const GRAIN=Float32Array.from({length:131071},(_,i)=>{const v=Math.sin(i%576*12.9898+(i/576|0)*78.233)*43758.5453;return v-Math.floor(v)});
 let H=0; // how tall the bill is, in printer dots
 function sheet(ops,h,k,which){const c=document.createElement('canvas');c.width=W*k;c.height=h*k;const g=c.getContext('2d',{willReadFrequently:k==1});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.scale(k,k);ops.forEach(([l,f])=>l==which&&f(g));g.setTransform(1,0,0,1,0,0);return[c,g]}
-function draw(){
+/* a wide bill is the same bill in two halves, side by side: the lines on the left, the total and the rest on the right.
+   it picks the cut that makes the halves closest, then adds paper so they match */
+let shape='tall',gap={},marks={},art=null;try{if(localStorage.getItem('shape')=='wide')shape='wide'}catch(e){}
+function plan(){gap={};marks={};const h=compose().h,TOP=46,BOT=30;let best;
+  for(const n of['info','total','roast'])if(marks[n]!=null){const L=marks[n]+BOT,R=h-marks[n]+TOP,d=Math.abs(L-R);if(!best||d<best[0])best=[d,n,L,R]}
+  if(!best)return;const[,n,L,R]=best;gap={at:n,by:BOT+Math.max(0,R-L),top:TOP,at2:'weave',by2:Math.max(0,L-R)}}
+function spread(){const k=look.style=='modern'?2:1,cut=Math.round(gap.cut*k),w=W*k,full=canvas.height,hm=Math.max(cut,full-cut),c=document.createElement('canvas');c.width=w*2;c.height=hm;const g=c.getContext('2d');
+  g.drawImage(canvas,0,0,w,cut,0,0,w,cut);g.drawImage(canvas,0,cut,w,full-cut,w,0,w,full-cut);
+  // the sheet's top and bottom edges carry on across both halves
+  const e=Math.round(18*k),lt=g.getImageData(0,0,w,e),rt=g.getImageData(w,0,w,e),lb=g.getImageData(0,hm-e,w,e),rb=g.getImageData(w,hm-e,w,e);for(let i=3;i<lt.data.length;i+=4){rt.data[i]=lt.data[i];lb.data[i]=rb.data[i]}g.putImageData(rt,w,0);g.putImageData(lb,0,hm-e);
+  // and a perforation where it would tear
+  g.fillStyle=`rgba(${look.ink.join(',')},.32)`;for(let y=34*k;y<hm-34*k;y+=18*k)g.fillRect(w-k,y,2*k,9*k);
+  art={c,w:W*2,h:hm/k}}
+let roomy={s:1,lite:0},spreadLv=3;
+// a finished bill is about the lines: give them 60% of the paper. Bigger type first, then fewer extras.
+function fit(){roomy={s:1,lite:0};if(!finished||!bill.length)return;
+  // a wide bill: grow the lines until the left page is as long as the right one
+  // as many extras on the right as keep the sheet landscape, then the lines grow (a little) to match
+  if(shape=='wide'){roomy.pad=1;const go=s=>{roomy.s=s;marks={};gap={};const h=compose().h,L=marks.info+30,Rt=h-marks.info+46;return{L,Rt,top:Math.max(L,Rt)}};
+    for(let lv=3;lv>=0;lv--){spreadLv=lv;let m=go(1);if(m.L<m.Rt){const hi=go(1.6);if(hi.L<hi.Rt)m=hi;else{let a=1,b=1.6;for(let i=0;i<5;i++){const c=(a+b)/2,q=go(c);if(q.L<q.Rt)a=c;else b=c}m=go(a)}}
+      if(m.top<=W*1.9||!lv)return}return}const share=()=>{marks={};gap={};const h=compose().h;return(marks.info-marks.items)/h};
+  const MAXS=2.6;for(let lite=0;lite<=4;lite++){roomy.lite=lite;roomy.s=1;for(let i=0;i<4;i++){const r=share();if(r>=.6||roomy.s>=MAXS)break;roomy.s=Math.min(MAXS,roomy.s*Math.min(1.5,.6/r*(1-r)/(1-.6)))}
+    if(share()>=.595)return}}
+function draw(){fit();const wide=finished&&shape=='wide',sd=look.side;art=null;if(wide){look.side='';plan()}else gap={};const h=paint();if(wide){look.side=sd;if(gap.cut)spread();gap={}}return h}
+function paint(){
   readOut();
   const{ops,shots,h}=compose(),P=look.paper,I=look.ink,A=rgb(look.spot),k=look.style=='modern'?2:1,two=ops.some(o=>o[0]);H=h;
   const[c,g]=sheet(ops,h,k,0),[c2,g2]=two?sheet(ops,h,k,1):[];
-  if(ready)try{localStorage.setItem('bill',JSON.stringify({name,bill,seed}))}catch(e){}
+  if(ready)try{localStorage.setItem('bill',JSON.stringify({name,bill,seed,kind,extra}))}catch(e){}
   canvas.width=W*k;canvas.height=h*k;const out=canvas.getContext('2d');
   if(k==2){ // modern: clean edges, flat colour. dark paper is the same picture turned inside out
     const all=(x,mode,col)=>{x.globalCompositeOperation=mode;x.fillStyle=typeof col=='string'?col:`rgb(${col})`;x.fillRect(0,0,W*k,h*k)},night=dark(P);
@@ -593,75 +871,101 @@ let ac,loud=true;
 function noise(len,freq,vol){if(!loud||!ac)return;const b=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=2;v.gain.value=vol;s.connect(f).connect(v).connect(ac.destination);s.start()}
 const tick=()=>noise(.022,2300+Math.random()*250,.16),clack=()=>noise(.035,900,.5),rip=()=>noise(.28,3200,.5);
 addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}},true);
-const hush=()=>{$('#sound').textContent='Sound '+(loud?'on':'off');$('#sound').setAttribute('aria-pressed',loud)};
+const hush=()=>{$('#sound').setAttribute('aria-pressed',loud);$('#sound').setAttribute('aria-label',loud?'Sound on':'Sound off')};
 try{loud=localStorage.getItem('sound')!='off'}catch(e){}hush();
 $('#sound').onclick=()=>{loud=!loud;hush();try{localStorage.setItem('sound',loud?'on':'off')}catch(e){}};
 
-/* ---------- the till ---------- */
+/* ---------- the pad ---------- */
+// a kind of bill: its own things, words and jokes. Picked at the start, kept with the bill
+function setKind(k,quiet){if(!KINDS[k])k='year';kind=k;const ex=K().extra;if(ex){$('#extraT').textContent=ex.label;$('#extra').placeholder=ex.ph;$('#extra').setAttribute('aria-label',ex.say);$('#extra').maxLength=ex.max>999?4:3}ITEMS=K().items;EG=ITEMS.filter(i=>[...i.key].length<20).map(i=>i.key);egAt=Math.floor(Math.random()*EG.length);
+  document.querySelectorAll('.kinds button').forEach(b=>{b.setAttribute('aria-checked',b.dataset.k==k);b.tabIndex=b.dataset.k==k?0:-1});document.body.dataset.kind=k;
+  try{localStorage.setItem('kind',k);const u=new URL(location.href);if(k=='year')u.searchParams.delete('kind');else u.searchParams.set('kind',k);history.replaceState(null,'',u)}catch(e){}
+  if(quiet)return;if(lcd.dataset.mode=='name')ask('name',true);else sync();typing=null;clack();swap(()=>{if(!bill.length&&!finished)restyle();lay();height=draw();printed=height;place()}).then(()=>say(K().short))}
 const say=s=>$('#say').textContent=s;
-const ASKS={name:['name:','who’s paying?',18],own:['1 ×','what else happened?',42],verdict:['verdict:','',16],edit:['words:','',42]},SPOKEN={name:'Your name',own:'What else happened? Write your own line',verdict:'Your verdict on it',edit:'Change the words'};
-let redo=null; // the line as it was, while its words are being changed
-function ask(mode){const[l,h,m]=ASKS[mode];lcd.dataset.mode=mode;$('#ask label').textContent=l;field.maxLength=m;field.value=mode=='name'?name:mode=='edit'?sel.line:mode=='verdict'&&redo?sel.note:'';field.setAttribute('aria-label',SPOKEN[mode]);field.placeholder=mode=='verdict'?sel.note:h;hint(field.placeholder)}
-const mine=line=>({line,n:1,note:verdict(line),mood:HEAVY.test(line)||URGENT.test(line)?-1:0});
-// the display types its own hint
-let hinting;function hint(s){clearInterval(hinting);if(calm)return;let i=0;field.placeholder='';hinting=setInterval(()=>{field.placeholder=seg(s).slice(0,++i).join('')+(i<seg(s).length?'▮':'');if(i>=seg(s).length)clearInterval(hinting)},45)}
-// nothing typed gets lost if you press a key before ok
-function settle(){const v=field.value.trim(),m=lcd.dataset.mode;reworded();if(m=='name')name=v;else if(m=='own'&&v&&bill.length<MAX)bill.push(mine(v));field.value=''}
-function show(it){sel=it;lcd.dataset.mode='line';if(document.activeElement!=$('#qty'))$('#qty').value=num(it.n);$('#what').textContent=it.line;$('#ask2').textContent='how many this year?';camera()}
-function note(s){lcd.dataset.mode='own';field.value='';$('#ask label').textContent='';hint(s);say(s)}
-function add(it,own){
-  if(bill.length>=MAX)return note('the roll is full. press total');
-  bill.push(it);typing={it,n:0,len:seg(it.n.toLocaleString('en-IN')+'×'+it.line+(it.note||'')).length+(own?-1e9:0)};if(own)typing=null;show(it);keys();print();say(`${it.n} ${it.line}. ${it.note||''}`)}
-let gone=null;
-function remove(){if(!sel)return;gone={it:sel,at:bill.indexOf(sel),pic:photos[sel.photo]};bill=bill.filter(b=>b!==sel);keepPhotos();typing=null;sel=null;const held=document.activeElement==$('#off');lcd.dataset.mode='gone';$('#gone p').textContent=gone.it.line+' is off';keys();height=draw();printed=height;place();rip();say(gone.it.line+' is off the bill. Undo is the next button');if(held)$('#undo').focus()}
-$('#undo').onclick=()=>{if(!gone)return;const{it,at,pic}=gone;gone=null;bill.splice(at,0,it);if(pic)photos[it.photo]=pic;keepPhotos();show(it);keys();print();say(it.line+' is back');$('#off').focus({preventScroll:true})};
-// changing the words of a line: first the words, then the verdict. A changed line stops being the one from the key
-function reworded(){if(!redo||!sel){redo=null;return}const was=redo;redo=null;sel.line=sel.line.trim()||was.line;if(sel.line!=was.line&&sel.k){delete sel.k;delete sel.paid;keys()}if(sel.line!=was.line)sel.mood=HEAVY.test(sel.line)||URGENT.test(sel.line)?-1:sel.mood}
-$('#words').onclick=()=>{if(!sel)return;clack();typing=null;redo={line:sel.line,note:sel.note};ask('edit');field.focus();field.setSelectionRange(99,99);mirror()};
-lcd.addEventListener('keydown',e=>{if(e.key!='Escape')return;const m=lcd.dataset.mode;if(redo&&sel){Object.assign(sel,redo);redo=null}else if(m!='own'&&m!='verdict')return;field.value='';sel?show(sel):ask('name');mirror();$(sel?'#words':'#field').focus()});
+let EG=[];
+let egAt=Math.floor(Math.random()*EG.length),gone=null,goneT,telling;
+const norm=s=>s.toLowerCase().replace(/[“”"‘’'.,!?]/g,'').replace(/\s+/g,' ').trim();
+// 212 chai, chai x 212, or the number in its own box. Leave it out and it's one
+function parse(v){let n=0,m=v.match(/^(.+?)\s*[x×]\s*(\d[\d,]*)$/i);if(m){v=m[1];n=+m[2].replace(/,/g,'')}
+  else if((m=v.match(/^(\d[\d,]*)\s*(?:x|×|times)?\s+(\S.*)$/i))&&!/^(am|pm|a\.m|p\.m)\b/i.test(m[2])&&!ITEMS.some(i=>norm(i.key)==norm(v)||norm(i.line)==norm(v))){n=+m[1].replace(/,/g,'');v=m[2]}
+  const box=parseInt($('#many').value.replace(/\D/g,''),10);return{line:v.trim(),n:Math.min(99999,Math.max(1,box||n||1))}}
+// something we know gets its own verdict, and its jokes in the roast. Anything else gets one of ours
+function mine(v){if(K().check){const line=v.replace(/[\s.]+$/,'').trim(),urgent=HEAVY.test(line)||URGENT.test(line);return{line,n:1,note:'',mood:urgent?-1:0}}
+  const{line,n}=parse(v.replace(/[\s.]+$/,'')),w=norm(line),one=k=>!/ /.test(k)&&k.length>2&&new RegExp('(^| )'+k+'( |$)').test(w),
+    it=ITEMS.find(i=>norm(i.key)==w||norm(i.line)==w)||ITEMS.find(i=>one(norm(i.key))),urgent=HEAVY.test(line)||URGENT.test(line);
+  if(!it||urgent)return{line,n,note:verdict(line),mood:urgent?-1:0};
+  const o={...it,n,line:norm(it.key)==w?it.line:line};if(!bill.some(b=>b.k===it.key))o.k=it.key;if(o.line!=it.line){delete o.paid;delete o.doodle}return o}
+// the pad types its own hint
+let hinting;function hint(s,on=field){clearInterval(hinting);if(calm){on.placeholder=s;return}let i=0;on.placeholder='';hinting=setInterval(()=>{on.placeholder=seg(s).slice(0,++i).join('');if(i>=seg(s).length)clearInterval(hinting)},38)}
+function sync(){const m=lcd.dataset.mode,n=bill.length,i=bill.indexOf(sel);
+  const k=K();$('#step').textContent=m=='name'?k.ask:m=='line'?`Line ${i+1} of ${n}`:n?k.more:k.what;
+  $('#lines').hidden=!n||!!gone;$('#lines').textContent=n==1?'1 line. Tap to change':`${n} lines. Tap to change`;
+  $('#tip').hidden=!!n&&m=='own'||!!gone;$('#tip').textContent=m=='name'?'Then press Enter':'One thing, Enter, then the next';
+  $('#prev').disabled=i<=0;$('#next').disabled=i<0||i>=n-1;$('#total').disabled=!n&&(m=='name'||!field.value.trim())}
+function ask(mode,keep){if(lcd.dataset.mode=='name'&&mode!='name')extra=String(more()||'');lcd.dataset.mode=mode;sel=null;const own=mode=='own';if(mode=='name')$('#extra').value=extra;field.maxLength=own?48:K().len;if(!keep){field.value=own?'':name;$('#many').value=''}
+  field.setAttribute('aria-label',own?K().what+' One thing, then Enter':K().ask);field.enterKeyHint=own?'enter':'next';
+  $('#go').setAttribute('aria-label',own?'Add it':'Next');sync();hint(own?'e.g. '+EG[egAt++%EG.length]:K().ph)}
+function show(it){if(!it)return ask('own');sel=it;lcd.dataset.mode='line';$('#words').value=it.line;$('#note').value=it.note||'';$('#note').placeholder=verdict(it.line);if(document.activeElement!=$('#qty'))$('#qty').value=num(it.n);camera();sync()}
+function told(s){$('#step').textContent=s;say(s);clearTimeout(telling);telling=setTimeout(sync,4500)}
+const done=()=>{if(sel)$('#words').value=sel.line;ask('own',true);field.focus({preventScroll:true});mirror()};
+function add(it){if(bill.length>=MAX)return told('the roll is full. press total');
+  bill.push(it);gone=null;$('#gone').hidden=true;field.value='';$('#many').value='';
+  const head=seg(it.n.toLocaleString('en-IN')+'×'+it.line).length;typing=calm?null:{it,n:head,len:head+seg(it.note||'').length+1};
+  sync();print();clack();say(`Added ${num(it.n)} ${it.line}. ${it.note||''}`);hint('e.g. '+EG[egAt++%EG.length])}
+function remove(){if(!sel)return;gone={it:sel,at:bill.indexOf(sel),pic:photos[sel.photo]};bill=bill.filter(b=>b!==sel);keepPhotos();typing=null;ask('own');
+  $('#gone span').textContent=gone.it.line+' is off.';$('#gone').hidden=false;sync();height=draw();printed=height;place();rip();say(gone.it.line+' is off the bill. Undo is the next button');$('#undo').focus();
+  clearTimeout(goneT);goneT=setTimeout(()=>{if(!gone)return;gone=null;$('#gone').hidden=true;sync()},9000)}
+$('#undo').onclick=()=>{if(!gone)return;const{it,at,pic}=gone;gone=null;$('#gone').hidden=true;bill.splice(at,0,it);if(pic)photos[it.photo]=pic;keepPhotos();show(it);print();say(it.line+' is back');$('#words').focus({preventScroll:true})};
+$('#off').onclick=remove;
+$('#done').onclick=done;
+$('#lines').onclick=()=>{show(bill[bill.length-1]);$('#words').focus()};
+$('#prev').onclick=()=>show(bill[bill.indexOf(sel)-1]);$('#next').onclick=()=>show(bill[bill.indexOf(sel)+1]);
+$('#total').onclick=()=>{const v=field.value.trim(),m=lcd.dataset.mode;if(m=='name'){name=v;extra=String(more()||'')}else if(m=='own'&&v){const it=mine(v);if(it.line)add(it)}finish()};
+// a changed line stops being the one we know
+$('#words').oninput=e=>{if(!sel)return;const v=e.target.value.replace(/[\s.]+$/,'').trim();if(!v)return;sel.line=v;
+  if(sel.k&&norm(v)!=norm(sel.k)&&norm(v)!=norm((ITEMS.find(i=>i.key==sel.k)||{}).line||'')){delete sel.k;delete sel.paid;delete sel.doodle}
+  if(HEAVY.test(v)||URGENT.test(v))sel.mood=-1;if(!$('#note').value)sel.note=verdict(v);$('#note').placeholder=verdict(v);typing=null;mirror()};
+$('#words').onblur=()=>{if(sel)$('#words').value=sel.line};
+$('#note').oninput=e=>{if(!sel)return;sel.note=e.target.value.trim().toUpperCase()||verdict(sel.line);typing=null;mirror()};
+$('#shuffle').onclick=()=>{if(!sel)return;const pool=[...new Set([verdict(sel.line),...((SAYS[kind]||{}).spare||SPARE)])].filter(x=>x!=sel.note);sel.note=pool[Math.floor(Math.random()*pool.length)];$('#note').value=sel.note;clack();typing=null;mirror();say(sel.note)};
+$('#extra').oninput=()=>mirror();$('#extra').onfocus=e=>e.target.select();
+field.oninput=()=>{if(lcd.dataset.mode=='own'&&$('#total').disabled)sync();mirror()};$('#many').oninput=()=>mirror();$('#many').onfocus=e=>e.target.select();
+lcd.onsubmit=e=>{e.preventDefault();const m=lcd.dataset.mode,v=field.value.trim();
+  if(m=='name'){name=v;extra=String(more()||'');ask('own');field.focus();mirror();return}
+  if(m=='line')return done();
+  if(!v)return told(bill.length?'that’s the lot? press total':'type one thing first');
+  const it=mine(v);if(it.line){add(it);field.focus()}};
+lcd.addEventListener('keydown',e=>{const m=lcd.dataset.mode,empty=e.target==field&&!field.value;
+  if(e.key=='Escape'){if(m=='line'){e.preventDefault();done()}else if(m=='own'&&field.value){field.value='';$('#many').value='';mirror()}return}
+  if(e.key=='ArrowUp'&&m=='own'&&empty&&bill.length){e.preventDefault();show(bill[bill.length-1]);$('#words').focus()}
+  if(e.key=='Backspace'&&m=='own'&&empty&&!bill.length){e.preventDefault();ask('name');field.focus();mirror()}});
 function change(by){if(sel)count(Math.max(1,sel.n+by))}
 function count(n){sel.n=Math.min(99999,Math.max(1,n));typing=null;show(sel);height=draw();printed=height;place();tick();clearTimeout(saying);saying=setTimeout(()=>say(num(sel?sel.n:0)),500)}
 let saying;
 // one button: a camera when the line has no photo, the photo itself when it has one (tap to take it off)
-function camera(){const e=$('#cam'),p=sel&&photos[sel.photo];e.classList.toggle('has',!!p);$('#cam i').style.backgroundImage=p?`url(${p.url})`:'';$('#cam span').textContent=p?'take off':'photo';e.setAttribute('aria-label',p?'Take the photo off':'Add a photo')}
-$('#cam').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.4"/></svg><i></i><span>photo</span>';
+function camera(){const e=$('#cam'),p=sel&&photos[sel.photo];e.classList.toggle('has',!!p);$('#cam i').style.backgroundImage=p?`url(${p.url})`:'';e.setAttribute('aria-label',p?'Take the photo off':'Add a photo')}
+$('#cam').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.4"/></svg><i></i>';
 $('#cam').onclick=()=>{if(!sel)return;clack();if(photos[sel.photo]){delete sel.photo;keepPhotos();camera();height=draw();printed=height;place();say('Photo taken off');return}
   if(bill.filter(b=>photos[b.photo]).length>=SHOTS)return told('six photos is all that fits');$('#pick').value='';$('#pick').click()};
-let telling;function told(s){const e=$('#ask2');e.textContent=s;say(s);clearTimeout(telling);telling=setTimeout(()=>e.textContent='how many this year?',5000)}
 $('#pick').onchange=async e=>{const f=e.target.files[0],it=sel;if(!f||!it)return;const u=URL.createObjectURL(f),id='p'+Date.now().toString(36);told('printing…');
   try{await develop(id,u)}catch(x){told('can’t open that one. try a jpg');return}finally{URL.revokeObjectURL(u)}
   if(!bill.includes(it)){delete photos[id];return}it.photo=id;keepPhotos();told('added. it stays on your phone');if(sel==it)camera();if(finished){draw();reveal()}else print()};
-$('#off').onclick=remove;
 $('#qty').onfocus=e=>e.target.select();
 $('#qty').oninput=e=>{const n=parseInt(e.target.value.replace(/\D/g,''),10);if(sel&&n)count(n)};
 $('#qty').onblur=()=>{if(sel)$('#qty').value=num(sel.n)};
-function keys(){
-  const k=$('.keys'),had=document.activeElement&&document.activeElement.dataset.k;k.textContent='';
-  const b=(txt,cls,fn,id)=>{const e=document.createElement('button');e.type='button';e.className='key '+cls;e.textContent=txt;e.dataset.k=id;e.onclick=()=>{clack();navigator.vibrate&&navigator.vibrate(8);settle();fn()};k.append(e);if(had==id)e.focus({preventScroll:true});return e};
-  ITEMS.slice(page*12,page*12+12).forEach(it=>{const on=bill.find(x=>x.k===it.key);b(it.key,on?'on':'',()=>{if(on)show(on);else add({...it,k:it.key})},it.key).setAttribute('aria-pressed',!!on)});
-  b('write my own','fn',()=>{ask('own');field.focus();mirror()},'own');
-  {const P=Math.ceil(ITEMS.length/12),e=b('more keys','fn',()=>{page=(page+1)%P;keys()},'more'),i=document.createElement('i');i.textContent=`${page+1} of ${P}`;e.append(i)}
-  b('total','total',finish,'total');
-}
-lcd.onsubmit=e=>{e.preventDefault();const v=field.value.trim(),m=lcd.dataset.mode;
-  if(m=='own'&&v){field.value='';add(mine(v),true);if(sel&&sel.line==v&&!URGENT.test(v)){ask('verdict');field.focus()}return}
-  if(m=='edit'&&sel){const was=redo;reworded();if(URGENT.test(sel.line)){document.activeElement.blur();show(sel);mirror();return}redo=was;ask('verdict');field.select();mirror();return}
-  document.activeElement.blur();redo=null;if(m=='name'){name=v;mirror()}else if(sel){show(sel);mirror()}else{ask('name');mirror()}};
-field.oninput=()=>{if(lcd.dataset.mode=='edit'&&sel)sel.line=field.value||redo.line;if(lcd.dataset.mode=='verdict'&&sel)sel.note=field.value.trim().toUpperCase()||verdict(sel.line);mirror()};
 // hold - or + and the number runs
 for(const[id,by]of[['#less',-1],['#plus',1]]){let h,n;const el=$(id),stop=()=>clearTimeout(h);
   el.onpointerdown=()=>{n=0;const run=()=>{change(by*(n>45?25:n>18?5:1));n++;h=setTimeout(run,n<2?380:60)};run()};
   el.onpointerup=el.onpointerleave=el.onpointercancel=stop;el.onclick=e=>{if(!e.detail)change(by)};el.oncontextmenu=e=>e.preventDefault()}
-canvas.onclick=e=>{const r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)*W/r.width,x=(e.clientX-r.left)*W/r.width,hit=rows.find(a=>y>=a[0]&&y<a[1]&&(a.length<4||x>=a[3]&&x<a[4]));if(hit)show(hit[2]);else if(y<230){ask('name');field.focus()}};
-
+canvas.onclick=e=>{const r=canvas.getBoundingClientRect(),y=(e.clientY-r.top)*W/r.width,x=(e.clientX-r.left)*W/r.width,hit=rows.find(a=>y>=a[0]&&y<a[1]&&(a.length<4||x>=a[3]&&x<a[4]));if(hit){show(hit[2]);$('#words').focus({preventScroll:true})}else if(y<230){ask('name');field.focus()}};
 /* ---------- the finished bill, as a 1080 x 1920 story ---------- */
 let blob,chat;
 async function picture(tight){ // a story by default. tight: just the bill with a margin, for chats and posts
-  const k=tight?1.5:Math.min(1080*.8/W,1920*(H>1900?.88:.81)/H),pw=Math.round(W*k),ph=Math.round(H*k),w=tight?pw+220:1080,h=tight?ph+220:1920,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
-  g.fillStyle=g.createPattern(cloth(),'repeat');g.fillRect(0,0,w,h);g.imageSmoothingQuality='high';g.shadowColor='#10203038';g.shadowOffsetX=18;g.shadowOffsetY=22;g.drawImage(canvas,Math.round((w-pw)/2),Math.round((h-ph)/2),pw,ph);
+  const A=art||{c:canvas,w:W,h:H},k=tight?1.5:Math.min(1080*(A.w>W?.86:.8)/A.w,1920*(A.h>1900?.88:.81)/A.h),pw=Math.round(A.w*k),ph=Math.round(A.h*k),w=tight?pw+220:1080,h=tight?ph+220:1920,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+  g.fillStyle=g.createPattern(cloth(),'repeat');g.fillRect(0,0,w,h);g.imageSmoothingQuality='high';g.shadowColor='#10203038';g.shadowOffsetX=18;g.shadowOffsetY=22;g.drawImage(A.c,Math.round((w-pw)/2),Math.round((h-ph)/2),pw,ph);
   return new Promise(r=>c.toBlob(r,'image/png'))}
 let turnNo=0;
-async function reveal(){const me=++turnNo,both=await Promise.all([picture(),picture(true)]);if(me!=turnNo)return;[blob,chat]=both;const i=$('.done img');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(blob);i.alt=`${name||'My'} ${YEAR} bill: `+bill.map(b=>`${b.n} × ${b.line}`).join(', ')+`. Total: ${total()}.`;await wait(i);lay()}
+async function reveal(){const me=++turnNo,both=await Promise.all([picture(),picture(true)]);if(me!=turnNo)return;[blob,chat]=both;const i=$('.done img');URL.revokeObjectURL(i.src);$('.done').classList.toggle('wide',!!art);i.src=URL.createObjectURL(art?chat:blob);i.alt=`${kind=='year'?(name||'My')+' '+YEAR+' bill':K().title+(name?', '+name:'')}: `+bill.map(b=>`${b.n} × ${b.line}`).join(', ')+`. Total: ${total()}.`;await wait(i);lay()}
 /* the cheers: comes up when the bill has printed, says one thing, and goes. Tap to skip it */
 function cheer(then){
   const e=$('.cheer'),[a,b]=gubbiToasts(bill,name),calmly=heavy(bill);say(`${a} ${b} Your total: ${total()}. ${roast}`);
@@ -675,11 +979,11 @@ function bits(){const c=$('.cheer canvas'),g=c.getContext('2d'),k=Math.min(2,dev
   let t0;const go=now=>{t0=t0||now;const t=(now-t0)/1000;g.clearRect(0,0,w,h);let live=false;for(const p of P){const drag=(1-Math.exp(-1.6*t))/1.6,x=p.x+p.vx*drag,y=p.y+p.vy*drag+h*.42*t*t;if(y<h+20)live=true;g.save();g.translate(x,y);g.rotate(p.a+p.s*t);g.scale(1,Math.cos(p.a+t*7)*.8);g.fillStyle=p.f;g.fillRect(-p.z/2,-p.z*.8,p.z,p.z*1.6);g.restore()}
     if(live&&t<4&&document.body.classList.contains('cheering'))requestAnimationFrame(go);else g.clearRect(0,0,w,h)};requestAnimationFrame(go)}
 const shut=on=>{$('.till').inert=on;$('#read').hidden=false};
-function finish(){if(!bill.length)return note('press a few things first');
-  if(finished)return;finished=true;shut(true);suit();typing=null;totalAt=seed%60;speak();document.querySelectorAll('.key').forEach(k=>k.disabled=true);
+function finish(){if(!bill.length)return told('write one thing first');
+  if(finished)return;finished=true;shut(true);suit();typing=null;totalAt=seed%60;speak();
   print(async()=>{await reveal();setTimeout(()=>{rip();cheer(()=>{document.body.classList.add('fin');lay();tell(urgent(bill)?urgentWords:inApp?'Hold the picture to save it. This app can block the buttons.':'');$('#save').focus({preventScroll:true})})},calm?0:450)})}
 const file=b=>new File([b],`my-${YEAR}-bill.png`,{type:'image/png'}),inApp=/Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent);
-const caption=()=>`my ${YEAR} came to: ${total().toLowerCase()}. what did yours come to?\nhttps://${LINK}`;
+const caption=()=>`${K().cap()}: ${total().toLowerCase()}. what did yours come to?\nhttps://${LINK}`;
 function tell(s,withCaption){const h=$('#hint');h.textContent=s;if(withCaption){const b=document.createElement('button');b.type='button';b.textContent='Copy a caption';b.onclick=async()=>{try{await navigator.clipboard.writeText(caption());tell('Caption copied. Paste it in your post.')}catch(e){tell(caption())}};h.append(' ',b)}}
 // phones: the share menu, with the picture. computers: the picture is copied, the site opens, you paste
 const canShare=(()=>{try{return matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[new File(['x'],'x.png',{type:'image/png'})]})}catch(e){return false}})();
@@ -690,33 +994,51 @@ document.querySelectorAll('.soc').forEach(e=>e.onclick=async()=>{const to=e.data
   let copied=true;try{await navigator.clipboard.write([new ClipboardItem({'image/png':pic})])}catch(x){copied=false;keep(pic)}
   open(to=='x'?'https://x.com/intent/post?text='+encodeURIComponent(caption()):'https://wa.me/?text='+encodeURIComponent(caption()),'_blank','noopener');
   tell(copied?`Picture copied. Paste it into ${app}.`:`Picture saved. Add it to ${app}.`)});
-$('#save').onclick=()=>{keep(blob);tell(matchMedia('(pointer:coarse)').matches?'Not in your photos? Hold the picture to save it.':'Saved.',true)};
+$('#save').onclick=()=>{keep(art?chat:blob);tell(matchMedia('(pointer:coarse)').matches?'Not in your photos? Hold the picture to save it.':'Saved.',true)};
 const looks=document.querySelectorAll('.looks button'),mark=()=>looks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==style));mark();
 const type=()=>Promise.all((style=='modern'?['500 28px "Inter Tight"','700 28px "Inter Tight"']:style=='vintage'?['400 25px "Courier Prime"','700 25px "Courier Prime"','400 25px "Old Standard TT"','700 25px "Old Standard TT"']:[]).map(f=>document.fonts.load(f).catch(()=>{})));
-looks.forEach(b=>b.onclick=async()=>{style=b.dataset.s;try{localStorage.setItem('style',style)}catch(e){}mark();await type();$('#swap').click()});
-$('#swap').onclick=()=>{totalAt++;restyle();speak();draw();reveal();clack();tell('');say(`Total: ${total()}. ${roast}`)};
-function reopen(){finished=false;shut(false);document.body.classList.remove('fin');lay();keys();height=draw();printed=height;place()}
+// switching style: on the finished bill it reprints, at the till the paper so far reprints in the new style
+looks.forEach(b=>b.onclick=()=>{if(style==b.dataset.s&&look.style==style)return;style=b.dataset.s;try{localStorage.setItem('style',style)}catch(e){}mark();clack();
+  if(finished)return reprint();swap(()=>{typing=null;restyle();lay();height=draw();printed=height;place()}).then(()=>say(style=='modern'?'Modern bill':'Vintage bill'))});
+/* switching looks: the paper slides into the slot, the new one is drawn out of sight while the letters load, and comes back up.
+   the background fades across. A quick second tap just changes where it lands */
+let swapNo=0;const veil=()=>{const v=$('.veil'),s=document.body.style;v.style.backgroundColor=getComputedStyle(document.body).backgroundColor;v.style.backgroundImage=s.backgroundImage;v.style.backgroundSize=s.backgroundSize;v.style.backgroundPosition=s.backgroundPosition;v.classList.remove('gone');void v.offsetWidth};
+async function swap(work,el=$('.window')){const me=++swapNo;if(calm){await type();work();return}
+  veil();el.classList.add('away');await Promise.all([type(),new Promise(r=>setTimeout(r,190))]);if(me!=swapNo)return;
+  await work();if(me!=swapNo)return;requestAnimationFrame(()=>{el.classList.remove('away');$('.veil').classList.add('gone')})}
+const reprint=()=>swap(async()=>{totalAt++;restyle();speak();draw();await reveal();tell('');say(`Total: ${total()}. ${roast}`)},$('.pic'));
+$('#swap').onclick=()=>{clack();reprint()};
+const shapes=document.querySelectorAll('.shape button'),form=()=>shapes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.sh==shape));form();
+shapes.forEach(b=>b.onclick=()=>{if(shape==b.dataset.sh)return;shape=b.dataset.sh;try{localStorage.setItem('shape',shape)}catch(e){}form();clack();swap(async()=>{draw();await reveal();say(shape=='wide'?'Horizontal bill':'Vertical bill')},$('.pic'))});
+function reopen(){finished=false;shut(false);document.body.classList.remove('fin');lay();sync();height=draw();printed=height;place()}
 $('#back').onclick=()=>{reopen();show(bill[bill.length-1]);$('#cam').focus({preventScroll:true})};
 // full size, to read it
 const big=$('#big');function see(){if(!chat)return;const i=$('#big img');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(chat);i.alt=$('.done img').alt;big.showModal();big.scrollTop=0}
 $('#see').onclick=$('.done img').onclick=see;$('#big button').onclick=$('#big img').onclick=()=>big.close();
-let sure;$('#fresh').onclick=e=>{const b=e.currentTarget;if(!sure){b.textContent='Sure? Tap again';sure=setTimeout(()=>{sure=0;b.textContent='New bill'},6000);return}clearTimeout(sure);sure=0;b.textContent='New bill';bill=[];keepPhotos();sel=null;name='';page=0;typing=null;restyle();reopen();ask('name');printed=0;print();field.focus({preventScroll:true})};
+let sure;$('#fresh').onclick=e=>{const b=e.currentTarget;if(!sure){b.textContent='Sure? Tap again';sure=setTimeout(()=>{sure=0;b.textContent='New bill'},6000);return}clearTimeout(sure);sure=0;b.textContent='New bill';bill=[];keepPhotos();sel=null;name='';extra='';page=0;typing=null;restyle();reopen();ask('name');printed=0;print();field.focus({preventScroll:true})};
 // the phone's keyboard: fit the page into what is left above it
-const vv=window.visualViewport;function room(){const up=!!vv&&vv.scale<1.05&&innerHeight-vv.height>130&&[field,$('#qty')].includes(document.activeElement),m=$('main');document.body.classList.toggle('typing',up);m.style.height=up?vv.height+'px':'';m.style.transform=up?`translateY(${vv.offsetTop}px)`:'';place()}
+const vv=window.visualViewport;function room(){const up=!!vv&&vv.scale<1.05&&innerHeight-vv.height>130&&[field,$('#qty'),$('#many'),$('#words'),$('#note')].includes(document.activeElement),m=$('main');document.body.classList.toggle('typing',up);m.style.height=up?vv.height+'px':'';m.style.transform=up?`translateY(${vv.offsetTop}px)`:'';place()}
 if(vv){vv.addEventListener('resize',room);vv.addEventListener('scroll',room)}
 addEventListener('resize',()=>{place();lay()});new ResizeObserver(()=>document.body.classList.contains('fin')&&lay()).observe($('.pic img'));
 
 (async()=>{
   let old={};try{old=JSON.parse(localStorage.getItem('bill'))||{}}catch(e){}
-  if(Array.isArray(old.bill)&&old.bill.length&&old.bill.every(b=>b&&typeof b.line=='string'&&b.n>0)){bill=old.bill.slice(0,MAX);name=String(old.name||'');past.length?restyle(Number.isSafeInteger(old.seed)&&old.seed>0?old.seed:1):restyle()}else restyle();
+  // the kind: from the link if it has one, else the bill you were making
+  const asked=new URLSearchParams(location.search).get('kind'),was=KINDS[old.kind]?old.kind:'year';if(asked&&KINDS[asked]&&asked!=was)old={};
+  Object.entries(KINDS).forEach(([k,v])=>{const e=document.createElement('button');e.type='button';e.setAttribute('role','radio');e.dataset.k=k;e.textContent=v.tab;e.onclick=()=>{if(kind!=k)setKind(k)};$('.kinds').append(e)});
+  $('.kinds').onkeydown=e=>{const ks=Object.keys(KINDS),d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const k=ks[(ks.indexOf(kind)+d+ks.length)%ks.length];setKind(k);$(`.kinds [data-k=${k}]`).focus()};
+  setKind(asked&&KINDS[asked]?asked:was,true);
+  if(Array.isArray(old.bill)&&old.bill.length&&old.bill.every(b=>b&&typeof b.line=='string'&&b.n>0)){bill=old.bill.slice(0,MAX);name=String(old.name||'');extra=String(old.extra||'');past.length?restyle(Number.isSafeInteger(old.seed)&&old.seed>0?old.seed:1):restyle()}else restyle();
   try{const o=JSON.parse(localStorage.getItem('photos'))||{};await Promise.all(bill.filter(b=>typeof o[b.photo]=='string').map(b=>develop(b.photo,o[b.photo]).catch(()=>{})))}catch(e){}
-  ready=true;lay();keys();bill.length?show(bill[bill.length-1]):ask('name');
+  ready=true;lay();ask(bill.length?'own':'name');
   // the letters come from Google. The page never waits for them for long
   const css=$('#fonts');if(!css.sheet)await Promise.race([new Promise(r=>{css.addEventListener('load',r);css.addEventListener('error',r)}),new Promise(r=>setTimeout(r,1500))]);css.media='all';
   const letters=()=>Promise.all([type(),document.fonts.load('500 27px "Sometype Mono"'),document.fonts.load('700 27px "Sometype Mono"')]);
   const late=Promise.all([letters(),...Object.values(birds).map(wait),
     ...ITEMS.filter(i=>i.doodle).map(async i=>{const p=new Image();p.src=i.doodle;await wait(p);if(p.width)pics[i.doodle]=p})].map(p=>Promise.resolve(p).catch(()=>{})));
   let inTime=false;await Promise.race([late.then(()=>inTime=true),new Promise(r=>setTimeout(r,1500))]);
+  // the other style's letters, fetched quietly now so switching later doesn't wait for them
+  setTimeout(()=>['400 25px "Courier Prime"','700 25px "Courier Prime"','400 25px "Old Standard TT"','700 25px "Old Standard TT"','500 28px "Inter Tight"','700 28px "Inter Tight"'].forEach(f=>document.fonts.load(f).catch(()=>{})),2000);
   print();const again=()=>letters().then(()=>{if(typing)return setTimeout(again,400);height=draw();if(finished)reveal();else{printed=Math.min(printed,height);print()}});
   if(!css.sheet)css.addEventListener('load',()=>setTimeout(again,60));else if(!inTime)late.then(again)})();
 </script>
