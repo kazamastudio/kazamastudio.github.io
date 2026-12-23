@@ -202,13 +202,16 @@ body.cheering .cheer{display:flex}.cheer.bye{opacity:0;transform:translateY(-22p
 .says input:focus{outline:2px solid var(--tx);outline-offset:1px}
 .says button{flex:none;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #16213d2b;font-size:19px}
 body.making .done .side{display:none}
+@media(max-width:859px){.done.wide #see{top:-48px}} /* a wide bill fills its box: the button sits just above its corner, not on it */
 
-@media(max-width:859px){.done.wide #see{display:none}}
+
 body.making .done{padding-bottom:calc(min(54dvh,520px) + 8px)}
 @media(min-width:860px){.sheet{inset:20px 20px 20px auto;margin:0;width:400px;height:auto;border-radius:20px}body.making .done{padding:20px 440px 20px 20px}}
 #big{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--ground);overflow:auto;overscroll-behavior:contain}
-#big img{display:block;width:min(100%,640px);margin:0 auto}
-#big button{position:sticky;float:right;top:12px;margin:12px 12px -60px;z-index:1;height:48px;padding:0 20px;border-radius:5px;background:var(--ink);color:#fff;font-weight:600}
+#big[open]{display:flex;flex-direction:column}
+#big img{display:block;flex:none;width:min(100%,640px);margin:auto;padding-bottom:12px} /* centred in what is left; a long bill starts at the top and scrolls */
+#big.wide img{width:min(100%,1100px)}
+#big button{position:sticky;top:0;align-self:flex-end;flex:none;margin:12px;z-index:1;height:48px;padding:0 20px;border-radius:5px;background:var(--ink);color:#fff;font-weight:600}
 /* a phone on its side, or a zoomed page: paper on the left, till on the right */
 @media(min-width:600px) and (max-height:520px){
   main{flex-direction:row}.feed{height:100%;width:auto}.window{width:min(36vw,330px)}
@@ -344,8 +347,12 @@ const DUO=[['#FBF7EE','#2347C2',['#BFD0F4','#F3C95A','#E6E0D0']],['#FAF5E4','#55
   ['#FBF3EA','#B1391F',['#F1C3B1','#E8D3A6','#B9CFD6']],['#F7F3E6','#1E5B3E',['#C3D8C2','#EFC985','#D8CDB6']],['#FCF5F2','#76295A',['#E9C4D6','#F1D7B9','#C7C2E3']],
   ['#FAFAF6','#1C1C1E',['#E4DFD3','#F3B78B','#BFD6E3']],['#FAF2E5','#5B3A20',['#DDBE93','#E8CFA6','#AFC2AF']],['#F5F4EE','#0D6266',['#A8D3CD','#F1D2C2','#E6DDC4']],
   ['#FCFAF4','#45399A',['#CBC3EC','#F2DE9D','#E3DCCF']],['#FFF8EC','#C23D1B',['#F8CDBB','#F3DFA6','#BFD7DB']],['#FDF6F4','#A8264F',['#F3C3CC','#EED8B8','#C9D5E6']],
-  ['#1E1F26','#F2E8D0',['#A9B4CF','#D9C7A0','#B8C9B4']]],
-  KDUO={friends:[10,9,1,0,11,4],trip:[2,0,8,4,10,7],love:[11,5,3,10,9],work:[6,4,2,7,8,12],goals:[0,9,4,2,8,6]};
+  ['#1E1F26','#F2E8D0',['#A9B4CF','#D9C7A0','#B8C9B4']],
+  // the loud ones: still one ink, on a coloured paper, with bright backgrounds. 13 to 19
+  ['#FFF1A8','#1B3BFF',['#FF8FC7','#FF9F43','#8FD3FF']],['#ECFFB0','#5B21E6',['#B79CFF','#FF8A5C','#7FE0C3']],['#FFE6F0','#C8106B',['#FFC94D','#7FD4FF','#FF9CC8']],
+  ['#FFE4EC','#007048',['#FFAFC6','#8FE3B0','#FFD36E']],['#FFDCEA','#2340D8',['#FF8FB8','#B0C2FF','#FFE27A']],['#1E1752','#FFD23F',['#FF7AB6','#7D6BFF','#FFB347']],
+  ['#E0F1FF','#CC0025',['#FF9E9E','#86C5FF','#FFE07A']]],
+  KDUO={friends:[10,9,1,0,11,4,13,14,17],trip:[2,0,8,4,10,7,13,19,16],love:[11,5,3,10,9,15,17,16],work:[6,4,2,7,8,12,13,18],goals:[0,9,4,2,8,6,14,13,19]};
 const rgb=c=>typeof c=='string'?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):c,lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4;
 const lab=c=>{const[R,G,B]=rgb(c).map(lin),l=Math.cbrt(.4122214708*R+.5363325363*G+.0514459929*B),m=Math.cbrt(.2119034982*R+.6806995451*G+.1073969566*B),s=Math.cbrt(.0883024619*R+.2817188376*G+.6299787005*B);return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
 const apart=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
@@ -655,15 +662,15 @@ function speak(){roast=gubbiRoasts(bill).replace(/(\d) (am|pm)\b/g,'$1\u00a0$2')
 const photos={},SHOTS=6,crops=new Map();
 async function develop(id,url){
   const i=new Image();i.src=url;await i.decode();const k=Math.min(1,1000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));
-  const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);const small=c.toDataURL('image/jpeg',.82);
+  const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);const small=c.toDataURL('image/jpeg',.82),col=document.createElement('canvas');col.width=c.width;col.height=c.height;col.getContext('2d').drawImage(c,0,0);
   // black and white, darkest to darkest and lightest to lightest, with dim photos lifted a little
   const D=g.getImageData(0,0,c.width,c.height),p=D.data,n=p.length/4,H=new Uint32Array(256);let sum=0;for(let q=0;q<p.length;q+=4){const v=p[q]=Math.round(p[q]*.3+p[q+1]*.59+p[q+2]*.11);H[v]++}
   const at=f=>{let s=0;for(let v=0;v<256;v++){s+=H[v];if(s>=n*f)return v}return 255},lo=at(.01),hi=Math.max(lo+40,at(.99)),to=v=>Math.min(1,Math.max(0,(v-lo)/(hi-lo)));for(let v=0;v<256;v++)sum+=to(v)*H[v];
   const e=Math.min(1.15,Math.max(.62,Math.log(.52)/Math.log(Math.min(.95,Math.max(.05,sum/n))))),L=Uint8Array.from({length:256},(_,v)=>Math.round(to(v)**e*255));for(let q=0;q<p.length;q+=4)p[q]=p[q+1]=p[q+2]=L[p[q]];g.putImageData(D,0,0);
-  photos[id]={c,url:small,ar:c.width/c.height}}
+  photos[id]={c,col,url:small,ar:c.width/c.height}} // c is the print's black and white, col the photo as it was, for Natural, Soft and Faded
 // filled edge to edge, keeping a bit more of the top, where faces are. inside out for dark paper
 let photoMode='';
-function crop(id,w,h,k,night){const fx=photoMode&&(photoMode=='key'?'key':look.fx),key=[id,w,h,k,night,fx].join();if(crops.has(key))return crops.get(key);const s=photos[id].c,c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d',{willReadFrequently:!!fx}),z=Math.max(w/s.width,h/s.height),sw=w/z,sh=h/z;g.imageSmoothingQuality='high';g.drawImage(s,(s.width-sw)/2,(s.height-sh)*.38,sw,sh,0,0,c.width,c.height);
+function crop(id,w,h,k,night){const fx=photoMode&&(photoMode=='key'?'key':look.fx),key=[id,w,h,k,night,fx].join();if(crops.has(key))return crops.get(key);const s=(fx=='natural'||fx=='soft'||fx=='faded')&&photos[id].col||photos[id].c,c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d',{willReadFrequently:!!fx}),z=Math.max(w/s.width,h/s.height),sw=w/z,sh=h/z;g.imageSmoothingQuality='high';g.drawImage(s,(s.width-sw)/2,(s.height-sh)*.38,sw,sh,0,0,c.width,c.height);
   if(fx=='key'){g.fillStyle='#f0f';g.fillRect(0,0,c.width,c.height)}else if(fx)look2(c,fx);else{if(k==2)look2(c,'ink');if(night){g.globalCompositeOperation='difference';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}}if(crops.size>60)crops.clear();crops.set(key,c);return c}
 // the photo looks, done by hand so they work in every browser
 function look2(c,fx){const g=c.getContext('2d',{willReadFrequently:true}),w=c.width,h=c.height;
@@ -765,9 +772,14 @@ function compose(){
       if(K=='stamp'&&first)spot(()=>put(g=>{g.save();g.translate(x+w-34,Y+34);g.rotate(-.2);g.strokeStyle=g.fillStyle='#000';for(const[q,l]of[[30,2.6],[20,1.6]]){g.lineWidth=l;g.beginPath();g.arc(0,0,q,0,7);g.stroke()}g.font=`700 15px ${SERIF}`;g.textAlign='center';g.fillText(YEAR,0,5);g.lineWidth=2.4;for(let i=-2;i<3;i++){g.beginPath();for(let q=0;q<=58;q+=2)g.lineTo(-34-q,i*9+Math.sin(q/6)*2.6);g.stroke()}g.restore()}))}
     rows.push([Y,Y+h,b,x,x+w])};
   // Gubbi and her line. On a wide bill she sits on the cover, the left page; otherwise under the total
-  const gubbi=()=>{const Q=y+26,B0=look.bird,big=cover&&!album?1.45:1,talk=cover?'under':look.talk,line=V?{f:SERIF,z:28}:{f:DISP,it:1,w:500,z:30};
-    if(talk!='under'){const rt=talk=='right',bub=talk=='bubble',o=line,L=even(roast,24),w={plain:104,artist:142,laptop:158,pencil:132,side:132,tiny:62}[B0]||110,bw=Math.max(...L.map(s=>wide(s,o))),lh=36,H1=w*birds[B0=='tiny'?'plain':B0].height/birds[B0=='tiny'?'plain':B0].width,hh=Math.max(H1,L.length*lh+(bub?30:0)),block0=w+(bub?48:28)+bw,x0=V?Math.max(PAD,(W-block0)/2):rt?R-block0:PAD;
-      pic(B0=='tiny'?'plain':B0,w,rt?x0+block0-w/2:x0+w/2,Q+6+(hh-H1)/2,rt&&B0=='side'?-1:1);let v=Q+6+(hh-L.length*lh)/2+27;const tx=rt?x0:x0+w+(bub?44:28);
+  const gubbi=()=>{const Q=y+(V||cover?26:6),B0=cover&&look.bird=='tiny'?'plain':look.bird,big=cover&&!album?1.45:1,talk=cover?'under':look.talk,line=V?{f:SERIF,z:28}:{f:DISP,it:1,w:500,z:30};
+    if(talk!='under'){const rt=talk=='right',bub=talk=='bubble',w={plain:104,artist:142,laptop:158,pencil:132,side:132,tiny:62}[B0]||110;let o=line,L=even(roast,24),lh=36;
+      // modern: the line takes all the room beside Gubbi, edge to edge, so neither side is left empty. it picks the number of lines whose size sits nearest 32
+      if(!V){const room=R-PAD-w-(bub?62:28);let best=null;for(let cw=roast.length;cw>=8;cw--){const Q2=even(roast,cw);if(Q2.length>3)break;if(best&&Q2.length==best.L.length)continue;
+          const m=Math.max(...Q2.map(s=>wide(s,{...line,z:30}))),z=Math.min(40,30*room/m),sc=Math.abs(z-32)+(z<25?40:0)+(Q2.length==3?3:0);if(!best||sc<best.sc)best={L:Q2,z,sc}}
+        if(best){L=best.L;o={...line,z:best.z};lh=Math.round(best.z*1.22)}}
+      const bw=Math.max(...L.map(s=>wide(s,o))),H1=w*birds[B0=='tiny'?'plain':B0].height/birds[B0=='tiny'?'plain':B0].width,hh=Math.max(H1,L.length*lh+(bub?30:0)),block0=V?w+(bub?48:28)+bw:R-PAD,x0=V?Math.max(PAD,(W-block0)/2):rt?R-block0:PAD;
+      pic(B0=='tiny'?'plain':B0,w,rt?x0+block0-w/2:x0+w/2,Q+6+(hh-H1)/2,rt&&B0=='side'?-1:1);let v=Q+6+(hh-L.length*lh)/2+Math.round((o.z||30)*.9);const tx=rt?x0:x0+w+(bub?44:28);
       if(bub){const a=tx-18,b=Math.min(R+6,tx+bw+18),c=v-38,e=c+L.length*lh+22,m=(c+e)/2;put(g=>{g.strokeStyle='#000';g.lineWidth=3;g.lineJoin='round';g.beginPath();g.moveTo(a+16,c);g.arcTo(b,c,b,e,16);g.arcTo(b,e,a,e,16);g.arcTo(a,e,a,c,16);g.lineTo(a,m+9);g.lineTo(a-15,m);g.lineTo(a,m-9);g.arcTo(a,c,b,c,16);g.closePath();g.stroke()})}
       L.forEach(s=>{t(s,tx,{...o,y:v});v+=lh});y=Q+hh+40}
     else{if(B0=='pair'){pic('side',124*big,W/2-74*big,Q);y=Q+pic('side',124*big,W/2+74*big,Q,-1)+12}
@@ -1186,7 +1198,11 @@ function setShape(s){if(shape==s)return Promise.resolve();shape=s;try{localStora
 function reopen(){finished=false;shut(false);document.body.classList.remove('fin');lay();sync();height=draw();printed=height;place()}
 $('#back').onclick=()=>{reopen();show(bill[bill.length-1]);$('#cam').focus({preventScroll:true})};
 // full size, to read it
-const big=$('#big');async function see(){await both();if(!chat)return;const i=$('#big img');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(chat);i.alt=$('.done img').alt;big.showModal();big.scrollTop=0}
+const big=$('#big');async function see(){
+  // while Make it yours is open the saved picture is the old one: show the bill as it is now
+  let b;if(mkStale){const f=frame(!!art);b=await new Promise(r=>f.toBlob(r,'image/jpeg',.92))}else{await both();b=chat}if(!b)return;
+  const i=$('#big img');URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b);i.alt=$('.done img').alt;big.classList.toggle('wide',!!art);big.showModal();big.scrollTop=0}
+$('#big button').onclick=()=>big.close();big.onclick=e=>{if(e.target==big||e.target.tagName=='IMG')big.close()};
 $('#see').onclick=$('.done img').onclick=see;
 /* make it yours: every part you can see, chosen by you. Only colours that stay readable are offered,
    and a part that clashes with your pick is quietly changed for one that doesn't */
@@ -1271,9 +1287,10 @@ mkd.addEventListener('input',e=>{const x=e.target;if(x.dataset.own)return ownCol
   if(x.id=='mksay'&&v){roast=v;clearTimeout(typeT);typeT=setTimeout(redo,90)}});
 mkd.addEventListener('change',e=>{if(e.target.id=='mkup'){adopt(e.target.files[0]);e.target.value=''}});
 mkd.addEventListener('keydown',e=>{if(e.key=='Enter'&&['mksay','mkhead','mkcpn'].includes(e.target.id)){e.preventDefault();e.target.blur()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&mkd.open&&!big.open){e.preventDefault();mkd.close()}});
 mkd.addEventListener('close',()=>{document.body.classList.remove('making');cancelAnimationFrame(mkRaf);mkRaf=0;$('#make').focus({preventScroll:true});
   mkJob++;if(mkStale){mkStale=0;draw();reveal()}else requestAnimationFrame(lay)});
-$('#make').onclick=()=>{build();document.body.classList.add('making');mkd.showModal();mkd.querySelector('.rows').scrollTop=0;requestAnimationFrame(lay)};
+$('#make').onclick=()=>{build();document.body.classList.add('making');mkd.show();mkd.querySelector('.rows').scrollTop=0;requestAnimationFrame(lay)};
 let sure;$('#fresh').onclick=e=>{const b=e.currentTarget;if(!sure){b.textContent='Sure? Tap again';sure=setTimeout(()=>{sure=0;b.textContent='New bill'},6000);return}clearTimeout(sure);sure=0;b.textContent='New bill';bill=[];keepPhotos();sel=null;name='';extra='';heading='';page=0;typing=null;restyle();reopen();ask('name');printed=0;print();field.focus({preventScroll:true})};
 // the phone's keyboard: fit the page into what is left above it
 const vv=window.visualViewport;function room(){const up=!!vv&&vv.scale<1.05&&innerHeight-vv.height>130&&[field,$('#qty'),$('#many'),$('#words'),$('#note')].includes(document.activeElement),m=$('main');document.body.classList.toggle('typing',up);m.style.height=up?vv.height+'px':'';m.style.transform=up?`translateY(${vv.offsetTop}px)`:'';place()}
