@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kazama Studio: small websites with big personality</title>
-<meta name="claude:search" content="Website of Kazama Studio, a one-person studio making small, low-cost websites for solo and small businesses. A fan of bold illustrated covers scatters as you scroll, and each is a type of business: pick one to see what a website could do for it and start a request. Then a scroll story about why a small business needs a website as well as Instagram, told as a bird walking down an ink-drawn street from day to night to a house with its light on. Then two sites made so far, a bakery and a hair salon, services (web design now, illustration soon), how it works, Gubbi the sparrow who runs it, two prices (in rupees for India, dollars for everywhere else), questions and a contact form, and a footer where plants grow on a giant wordmark. Neutral grey and white with bright covers and potted plants. Also: portfolio, agency landing page.">
+<meta name="claude:search" content="Website of Kazama Studio, a one-person studio making small, low-cost websites for solo and small businesses. A fan of bold illustrated covers scatters as you scroll, and each is a type of business: pick one to see what a website could do for it and start a request. Then a scroll story about why a small business needs a website as well as Instagram, told as a bird walking down an ink-drawn street from day to night to a house with its light on. Then a bento grid of sites made so far (a bakery, a hair salon, a folk art school redesign and a year-in-a-bill tool) linking to a page of all sites, services (web design now, illustration soon), how it works, Gubbi the sparrow who runs it, two prices (in rupees for India, dollars for everywhere else), questions and a contact form, and a footer where plants grow on a giant wordmark. Neutral grey and white with bright covers and potted plants. Also: portfolio, agency landing page.">
 <meta name="description" content="Cute, low-cost websites for solo and small businesses. Made by Gubbi, a small sparrow with a laptop.">
 <meta name="google-site-verification" content="J0RSWz-_NvV8WvTGMMzt4hKi1QZkWM8crx3iPWsAkFo">
 <link rel="canonical" href="https://kazamastudio.github.io/">
@@ -126,14 +127,22 @@ nav .btn{min-height:44px;padding:8px 20px}
 /* sites we've made */
 #work{background:var(--ink);color:#fff}#work :focus-visible{outline-color:#e6f21a}
 .wtop{display:flex;justify-content:space-between;align-items:end;gap:8px 40px;flex-wrap:wrap;padding:clamp(4px,2svh,28px) 0 clamp(12px,3svh,34px)}.wtop .sub{color:#b9babb;max-width:34ch}
-.work{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(12px,1.5vw,22px);max-height:max(320px,36vw)}
-.work li{display:grid}.work a{display:grid;grid-template-rows:minmax(0,1fr) auto auto;text-decoration:none}
-.shot{border-radius:24px;overflow:hidden;min-height:120px;position:relative;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
-.shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff2e;pointer-events:none}
-.work a:hover .shot{transform:translateY(-8px)}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
-.you .shot{background:#e6f21a}.you .shot img{object-fit:contain;padding:9% 9% 0;object-position:50% 100%;translate:0 2px}.you a:hover img{transform:rotate(-4deg)}
-.work h3{font-size:clamp(22px,min(2.1vw,4.2svh),32px);margin-top:clamp(10px,2svh,18px)}.work p{color:#b9babb;line-height:1.35;margin-top:3px}
+.work{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);min-height:min(460px,62svh);max-height:max(460px,46vw)}
+.work li{display:grid;min-height:0}.w-loaf{grid-row:1/3}.w-pav{grid-column:2/4}.w-bill{grid-column:4;grid-row:1/3}
+.work a{position:relative;display:block;min-height:150px;border-radius:24px;overflow:hidden;isolation:isolate;text-decoration:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.work a::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff2e;pointer-events:none}
+.work a:hover{transform:translateY(-6px)}
+.work .pic,.work .pic img{position:absolute;inset:0;width:100%;height:100%}
+.work .pic img{object-fit:cover;object-position:50% 0;transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}.work a:hover .pic img{transform:scale(1.04)}
+.work .cap{position:absolute;inset:auto 0 0;z-index:1;padding:clamp(44px,7svh,76px) clamp(14px,1.5vw,22px) clamp(12px,1.4vw,20px);background:linear-gradient(#12121200,#121212e0)}
+.work h3{font-size:clamp(19px,min(1.75vw,3.3svh),27px)}.work p{color:#ffffffc4;line-height:1.3;margin-top:3px;font-size:clamp(14px,1.05vw,16px)}
+.chip{position:absolute;top:12px;left:12px;z-index:1;background:#fffffff2;color:var(--ink);font-size:12.5px;font-weight:600;line-height:1;padding:7px 11px;border-radius:99px}
+.w-bill a{background:#f6b3cf}.w-bill .pic img.rc{inset:auto;width:52%;height:auto;object-fit:fill;filter:drop-shadow(5px 7px 0 #12121224)}
+.w-bill .pic img.rc1{left:6%;top:9%;rotate:-6deg}.w-bill .pic img.rc2{right:5%;top:17%;rotate:6deg}.w-bill a:hover .rc1{transform:translateY(-8px)}.w-bill a:hover .rc2{transform:translateY(-16px)}
+.w-bill .cap{background:linear-gradient(#f6b3cf00,#f6b3cf 52%)}.w-bill .cap,.w-more .cap{color:var(--ink)}.w-bill p,.w-more p{color:#121212b8}
+.w-more a{background:#e6f21a}.w-more .cap{background:none;padding-top:0}
+.w-more .pic img{inset:7% 5% auto auto;width:auto;height:58%;object-fit:contain}.w-more a:hover .pic img{transform:rotate(-5deg)}
+.go{position:absolute;top:12px;left:12px;z-index:1;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--ink);transition:transform .3s}.go svg{width:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.w-more a:hover .go{transform:rotate(45deg)}
 
 #how{background:#fff}
 .top{text-align:center;padding:clamp(8px,2.5svh,32px) 0 clamp(16px,4svh,44px)}.top .sub{margin-top:10px}
@@ -181,17 +190,6 @@ nav .btn{min-height:44px;padding:8px 20px}
 #look img{width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
 #look[aria-pressed=true]{cursor:zoom-out;border-radius:24px}#look[aria-pressed=true] img{transform:scale(2.2)}
 
-/* instagram */
-#bill{background:#f6b3cf;min-height:0;padding-bottom:0}#bill>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,90px);align-items:center}
-#bill .sub{color:var(--ink);margin:14px 0 24px;max-width:32ch;font-size:clamp(18px,1.5vw,21px)}#bill .tx{padding-bottom:clamp(20px,5svh,50px)}
-.slips{display:flex;align-items:flex-start;gap:clamp(12px,1.8vw,26px);height:clamp(380px,72svh,640px);overflow:hidden;padding:12px 14px 0 4px}
-.slips img{width:clamp(200px,21vw,290px);height:auto;filter:drop-shadow(7px 9px 0 #12121224);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}.slips img+img{margin-top:clamp(40px,9svh,90px)}
-.slips:hover img{transform:translateY(-10px)}.slips:hover img+img{transform:translateY(-26px)}
-@media(max-width:860px){#bill>div{grid-template-columns:minmax(0,1fr);gap:22px}#bill .tx{padding:0}#bill .sub{margin:8px 0 16px}.slips{height:clamp(300px,50svh,440px);justify-content:center}.slips img{width:min(43vw,250px)}}
-#insta{background:#a9d3f2;padding-bottom:0;border-bottom:5px solid var(--ink)}
-#insta>div{flex:1;max-height:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,70px);align-items:end}
-#insta .tx{align-self:center;padding-bottom:6svh}#insta .sub{color:var(--ink);margin:14px 0 24px;max-width:30ch;font-size:clamp(18px,1.500vw,21px)}#insta .btn{gap:10px}
-#insta .scene{width:min(56vw,740px,calc((100svh - 108px)*1.258));height:auto;margin-bottom:-1px}
 
 /* prices */
 #money{background:var(--ink);color:#fff}#money :focus-visible{outline-color:#e6f21a}#money .pop :focus-visible{outline-color:var(--ink)}
@@ -284,7 +282,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 @media(max-width:860px){
  :root{--bar:76px}
  nav a:not(.logo):not(.btn){display:none}
- .work{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;flex:none;margin-block:auto}.work li:not(.you) .shot{aspect-ratio:1.05}.you{grid-column:1/-1}.you a{grid-template:auto auto/auto minmax(0,1fr);column-gap:16px;align-items:center}.you .shot{grid-row:1/3;width:clamp(92px,24vw,190px);min-height:0;aspect-ratio:1}.you h3{align-self:end;margin:0}.you p{align-self:start}
+ .work{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;max-height:none;min-height:0;flex:none;margin-block:auto}.w-loaf,.w-pav,.w-bill{grid-row:auto;grid-column:auto}.w-loaf,.w-pav,.w-more{grid-column:1/-1}.w-loaf a,.w-pav a{aspect-ratio:16/10}.w-bill a,.w-part a{aspect-ratio:.86}.w-more a{min-height:120px}.w-more .cap{padding-bottom:18px}.w-more .pic img{inset:auto 6% -10% auto;height:100%}
  .serv{grid-template-columns:minmax(0,1fr);max-height:none}.serv .tx{max-width:22em}.pict{max-height:260px}
  .plans{grid-template-columns:minmax(0,1fr);max-height:none;flex:none}.plans>li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px}.plans>li>*{grid-column:1/-1}.plans>li>h3{grid-area:1/1}.plans>li>.amt{grid-area:2/1}.fan{grid-area:1/2/3/3!important;height:84px;min-height:0;margin:0}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.steps li{border-radius:20px}
@@ -300,7 +298,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
  .talk2 h2{font-size:clamp(32px,10.4vw,48px);line-height:1}.talk2 p{margin:12px auto 16px}
  .big{font-size:clamp(26px,7.9vw,38px);line-height:1.13}.links>p{font-size:clamp(28px,8.6vw,40px)}.links a{font-size:18px;padding:6px 0}.links b{font-size:16px}
  .steps p{font-size:15px}.sill{gap:0;justify-content:center;margin-inline:-18px;width:calc(100% + 36px)}.sill img{height:min(25svh,47vw);margin-inline:-2.5vw;flex:none}.sill img:nth-child(even){height:min(20svh,39vw)}
- #work{padding-bottom:14px}.work li:not(.you) .shot{aspect-ratio:auto}.peek{height:40px!important;right:22px}.work{flex:1;margin-block:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;gap:12px}.shot{min-height:104px;border-radius:18px}.you .shot{width:84px}.work h3{margin-top:8px;font-size:21px}.work p{font-size:15px;margin-top:0}.wtop h2{font-size:33px}
+ #work{padding-bottom:14px}.peek{height:40px!important;right:22px}.work{gap:10px}.work a{border-radius:18px}.w-loaf a,.w-pav a{aspect-ratio:1.5}.w-bill a,.w-part a{aspect-ratio:.8}.work h3{font-size:20px}.work p{font-size:14px}.work .cap{padding:40px 13px 12px}.chip{top:10px;left:10px;font-size:12px}.wtop h2{font-size:33px}
  .sill .gub{height:min(15svh,29vw)!important;margin-inline:-1vw!important}
  .fan{height:62px}.fan img{border-radius:4px}.fan img+img{margin-left:-24px}.plans>li>h3{white-space:nowrap}.amt{font-size:33px;white-space:nowrap}.pop .fan{align-self:start}.pop>.amt{grid-column:1/-1!important}
  #how,#money,#ask,#services,#hello,#bye{padding-bottom:14px}
@@ -311,7 +309,6 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 @media(max-width:860px){#art{min-height:0;padding-bottom:34px}#art>div{display:block}#art .sub{margin:8px 0 20px;max-width:34ch}.next{max-width:none;margin-top:22px}
 .walk{overflow-x:auto;margin-inline:calc(-1*clamp(18px,4vw,60px));padding-inline:clamp(8px,2vw,30px);scrollbar-width:none}.walk::-webkit-scrollbar{display:none}
 #look{width:max-content;margin:0;cursor:default}#look img{width:auto;max-width:none;height:clamp(270px,50svh,560px)}#look[aria-pressed=true] img{transform:none}}
-@media(max-width:860px){#insta{min-height:0}#insta>div{grid-template-columns:minmax(0,1fr)}#insta .tx{padding:0}#insta .sub{margin:8px 0 16px}#insta .scene{width:min(100%,560px);margin-inline:auto}}
 @media(max-width:860px) and (max-height:740px){#hello .left .sub{display:none}#hello h2,#ask h2{font-size:29px}form{padding:15px}input{min-height:46px}#fields{gap:8px}textarea{height:70px}#hello .left>img{height:74px}.top{padding:0 0 12px}.talk1 h1{font-size:clamp(34px,10.4vw,46px)}.talk1 p{font-size:16px;margin:10px auto 14px}.talk2 h2{font-size:29px}.talk2 p{font-size:15px;margin:8px auto 10px}.talk2 .btn{min-height:46px}.links>p{font-size:26px}.links a{font-size:16px;padding:4px 0}.word{--k:1.3}.word::before{padding-top:23cqw}.big{font-size:clamp(23px,7vw,28px)}#who .sub{font-size:15px}#ask .tag{width:84px;margin-bottom:6px}#ask .sub{margin-top:6px}summary{padding-block:11px}details p{padding-bottom:11px}.steps p{min-height:0}#ask>div{gap:12px}}
 @media(max-width:520px) and (max-height:600px){#ask .tag{display:none}summary{padding-block:8px}#ask .sub{display:none}#hello .left>img{display:none}#direct:not(:empty){margin-top:6px}#hello h2{font-size:26px}textarea{height:56px}}
 @media(min-width:861px) and (max-height:640px){#hello{padding-bottom:10px}textarea{height:72px}}
@@ -351,17 +348,14 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 </section>
 
 <section class="s" id="work">
-  <div class="wtop"><h2>Sites we’ve made</h2><p class="sub">Have a poke around. One has bread you can bite. The other has a hair on the screen, sorry.</p></div>
+  <div class="wtop"><h2>Sites we’ve made</h2><p class="sub">Have a poke around. One has bread you can bite, one has a hair on the screen, and one prints your year as a bill.</p></div>
   <ul class="work">
-    <li><a href="saturday-loaf/"><div class="shot"><picture><source media="(min-width:521px) and (max-aspect-ratio:1/1), (min-width:1000px) and (max-aspect-ratio:9/5)" srcset="assets/site-saturday-loaf-tall.webp"><img src="assets/site-saturday-loaf.webp" alt="The Saturday Loaf homepage: breads on a blue gingham tablecloth"></picture></div><h3>Saturday Loaf</h3><p>A home bakery where you can bite the bread</p></a></li>
-    <li><a href="parting/"><div class="shot"><picture><source media="(min-width:521px) and (max-aspect-ratio:1/1), (min-width:1000px) and (max-aspect-ratio:9/5)" srcset="assets/site-parting-tall.webp"><img style="object-position:0 50%" src="assets/site-parting.webp" alt="The Parting homepage: a headline asking what the last place did to you, beside a photo of neat braids"></picture></div><h3>Parting</h3><p>A hair studio that wants to hear all about it</p></a></li>
-    <li class="you"><a href="#hello"><div class="shot"><img src="assets/gubbi-pencil.svg" alt="Gubbi the sparrow holding a pencil"></div><h3>Yours</h3><p>I have a pencil and a free evening</p></a></li>
+    <li class="w-loaf"><a href="saturday-loaf/"><div class="pic"><picture><source media="(min-width:861px)" srcset="assets/site-saturday-loaf-tall.webp"><img src="assets/site-saturday-loaf.webp" alt="The Saturday Loaf homepage: breads on a blue gingham tablecloth" loading="lazy"></picture></div><span class="chip">Concept</span><div class="cap"><h3>Saturday Loaf</h3><p>A home bakery where you can bite the bread</p></div></a></li>
+    <li class="w-pav"><a href="pavleona/"><div class="pic"><img src="assets/site-pavleona.webp" alt="The Pavleona homepage: Paint the stories of India, above students’ folk paintings in arched frames" loading="lazy" width="1200" height="750"></div><span class="chip">Redesign</span><div class="cap"><h3>Pavleona</h3><p>Folk art classes, in a site that looks like the art</p></div></a></li>
+    <li class="w-bill"><a href="bill/"><div class="pic"><img class="rc rc1" src="assets/bill-vintage.webp" alt="" width="720" height="1743" loading="lazy"><img class="rc rc2" src="assets/bill-modern.webp" alt="" width="720" height="1778" loading="lazy"></div><span class="chip">Free tool</span><div class="cap"><h3>My 2026 Bill</h3><p>Your year, itemised and printed</p></div></a></li>
+    <li class="w-part"><a href="parting/"><div class="pic"><picture><source media="(max-width:860px)" srcset="assets/site-parting-tall.webp"><img style="object-position:0 50%" src="assets/site-parting.webp" alt="The Parting homepage: a headline asking what the last place did to you, beside a photo of neat braids" loading="lazy"></picture></div><span class="chip">Concept</span><div class="cap"><h3>Parting</h3><p>A hair studio that wants to hear all about it</p></div></a></li>
+    <li class="w-more"><a href="work/"><div class="pic"><img src="assets/gubbi-pencil.svg" alt="" loading="lazy"></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span><div class="cap"><h3>See all sites</h3><p>Every one, in one place</p></div></a></li>
   </ul>
-</section>
-
-<section class="s" id="bill">
-  <div><div class="tx"><h2>What did your year come to?</h2><p class="sub">Write what 2026 was made of, add a few photos, and get the bill. Or make one for a friend, a trip, the two of you, your job, or your goals. It’s free, and every one prints differently.</p><a class="btn" href="bill/">Print my 2026 bill</a></div>
-    <a class="slips" href="bill/" tabindex="-1" aria-hidden="true"><img src="assets/bill-vintage.webp" alt="" width="720" height="1743" loading="lazy"><img src="assets/bill-modern.webp" alt="" width="720" height="1778" loading="lazy"></a></div>
 </section>
 
 <section class="s" id="services">
@@ -418,11 +412,6 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
     <div class="next"><h3>Soon, I’ll draw yours</h3><ul><li><b>Home portraits</b>Your rooms, your mess, your cat.</li><li><b>Journey maps</b>The places that made you, on one long road.</li></ul></div></div>
 </section>
 
-<section class="s" id="insta">
-  <div><div class="tx"><h2>I’m on Instagram too</h2><p class="sub">Little drawings, half-made websites and small jokes. Come and wave.</p><a class="btn" href="https://www.instagram.com/kazama_studio/"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>Follow along</a></div>
-    <img class="scene" src="assets/insta.svg" alt="Gubbi looking up at a giant phone, where a photo of a cactus is getting hearts. The cactus stands next to it, posing." loading="lazy" width="780" height="620"></div>
-</section>
-
 <section class="s" id="hello">
   <div class="duo2">
     <div class="left"><div><h2>What are you growing?</h2><p class="sub">One line is enough to start. I read every note myself.</p><div id="direct"></div></div><img src="assets/plant-cactus.svg" alt=""></div>
@@ -442,7 +431,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 
 <footer class="s" id="bye">
   <div class="links"><p>Small websites with big personality, made by Gubbi, a small sparrow.</p>
-    <div id="fl"><b>Look around</b><a href="#why">Why a website</a><a href="#work">Our sites</a><a href="bill/">My 2026 Bill</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#who">About</a><a href="#money">Prices</a><a href="#ask">Questions</a><a href="#art">Drawings</a><a href="#insta">Instagram</a></div>
+    <div id="fl"><b>Look around</b><a href="#why">Why a website</a><a href="#work">Our sites</a><a href="work/">All sites</a><a href="bill/">My 2026 Bill</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#who">About</a><a href="#money">Prices</a><a href="#ask">Questions</a><a href="#art">Drawings</a></div>
     <div id="fc"><b>Get in touch</b><a href="#hello">Write me a note</a></div></div>
   <div class="word">
     <i class="bk" style="--x:9%;--h:22cqw;--r:-7deg"><img src="assets/cover-dog.svg" alt=""></i>
@@ -453,7 +442,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
     <i class="bk" style="--x:91.5%;--h:20cqw;--r:8deg"><img src="assets/cover-yoga.svg" alt=""></i>
     <img src="assets/wordmark.svg" alt="Kazama">
   </div>
-  <div class="end"><span>© 2026 Kazama Studio. Saturday Loaf and Parting are concept sites.</span><a href="#top">Back to top</a></div>
+  <div class="end"><span>© 2026 Kazama Studio. Saturday Loaf and Parting are concept sites. Pavleona is a redesign concept, not their official site.</span><a href="#top">Back to top</a></div>
 </footer>
 
 <a class="nb" id="nb" href="#why" aria-label="Why have a website when you have Instagram?"><b>Why a website?</b><svg class="walker" viewBox="-12 8 140 92" aria-hidden="true"><path class="n l1" d="M53.8 84.4l-3.9 11.8"/><path class="n l2" d="M68 85.4l0.8 11.2"/><path d="M27 58.2l-6.1 -1.1 -7.2 -3.8 -7.1 -4.7 -6 -4 -3.8 -1.6 -1.5 1.4 0.1 3.2 1.4 4.3 2.5 4.5 3.2 4.1 4.1 3.7 5.4 3.9 6.1 3.8 6.2 3.7 6 3.3 5.8 3 6 2.8 6.2 2.4 6.1 1.6 6 0.5 6.1 -0.6 6.3 -1.4 6 -2.3 5.3 -2.8 4.2 -3.3 3.1 -4.1 2.4 -4.9 1.5 -5.3 0.8 -5.4 0.1 -5.2 -0.6 -5.3 -1.3 -5.5 -1.9 -5.5 -2.4 -4.9 -2.9 -4 -3.7 -3.1 -4.5 -2.5 -4.9 -1.8 -4.8 -0.9 -4.4 0.1 -3.9 1.3 -3.5 2.5 -3.4 3.3 -3.4 3.7 -3.7 3.9 -3.8 4.6 -3.7 5.8 -3.8 5.7 -4.1 4.6z"/><path class="beak" d="M96.8 40.9l9.4 3.8 9.3 3.7 -10.2 3.1 -10.2 3.1z"/><path class="n" d="M38.9 56.2l1.9 2.8 2.8 4.4 3.4 4.7 3.7 3.8 3.5 1.8 3.7 -1.2 4.2 -3.2 4 -4.1 3.4 -4 2.4 -2.6"/><circle class="d" cx="81" cy="42" r="4"/></svg><svg class="mh" viewBox="0 0 100 100" aria-hidden="true"><path d="M66.5 33.3l0 -12 -0.1 -11.8 10.9 0.2 0 10.8 0.1 10.7 0.1 10.7z" stroke-width="5"/><path d="M20.4 50.9l10 -0.1 9.8 -0.2 9.7 -0.3 9.6 -0.2 9.8 -0.3 9.9 0 0.1 10.5 0.2 10.5 0.2 10.6 0.1 10.4 -10.1 -0.2 -10 -0.2 -10 -0.2 -9.8 0 -9.7 0.1 -9.7 0.2 0.3 -10.2 0 -10.1 -0.1 -10.3z" stroke-width="5"/><path d="M9.3 52.4l6.9 -5.8 7 -5.9 6.9 -5.9 6.8 -6 6.6 -6.2 6.5 -6.2 6.5 5.7 6.5 5.7 6.8 5.8 6.9 6 7 6 6.9 6.1 -9 0 -9.1 0 -9.2 0 -9.2 -0.2 -9.1 -0.1 -9 -0.1 -8.8 0 -8.8 0.1z" stroke-width="5"/><path class="lit" d="M54.8 92.2l0.2 -9.1 0.1 -9.1 0 -9.1 15.9 0 0 9 0.1 9 0.1 9z" stroke-width="5"/><path class="lit" d="M29.1 61.9l17 0.2 0 16 -16.8 0z" stroke-width="5"/></svg><span class="card"><strong>“But I already have Instagram…”</strong><i>Take a little walk with me</i></span></a>
@@ -551,7 +540,7 @@ const ro=new ResizeObserver(size);ro.observe(stage);size();document.fonts?.ready
  new IntersectionObserver(e=>{live=e[0].isIntersecting;go()}).observe(why);new ResizeObserver(fit).observe(pin);addEventListener('scroll',go,{passive:true});
  /* the floating house hides where it isn't needed */
  const nb=$('nb'),on=new Set;new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));nb.classList.toggle('off',on.size>0)},{rootMargin:'-45% 0px -45% 0px'}).observe(why);
- const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));nb.classList.toggle('off',on.size>0)},{rootMargin:'-45% 0px -10% 0px'});[$('insta'),$('hello'),$('bye')].forEach(e=>io.observe(e));
+ const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));nb.classList.toggle('off',on.size>0)},{rootMargin:'-45% 0px -10% 0px'});[$('hello'),$('bye')].forEach(e=>io.observe(e));
  setTimeout(()=>{nb.classList.add('hi');setTimeout(()=>nb.classList.remove('hi'),4200)},2600)}
 
 /* open a card */
