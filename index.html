@@ -67,6 +67,7 @@ nav .btn{min-height:44px;padding:8px 20px}
 .cover{position:absolute;left:0;top:0;padding:0;border:0;background:none;border-radius:calc(var(--w)*.045);will-change:transform;width:var(--w)}
 .cover img{width:100%;aspect-ratio:3/4;border-radius:inherit;box-shadow:0 1px 2px #0003,0 18px 40px -8px #0000004d;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
 .cover .gub{position:absolute;z-index:-1;width:34%;aspect-ratio:auto;left:50%;bottom:calc(100% - 3px);box-shadow:none;border-radius:0}
+.cover.art{z-index:2}.cover.art img{object-fit:cover;outline:3px solid #fff;outline-offset:-3px;box-shadow:0 1px 2px #0003,0 26px 50px -10px #00000070}
 .cover:hover img,.cover:focus-visible img{transform:translateY(-7%) scale(1.04)}
 
 /* every other section is one screen */
@@ -282,7 +283,13 @@ dialog::backdrop{background:#121212a6}
 .web{position:relative;padding:26px 28px 24px;display:grid;align-content:center;gap:16px}
 .web h3{font-size:30px;letter-spacing:-.035em;line-height:1.04;padding-right:46px}
 .web ul{display:grid;gap:5px;font-size:16px;line-height:1.35}
-.web li{display:flex;gap:10px}.web li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--bg2);border:2px solid var(--ink);margin-top:.3em}
+.web li{display:flex;gap:10px}.web li::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:2px solid currentColor;margin-top:.3em}
+#idea .open{background:var(--bg2);color:var(--fg2);transition:background .3s,color .3s}
+#idea .who button,#idea .rnd{background:color-mix(in srgb,currentColor 11%,transparent);color:inherit}
+#idea .who button:hover,#idea .rnd:hover{background:color-mix(in srgb,currentColor 20%,transparent)}
+#idea .who [aria-pressed=true]{background:var(--fg2)!important;color:var(--bg2)}
+#idea .btn{background:var(--fg2);color:var(--bg2)}
+#idea :focus-visible{outline-color:currentColor}
 .web p{font-weight:600;font-size:15px;margin-bottom:7px}
 .who{display:flex;flex-wrap:wrap;gap:6px}
 .who button{min-height:38px;padding:4px 14px;border-radius:99px;border:0;background:var(--bg);font-weight:500;font-size:15px;transition:background .15s}
@@ -498,15 +505,15 @@ const $=id=>document.getElementById(id),C=CONTACT;
 const ideas=[
 ['barber','#121212','#fff','your hair or beauty business','Get my salon website',['Show your cuts and prices','Let people ask for a slot','Put your location one tap away'],['Barber','Hairdresser','Nail artist'],[9,30,-11]],
 ['potter','#b7babd','#121212','the things you make','Get my maker website',['Show every piece properly','Take custom order requests','Tell people how you make it'],['Potter','Jeweller','Artist'],[27,9,7]],
-['plants','#e6f21a','#121212','your plants or garden business','Get my plant website',['Show what’s in stock','Share simple care tips','Let people ask about delivery'],['Plant shop','Florist','Gardener'],[8,77,9]],
+['art-street','#dceaf3','#121212','your shop or street','Get my drawing',['Your shop front, drawn by hand','Lovely on your website, a sign or a card','Ready to print, frame or post'],['Shop front','Whole street','Journey map'],[8,77,9],'Want your shop drawn by hand?'],
 ['baker','#fff','#121212','the things you bake','Get my bakery website',['Show today’s menu','Take cake order requests','Say when the bread is ready'],['Home baker','Bakery','Cake maker'],[27,92,-7]],
 ['dog','#19cf5b','#121212','your pet business','Get my pet website',['Show your services and prices','Let owners ask for a booking','Show off very good dogs'],['Pet shop','Groomer','Dog walker'],[73,92,6]],
-['yoga','#ff5fae','#121212','your classes','Get my class website',['Show your timetable','Let people ask to join','Help beginners feel welcome'],['Yoga teacher','Coach','Tutor'],[92,74,-8]],
+['art-house','#c9f5a8','#121212','your home','Get my drawing',['Your home, from above or from the front','Every room and the little things in it','A gift people keep for years'],['From above','From the front','As a gift'],[92,74,-8],'Want your home drawn by hand?'],
 ['cafe','#ff5722','#121212','your cafe or food spot','Get my cafe website',['Put your menu on every phone','Show hours and directions','Share what’s new this week'],['Cafe','Restaurant','Food truck'],[73,8,-6]],
 ['bikes','#2d5bff','#fff','your repair or service business','Get my service website',['List what you fix and the price','Let people call in one tap','Show the areas you cover'],['Bike repair','Electrician','Plumber'],[91,28,10]]];
-const stage=$('stage'),N=ideas.length;
-const cards=ideas.map((d,i)=>{const b=document.createElement('button');b.type='button';b.className='cover';b.setAttribute('aria-label',`Need a website for ${d[3]}?`);
- b.innerHTML=`<img src="assets/cover-${d[0]}.svg" alt="" draggable="false">${d[0]==='baker'?'<img class="gub" src="assets/gubbi.svg" alt="" draggable="false">':''}`;b.onclick=()=>openIdea(i);stage.insertBefore(b,$('t2'));return b});
+const stage=$('stage'),N=ideas.length,src=d=>d[8]?`assets/hero-${d[0]}.jpg`:`assets/cover-${d[0]}.svg`,ask=d=>d[8]||`Need a website for ${d[3]}?`;
+const cards=ideas.map((d,i)=>{const b=document.createElement('button');b.type='button';b.className=d[8]?'cover art':'cover';b.setAttribute('aria-label',ask(d));
+ b.innerHTML=`<img src="${src(d)}" alt="" draggable="false">${d[0]==='baker'?'<img class="gub" src="assets/gubbi.svg" alt="" draggable="false">':''}`;b.onclick=()=>openIdea(i);stage.insertBefore(b,$('t2'));return b});
 
 /* fan to scatter, driven by scroll */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mix=(a,b,t)=>a+(b-a)*t,cl=(x)=>Math.max(0,Math.min(1,x));
@@ -527,7 +534,7 @@ function frame(now){raf=0;const g=goal();p=calm?(g>.5?1:0):p+(g-p)*.16;mx+=(tx-m
  cards.forEach((c,i)=>{const u=i-(N-1)/2,q=ease(cl((p-.12-i*.012)/.66)),intro=calm?1:out(cl((age-150-Math.abs(u)*70)/850));
   let x,y,r,z;
   if(m){const f=ph.wall[i],t=ph.grid[i];x=mix(f[0],t[0],q);y=mix(f[1]+(1-intro)*H*.7,t[1],q);r=mix(f[2],t[2],q);z=mix(1,ph.z,q)}
-  else{const fs=1.18,fx=W/2+u*Math.min(W*.112,cw*.84),fy=H-ch*fs*(H<760?.37:.42)+Math.abs(u)**1.8*ch*.026+(i%2?ch*.05:0)+(1-intro)*ch*1.6,s=ideas[i][7],k=((i*37)%5+3)/5;
+  else{const fs=1.18,fx=W/2+u*Math.min(W*.112,cw*.84),fy=H-ch*fs*(H<760?.37:.42)+Math.abs(u)**1.8*ch*.026+(i%2?ch*.05:0)-(ideas[i][8]?ch*.09:0)+(1-intro)*ch*1.6,s=ideas[i][7],k=((i*37)%5+3)/5;
    x=mix(fx,s[0]/100*W+mx*26*k,q);y=mix(fy,s[1]/100*H+my*20*k,q)-Math.sin(q*Math.PI)*H*.06;r=mix(u*4.6+(i%2?3:-2),s[2],q);z=mix(fs,1,q)}
   c.style.transform=`translate3d(${x-cw/2}px,${y-ch/2}px,0) rotate(${r}deg) scale(${z})`});
  const a=cl(1-p/.26),b=cl((p-.62)/.22);
@@ -561,9 +568,9 @@ const ro=new ResizeObserver(size);ro.observe(stage);size();document.fonts?.ready
 
 /* open a card */
 let cur=0,pick='';
-const choose=t=>{pick=t;[...$('ig').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===t));$('iy').textContent=t?`Get my ${t.toLowerCase()} website`:ideas[cur][4]};
-function openIdea(i){cur=(i+N)%N;const d=ideas[cur],w=$('iw');$('ic').src=`assets/cover-${d[0]}.svg`;$('ih').textContent=`Need a website for ${d[3]}?`;
- w.style.setProperty('--bg2',d[1]);w.classList.remove('swap');if($('idea').open){void w.offsetWidth;w.classList.add('swap')}
+const choose=t=>{pick=t;[...$('ig').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===t));$('iy').textContent=ideas[cur][8]?ideas[cur][4]:t?`Get my ${t.toLowerCase()} website`:ideas[cur][4]};
+function openIdea(i){cur=(i+N)%N;const d=ideas[cur],w=$('iw');$('ic').src=src(d);$('ih').textContent=ask(d);$('iq').textContent=d[8]?'What should I draw?':'What are you?';
+ w.style.setProperty('--bg2',d[1]);w.style.setProperty('--fg2',d[2]);w.classList.remove('swap');if($('idea').open){void w.offsetWidth;w.classList.add('swap')}
  $('il').innerHTML=d[5].map(x=>`<li>${x}</li>`).join('');$('ig').innerHTML=d[6].map(x=>`<button type="button">${x}</button>`).join('');choose('');
  if(!$('idea').open)$('idea').showModal()}
 $('ig').onclick=e=>{const b=e.target.closest('button');if(b)choose(pick===b.textContent?'':b.textContent)};
@@ -571,7 +578,7 @@ $('ip').onclick=()=>openIdea(cur-1);$('io').onclick=()=>openIdea(cur+1);
 $('idea').onkeydown=e=>{if(e.key==='ArrowLeft')openIdea(cur-1);if(e.key==='ArrowRight')openIdea(cur+1)};
 $('ix').onclick=()=>$('idea').close();
 $('idea').onclick=e=>{if(e.target===$('idea'))$('idea').close()};
-$('iy').onclick=()=>{$('idea').close();const m=$('fm'),t=`I need a website for ${ideas[cur][3].replace(/^your /,'my ').replace(/ you /,' I ')}${pick?` (${pick.toLowerCase()})`:''}. `;if(!m.value.trim()||m.value===m.dataset.auto)m.value=m.dataset.auto=t;$('hello').scrollIntoView();$('fn').focus({preventScroll:true})};
+$('iy').onclick=()=>{$('idea').close();const m=$('fm'),t=ideas[cur][8]?`I’d like a hand-drawn picture of ${ideas[cur][3].replace(/^your /,'my ')}${pick?` (${pick.toLowerCase()})`:''}. `:`I need a website for ${ideas[cur][3].replace(/^your /,'my ').replace(/ you /,' I ')}${pick?` (${pick.toLowerCase()})`:''}. `;if(!m.value.trim()||m.value===m.dataset.auto)m.value=m.dataset.auto=t;$('hello').scrollIntoView();$('fn').focus({preventScroll:true})};
 
 /* prices: India in rupees, everywhere else in dollars. Change them here.
    "four" is four single pages, so keep it at 4 x "one". */
