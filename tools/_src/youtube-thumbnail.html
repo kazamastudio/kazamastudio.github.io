@@ -1,0 +1,78 @@
+<section class="app" aria-label="YouTube thumbnail preview">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop your thumbnail here or tap to choose</b><span>See it the way people will, before you upload.</span></div>
+  <div class="work" id="work" hidden>
+    <div class="yt" id="yt">
+      <div class="lab">Home page</div>
+      <div class="hrow"><div class="home"><div class="th"><img alt=""><i class="dur"></i></div><div class="meta"><span class="av"></span><div><b class="t"></b><span class="ch"></span><span>12K views · 2 days ago</span></div></div></div></div>
+      <div class="lab">Search results</div>
+      <div class="search"><div class="th"><img alt=""><i class="dur"></i></div><div><b class="t"></b><span>12K views · 2 days ago</span><span class="chn"><span class="av"></span><span class="ch"></span></span></div></div>
+      <div class="lab">Up next, on the side</div>
+      <div class="side"><div class="th"><img alt=""><i class="dur"></i></div><div><b class="t"></b><span class="ch"></span><span>12K views</span></div></div>
+    </div>
+    <div class="panel">
+      <label class="field"><span>Video title</span><input type="text" id="title" maxlength="100" value="I tried this for 30 days. Here’s what happened"></label>
+      <div class="grid2"><label class="field"><span>Channel</span><input type="text" id="chan" maxlength="40" value="Your Channel"></label><label class="field"><span>Length</span><input type="text" id="dur" maxlength="8" value="12:47"></label></div>
+      <div class="field"><span>Theme</span><div class="seg" id="theme" data-v="light"><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div></div>
+      <ul class="checks" id="checks"></ul>
+      <button class="btn ghost sm" id="addb" type="button">+ Compare with a second thumbnail</button>
+      <div class="acts">
+        <button class="btn" id="fix" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download 1280 × 720, under 2 MB</button>
+        <button class="btn ghost" id="fixb" type="button" hidden>Download B, 1280 × 720</button>
+        <button class="btn ghost sm" id="clear" type="button">Start over</button>
+      </div>
+      <p class="note">Tip: look at the smallest one. If you can’t read it there, use fewer, bigger words.</p>
+    </div>
+  </div>
+</section>
+<style>
+.yt{display:grid;gap:10px;padding:20px;border-radius:18px;background:#fff;color:#0f0f0f;transition:background .25s,color .25s}
+.yt.dark{background:#0f0f0f;color:#f1f1f1}
+.yt .lab{font-size:13px;color:#606060;margin-top:8px}.yt.dark .lab{color:#aaa}
+.yt .th{position:relative;border-radius:12px;overflow:hidden;background:#0002;aspect-ratio:16/9}
+.yt .th img{width:100%;height:100%;object-fit:cover;display:block;max-height:none;box-shadow:none;border-radius:0}
+.yt .dur{position:absolute;right:6px;bottom:6px;background:#000c;color:#fff;font:600 12px Roboto,Arial,sans-serif;font-style:normal;padding:1px 4px;border-radius:4px}
+.yt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:500 16px/1.38 Roboto,Arial,sans-serif}
+.yt span{font:400 13.5px/1.5 Roboto,Arial,sans-serif;color:#606060}.yt.dark span{color:#aaa}
+.yt .av{width:36px;height:36px;border-radius:50%;background:#c9d6e3;flex:none;display:block}
+.hrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,360px));gap:18px}.home{max-width:360px}
+.ab{position:absolute;left:6px;top:6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e6f21a;color:#121212;font:800 13px "Inter Tight",sans-serif;font-style:normal}
+.ab.b{background:#a9d3f2}
+.checks .h{font-weight:700;font-size:13px;color:var(--mut);margin-top:4px}.home .meta{display:flex;gap:12px;margin-top:12px}.home .meta>div{display:grid}
+.search{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px}.search>div:last-child{display:grid;align-content:start;gap:2px}
+.search b{font-size:18px;-webkit-line-clamp:2}.search .chn{display:flex;align-items:center;gap:8px;margin-top:8px}.search .chn .av{width:24px;height:24px}
+.side{display:grid;grid-template-columns:168px minmax(0,1fr);gap:8px}.side .th{border-radius:8px}.side>div:last-child{display:grid;align-content:start}
+.side b{font-size:14px}.side span{font-size:12px}
+@media(max-width:600px){.search{grid-template-columns:minmax(0,1fr)}}
+.checks{list-style:none;padding:0;display:grid;gap:8px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.checks i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:#beff96;color:#1f5f1f;margin-top:1px}
+.checks .no i{background:#ffd6d1;color:#b3261e}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+</style>
+<script src="../kit.js"></script>
+<script>
+const T=[null,null];/* [{file,bm,url}] for A and B */
+const theme=K.seg(K.$('#theme'),v=>K.$('#yt').classList.toggle('dark',v==='dark'));
+async function load(i,f){const b=K.busy(i?'Loading the second thumbnail…':'Loading your thumbnail…');const bm=await K.bitmap(f);if(T[i])URL.revokeObjectURL(T[i].url);T[i]={file:f,bm,url:URL.createObjectURL(f)};
+  if(i&&!K.$('#yt .isb'))K.$$('#yt .home,#yt .search,#yt .side').forEach(el=>{const c=el.cloneNode(true);c.classList.add('isb');el.after(c)});
+  K.$$('#yt .home:not(.isb) img,#yt .search:not(.isb) img,#yt .side:not(.isb) img').forEach(im=>im.src=T[0].url);
+  if(T[1])K.$$('#yt .isb img').forEach(im=>im.src=T[1].url);
+  K.$$('#yt .th').forEach(th=>{th.querySelector('.ab')?.remove();if(T[1]){const b2=th.closest('.isb');th.insertAdjacentHTML('beforeend',`<i class="ab ${b2?'b':''}">${b2?'B':'A'}</i>`)}});
+  K.$('#addb').hidden=!!T[1];K.$('#fixb').hidden=!T[1];K.$('#fix').lastChild.textContent=T[1]?'Download A, 1280 × 720':'Download 1280 × 720, under 2 MB';
+  text();checks();await b.done();K.$('#drop').hidden=true;K.show(K.$('#work'))}
+K.drop(K.$('#drop'),{onFiles:([f])=>load(0,f)});
+const inp=document.createElement('input');inp.type='file';inp.accept='image/*';K.$('#addb').onclick=()=>inp.click();inp.onchange=()=>{if(inp.files[0])load(1,inp.files[0]);inp.value=''};
+function text(){const t=K.$('#title').value.trim()||'Your video title',c=K.$('#chan').value.trim()||'Your Channel',d=K.$('#dur').value.trim();
+  K.$$('#yt .t').forEach(e=>e.textContent=t);K.$$('#yt .ch').forEach(e=>e.textContent=c);K.$$('#yt .dur').forEach(e=>{e.textContent=d;e.hidden=!d})}
+['title','chan','dur'].forEach(id=>K.$('#'+id).addEventListener('input',text));
+function rules({file,bm}){const r=bm.width/bm.height,ok169=Math.abs(r-16/9)<.02,small=file.size<=2*1048576,type=/jpe?g|png|gif/i.test(file.type);
+  return[[ok169,ok169?'16:9 shape':`Not 16:9 (${bm.width} × ${bm.height}). The download fixes it.`],[bm.width>=1280,bm.width>=1280?`${bm.width} × ${bm.height}, sharp enough`:'Smaller than 1280 × 720, so it may look soft.'],
+   [small,small?`${Math.round(file.size/1024)} KB, under 2 MB`:`${(file.size/1048576).toFixed(1)} MB, over the 2 MB limit. The download fixes it.`],[type,type?'File type works':'YouTube wants JPG or PNG. The download fixes it.']]}
+function checks(){const li=([ok,t])=>`<li class="${ok?'':'no'}"><i>${ok?'✓':'!'}</i>${t}</li>`;
+  K.$('#checks').innerHTML=T[1]?`<li class="h">A</li>${rules(T[0]).map(li).join('')}<li class="h">B</li>${rules(T[1]).map(li).join('')}`:rules(T[0]).map(li).join('')}
+async function fix(i){const {bm,file}=T[i],b=K.busy('Making it ready for YouTube…'),[c,x]=K.canvas(1280,720);x.imageSmoothingQuality='high';K.cover(x,bm,0,0,1280,720);
+  let q=.95,out=await K.blob(c,'image/jpeg',q);while(out.size>1.9*1048576&&q>.5){q-=.07;out=await K.blob(c,'image/jpeg',q)}
+  await b.done();K.save(out,K.base(file.name)+'-youtube.jpg');K.toast(`Downloaded, ${Math.round(out.size/1024)} KB`)}
+K.$('#fix').onclick=()=>fix(0);K.$('#fixb').onclick=()=>fix(1);
+K.$('#clear').onclick=()=>{T[0]=T[1]=null;K.$$('#yt .isb').forEach(e=>e.remove());K.$$('#yt .ab').forEach(e=>e.remove());K.$('#addb').hidden=false;K.$('#fixb').hidden=true;K.$('#work').hidden=true;K.$('#drop').hidden=false};
+</script>

@@ -1,0 +1,66 @@
+<section class="app" aria-label="Thread splitter">
+  <div class="work">
+    <div class="field">
+      <label class="lab" for="t">Your long text</label>
+      <textarea id="t" rows="9" placeholder="Paste a long post, notes or a blog post.
+
+Blank lines keep paragraphs together when they fit.
+A line with just --- always starts a new post."></textarea>
+      <div class="row">
+        <div class="seg" id="app" data-v="x"><button type="button" data-v="x">X <small>280</small></button><button type="button" data-v="threads">Threads <small>500</small></button><button type="button" data-v="bsky">Bluesky <small>300</small></button></div>
+        <div class="seg" id="num" data-v="end"><button type="button" data-v="end">1/5 at the end</button><button type="button" data-v="start">1. at the start</button><button type="button" data-v="none">No numbers</button></div>
+        <label class="check"><input type="checkbox" id="spool"> Start with 🧵</label>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><span class="lab" id="sum">Your thread</span><button class="btn ghost sm" id="all" type="button">Copy all</button></div>
+      <ol class="posts" id="posts"><li class="empty">Your posts show up here as you type.</li></ol>
+    </div>
+  </div>
+</section>
+<style>
+.work{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+.panel{position:static}
+.posts{list-style:none;padding:0;display:grid;gap:10px;max-height:72vh;overflow:auto}
+.posts li{background:var(--soft);border-radius:18px;padding:14px 16px;display:grid;gap:10px}
+.posts p{white-space:pre-wrap;word-break:break-word;font-size:15.5px}
+.posts .f{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.posts .empty{color:var(--mut);font-size:15px}
+</style>
+<script src="../kit.js"></script>
+<script>
+const LIM={x:280,threads:500,bsky:300},t=K.$('#t'),app=K.seg(K.$('#app'),draw);
+const len=s=>app.get()==='x'?K.xlen(s):K.chars(s);
+/* split: paragraphs, then sentences, then words, then letters */
+function units(s){
+  const out=[];s.replace(/\r/g,'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).forEach((p,pi)=>{
+    const sents=p.match(/[^.!?…\n]+(?:[.!?…]+["'’”)\]]*|\n|$)\s*/g)||[p];
+    sents.map(x=>x.trim()).filter(Boolean).forEach((x,si)=>out.push({x,para:pi>0&&si===0}))});
+  return out}
+function pack(max,text){
+  const posts=[];let cur='';
+  const push=()=>{if(cur.trim())posts.push(cur.trim());cur=''};
+  const add=(piece,sep)=>{const next=cur?cur+sep+piece:piece;if(len(next)<=max){cur=next;return true}return false};
+  for(const u of units(text)){
+    const sep=u.para?'\n\n':' ';
+    if(add(u.x,sep))continue;
+    push();if(len(u.x)<=max){cur=u.x;continue}
+    for(const w of u.x.split(/\s+/)){if(add(w,' '))continue;push();
+      if(len(w)<=max){cur=w;continue}let rest=w;while(len(rest)>max){posts.push(rest.slice(0,max-1)+'-');rest=rest.slice(max-1)}cur=rest}
+  }
+  push();return posts}
+const blocks=()=>t.value.replace(/\r/g,'').split(/^[ \t]*-{3,}[ \t]*$/m).filter(b=>b.trim());
+const all=max=>blocks().flatMap(b=>pack(max,b));
+function build(){const max=LIM[app.get()],num=num_.get(),sp=K.$('#spool').checked?'🧵 ':'',spl=sp?len(sp):0;
+  if(num==='none'){const p=all(max-spl);return p.map((x,i)=>i?x:sp+x)}
+  let n=1,posts;for(let k=0;k<4;k++){const tag=num==='end'?` ${n}/${n}`:`${n}. `;posts=all(max-len(tag)-spl);if(posts.length===n)break;n=posts.length}
+  return posts.map((p,i)=>(i?'':sp)+(num==='end'?`${p} ${i+1}/${posts.length}`:`${i+1}. ${p}`))}
+let cur=[];
+function draw(){cur=t.value.trim()?build():[];const max=LIM[app.get()];
+  K.$('#sum').textContent=cur.length?`${cur.length} post${cur.length>1?'s':''}`:'Your thread';
+  K.$('#posts').innerHTML=cur.length?cur.map((p,i)=>`<li><p>${p.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</p><div class="f"><span>${len(p)} / ${max}</span><button class="btn ghost sm" type="button" data-i="${i}">Copy ${i+1}</button></div></li>`).join(''):'<li class="empty">Your posts show up here as you type.</li>'}
+K.$('#posts').onclick=e=>{const b=e.target.closest('button');if(b){K.copy(cur[+b.dataset.i],`Post ${+b.dataset.i+1} copied`);b.textContent='Copied';b.classList.remove('ghost')}};
+K.$('#all').onclick=()=>cur.length?K.copy(cur.join('\n\n'),'Whole thread copied'):K.toast('Paste some text first');
+const num_=K.seg(K.$('#num'),draw);K.$('#spool').onchange=draw;t.addEventListener('input',draw);draw();
+</script>

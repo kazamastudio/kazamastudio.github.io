@@ -1,0 +1,75 @@
+<section class="app" aria-label="QR code maker">
+  <div class="work">
+    <div class="col">
+      <div class="field"><span>What should it open?</span><div class="seg" id="type" data-v="url"><button type="button" data-v="url">A link</button><button type="button" data-v="wifi">Wi-Fi</button><button type="button" data-v="text">Text</button></div></div>
+      <div class="field" data-t="url"><label class="lab" for="url">Link</label><input id="url" type="text" inputmode="url" placeholder="yourwebsite.com or a link to your menu" autocomplete="off"></div>
+      <div class="grid2" data-t="wifi" hidden>
+        <label class="field"><span>Wi-Fi name</span><input id="ssid" type="text" autocomplete="off" placeholder="CafeGuest"></label>
+        <label class="field"><span>Password</span><input id="pw" type="text" autocomplete="off" placeholder="the password"></label>
+        <div class="field"><span>Security</span><div class="seg" id="sec" data-v="WPA"><button type="button" data-v="WPA">WPA / WPA2</button><button type="button" data-v="WEP">WEP</button><button type="button" data-v="nopass">None</button></div></div>
+        <label class="check"><input type="checkbox" id="hid"> The network is hidden</label>
+      </div>
+      <div class="field" data-t="text" hidden><label class="lab" for="txt">Text</label><textarea id="txt" rows="3" placeholder="Anything: a note, an address, a code."></textarea></div>
+      <div class="grid2">
+        <div class="field"><span>Dots</span><div class="seg" id="sty" data-v="square"><button type="button" data-v="square">Square</button><button type="button" data-v="dots">Round</button></div></div>
+        <div class="field"><span>Colours</span><div class="row"><label class="cpick"><input type="color" id="fg" value="#121212"> Dots</label><label class="cpick"><input type="color" id="bg" value="#ffffff"> Background</label></div></div>
+      </div>
+      <label class="field"><span>Words under the code <small>(optional)</small></span><input id="lbl" type="text" maxlength="40" placeholder="Scan to see our menu"></label>
+      <div class="field"><span>Logo in the middle <small>(optional)</small></span><div class="row"><button class="btn ghost sm" id="logo" type="button">Add a logo</button><button class="btn ghost sm" id="nologo" type="button" hidden>Remove logo</button></div></div>
+    </div>
+    <div class="panel">
+      <div class="qrbox"><canvas id="cv" width="900" height="900" aria-label="Your QR code"></canvas></div>
+      <p class="note" id="warn"></p>
+      <div class="acts">
+        <button class="btn" id="png" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download PNG</button>
+        <button class="btn ghost" id="svg" type="button" disabled>Download SVG <small>for print</small></button>
+      </div>
+      <p class="note">Always test it with your phone camera before you print.</p>
+    </div>
+  </div>
+</section>
+<style>
+.col{display:grid;gap:20px;align-content:start}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;align-items:end}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.cpick{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;padding:5px 12px 5px 5px;border-radius:99px;background:var(--soft);cursor:pointer}
+.cpick input{width:30px;height:30px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer}
+.cpick input::-webkit-color-swatch-wrapper{padding:0}.cpick input::-webkit-color-swatch{border-radius:50%;border:1px solid #0002}
+.qrbox{background:var(--soft) repeating-conic-gradient(#e7e7e4 0 25%,#f1f1ef 0 50%) 0 0/22px 22px;border-radius:18px;padding:16px;display:grid;place-items:center}
+.qrbox canvas{width:100%;max-width:290px;height:auto;border-radius:10px;box-shadow:0 10px 30px -14px #0006;transition:opacity .25s}
+.qrbox canvas.off{opacity:.2}
+.btn small{font-weight:500;opacity:.7}
+#warn.bad{color:#b3261e;font-weight:600}
+</style>
+<script src="../kit.js"></script>
+<script src="../kit-qr.js"></script>
+<script>
+const cv=K.$('#cv');let logo=null,data='';
+const type=K.seg(K.$('#type'),v=>{K.$$('[data-t]').forEach(el=>el.hidden=el.dataset.t!==v);up()}),sty=K.seg(K.$('#sty'),()=>up()),sec=K.seg(K.$('#sec'),()=>up());
+const esc=s=>s.replace(/([\\;,:"])/g,'\\$1');
+function value(){const t=type.get();
+  if(t==='url'){let u=K.$('#url').value.trim();if(!u)return'';if(!/^[a-z][\w+.-]*:/i.test(u))u='https://'+u;return u}
+  if(t==='wifi'){const s=K.$('#ssid').value;if(!s)return'';const p=sec.get();return`WIFI:T:${p};S:${esc(s)};${p==='nopass'?'':'P:'+esc(K.$('#pw').value)+';'}${K.$('#hid').checked?'H:true;':''};`}
+  return K.$('#txt').value.trim()}
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+async function render(c,S){const fg=K.$('#fg').value,bg=K.$('#bg').value,lab=K.$('#lbl').value.trim(),x=c.getContext('2d');
+  const q=KQ.encode(data||'https://kazamastudio.github.io/tools/',logo?'H':'M'),extra=lab?Math.round(S*.12):0;c.width=S;c.height=S+extra;
+  x.fillStyle=bg;x.fillRect(0,0,S,S+extra);KQ.draw(x,q,0,0,S,{fg,bg,style:sty.get()});
+  if(logo){const n=q.size+8,m=S/n,box=Math.round(q.size*.24)*m,o=(S-box)/2;x.fillStyle=bg;x.beginPath();x.roundRect(o-m*.6,o-m*.6,box+m*1.2,box+m*1.2,m*1.6);x.fill();
+    const k=Math.min(box/logo.width,box/logo.height),w=logo.width*k,h=logo.height*k;x.drawImage(logo,(S-w)/2,(S-h)/2,w,h)}
+  if(lab){await document.fonts.load(`700 ${Math.round(S*.055)}px "Inter Tight"`);x.fillStyle=fg;x.textAlign='center';x.font=`700 ${Math.round(S*.055)}px "Inter Tight",system-ui,sans-serif`;x.fillText(lab,S/2,S+extra*.45,S*.9)}
+  return q}
+const up=K.frame(async()=>{data=value();const q=await render(cv,900);cv.classList.toggle('off',!data);K.$('#png').disabled=K.$('#svg').disabled=!data;
+  const fg=K.$('#fg').value,bg=K.$('#bg').value,a=lum(fg),b=lum(bg),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05),w=K.$('#warn');
+  if(a>b){w.textContent='Dots lighter than the background can fail on some phones. Use dark dots on a light background.';w.className='note bad'}
+  else if(r<3){w.textContent='The colours are too close. Some phones won’t read it. Make the dots darker.';w.className='note bad'}
+  else{w.className='note';w.textContent=data?(logo?'The logo covers part of the code, so it uses extra error correction. Keep the logo simple.':`${q.size} × ${q.size} squares. ${data.length>300?'That’s a lot of data: print it at least 4 cm wide.':''}`):'Type a link to make your code.'}});
+['url','ssid','pw','hid','txt','fg','bg','lbl'].forEach(id=>K.$('#'+id).addEventListener('input',up));
+const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+K.$('#logo').onclick=()=>inp.click();
+inp.onchange=async()=>{if(!inp.files[0])return;logo=await K.bitmap(inp.files[0]);inp.value='';K.$('#nologo').hidden=false;K.$('#logo').textContent='Change logo';up()};
+K.$('#nologo').onclick=()=>{logo=null;K.$('#nologo').hidden=true;K.$('#logo').textContent='Add a logo';up()};
+K.$('#png').onclick=async()=>{const [c]=K.canvas(1,1);await render(c,1400);K.save(await K.blob(c,'image/png'),'qr-code.png');K.toast('Downloaded')};
+K.$('#svg').onclick=()=>{const q=KQ.encode(data,logo?'H':'M');K.save(new Blob([KQ.svg(q,{fg:K.$('#fg').value,bg:K.$('#bg').value})],{type:'image/svg+xml'}),'qr-code.svg');K.toast(logo||K.$('#lbl').value.trim()?'Downloaded. The SVG is the code only, without the logo or words.':'Downloaded')};
+up();
+</script>

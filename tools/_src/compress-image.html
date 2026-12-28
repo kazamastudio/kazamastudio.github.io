@@ -1,0 +1,69 @@
+<section class="app" aria-label="Image compressor">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop photos here or tap to choose</b><span>JPG, PNG, WebP or HEIC from your phone. One or many.</span></div>
+  <div class="work" id="work" hidden>
+    <div>
+      <div class="cmp" id="cmp"><img id="ia" alt="Original"><div class="top" id="top"><img id="ib" alt="Compressed"></div><i class="knob" id="knob"></i><span class="t1">Original</span><span class="t2">Smaller</span></div>
+      <p class="hint" style="margin-top:10px"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Drag across the photo to compare. Zoom in on your phone to check the detail.</p>
+      <ul class="res" id="res"></ul>
+    </div>
+    <div class="panel">
+      <div class="field"><span>Goal</span><div class="seg" id="goal" data-v="good"><button type="button" data-v="good">Same look</button><button type="button" data-v="small">Smallest</button><button type="button" data-v="cap">Under a size</button></div></div>
+      <div class="field" id="capf" hidden><span>Each photo under</span><div class="seg" id="cap" data-v="500"><button type="button" data-v="200">200 KB</button><button type="button" data-v="500">500 KB</button><button type="button" data-v="1024">1 MB</button><button type="button" data-v="2048">2 MB</button></div></div>
+      <div class="field"><span>Longest side</span><div class="seg" id="max" data-v="2048"><button type="button" data-v="0">Keep</button><button type="button" data-v="2048">2048</button><button type="button" data-v="1600">1600</button><button type="button" data-v="1080">1080</button></div></div>
+      <div class="field"><span>Save as</span><div class="seg" id="fmt" data-v="jpg"><button type="button" data-v="jpg">JPG <small>works everywhere</small></button><button type="button" data-v="webp">WebP <small>smaller, for websites</small></button></div></div>
+      <div class="sum" id="sum"></div>
+      <div class="acts">
+        <button class="btn" id="all" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
+        <div class="row"><button class="btn ghost sm" id="more" type="button">Add photos</button><button class="btn ghost sm" id="clear" type="button">Start over</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.cmp{position:relative;width:fit-content;max-width:100%;margin:0 auto;border-radius:14px;overflow:hidden;touch-action:none;cursor:ew-resize;--p:50%;box-shadow:0 10px 30px -14px #0006;background:var(--soft)}
+.cmp img{display:block;max-width:100%;max-height:54vh;width:auto;height:auto;user-select:none;-webkit-user-drag:none}
+.cmp .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p))}
+.cmp .top img{width:100%;height:100%;max-height:none}
+.knob{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px #0003}
+.knob::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;box-shadow:0 4px 14px #0005}
+.cmp span{position:absolute;top:10px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:#121212c4;color:#fff}
+.t1{left:10px}.t2{right:10px}
+.res{list-style:none;padding:0;margin-top:16px;display:grid;gap:8px}
+.res li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px 8px 8px;border-radius:14px;background:var(--card);cursor:pointer;outline:2px solid transparent;transition:outline-color .15s}
+.res li[aria-current=true]{outline-color:var(--ink)}
+.res img{width:48px;height:48px;border-radius:10px;object-fit:cover}
+.res .n{display:grid;gap:2px;min-width:0}.res .n b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.res .n span{font-size:13px;color:var(--mut)}
+.res .pc{font-weight:800;font-size:15px;color:#1f7a1f;padding:4px 10px;border-radius:99px;background:#beff96}
+.res .pc.no{color:var(--mut);background:var(--soft)}
+.sum{padding:16px;border-radius:16px;background:var(--soft);display:grid;gap:2px}
+.sum b{font-size:28px;letter-spacing:-.03em}.sum span{font-size:14px;color:var(--mut)}
+</style>
+<script src="../kit.js"></script>
+<script>
+let items=[],cur=0,run=0;
+const goal=K.seg(K.$('#goal'),v=>{K.$('#capf').hidden=v!=='cap';go()}),cap=K.seg(K.$('#cap'),()=>go()),max=K.seg(K.$('#max'),()=>go()),fmt=K.seg(K.$('#fmt'),()=>go());
+const dz=K.drop(K.$('#drop'),{multiple:true,accept:'image/*,.heic,.heif',onFiles:async fs=>{for(const f of fs){try{items.push({f,bm:await K.bitmap(f),url:URL.createObjectURL(f)})}catch{K.toast(`Couldn’t open ${f.name}`)}}if(items.length){K.$('#drop').hidden=true;K.show(K.$('#work'));go()}}});
+const kb=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
+async function enc(bm,scale,q){const t=fmt.get()==='webp'?'image/webp':'image/jpeg',[c,x]=K.canvas(bm.width*scale,bm.height*scale);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(bm,0,0,c.width,c.height);return K.blob(c,t,q)}
+async function one(it){const m=+max.get(),L=Math.max(it.bm.width,it.bm.height);let s=m&&L>m?m/L:1;const g=goal.get();
+  if(g!=='cap')return enc(it.bm,s,g==='good'?.82:.62);
+  const lim=+cap.get()*1024;
+  for(let tries=0;tries<8;tries++){let lo=.35,hi=.92,best=null;let b=await enc(it.bm,s,lo);if(b.size>lim){s*=.8;continue}best=b;
+    for(let i=0;i<6;i++){const q=(lo+hi)/2;b=await enc(it.bm,s,q);if(b.size<=lim){best=b;lo=q}else hi=q}return best}
+  return enc(it.bm,s,.35)}
+async function go(){const my=++run,b=K.busy(items.length>1?`Shrinking ${items.length} photos…`:'Shrinking your photo…');
+  for(let i=0;i<items.length;i++){const it=items[i];let o=await one(it);it.kept=o.size>=it.f.size&&!(goal.get()==='cap'&&it.f.size>+cap.get()*1024);if(it.kept)o=it.f;if(my!==run){b.done();return}if(it.out)URL.revokeObjectURL(it.ourl);it.out=o;it.ourl=URL.createObjectURL(o);b.set((i+1)/items.length)}
+  await b.done();if(my!==run)return;list();show()}
+function list(){K.$('#res').innerHTML=items.map((it,i)=>{const pc=Math.round((1-it.out.size/it.f.size)*100);return`<li data-i="${i}" aria-current="${i===cur}"><img src="${it.ourl}" alt=""><div class="n"><b>${it.f.name}</b><span>${it.kept?kb(it.f.size)+', kept as it is':kb(it.f.size)+' → '+kb(it.out.size)}</span></div><span class="pc ${it.kept?'no':''}">${it.kept?'already small':'−'+pc+'%'}</span></li>`}).join('');
+  const a=items.reduce((s,it)=>s+it.f.size,0),z=items.reduce((s,it)=>s+it.out.size,0);
+  K.$('#sum').innerHTML=`<b>${kb(a)} → ${kb(z)}</b><span>${z<a?Math.round((1-z/a)*100)+'% smaller in total':'These were already small, so they are kept as they are'}${goal.get()==='cap'&&items.some(it=>it.out.size>+cap.get()*1024)?'. A few couldn’t get under the size, try a smaller longest side':''}</span>`;
+  K.$('#all').lastChild.textContent=items.length>1?'Download all as .zip':'Download'}
+function show(){const it=items[cur];if(!it)return;K.$('#ia').src=it.url;K.$('#ib').src=it.ourl}
+K.$('#res').onclick=e=>{const li=e.target.closest('li');if(li){cur=+li.dataset.i;K.$$('#res li').forEach(l=>l.setAttribute('aria-current',l===li));show()}};
+const cmp=K.$('#cmp'),setP=e=>{const r=cmp.getBoundingClientRect();cmp.style.setProperty('--p',Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100))+'%')};
+K.drag(cmp,{start:setP,move:(dx,dy,e)=>setP(e)});
+const nm=it=>it.kept?it.f.name:K.base(it.f.name)+'-small.'+(fmt.get()==='webp'?'webp':'jpg');
+K.$('#all').onclick=()=>{if(items.length===1){K.save(items[0].out,nm(items[0]));K.toast('Downloaded');return}K.zipWith(items.map(it=>({name:nm(it),make:async()=>it.out})),'smaller-photos.zip')};
+K.$('#more').onclick=()=>dz.pick();
+K.$('#clear').onclick=()=>{items=[];cur=0;K.$('#work').hidden=true;K.$('#drop').hidden=false};
+</script>

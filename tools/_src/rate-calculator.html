@@ -1,0 +1,62 @@
+<section class="app" aria-label="Brand deal rate calculator">
+  <div class="work">
+    <div class="col">
+      <div class="field"><span>Where</span><div class="seg" id="app" data-v="ig"><button type="button" data-v="ig">Instagram</button><button type="button" data-v="tt">TikTok</button><button type="button" data-v="yt">YouTube</button></div></div>
+      <div class="field"><span>What the brand wants</span><div class="seg" id="kind" data-v=""></div></div>
+      <div class="nums">
+        <label class="field"><span id="fl">Followers</span><input type="text" inputmode="numeric" id="fol" placeholder="12,000"></label>
+        <label class="field"><span>Average views <small>(last 10 posts)</small></span><input type="text" inputmode="numeric" id="views" placeholder="leave empty to guess"></label>
+        <label class="field"><span>Engagement rate % <a href="../engagement-rate/" class="mini">work it out</a></span><input type="text" inputmode="decimal" id="er" placeholder="3.5"></label>
+      </div>
+      <div class="field"><span>Can the brand use it in ads?</span><div class="seg" id="use" data-v="0"><button type="button" data-v="0">No, just my post</button><button type="button" data-v="0.3">Repost on their page</button><button type="button" data-v="0.6">Ads for 30 days</button><button type="button" data-v="1">Ads for 90 days</button></div></div>
+      <label class="check"><input type="checkbox" id="exc"> I can’t work with their competitors for a while (exclusivity)</label>
+      <div class="field"><span>Most of your audience is in</span><div class="seg" id="mkt" data-v="in"><button type="button" data-v="in">India</button><button type="button" data-v="us">US, UK or Europe</button><button type="button" data-v="ot">Somewhere else</button></div></div>
+    </div>
+    <div class="panel">
+      <div class="score"><span class="lab" id="what">A fair starting price</span><b id="price">–</b><span class="sub" id="per">Add your followers to start</span></div>
+      <ul class="why" id="why"></ul>
+      <div class="acts"><button class="btn ghost" id="copy" type="button" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy for my rate card</button>
+        <a class="btn ghost" href="../media-kit/">Make a media kit</a></div>
+      <p class="note">This is a rule-of-thumb starting point, not a promise. Quote the top of the range, and go up when brands say yes quickly.</p>
+    </div>
+  </div>
+</section>
+<style>
+.col{display:grid;gap:20px;align-content:start}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.nums{grid-template-columns:minmax(0,1fr)}}
+.nums input{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.mini{font-weight:600;font-size:12.5px;color:var(--ink);margin-left:6px}
+.score{display:grid;gap:4px;padding:22px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.score b{font-size:clamp(34px,4.4vw,48px);letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.score .sub{font-size:14px;color:var(--mut)}
+.why{list-style:none;padding:0;display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.why li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}.why b{color:var(--ink);font-weight:600;white-space:nowrap}
+</style>
+<script src="../kit.js"></script>
+<script>
+/* Price per 1,000 views (CPM) in US dollars, low and high, by format.
+   Built from published 2026 creator rate guides: they put most formats between about $10 and $30 per 1,000 views.
+   Views guessed from followers when not given: [share of followers who usually see it]. */
+const F={ig:{reel:['Reel',[12,25],.3],post:['Feed post',[10,20],.15],car:['Carousel',[12,22],.18],story:['3 stories',[6,12],.08]},
+ tt:{vid:['Video',[10,25],.35]},yt:{int:['60-second mention',[15,30],null],ded:['Whole video',[30,60],null],short:['Short',[8,18],.2]}};
+const MK={in:[.3,'₹',90],us:[1,'$',1],ot:[.55,'$',1]};/* market factor, symbol, money per dollar */
+const app=K.seg(K.$('#app'),()=>{kinds();calc()}),use=K.seg(K.$('#use'),()=>calc()),mkt=K.seg(K.$('#mkt'),()=>calc());let kind;
+function kinds(){const a=app.get(),el=K.$('#kind');el.innerHTML=Object.entries(F[a]).map(([k,[n]])=>`<button type="button" data-v="${k}">${n}</button>`).join('');el.dataset.v=Object.keys(F[a])[0];kind=K.seg(el,()=>calc());
+  K.$('#fl').textContent=a==='yt'?'Subscribers':'Followers'}
+const n=id=>{const v=parseFloat(K.$('#'+id).value.replace(/[,\s_]/g,'').replace(/k$/i,'e3').replace(/m$/i,'e6'));return isFinite(v)&&v>0?v:0};
+const round=v=>{const p=v<100?5:v<1000?50:v<10000?500:v<100000?1000:5000;return Math.round(v/p)*p};
+let line='';
+function calc(){const a=app.get(),[name,cpm,reach]=F[a][kind.get()],fol=n('fol'),er=n('er'),[mf,sym,fx]=MK[mkt.get()];let views=n('views'),guess=false;
+  if(!views&&fol){views=fol*(reach??.12);guess=true}
+  if(!views){K.$('#price').textContent='–';K.$('#per').textContent='Add your followers to start';K.$('#why').innerHTML='';K.$('#copy').disabled=true;return}
+  const em=!er?1:er<1?.8:er<3?1:er<6?1.2:1.4,u=+use.get(),ex=K.$('#exc').checked?.25:0,k=views/1000*em*(1+u+ex)*mf*fx;
+  const lo=round(Math.max(cpm[0]*k,sym==='₹'?1000:20)),hi=round(Math.max(cpm[1]*k,lo*1.5)),f=v=>sym+v.toLocaleString(sym==='₹'?'en-IN':'en-US');
+  K.$('#price').textContent=`${f(lo)} – ${f(hi)}`;K.$('#what').textContent=`A fair starting price for one ${name.toLowerCase()}`;
+  K.$('#per').textContent=`Based on ${Math.round(views).toLocaleString()} views${guess?' (a guess from your followers: add your real average for a better number)':''}.`;
+  K.$('#why').innerHTML=[['Price per 1,000 views',`$${cpm[0]}–${cpm[1]}`],['Engagement',er?`${er}% → ×${em}`:'not added, ×1'],['Usage rights',u?`+${Math.round(u*100)}%`:'none'],['Exclusivity',ex?'+25%':'none'],['Market',mkt.get()==='in'?'India, lower budgets':mkt.get()==='us'?'US, UK, Europe':'mixed']].map(([a,b])=>`<li>${a}<b>${b}</b></li>`).join('');
+  line=`${name}: ${f(lo)} – ${f(hi)}`;K.$('#copy').disabled=false}
+['fol','views','er'].forEach(id=>K.$('#'+id).addEventListener('input',calc));K.$('#exc').onchange=calc;
+K.$('#copy').onclick=()=>K.copy(line,'Copied');
+kinds();calc();
+</script>

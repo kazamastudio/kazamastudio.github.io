@@ -1,0 +1,89 @@
+<section class="app" aria-label="Video to vertical">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop a video here or tap to choose</b><span>A landscape clip from YouTube, a podcast, a camera. MP4 or MOV.</span></div>
+  <div class="work" id="work" hidden>
+    <div>
+      <div class="stage vstage"><canvas id="cv" class="grab" width="1080" height="1920" aria-label="Preview. Drag to move the video."></canvas></div>
+      <div class="player">
+        <button class="btn sm" id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" id="pi"><path d="M8 5v14l11-7z"/></svg></button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Position in the video">
+        <span class="tm" id="tm">0:00</span>
+        <button class="btn ghost sm" id="snd" type="button" aria-pressed="false">Sound off</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="field"><span>Shape</span><div class="seg" id="size" data-v="916"><button type="button" data-v="916">9:16 <small>Reels, Shorts, TikTok</small></button><button type="button" data-v="45">4:5</button><button type="button" data-v="11">1:1</button></div></div>
+      <div class="field"><span>Fill the frame with</span><div class="seg" id="fill" data-v="blur"><button type="button" data-v="blur">Blurred video</button><button type="button" data-v="crop">Zoom in</button><button type="button" data-v="color">Colour</button></div></div>
+      <div class="field" id="colf" hidden><div class="sw" id="sw"><button type="button" data-c="#000000" aria-label="Black" style="background:#000"></button><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button><button type="button" data-c="#f4ecdc" aria-label="Cream" style="background:#f4ecdc"></button><input type="color" id="pick" value="#a9d3f2" aria-label="Pick any colour"></div></div>
+      <label class="field"><span>Video size <b class="val" id="zv">100%</b></span><input type="range" id="zoom" min="100" max="300" value="100"></label>
+      <div class="field"><span>Keep from <b class="val" id="trimv"></b></span>
+        <div class="trim"><input type="range" id="t0" min="0" max="1000" value="0" aria-label="Start"><input type="range" id="t1" min="0" max="1000" value="1000" aria-label="End"></div></div>
+      <div class="acts">
+        <button class="btn" id="go" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Make vertical video</button>
+        <div class="row"><button class="btn ghost sm" id="rst" type="button">Reset position</button><button class="btn ghost sm" id="clear" type="button">Use another video</button></div>
+      </div>
+      <p class="note" id="info"></p>
+    </div>
+  </div>
+</section>
+<style>
+.vstage{min-height:0}
+.vstage canvas{max-height:62vh;width:auto;max-width:100%}
+.player{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;margin-top:12px}
+.player .btn.sm{min-height:40px;width:44px;padding:0}.player .btn.sm#snd{width:auto;padding:0 14px}
+.player svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.tm{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mut);min-width:84px;text-align:right}
+.trim{position:relative;height:28px}
+.trim input{position:absolute;inset:0;width:100%;pointer-events:none;background:none}
+.trim input::-webkit-slider-thumb{pointer-events:auto}.trim input::-moz-range-thumb{pointer-events:auto}
+</style>
+<script src="../kit.js"></script>
+<script>
+const S={916:[1080,1920],45:[1080,1350],11:[1080,1080]};
+const cv=K.$('#cv'),x=cv.getContext('2d'),[tc,tx]=K.canvas(54,96);
+let v=null,file=null,z=1,ox=0,oy=0,col='#000000',actx=null,gain=null,dest=null,busy=false;
+const size=K.seg(K.$('#size'),()=>{ox=oy=0;setSize();draw()}),fill=K.seg(K.$('#fill'),f=>{K.$('#colf').hidden=f!=='color';ox=oy=0;draw()});
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const t0=()=>v.duration*K.$('#t0').value/1000,t1=()=>v.duration*K.$('#t1').value/1000;
+function setSize(){const [W,H]=S[size.get()];cv.width=W;cv.height=H;tc.width=Math.round(W/20);tc.height=Math.round(H/20)}
+K.drop(K.$('#drop'),{accept:'video/*,.mov,.mp4,.m4v,.webm',onFiles:async([f])=>{const b=K.busy('Opening your video…');file=f;if(v){v.pause();actx&&actx.close();actx=null}
+  try{v=await K.video(f)}catch{await b.done();K.toast('This video won’t open here. Try an MP4.');return}
+  z=1;ox=oy=0;K.$('#zoom').value=100;K.$('#t0').value=0;K.$('#t1').value=1000;setSize();
+  v.ontimeupdate=()=>{if(!busy&&v.currentTime>=t1()){v.pause();v.currentTime=t0()}tick()};v.onplay=loop;v.onpause=()=>icon(false);v.onseeked=draw;
+  draw();trimText();await b.done();K.$('#drop').hidden=true;K.show(K.$('#work'));info()}});
+function info(){const d=t1()-t0(),[W,H]=S[size.get()];K.$('#info').textContent=`${v.videoWidth} × ${v.videoHeight} in, ${W} × ${H} out. ${d>180?'Longer than 3 minutes: Reels and Shorts allow up to 3, so trim it. ':''}Making the video takes as long as the part you keep.`}
+function draw(){if(!v)return;const [W,H]=S[size.get()],f=fill.get(),vw=v.videoWidth,vh=v.videoHeight;
+  if(f==='blur'){tx.drawImage(v,...coverRect(vw,vh,tc.width,tc.height));x.imageSmoothingQuality='high';x.drawImage(tc,-W*.1,-H*.1,W*1.2,H*1.2);x.fillStyle='#00000026';x.fillRect(0,0,W,H)}
+  else{x.fillStyle=f==='color'?col:'#000';x.fillRect(0,0,W,H)}
+  const s=(f==='crop'?Math.max(W/vw,H/vh):Math.min(W/vw,H/vh))*z,w=vw*s,h=vh*s;
+  if(f==='crop'||z>1){const mx=Math.max(0,(w-W)/2),my=Math.max(0,(h-H)/2);ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy))}else{ox=oy=0}
+  x.drawImage(v,(W-w)/2+ox,(H-h)/2+oy,w,h)}
+function coverRect(vw,vh,w,h){const s=Math.max(w/vw,h/vh);return[(w-vw*s)/2,(h-vh*s)/2,vw*s,vh*s]}
+function loop(){icon(true);const step=()=>{draw();tick();if(!v.paused&&!v.ended)(v.requestVideoFrameCallback?v.requestVideoFrameCallback(step):requestAnimationFrame(step))};step()}
+function tick(){K.$('#tm').textContent=`${fmt(v.currentTime)} / ${fmt(v.duration)}`;if(!scrubbing)K.$('#scrub').value=v.currentTime/v.duration*1000}
+const icon=p=>{K.$('#pi').innerHTML=p?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';K.$('#play').setAttribute('aria-label',p?'Pause':'Play')};
+function audio(){if(actx)return;actx=new AudioContext();const src=actx.createMediaElementSource(v);gain=actx.createGain();gain.gain.value=0;dest=actx.createMediaStreamDestination();src.connect(dest);src.connect(gain);gain.connect(actx.destination)}
+K.$('#play').onclick=()=>{audio();actx.resume();if(v.paused){if(v.currentTime<t0()||v.currentTime>=t1())v.currentTime=t0();v.play()}else v.pause()};
+K.$('#snd').onclick=e=>{audio();actx.resume();const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Sound on':'Sound off';gain.gain.value=on?1:0};
+let scrubbing=false;K.$('#scrub').oninput=e=>{scrubbing=true;v.currentTime=e.target.value/1000*v.duration};K.$('#scrub').onchange=()=>{scrubbing=false};
+function trimText(){K.$('#trimv').textContent=`${fmt(t0())} to ${fmt(t1())} (${Math.round(t1()-t0())}s)`}
+['t0','t1'].forEach((id,i)=>K.$('#'+id).oninput=e=>{const a=K.$('#t0'),b=K.$('#t1');if(+a.value>+b.value-10){if(i)b.value=+a.value+10;else a.value=+b.value-10}v.currentTime=i?t1():t0();trimText();info()});
+K.$('#zoom').oninput=e=>{z=e.target.value/100;K.$('#zv').textContent=e.target.value+'%';later()};
+const later=K.frame(draw);
+K.drag(cv,{move:(dx,dy)=>{const k=cv.width/cv.getBoundingClientRect().width;ox+=dx*k;oy+=dy*k;later()}});
+K.$('#sw').onclick=e=>{const b=e.target.closest('button');if(b){col=b.dataset.c;mk();draw()}};K.$('#pick').oninput=e=>{col=e.target.value;mk();draw()};
+const mk=()=>K.$$('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===col));mk();
+K.$('#rst').onclick=()=>{z=1;ox=oy=0;K.$('#zoom').value=100;K.$('#zv').textContent='100%';draw()};
+K.$('#clear').onclick=()=>{if(v)v.pause();v=null;actx&&actx.close();actx=null;K.$('#work').hidden=true;K.$('#drop').hidden=false};
+const MIME=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+K.$('#go').onclick=async()=>{if(!MIME){K.toast('This browser can’t make videos. Try Chrome or Safari.');return}
+  audio();await actx.resume();busy=true;v.pause();const was=gain.gain.value;gain.gain.value=0;
+  v.currentTime=t0();await new Promise(r=>v.addEventListener('seeked',r,{once:true}));
+  const st=cv.captureStream(30);dest.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+  const rec=new MediaRecorder(st,{mimeType:MIME,videoBitsPerSecond:8e6,audioBitsPerSecond:160e3}),parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  const b=K.busy('Making your video… keep this tab open'),start=t0(),end=t1();
+  const done=new Promise(r=>rec.onstop=r);rec.start(500);await v.play();
+  await new Promise(r=>{const step=()=>{b.set((v.currentTime-start)/(end-start));if(v.currentTime>=end||v.ended){v.pause();r()}else(v.requestVideoFrameCallback?v.requestVideoFrameCallback(step):requestAnimationFrame(step))};step()});
+  rec.stop();await done;st.getVideoTracks().forEach(t=>t.stop());busy=false;gain.gain.value=was;await b.done();
+  const mp4=MIME.startsWith('video/mp4'),out=new Blob(parts,{type:mp4?'video/mp4':'video/webm'});K.save(out,`${K.base(file.name)}-vertical.${mp4?'mp4':'webm'}`);
+  K.toast(mp4?'Downloaded':'Downloaded as WebM. Some apps want MP4: open this page in Chrome or Safari to get MP4.')};
+</script>

@@ -1,0 +1,68 @@
+<section class="app" aria-label="Reel cover maker">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop your reel or a photo here</b><span>Pick the best frame from the video, or use any photo.</span></div>
+  <div class="work" id="work" hidden>
+    <div class="covers">
+      <div class="stage"><canvas id="cv" class="grab" width="1080" height="1920" aria-label="Your cover. Drag to move the picture."></canvas></div>
+      <div class="side">
+        <span class="lab">On your profile</span>
+        <div class="grid3"><i></i><canvas id="mini" width="300" height="400" aria-label="How the cover looks on your grid"></canvas><i></i><i></i><i></i><i></i></div>
+        <p class="note">The grid only shows the middle of your cover. Keep the words inside the yellow lines.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="field" id="framef"><span>Frame from the video <b class="val" id="ftime"></b></span><input type="range" id="frame" min="0" max="1000" value="200"></div>
+      <label class="field"><span>Title</span><textarea id="title" rows="2" maxlength="80">3 mistakes I made
+in my first year</textarea></label>
+      <div class="field"><span>Words look</span><div class="seg" id="look" data-v="box"><button type="button" data-v="box">White box</button><button type="button" data-v="mark">Highlight</button><button type="button" data-v="shadow">Plain</button></div></div>
+      <div class="field"><span>Where</span><div class="seg" id="pos" data-v="mid"><button type="button" data-v="top">Top</button><button type="button" data-v="mid">Middle</button><button type="button" data-v="bot">Bottom</button></div></div>
+      <label class="field"><span>Text size <b class="val" id="tv"></b></span><input type="range" id="tsize" min="50" max="130" value="86"></label>
+      <label class="field"><span>Photo zoom <b class="val" id="zv">100%</b></span><input type="range" id="zoom" min="100" max="250" value="100"></label>
+      <label class="check"><input type="checkbox" id="guide" checked> Show the grid lines</label>
+      <div class="acts">
+        <button class="btn" id="dl" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download cover</button>
+        <button class="btn ghost sm" id="clear" type="button">Use another file</button>
+      </div>
+      <p class="note">On Instagram: when you post the reel, tap Edit cover, then Add from camera roll.</p>
+    </div>
+  </div>
+</section>
+<style>
+.covers{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:16px;align-items:start}
+.covers .stage canvas{max-height:64vh}
+.side{display:grid;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff;padding:2px;border-radius:10px}
+.grid3 i,.grid3 canvas{aspect-ratio:3/4;width:100%;height:auto;background:#e4e4e1;display:block}
+.grid3 i:nth-child(3){background:#d8dde3}.grid3 i:nth-child(4){background:#e8e1d6}.grid3 i:nth-child(5){background:#dde5d9}.grid3 i:nth-child(6){background:#e6dce2}
+@media(max-width:700px){.covers{grid-template-columns:minmax(0,1fr)}.side{max-width:260px}}
+</style>
+<script src="../kit.js"></script>
+<script src="../kit-qr.js"></script>
+<script>
+const W=1080,H=1920,G0=H*.125,G1=H*.875;/* the profile grid shows the middle 3:4 */
+const cv=K.$('#cv'),x=cv.getContext('2d');let src=null,v=null,file=null,z=1,ox=0,oy=0;
+const look=K.seg(K.$('#look'),()=>later()),pos=K.seg(K.$('#pos'),()=>later());
+K.drop(K.$('#drop'),{accept:'image/*,video/*,.mov,.mp4',onFiles:async([f])=>{const b=K.busy('Opening your file…');file=f;v=null;
+  if(f.type.startsWith('video')||/\.(mov|mp4|m4v|webm)$/i.test(f.name)){try{v=await K.video(f,{muted:true})}catch{await b.done();K.toast('This video won’t open here. Try an MP4, or use a screenshot.');return}
+    v.currentTime=v.duration*.2;await new Promise(r=>v.addEventListener('seeked',r,{once:true}));src=v}
+  else src=await K.bitmap(f);
+  K.$('#framef').hidden=!v;z=1;ox=oy=0;await document.fonts.load('800 80px "Inter Tight"');draw();await b.done();K.$('#drop').hidden=true;K.show(K.$('#work'))}});
+const dims=()=>v?[v.videoWidth,v.videoHeight]:[src.width,src.height];
+function render(c,guides){const g=c.getContext('2d');c.width=W;c.height=H;const [sw,sh]=dims(),s=Math.max(W/sw,H/sh)*z,w=sw*s,h=sh*s,mx=(w-W)/2,my=(h-H)/2;
+  ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy));g.imageSmoothingQuality='high';g.drawImage(src,(W-w)/2+ox,(H-h)/2+oy,w,h);
+  const t=K.$('#title').value.trim();if(t){const fs=+K.$('#tsize').value,L=look.get();g.font=`800 ${fs}px "Inter Tight",system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';
+    const lines=t.split('\n').flatMap(p=>KQ.wrap(g,p,W*.8)).filter(l=>l!==''),lh=fs*1.22,bh=lines.length*lh,top=pos.get()==='top'?G0+H*.06:pos.get()==='bot'?G1-H*.06-bh:(H-bh)/2;
+    if(L==='box'){const bw=Math.max(...lines.map(l=>g.measureText(l).width))+fs*1.2;g.fillStyle='#fff';g.shadowColor='#0004';g.shadowBlur=30;g.beginPath();g.roundRect((W-bw)/2,top-fs*.5,bw,bh+fs,fs*.4);g.fill();g.shadowColor='transparent'}
+    lines.forEach((l,i)=>{const y=top+lh*i+lh/2;if(L==='mark'){const lw=g.measureText(l).width+fs*.5;g.fillStyle='#e6f21a';g.beginPath();g.roundRect((W-lw)/2,y-lh*.48,lw,lh*.96,fs*.18);g.fill()}
+      if(L==='shadow'){g.shadowColor='#000a';g.shadowBlur=fs*.35;g.shadowOffsetY=fs*.04;g.fillStyle='#fff'}else g.fillStyle='#121212';g.fillText(l,W/2,y+fs*.04);g.shadowColor='transparent'})}
+  if(guides){g.fillStyle='#0000004d';g.fillRect(0,0,W,G0);g.fillRect(0,G1,W,H-G1);g.strokeStyle='#e6f21a';g.lineWidth=6;g.setLineDash([26,18]);g.strokeRect(3,G0,W-6,G1-G0);g.setLineDash([])}}
+function draw(){if(!src)return;render(cv,K.$('#guide').checked);const m=K.$('#mini'),mx=m.getContext('2d');mx.drawImage(cv,0,G0,W,G1-G0,0,0,300,400);
+  if(K.$('#guide').checked){const [c]=K.canvas(1,1);render(c,false);mx.drawImage(c,0,G0,W,G1-G0,0,0,300,400)}
+  K.$('#tv').textContent=K.$('#tsize').value;K.$('#zv').textContent=Math.round(z*100)+'%';if(v)K.$('#ftime').textContent=v.currentTime.toFixed(1)+'s'}
+const later=K.frame(draw);
+['title','tsize','guide'].forEach(id=>K.$('#'+id).addEventListener('input',later));
+K.$('#zoom').oninput=e=>{z=e.target.value/100;later()};
+K.$('#frame').oninput=e=>{if(!v)return;v.currentTime=e.target.value/1000*v.duration;v.addEventListener('seeked',draw,{once:true})};
+K.drag(cv,{move:(dx,dy)=>{const k=W/cv.getBoundingClientRect().width;ox+=dx*k;oy+=dy*k;later()}});
+K.$('#dl').onclick=async()=>{const [c]=K.canvas(1,1);render(c,false);K.save(await K.blob(c,'image/jpeg',.93),K.base(file.name)+'-cover.jpg');K.toast('Downloaded')};
+K.$('#clear').onclick=()=>{src=v=null;K.$('#work').hidden=true;K.$('#drop').hidden=false};
+</script>

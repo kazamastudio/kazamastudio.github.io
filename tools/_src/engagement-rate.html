@@ -1,0 +1,64 @@
+<section class="app" aria-label="Engagement rate calculator">
+  <div class="work">
+    <div class="col">
+      <div class="field"><span>App</span><div class="seg" id="app" data-v="instagram"><button type="button" data-v="instagram">Instagram</button><button type="button" data-v="tiktok">TikTok</button><button type="button" data-v="youtube">YouTube</button><button type="button" data-v="x">X</button><button type="button" data-v="linkedin">LinkedIn</button><button type="button" data-v="facebook">Facebook</button></div></div>
+      <div class="field"><span>Work it out by</span><div class="seg" id="by" data-v="fol"><button type="button" data-v="fol">Followers</button><button type="button" data-v="views">Views or reach</button></div></div>
+      <div class="nums">
+        <label class="field" id="ff"><span>Followers</span><input type="text" inputmode="numeric" id="fol" placeholder="2,400"></label>
+        <label class="field" id="vf" hidden><span>Views or reach <small>(total)</small></span><input type="text" inputmode="numeric" id="views" placeholder="18,000"></label>
+        <label class="field"><span>Posts counted</span><input type="text" inputmode="numeric" id="posts" value="1"></label>
+        <label class="field"><span>Likes <small>(total)</small></span><input type="text" inputmode="numeric" id="likes" placeholder="0"></label>
+        <label class="field"><span>Comments</span><input type="text" inputmode="numeric" id="com" placeholder="0"></label>
+        <label class="field"><span>Shares</span><input type="text" inputmode="numeric" id="sh" placeholder="0"></label>
+        <label class="field" id="svf"><span>Saves</span><input type="text" inputmode="numeric" id="sv" placeholder="0"></label>
+      </div>
+      <p class="note">Tip: add up your last 9 or 10 posts and put the number of posts above. One post can be a fluke.</p>
+    </div>
+    <div class="panel">
+      <div class="score" id="score"><span class="lab">Engagement rate</span><b id="pct">–</b><span class="band" id="band">Add your numbers</span>
+        <div class="meter"><i id="mk"></i></div><div class="ticks" id="ticks"></div></div>
+      <p class="note" id="how"></p>
+      <div class="acts"><button class="btn ghost" id="copy" type="button" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy for my media kit</button></div>
+      <p class="note">These bands are rough guides. Small accounts usually score higher than big ones, so compare yourself with accounts your size.</p>
+    </div>
+  </div>
+</section>
+<style>
+.col{display:grid;gap:20px;align-content:start}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nums input{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.score{display:grid;gap:4px;padding:22px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.score b{font-size:clamp(46px,6vw,64px);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.band{justify-self:start;margin:6px 0 12px;padding:4px 12px;border-radius:99px;font-weight:700;font-size:14px;background:var(--soft)}
+.band.b0{background:#ffd6d1}.band.b1{background:#ffe9a8}.band.b2{background:#beff96}.band.b3{background:#a9d3f2}
+.meter{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#ffd6d1 0 25%,#ffe9a8 25% 50%,#beff96 50% 75%,#a9d3f2 75%)}
+.meter i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px #fff;left:0;transition:left .35s cubic-bezier(.2,.8,.2,1);opacity:0}
+.meter i.on{opacity:1}
+.ticks{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;color:var(--mut);margin-top:6px}
+.ticks span:not(:first-child){border-left:1px solid var(--line);padding-left:6px}
+</style>
+<script src="../kit.js"></script>
+<script>
+/* band edges in %: [low/average, average/good, good/very high] */
+const B={fol:[1,3,6],views:[2,5,10]},NAMES=['Low','Average','Good','Very high'];
+const app=K.seg(K.$('#app'),()=>up()),by=K.seg(K.$('#by'),v=>{K.$('#ff').hidden=v!=='fol';K.$('#vf').hidden=v!=='views';up()});
+const n=id=>{const v=parseFloat(K.$('#'+id).value.replace(/[,\s_]/g,'').replace(/k$/i,'e3').replace(/m$/i,'e6'));return isFinite(v)&&v>0?v:0};
+const fmt=v=>v>=10?v.toFixed(1):v.toFixed(2);
+let line='';
+function up(){const a=app.get();K.$('#svf').hidden=a!=='instagram'&&a!=='tiktok';
+  const b=by.get(),base=b==='fol'?n('fol'):n('views'),posts=Math.max(1,n('posts')),act=n('likes')+n('com')+n('sh')+(K.$('#svf').hidden?0:n('sv'));
+  const e=B[b];K.$('#ticks').innerHTML=`<span>0–${e[0]}%</span><span>${e[0]}–${e[1]}%</span><span>${e[1]}–${e[2]}%</span><span>${e[2]}%+</span>`;
+  const mk=K.$('#mk'),band=K.$('#band');
+  if(!base||!act){K.$('#pct').textContent='–';band.className='band';band.textContent=base?'Add likes and comments':'Add your numbers';mk.classList.remove('on');K.$('#copy').disabled=true;
+    K.$('#how').textContent=b==='fol'?'(likes + comments + shares + saves) ÷ posts ÷ followers × 100':'(likes + comments + shares + saves) ÷ views × 100';return}
+  const r=b==='fol'?act/posts/base*100:act/base*100,i=r<e[0]?0:r<e[1]?1:r<e[2]?2:3;
+  K.$('#pct').textContent=fmt(r)+'%';band.className='band b'+i;band.textContent=NAMES[i];
+  const lo=[0,...e][i],hi=[...e,e[2]*2][i];mk.style.left=Math.min(99,(i+Math.min(1,(r-lo)/(hi-lo)))*25)+'%';mk.classList.add('on');
+  const per=Math.round(act/posts);K.$('#how').textContent=`About ${per.toLocaleString()} interactions per post${b==='views'?` from ${base.toLocaleString()} views`:''}.`;
+  const nm={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',x:'X',linkedin:'LinkedIn',facebook:'Facebook'}[a];
+  line=`${nm} engagement rate: ${fmt(r)}% ${b==='fol'?'by followers':'by views'}${posts>1?`, average of my last ${posts} posts`:''}.`;K.$('#copy').disabled=false}
+['fol','views','posts','likes','com','sh','sv'].forEach(id=>K.$('#'+id).addEventListener('input',up));
+K.$('#copy').onclick=()=>K.copy(line,'Copied');
+up();
+</script>

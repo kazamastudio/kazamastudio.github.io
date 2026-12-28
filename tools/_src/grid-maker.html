@@ -1,0 +1,60 @@
+<section class="app" aria-label="Profile grid maker">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop an image here or tap to choose</b><span>Bold pictures and big words work best.</span></div>
+  <div class="work" id="work" hidden>
+    <div>
+      <div class="stage gstage"><div class="grid grab" id="grid"></div></div>
+      <p class="hint" style="margin-top:10px"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Drag the picture to choose what shows. Zoom in for more detail.</p>
+    </div>
+    <div class="panel">
+      <div class="field"><span>Rows of 3</span><div class="seg" id="rows" data-v="3"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+      <div class="field"><span>Grid shape</span><div class="seg" id="shape" data-v="rect"><button type="button" data-v="rect">Rectangles <small>new</small></button><button type="button" data-v="sq">Squares <small>old</small></button></div></div>
+      <label class="field"><span>Zoom <b class="val" id="zv">100%</b></span><input type="range" id="zoom" min="100" max="300" value="100"></label>
+      <label class="check"><input type="checkbox" id="nums" checked> Show posting order</label>
+      <label class="check"><input type="checkbox" id="lines"> Show the gaps between posts</label>
+      <div class="acts">
+        <button class="btn" id="dl" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download pieces (.zip)</button>
+        <div class="row"><button class="btn ghost sm" id="reset" type="button">Reset position</button><button class="btn ghost sm" id="clear" type="button">Use another image</button></div>
+      </div>
+      <p class="note" id="info"></p>
+      <p class="note"><b>Tip:</b> post all the pieces on the same day. Any single post you add later pushes the whole picture along by one.</p>
+    </div>
+  </div>
+</section>
+<style>
+.gstage{place-items:start center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;width:min(100%,520px);background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 10px 30px -12px #0000005c;user-select:none;transition:gap .2s,padding .2s}
+.grid.gaps{gap:3px;padding:3px}
+.grid div{position:relative}
+.grid canvas{width:100%;height:auto;max-height:none;border-radius:0;box-shadow:none}
+.grid b{position:absolute;left:8px;top:8px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;pointer-events:none}
+.grid.nonum b{display:none}
+</style>
+<script src="../kit.js"></script>
+<script>
+/* Posts are 1080 × 1350. The new profile grid shows the middle 3:4 of each (1012.5 × 1350),
+   so neighbouring posts overlap by 33.75 px on each side. Squares mode posts 1080 × 1080. */
+let it=null,z=1,ox=0,oy=0;
+const rows=K.seg(K.$('#rows'),draw),shape=K.seg(K.$('#shape'),draw);
+K.drop(K.$('#drop'),{onFiles:async([f])=>{const b=K.busy('Getting your image ready…');it={f,bm:await K.bitmap(f)};reset();await b.done();K.$('#drop').hidden=true;K.show(K.$('#work'));draw()}});
+const reset=()=>{z=1;ox=oy=0;K.$('#zoom').value=100;K.$('#zv').textContent='100%'};
+K.$('#nums').onchange=()=>K.$('#grid').classList.toggle('nonum',!K.$('#nums').checked);
+K.$('#lines').onchange=()=>K.$('#grid').classList.toggle('gaps',K.$('#lines').checked);
+K.$('#zoom').oninput=e=>{z=e.target.value/100;K.$('#zv').textContent=e.target.value+'%';later()};
+K.$('#reset').onclick=()=>{reset();draw()};
+function plan(){const r=+rows.get(),rect=shape.get()==='rect',cw=rect?1012.5:1080,ch=rect?1350:1080,m=rect?33.75:0,W=3*cw+2*m,H=r*ch,iw=it.bm.width,ih=it.bm.height,s=Math.max(W/iw,H/ih)*z,sw=iw*s,sh=ih*s;
+  let x0=(W-sw)/2+ox,y0=(H-sh)/2+oy;const cx=Math.min(0,Math.max(W-sw,x0)),cy=Math.min(0,Math.max(H-sh,y0));ox+=cx-x0;oy+=cy-y0;
+  return{r,rect,cw,ch,m,W,H,sw,sh,x0:cx,y0:cy,pw:1080,ph:ch}}
+/* draw the part of the picture that starts at (sx, sy) in grid space into a canvas */
+function part(c,p,sx,sy,w,h){const x=c.getContext('2d'),k=c.width/w;x.imageSmoothingQuality='high';x.drawImage(it.bm,(p.x0-sx)*k,(p.y0-sy)*k,p.sw*k,p.sh*k)}
+function cells(p){const out=[];for(let r=0;r<p.r;r++)for(let col=0;col<3;col++)out.push({r,col,order:p.r*3-(r*3+col)});return out}
+function redraw(){if(!it)return;const p=plan();K.$$('#grid canvas').forEach((c,i)=>{const q=cells(p)[i];c.getContext('2d').clearRect(0,0,c.width,c.height);part(c,p,p.m+q.col*p.cw,q.r*p.ch,p.cw,p.ch)})}
+const later=K.frame(redraw);
+function draw(){
+  if(!it)return;const p=plan(),g=K.$('#grid');g.innerHTML='';
+  cells(p).forEach(q=>{const d=document.createElement('div'),[t]=K.canvas(260,260*p.ch/p.cw);d.append(t);d.insertAdjacentHTML('beforeend',`<b>Post ${q.order}</b>`);g.append(d)});redraw();
+  K.$('#info').textContent=`${p.r*3} posts, each ${p.pw} × ${p.ph}. Post them in number order, 1 first.`+(p.rect?' Each piece also looks fine on its own in the feed.':'')}
+K.drag(K.$('#grid'),{move:(dx,dy)=>{const p=plan(),f=p.W/K.$('#grid').getBoundingClientRect().width;ox+=dx*f;oy+=dy*f;later()}});
+K.$('#dl').onclick=()=>{const p=plan(),base=K.base(it.f.name),qs=cells(p).sort((a,b)=>a.order-b.order);
+  K.zipWith(qs.map(q=>({name:`${base}-post-${String(q.order).padStart(2,'0')}.jpg`,make:()=>{const [c]=K.canvas(p.pw,p.ph);part(c,p,q.col*p.cw,q.r*p.ch,p.pw,p.ph);return K.blob(c,'image/jpeg',.93)}})),`${base}-grid.zip`,`Cutting ${qs.length} posts…`)};
+K.$('#clear').onclick=()=>{it=null;K.$('#work').hidden=true;K.$('#drop').hidden=false};
+</script>

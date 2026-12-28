@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thread splitter: turn long text into an X or Threads thread · Kazama Kit</title>
+<meta name="description" content="Paste a long post and get it split into numbered posts that fit, broken at sentences, not in the middle of words.">
+<link rel="canonical" href="https://kazamastudio.github.io/tools/thread-splitter/">
+<meta name="theme-color" content="#f1f1ef">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kazama Kit">
+<meta property="og:url" content="https://kazamastudio.github.io/tools/thread-splitter/">
+<meta property="og:title" content="Thread splitter: turn long text into an X or Threads thread · Kazama Kit">
+<meta property="og:description" content="Paste a long post and get it split into numbered posts that fit, broken at sentences, not in the middle of words.">
+<meta property="og:image" content="https://kazamastudio.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Thread splitter", "url": "https://kazamastudio.github.io/tools/thread-splitter/", "description": "Paste a long post and get it split into numbered posts that fit, broken at sentences, not in the middle of words.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kazama Studio", "url": "https://kazamastudio.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does it split?", "acceptedAnswer": {"@type": "Answer", "text": "At blank lines first, then at the end of sentences, and only at words when a sentence is too long."}}, {"@type": "Question", "name": "Can I choose where a post ends?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Put a line with just --- where you want a new post to start."}}, {"@type": "Question", "name": "Can I turn off the numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pick 1/5 at the end, 1. at the start, or no numbers."}}, {"@type": "Question", "name": "What are the limits?", "acceptedAnswer": {"@type": "Answer", "text": "X 280, Threads 500 and Bluesky 300 characters per post."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kazama Kit", "item": "https://kazamastudio.github.io/tools/"}, {"@type": "ListItem", "position": 2, "name": "X & Threads tools", "item": "https://kazamastudio.github.io/tools/x/"}, {"@type": "ListItem", "position": 3, "name": "Thread splitter", "item": "https://kazamastudio.github.io/tools/thread-splitter/"}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../../assets/logo.svg" alt="" width="26" height="26">Kazama Kit <small>free tools for people who post</small></a>
+  <nav><details class="bymenu"><summary class="pill">By app<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="menu"><a href="../instagram/"><span class="bi b-instagram" style="background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>Instagram</a><a href="../youtube/"><span class="bi b-youtube" style="background:#ff0033"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span>YouTube</a><a href="../linkedin/"><span class="bi b-linkedin" style="background:#0a66c2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>LinkedIn</a><a href="../x/"><span class="bi b-x" style="background:#000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4 5 20"/></svg></span>X &amp; Threads</a><a href="../tiktok/"><span class="bi b-tiktok" style="background:#000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span>TikTok</a><a class="all" href="../">All tools</a></div></details><a class="pill hide-s" href="../">All tools</a><a class="pill dark" href="../../">Need a website?</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero tool">
+  <p class="crumb"><a href="../">All tools</a> / <a href="../x/">X &amp; Threads</a></p>
+  <h1>Turn long text into a thread.</h1>
+  <p>Paste a long post and get it split into numbered posts that fit, broken at sentences, not in the middle of words.</p>
+  <div class="works"><span>Works for</span><a href="../x/"><span class="bi b-x" style="background:#000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4 5 20"/></svg></span>X &amp; Threads</a></div>
+  <span class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Runs on your device. Nothing is uploaded.</span>
+</section>
+<section class="app" aria-label="Thread splitter">
+  <div class="work">
+    <div class="field">
+      <label class="lab" for="t">Your long text</label>
+      <textarea id="t" rows="9" placeholder="Paste a long post, notes or a blog post.
+
+Blank lines keep paragraphs together when they fit.
+A line with just --- always starts a new post."></textarea>
+      <div class="row">
+        <div class="seg" id="app" data-v="x"><button type="button" data-v="x">X <small>280</small></button><button type="button" data-v="threads">Threads <small>500</small></button><button type="button" data-v="bsky">Bluesky <small>300</small></button></div>
+        <div class="seg" id="num" data-v="end"><button type="button" data-v="end">1/5 at the end</button><button type="button" data-v="start">1. at the start</button><button type="button" data-v="none">No numbers</button></div>
+        <label class="check"><input type="checkbox" id="spool"> Start with 🧵</label>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><span class="lab" id="sum">Your thread</span><button class="btn ghost sm" id="all" type="button">Copy all</button></div>
+      <ol class="posts" id="posts"><li class="empty">Your posts show up here as you type.</li></ol>
+    </div>
+  </div>
+</section>
+<style>
+.work{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+.panel{position:static}
+.posts{list-style:none;padding:0;display:grid;gap:10px;max-height:72vh;overflow:auto}
+.posts li{background:var(--soft);border-radius:18px;padding:14px 16px;display:grid;gap:10px}
+.posts p{white-space:pre-wrap;word-break:break-word;font-size:15.5px}
+.posts .f{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.posts .empty{color:var(--mut);font-size:15px}
+</style>
+<script src="../kit.js"></script>
+<script>
+const LIM={x:280,threads:500,bsky:300},t=K.$('#t'),app=K.seg(K.$('#app'),draw);
+const len=s=>app.get()==='x'?K.xlen(s):K.chars(s);
+/* split: paragraphs, then sentences, then words, then letters */
+function units(s){
+  const out=[];s.replace(/\r/g,'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).forEach((p,pi)=>{
+    const sents=p.match(/[^.!?…\n]+(?:[.!?…]+["'’”)\]]*|\n|$)\s*/g)||[p];
+    sents.map(x=>x.trim()).filter(Boolean).forEach((x,si)=>out.push({x,para:pi>0&&si===0}))});
+  return out}
+function pack(max,text){
+  const posts=[];let cur='';
+  const push=()=>{if(cur.trim())posts.push(cur.trim());cur=''};
+  const add=(piece,sep)=>{const next=cur?cur+sep+piece:piece;if(len(next)<=max){cur=next;return true}return false};
+  for(const u of units(text)){
+    const sep=u.para?'\n\n':' ';
+    if(add(u.x,sep))continue;
+    push();if(len(u.x)<=max){cur=u.x;continue}
+    for(const w of u.x.split(/\s+/)){if(add(w,' '))continue;push();
+      if(len(w)<=max){cur=w;continue}let rest=w;while(len(rest)>max){posts.push(rest.slice(0,max-1)+'-');rest=rest.slice(max-1)}cur=rest}
+  }
+  push();return posts}
+const blocks=()=>t.value.replace(/\r/g,'').split(/^[ \t]*-{3,}[ \t]*$/m).filter(b=>b.trim());
+const all=max=>blocks().flatMap(b=>pack(max,b));
+function build(){const max=LIM[app.get()],num=num_.get(),sp=K.$('#spool').checked?'🧵 ':'',spl=sp?len(sp):0;
+  if(num==='none'){const p=all(max-spl);return p.map((x,i)=>i?x:sp+x)}
+  let n=1,posts;for(let k=0;k<4;k++){const tag=num==='end'?` ${n}/${n}`:`${n}. `;posts=all(max-len(tag)-spl);if(posts.length===n)break;n=posts.length}
+  return posts.map((p,i)=>(i?'':sp)+(num==='end'?`${p} ${i+1}/${posts.length}`:`${i+1}. ${p}`))}
+let cur=[];
+function draw(){cur=t.value.trim()?build():[];const max=LIM[app.get()];
+  K.$('#sum').textContent=cur.length?`${cur.length} post${cur.length>1?'s':''}`:'Your thread';
+  K.$('#posts').innerHTML=cur.length?cur.map((p,i)=>`<li><p>${p.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</p><div class="f"><span>${len(p)} / ${max}</span><button class="btn ghost sm" type="button" data-i="${i}">Copy ${i+1}</button></div></li>`).join(''):'<li class="empty">Your posts show up here as you type.</li>'}
+K.$('#posts').onclick=e=>{const b=e.target.closest('button');if(b){K.copy(cur[+b.dataset.i],`Post ${+b.dataset.i+1} copied`);b.textContent='Copied';b.classList.remove('ghost')}};
+K.$('#all').onclick=()=>cur.length?K.copy(cur.join('\n\n'),'Whole thread copied'):K.toast('Paste some text first');
+const num_=K.seg(K.$('#num'),draw);K.$('#spool').onchange=draw;t.addEventListener('input',draw);draw();
+</script>
+<section class="sec"><h2>How it works</h2><ol class="steps"><li><b>Paste your text</b><p>Notes, a blog post, a long caption.</p></li><li><b>Pick the app</b><p>X, Threads or Bluesky. Each has its own limit.</p></li><li><b>Copy each post</b><p>Copy them one by one as you post the thread.</p></li></ol></section>
+<section class="sec"><h2>Questions</h2><div class="faq"><details><summary>Where does it split?</summary><p>At blank lines first, then at the end of sentences, and only at words when a sentence is too long.</p></details><details><summary>Can I choose where a post ends?</summary><p>Yes. Put a line with just --- where you want a new post to start.</p></details><details><summary>Can I turn off the numbers?</summary><p>Yes. Pick 1/5 at the end, 1. at the start, or no numbers.</p></details><details><summary>What are the limits?</summary><p>X 280, Threads 500 and Bluesky 300 characters per post.</p></details></div></section>
+<section class="sec"><h2>More tools</h2><ul class="cards"><li><a href="../resize-all/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2"/><path d="M12 3h9v9M21 3l-8 8"/></svg></span><b>Resize for every app</b><span>One image, every size: posts, stories, banners, thumbnails.</span></a></li><li><a href="../compress-image/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><b>Make photos smaller</b><span>Shrink photos for WhatsApp, email, forms and websites.</span></a></li><li><a href="../post-to-image/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.6"/><path d="M11 9h6M7 13h10M7 16h7"/></svg></span><b>Post as image</b><span>Turn a text post into a clean image for Instagram.</span></a></li></ul></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="made"><img src="../../assets/gubbi-laptop.svg" alt="" width="40" height="40"><span>Made by <a href="../../">Kazama Studio</a>, a tiny studio that makes small websites and hand-drawn art.</span></div>
+  <span>Free, no sign-up. Your files stay on your device.</span>
+</div></footer>
+<script>document.addEventListener('click',e=>{document.querySelectorAll('.bymenu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.bymenu[open]').forEach(d=>d.open=false)});</script>
+</body>
+</html>

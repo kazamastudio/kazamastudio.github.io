@@ -1,0 +1,61 @@
+<section class="app" aria-label="YouTube chapters checker">
+  <div class="work">
+    <div class="field">
+      <label class="lab" for="t">Your timestamps <small>(or paste the whole description)</small></label>
+      <textarea id="t" rows="9" placeholder="0:00 Intro&#10;1:24 Why most people quit&#10;4:10 The 3 steps&#10;9:45 What I’d do differently"></textarea>
+      <div class="grid2"><label class="field"><span>Video length <small>(optional)</small></span><input type="text" id="len" placeholder="12:47" maxlength="8"></label>
+        <div class="field"><span>Write times as</span><div class="seg" id="pad" data-v="short"><button type="button" data-v="short">0:00</button><button type="button" data-v="long">00:00</button></div></div></div>
+    </div>
+    <div class="panel">
+      <div class="verdict" id="verdict"><b>Paste your timestamps</b><span>Each line starts with a time, then the chapter name.</span></div>
+      <ol class="chs" id="chs"></ol>
+      <ul class="checks" id="checks"></ul>
+      <div class="acts"><button class="btn" id="copy" type="button" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy clean chapters</button></div>
+      <p class="note">Paste them into your video description. YouTube turns them into chapters on its own.</p>
+    </div>
+  </div>
+</section>
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.verdict{display:grid;gap:4px;padding:16px 18px;border-radius:16px;background:var(--soft)}
+.verdict b{font-size:18px;letter-spacing:-.02em}.verdict span{font-size:14px;color:var(--mut)}
+.verdict.ok{background:#beff96}.verdict.no{background:#ffd6d1}
+.chs{list-style:none;padding:0;display:grid;gap:4px;max-height:300px;overflow:auto}
+.chs li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:14.5px}
+.chs code{font:600 14px ui-monospace,Consolas,monospace}
+.chs b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chs small{color:var(--mut);font-variant-numeric:tabular-nums}
+.chs .bad{background:#ffe5e1}.chs .bad small{color:#b3261e;font-weight:700}
+.checks{list-style:none;padding:0;display:grid;gap:8px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.checks i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:#beff96;color:#1f5f1f;margin-top:1px}
+.checks .no i{background:#ffd6d1;color:#b3261e}
+</style>
+<script src="../kit.js"></script>
+<script>
+const pad=K.seg(K.$('#pad'),()=>up());
+const sec=s=>{const p=s.split(':').map(Number);return p.reduce((a,b)=>a*60+b,0)};
+const fmt=(s,long)=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${long?String(m).padStart(2,'0'):m}:${x}`};
+const dur=s=>s>=60?`${Math.floor(s/60)}m ${s%60?s%60+'s':''}`.trim():s+'s';
+let clean='';
+function up(){const lines=K.$('#t').value.split('\n'),ch=[];
+  for(const l of lines){const m=l.match(/^\s*[\[(]?((?:\d{1,2}:)?\d{1,2}:\d{2})[\])]?\s*[-–—:|.]?\s*(.*)$/);if(m)ch.push({s:sec(m[1]),name:m[2].trim()||'Chapter'})}
+  const L=K.$('#len').value.trim(),end=/^\d{1,2}(:\d{2}){1,2}$/.test(L)?sec(L):0,v=K.$('#verdict');
+  if(!ch.length){v.className='verdict';v.innerHTML='<b>Paste your timestamps</b><span>Each line starts with a time, then the chapter name.</span>';K.$('#chs').innerHTML=K.$('#checks').innerHTML='';K.$('#copy').disabled=true;return}
+  const sorted=[...ch].sort((a,b)=>a.s-b.s),order=ch.every((c,i)=>!i||c.s>ch[i-1].s);
+  sorted.forEach((c,i)=>{c.len=(i<sorted.length-1?sorted[i+1].s:end||0)-c.s;c.short=(i<sorted.length-1||end)&&c.len<10});
+  const C=[[sorted[0].s===0,sorted[0].s===0?'Starts at 0:00':'The first chapter must start at 0:00. The clean copy fixes it.'],
+    [sorted.length>=3,sorted.length>=3?`${sorted.length} chapters`:`YouTube needs at least 3 chapters. You have ${sorted.length}.`],
+    [!sorted.some(c=>c.short),sorted.some(c=>c.short)?'Some chapters are shorter than 10 seconds. YouTube needs 10 seconds or more.':'Every chapter is 10 seconds or longer'],
+    [order,order?'Times go in order':'Times were out of order. The clean copy sorts them.']];
+  if(end)C.push([sorted.at(-1).s<end,sorted.at(-1).s<end?'All times are inside the video':'A time is past the end of the video.']);
+  K.$('#checks').innerHTML=C.map(([ok,t])=>`<li class="${ok?'':'no'}"><i>${ok?'✓':'!'}</i>${t}</li>`).join('');
+  K.$('#chs').innerHTML=sorted.map(c=>`<li class="${c.short?'bad':''}"><code>${fmt(c.s,pad.get()==='long')}</code><b>${c.name.replace(/</g,'&lt;')}</b><small>${c.len>0?dur(c.len):''}</small></li>`).join('');
+  const fixed=sorted[0].s===0?sorted:sorted[0].s<10?[{...sorted[0],s:0},...sorted.slice(1)]:[{s:0,name:'Intro'},...sorted];
+  clean=fixed.map(c=>`${fmt(c.s,pad.get()==='long')} ${c.name}`).join('\n');
+  const good=C.every(c=>c[0]);v.className='verdict '+(good?'ok':'no');
+  v.innerHTML=good?'<b>These will work as chapters</b><span>Copy them into your description.</span>':'<b>Not yet</b><span>Fix the points below. The clean copy fixes the order and the start for you.</span>';K.$('#copy').disabled=false}
+['t','len'].forEach(id=>K.$('#'+id).addEventListener('input',up));
+K.$('#copy').onclick=()=>K.copy(clean,'Chapters copied');
+up();
+</script>

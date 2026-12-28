@@ -1,0 +1,75 @@
+<section class="app" aria-label="WhatsApp link maker">
+  <div class="work">
+    <div class="col">
+      <div class="field"><label class="lab" for="num">Your WhatsApp number</label>
+        <div class="ph"><select id="cc" aria-label="Country code"></select><input id="num" type="tel" inputmode="tel" placeholder="98765 43210" autocomplete="tel-national"></div>
+        <p class="note" id="nchk">The number people will chat with.</p></div>
+      <div class="field"><label class="lab" for="msg">First message, already typed for them <small>(optional)</small></label>
+        <textarea id="msg" rows="3" placeholder="Hi! I saw your page and I’d like to know more."></textarea>
+        <div class="row ideas" id="ideas"><button type="button" class="tag">Hi! I’d like to order</button><button type="button" class="tag">Hi, is this still available?</button><button type="button" class="tag">Hi, I’d like to book a slot</button><button type="button" class="tag">Hi, what are your prices?</button></div></div>
+      <div class="out" id="out">
+        <span class="lab">Your link</span>
+        <code id="link">Add your number above</code>
+        <div class="row"><button class="btn" id="copy" type="button" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy link</button><a class="btn ghost" id="test" target="_blank" rel="noopener" aria-disabled="true">Open to test</a></div>
+      </div>
+      <details class="more"><summary>A chat button for your website</summary>
+        <div class="btnprev" id="bprev"></div>
+        <textarea id="code" rows="4" readonly aria-label="Button code"></textarea>
+        <button class="btn ghost sm" id="ccode" type="button">Copy code</button></details>
+    </div>
+    <div class="panel">
+      <span class="lab">QR code</span>
+      <div class="qrbox"><canvas id="qr" width="600" height="600" aria-label="QR code for your chat link"></canvas></div>
+      <p class="note">Print it on a menu, a counter or a flyer. Scanning it opens a chat with you.</p>
+      <button class="btn ghost" id="dl" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download QR</button>
+    </div>
+  </div>
+</section>
+<style>
+.col{display:grid;gap:22px;align-content:start}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.ph select{width:auto;max-width:150px}
+.ideas .tag{border:0;cursor:pointer;background:var(--soft);font:inherit;font-size:13.5px;font-weight:600;padding:6px 12px}
+.ideas .tag:hover{background:#e4e4e1}
+.out{display:grid;gap:10px;padding:18px;border-radius:18px;background:var(--soft)}
+.out code{font:600 15px ui-monospace,Consolas,monospace;word-break:break-all;color:var(--ink);background:var(--card);padding:12px 14px;border-radius:12px;min-height:46px}
+.out.empty code{color:var(--mut);font-weight:500}
+.out .btn.ghost{background:var(--card)}
+.out .btn.ghost:hover{background:#e4e4e1}
+a.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.more{border-radius:18px;background:var(--soft);padding:14px 18px}
+.more summary{cursor:pointer;font-weight:700}
+.more[open]{display:grid;gap:12px}.more[open] summary{margin-bottom:4px}
+.more textarea{font:13px ui-monospace,Consolas,monospace;min-height:0;resize:none}
+.btnprev{padding:18px;border-radius:12px;background:var(--card)}
+.qrbox{background:var(--card);border-radius:18px;padding:14px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}
+.qrbox canvas{width:100%;max-width:260px;height:auto;transition:opacity .25s}
+.qrbox canvas.off{opacity:.18}
+</style>
+<script src="../kit.js"></script>
+<script src="../kit-qr.js"></script>
+<script>
+const CC=[['91','India'],['1','USA / Canada'],['44','UK'],['971','UAE'],['966','Saudi Arabia'],['974','Qatar'],['965','Kuwait'],['968','Oman'],['61','Australia'],['64','New Zealand'],['65','Singapore'],['60','Malaysia'],['62','Indonesia'],['63','Philippines'],['880','Bangladesh'],['977','Nepal'],['94','Sri Lanka'],['92','Pakistan'],['27','South Africa'],['234','Nigeria'],['254','Kenya'],['49','Germany'],['33','France'],['39','Italy'],['34','Spain'],['31','Netherlands'],['55','Brazil'],['52','Mexico']];
+const cc=K.$('#cc'),num=K.$('#num'),msg=K.$('#msg');
+cc.innerHTML=CC.map(([c,n])=>`<option value="${c}">+${c} ${n}</option>`).join('');
+let link='';
+function digits(){let d=num.value.replace(/\D/g,'');const c=cc.value;if(num.value.trim().startsWith('+')||(d.startsWith(c)&&d.length>10))d=d.startsWith(c)?d.slice(c.length):d;return d.replace(/^0+/,'')}
+function check(d){if(!d)return['The number people will chat with.',false];
+  if(cc.value==='91'){if(d.length!==10)return[`Indian mobile numbers have 10 digits. This has ${d.length}.`,false];if(!/^[6-9]/.test(d))return['Indian mobile numbers start with 6, 7, 8 or 9.',false]}
+  else if(d.length<6||d.length>14)return['That number looks too short or too long.',false];
+  return[`Looks right: +${cc.value} ${d}`,true]}
+const update=K.frame(()=>{const d=digits(),[t,ok]=check(d),m=msg.value.trim();K.$('#nchk').textContent=t;K.$('#nchk').classList.toggle('bad',!!d&&!ok);
+  link=ok?`https://wa.me/${cc.value}${d}${m?'?text='+encodeURIComponent(m):''}`:'';
+  K.$('#out').classList.toggle('empty',!link);K.$('#link').textContent=link||'Add your number above';K.$('#copy').disabled=K.$('#dl').disabled=!link;
+  const a=K.$('#test');a.href=link||'#';a.setAttribute('aria-disabled',!link);
+  const html=`<a href="${link||'https://wa.me/'}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;background:#25d366;color:#fff;font:600 16px system-ui,sans-serif;text-decoration:none">Chat on WhatsApp</a>`;
+  K.$('#code').value=html;K.$('#bprev').innerHTML=html;
+  const c=K.$('#qr'),x=c.getContext('2d');x.clearRect(0,0,600,600);KQ.draw(x,KQ.encode(link||'https://wa.me/','M'),0,0,600,{});c.classList.toggle('off',!link)});
+[cc,num,msg].forEach(el=>el.addEventListener('input',update));
+K.$('#ideas').onclick=e=>{const b=e.target.closest('button');if(b){msg.value=b.textContent;update();msg.focus()}};
+K.$('#copy').onclick=()=>K.copy(link,'Link copied');
+K.$('#ccode').onclick=()=>K.copy(K.$('#code').value,'Code copied');
+K.$('#dl').onclick=async()=>{await document.fonts.load('700 52px "Inter Tight"');const [c,x]=K.canvas(1200,1360);x.fillStyle='#fff';x.fillRect(0,0,1200,1360);KQ.draw(x,KQ.encode(link,'M'),0,0,1200,{});
+  x.fillStyle='#121212';x.font='700 52px "Inter Tight",system-ui,sans-serif';x.textAlign='center';x.fillText('Scan to chat on WhatsApp',600,1270);K.save(await K.blob(c,'image/png'),'whatsapp-qr.png');K.toast('Downloaded')};
+update();
+</script>

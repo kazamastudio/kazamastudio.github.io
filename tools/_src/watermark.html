@@ -1,0 +1,77 @@
+<section class="app" aria-label="Watermark photos">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop photos here or tap to choose</b><span>Add one or many. The same mark goes on all of them.</span></div>
+  <div class="work" id="work" hidden>
+    <div>
+      <div class="stage"><canvas id="cv" aria-label="Preview with your watermark"></canvas></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="panel">
+      <div class="field"><span>Mark</span><div class="seg" id="kind" data-v="text"><button type="button" data-v="text">Your name or handle</button><button type="button" data-v="logo">A logo</button></div></div>
+      <label class="field" id="textf"><span>Text</span><input type="text" id="txt" value="@yourname" maxlength="40" autocomplete="off"></label>
+      <div class="field" id="logof" hidden><span>Logo <small>(a PNG with a clear background works best)</small></span><button class="btn ghost sm" id="logo" type="button">Choose a logo</button></div>
+      <div class="field"><span>Where</span><div class="pos" id="pos">
+        <button type="button" data-p="tl" aria-label="Top left"></button><button type="button" data-p="tc" aria-label="Top"></button><button type="button" data-p="tr" aria-label="Top right"></button>
+        <button type="button" data-p="ml" aria-label="Left"></button><button type="button" data-p="mc" aria-label="Middle"></button><button type="button" data-p="mr" aria-label="Right"></button>
+        <button type="button" data-p="bl" aria-label="Bottom left"></button><button type="button" data-p="bc" aria-label="Bottom"></button><button type="button" data-p="br" aria-label="Bottom right"></button>
+        <button type="button" data-p="tile" class="tile">Repeat across</button></div></div>
+      <label class="field"><span>Size <b class="val" id="sv"></b></span><input type="range" id="size" min="3" max="40" value="12"></label>
+      <label class="field"><span>See-through <b class="val" id="ov"></b></span><input type="range" id="op" min="10" max="100" value="60"></label>
+      <div class="field" id="colf"><span>Colour</span><div class="seg" id="col" data-v="#ffffff"><button type="button" data-v="#ffffff">White</button><button type="button" data-v="#121212">Black</button></div></div>
+      <label class="check"><input type="checkbox" id="shadow" checked> Soft shadow, so it shows on any photo</label>
+      <div class="acts">
+        <button class="btn" id="one" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
+        <button class="btn ghost" id="all" type="button" hidden>Download all as .zip</button>
+        <div class="row"><button class="btn ghost sm" id="more" type="button">Add photos</button><button class="btn ghost sm" id="clear" type="button">Start over</button></div>
+      </div>
+      <p class="note" id="info"></p>
+    </div>
+  </div>
+</section>
+<style>
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.thumbs button{width:62px;height:62px;border-radius:12px;border:0;padding:0;overflow:hidden;background:var(--soft);outline:2px solid transparent;outline-offset:2px;cursor:pointer}
+.thumbs button[aria-current=true]{outline-color:var(--ink)}.thumbs img{width:100%;height:100%;object-fit:cover}
+.pos{display:grid;grid-template-columns:repeat(3,44px);gap:6px}
+.pos button{height:34px;border-radius:9px;border:0;background:var(--soft);cursor:pointer;position:relative}
+.pos button::after{content:"";position:absolute;width:8px;height:8px;border-radius:2px;background:#0003;left:50%;top:50%;margin:-4px}
+.pos button:not([aria-pressed=true]):hover{background:#e4e4e1}
+.pos [aria-pressed=true]{background:var(--ink)}.pos [aria-pressed=true]::after{background:#fff}
+.pos .tile{grid-column:1/4;font:inherit;font-size:14px;font-weight:600}.pos .tile::after{display:none}.pos .tile[aria-pressed=true]{color:#fff}
+</style>
+<script src="../kit.js"></script>
+<script>
+let items=[],cur=0,logo=null,pos='br';
+const cv=K.$('#cv');
+const kind=K.seg(K.$('#kind'),v=>{K.$('#textf').hidden=v!=='text';K.$('#logof').hidden=v!=='logo';K.$('#colf').hidden=v!=='text';draw()}),col=K.seg(K.$('#col'),()=>draw());
+const dz=K.drop(K.$('#drop'),{multiple:true,onFiles:async fs=>{const b=K.busy(fs.length>1?`Getting ${fs.length} photos ready…`:'Getting your photo ready…');
+  for(let i=0;i<fs.length;i++){items.push({f:fs[i],bm:await K.bitmap(fs[i]),url:URL.createObjectURL(fs[i])});b.set((i+1)/fs.length)}
+  await document.fonts.load('700 40px "Inter Tight"');await b.done();K.$('#drop').hidden=true;K.show(K.$('#work'));cur=items.length-fs.length;thumbs();draw()}});
+function thumbs(){K.$('#thumbs').innerHTML=items.length>1?items.map((it,i)=>`<button type="button" data-i="${i}" aria-current="${i===cur}" aria-label="Photo ${i+1}"><img src="${it.url}" alt=""></button>`).join(''):'';K.$('#all').hidden=items.length<2;K.$('#one').lastChild.textContent=items.length>1?'Download this photo':'Download'}
+K.$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;thumbs();draw()}};
+const mark=()=>K.$$('#pos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pos));mark();
+K.$('#pos').onclick=e=>{const b=e.target.closest('button');if(b){pos=b.dataset.p;mark();draw()}};
+['txt','size','op','shadow'].forEach(id=>K.$('#'+id).addEventListener('input',()=>later()));
+const later=K.frame(()=>draw());
+const inp=document.createElement('input');inp.type='file';inp.accept='image/*';K.$('#logo').onclick=()=>inp.click();
+inp.onchange=async()=>{if(inp.files[0]){logo=await K.bitmap(inp.files[0]);K.$('#logo').textContent='Change logo';inp.value='';draw()}};
+function render(it,c){const bm=it.bm,k=Math.min(1,4000/Math.max(bm.width,bm.height)),W=Math.round(bm.width*k),H=Math.round(bm.height*k),x=c.getContext('2d');c.width=W;c.height=H;x.imageSmoothingQuality='high';x.drawImage(bm,0,0,W,H);
+  const s=+K.$('#size').value/100,m=Math.min(W,H)*.04,isT=kind.get()==='text';let mw,mh,txt=K.$('#txt').value.trim();
+  if(isT){if(!txt)return;const f=Math.max(10,W*s*.32);x.font=`700 ${f}px "Inter Tight",system-ui,sans-serif`;mw=x.measureText(txt).width;mh=f;
+    if(mw>W*.9){const r=W*.9/mw;x.font=`700 ${f*r}px "Inter Tight",system-ui,sans-serif`;mw*=r;mh*=r}}
+  else{if(!logo)return;mw=W*s*1.4;mh=mw*logo.height/logo.width;if(mh>H*.6){mh=H*.6;mw=mh*logo.width/logo.height}}
+  x.globalAlpha=+K.$('#op').value/100;if(K.$('#shadow').checked){x.shadowColor=isT&&col.get()==='#121212'?'#ffffff66':'#00000066';x.shadowBlur=Math.max(4,mh*.18);x.shadowOffsetY=mh*.03}
+  const put=(cx,cy)=>{if(isT){x.fillStyle=col.get();x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy)}else x.drawImage(logo,cx-mw/2,cy-mh/2,mw,mh)};
+  if(pos==='tile'){x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/7);const gx=mw*1.7,gy=mh*3.4,R=Math.hypot(W,H)/2;for(let yy=-R,r=0;yy<R+gy;yy+=gy,r++)for(let xx=-R-(r%2)*gx/2;xx<R+gx;xx+=gx)put(xx,yy);x.restore()}
+  else{const h=pos[1],v=pos[0],cx=h==='l'?m+mw/2:h==='r'?W-m-mw/2:W/2,cy=v==='t'?m+mh/2:v==='b'?H-m-mh/2:H/2;put(cx,cy)}
+  x.globalAlpha=1;x.shadowColor='transparent'}
+function draw(){if(!items.length)return;render(items[cur],cv);K.$('#sv').textContent=K.$('#size').value+'%';K.$('#ov').textContent=K.$('#op').value+'%';
+  K.$('#info').textContent=kind.get()==='logo'&&!logo?'Choose a logo to place it.':`Saved at full size${items.length>1?', '+items.length+' photos with the same mark':''}.`}
+const png=it=>/png$/i.test(it.f.type);
+const nm=it=>K.base(it.f.name)+'-marked.'+(png(it)?'png':'jpg');
+const out=it=>{const [c]=K.canvas(1,1);render(it,c);return K.blob(c,png(it)?'image/png':'image/jpeg',.92)};
+K.$('#one').onclick=async()=>{const it=items[cur];K.save(await out(it),nm(it));K.toast('Downloaded')};
+K.$('#all').onclick=()=>K.zipWith(items.map(it=>({name:nm(it),make:()=>out(it)})),'marked-photos.zip');
+K.$('#more').onclick=()=>dz.pick();
+K.$('#clear').onclick=()=>{items=[];cur=0;K.$('#work').hidden=true;K.$('#drop').hidden=false};
+draw();
+</script>

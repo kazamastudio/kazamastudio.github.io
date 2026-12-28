@@ -1,0 +1,85 @@
+<section class="app" aria-label="Feed preview">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop your next posts here or tap to choose</b><span>Add the newest first. You can add your current posts after.</span></div>
+  <div class="work" id="work" hidden>
+    <div class="stage fstage">
+      <div class="phone">
+        <div class="prof"><button type="button" class="av" id="av" aria-label="Add a profile picture"></button><div><b id="pname">yourname</b><span id="cnt"></span></div></div>
+        <div class="feed" id="feed"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="field"><span>Grid shape</span><div class="seg" id="shape" data-v="rect"><button type="button" data-v="rect">Rectangles <small>new</small></button><button type="button" data-v="sq">Squares <small>old</small></button></div></div>
+      <label class="field"><span>Your name on the preview</span><input type="text" id="name" placeholder="yourname" maxlength="30"></label>
+      <div class="pick" id="pick" hidden>
+        <div class="row" style="justify-content:space-between"><b id="pt">Post 1</b><button type="button" class="btn ghost sm" id="done">Done</button></div>
+        <label class="field"><span>Move left or right</span><input type="range" id="fx" min="0" max="100" value="50"></label>
+        <label class="field"><span>Move up or down</span><input type="range" id="fy" min="0" max="100" value="50"></label>
+        <label class="check"><input type="checkbox" id="old"> Already posted</label>
+        <button type="button" class="btn ghost sm" id="del">Remove this post</button>
+      </div>
+      <p class="note" id="help"><b>Tap</b> a post to change what part shows in the grid. <b>Drag</b> to move it. On a phone, press and hold first.</p>
+      <div class="acts">
+        <button class="btn" id="more" type="button">Add new posts</button>
+        <button class="btn ghost" id="cur" type="button">Add posts you’ve already shared</button>
+        <button class="btn ghost sm" id="clear" type="button">Start over</button>
+      </div>
+      <p class="note">Top-left is the newest. Post from the last new one to the first, so the first ends up on top.</p>
+    </div>
+  </div>
+</section>
+<style>
+.fstage{place-items:start center}
+.phone{width:min(100%,420px);background:#fff;border-radius:26px;padding:16px 0 0;box-shadow:0 18px 40px -18px #00000066;overflow:hidden}
+.prof{display:flex;align-items:center;gap:12px;padding:0 16px 14px}
+.prof .av{width:56px;height:56px;border-radius:50%;border:0;padding:0;background:conic-gradient(var(--yel),var(--blue),var(--grn),var(--pink),var(--yel)) center/cover;flex:none}
+.prof b{display:block;font-size:16px}.prof span{font-size:14px;color:var(--mut)}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;touch-action:pan-y}
+.feed .t{position:relative;aspect-ratio:3/4;background:var(--soft);cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .15s,opacity .15s,outline-color .15s;outline:3px solid transparent;outline-offset:-3px}
+.feed.sq .t{aspect-ratio:1}
+.feed .t img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.feed .t.lift{opacity:.55;transform:scale(.96)}
+.feed .t.on{outline-color:#2d5bff}
+.feed .t.old img{filter:saturate(.75)}
+.feed .t i{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:11px;font-weight:600;background:#fffd;padding:1px 7px;border-radius:99px}
+.feed .t.old i{background:#121212c4;color:#fff}
+.pick{display:grid;gap:14px;padding:16px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+</style>
+<script src="../kit.js"></script>
+<script>
+let items=[],on=null,mode='new';
+const feed=K.$('#feed'),shape=K.seg(K.$('#shape'),v=>feed.classList.toggle('sq',v==='sq'));
+const add=async fs=>{const first=!items.length,b=first?K.busy(`Laying out ${fs.length} post${fs.length>1?'s':''}…`):null;
+  const fresh=fs.map(f=>({id:Math.random().toString(36).slice(2),url:URL.createObjectURL(f),fx:50,fy:50,old:mode==='old',fresh:true}));
+  /* new posts go before posts you already shared */
+  if(mode==='old')items.push(...fresh);else{const i=items.findIndex(x=>x.old);items.splice(i<0?items.length:i,0,...fresh)}
+  mode='new';render();if(b){await b.done();K.$('#drop').hidden=true;K.show(K.$('#work'))}};
+const dz=K.drop(K.$('#drop'),{multiple:true,onFiles:add});
+function render(){
+  let k=0;feed.innerHTML=items.map((it,i)=>`<div class="t${it.fresh?' in':''}${it.old?' old':''}${on===it.id?' on':''}" style="animation-delay:${Math.min(i,8)*30}ms" data-id="${it.id}"><img src="${it.url}" alt="Post ${i+1}" style="object-position:${it.fx}% ${it.fy}%"><i>${it.old?'Posted':'New '+(++k)}</i></div>`).join('');
+  items.forEach(it=>it.fresh=false);const nw=items.filter(x=>!x.old).length;K.$('#cnt').textContent=`${items.length} posts · ${nw} new`}
+const pick=id=>{on=id;const it=items.find(x=>x.id===id);K.$('#pick').hidden=!it;K.$('#help').hidden=!!it;if(it){K.$('#pt').textContent=it.old?'Posted already':'New post '+(items.filter(x=>!x.old).indexOf(it)+1);K.$('#fx').value=it.fx;K.$('#fy').value=it.fy;K.$('#old').checked=it.old;K.show(K.$('#pick'))}render()};
+['fx','fy'].forEach(k=>K.$('#'+k).oninput=e=>{const it=items.find(x=>x.id===on);if(!it)return;it[k]=+e.target.value;feed.querySelector(`[data-id="${on}"] img`).style.objectPosition=`${it.fx}% ${it.fy}%`});
+K.$('#old').onchange=e=>{const it=items.find(x=>x.id===on);it.old=e.target.checked;items=[...items.filter(x=>!x.old),...items.filter(x=>x.old)];pick(on)};
+const unpick=()=>{on=null;K.$('#pick').hidden=true;K.$('#help').hidden=false;render()};
+K.$('#del').onclick=()=>{items=items.filter(x=>x.id!==on);unpick();if(!items.length)K.$('#clear').click()};
+K.$('#done').onclick=unpick;
+K.$('#name').oninput=e=>K.$('#pname').textContent=e.target.value.trim()||'yourname';
+/* profile picture: stays on this device */
+const avIn=Object.assign(document.createElement('input'),{type:'file',accept:'image/*'});
+K.$('#av').onclick=()=>avIn.click();avIn.onchange=()=>{if(avIn.files[0])K.$('#av').style.background=`url(${URL.createObjectURL(avIn.files[0])}) center/cover`};
+/* tap to pick, drag to reorder (long press on touch) */
+let drag=null,hold=0,sx=0,sy=0,moved=false,down=null;
+feed.addEventListener('pointerdown',e=>{const t=e.target.closest('.t');if(!t)return;sx=e.clientX;sy=e.clientY;moved=false;down=t.dataset.id;
+  const start=()=>{drag={id:t.dataset.id};t.classList.add('lift');feed.setPointerCapture(e.pointerId)};
+  if(e.pointerType==='touch')hold=setTimeout(start,280);else{e.preventDefault();start()}});
+feed.addEventListener('pointermove',e=>{const far=Math.hypot(e.clientX-sx,e.clientY-sy);if(!drag){if(far>8){clearTimeout(hold);down=null}return}
+  if(far>6)moved=true;e.preventDefault();
+  const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.t');if(!el||el.dataset.id===drag.id)return;
+  const from=items.findIndex(x=>x.id===drag.id),to=items.findIndex(x=>x.id===el.dataset.id);const [m]=items.splice(from,1);items.splice(to,0,m);render();feed.querySelector(`[data-id="${drag.id}"]`).classList.add('lift')});
+feed.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+feed.addEventListener('pointerup',()=>{clearTimeout(hold);const id=drag?.id||down;const was=!!drag;drag=null;down=null;
+  if(id&&!moved)pick(on===id?null:id);else if(was)render()});
+feed.addEventListener('pointercancel',()=>{clearTimeout(hold);down=null;if(drag){drag=null;render()}});
+K.$('#more').onclick=()=>{mode='new';dz.pick()};K.$('#cur').onclick=()=>{mode='old';dz.pick()};
+K.$('#clear').onclick=()=>{items=[];on=null;mode='new';K.$('#pick').hidden=true;K.$('#help').hidden=false;K.$('#work').hidden=true;K.$('#drop').hidden=false};
+</script>

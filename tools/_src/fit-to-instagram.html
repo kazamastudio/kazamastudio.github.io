@@ -1,0 +1,78 @@
+<section class="app" aria-label="Fit to Instagram">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop photos here or tap to choose</b><span>Add one or many. You can also paste a screenshot.</span></div>
+  <div class="work" id="work" hidden>
+    <div>
+      <div class="stage"><canvas id="cv" class="grab" width="1080" height="1350" aria-label="Preview. Drag to move the photo."></canvas></div>
+      <p class="hint" style="margin-top:10px"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Zoom in and drag to fill more of the frame. Each photo keeps its own position.</p>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="panel">
+      <div class="field"><span>Size</span><div class="seg" id="size" data-v="45">
+        <button type="button" data-v="45">4:5 <small>feed</small></button><button type="button" data-v="11">1:1 <small>square</small></button><button type="button" data-v="916">9:16 <small>story</small></button><button type="button" data-v="191">1.91:1 <small>wide</small></button></div></div>
+      <div class="field"><span>Edges</span><div class="seg" id="fill" data-v="blur"><button type="button" data-v="blur">Blurred photo</button><button type="button" data-v="color">Colour</button></div></div>
+      <div class="field" id="colors" hidden><span>Edge colour</span><div class="sw" id="sw">
+        <button type="button" data-c="auto" title="Match the photo" aria-label="Match the photo" style="background:conic-gradient(#e5383b,#ffb703,#2a9d8f,#4361ee,#e5383b)"></button>
+        <button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button>
+        <button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button>
+        <button type="button" data-c="#f4ecdc" aria-label="Cream" style="background:#f4ecdc"></button>
+        <input type="color" id="pick" value="#a9d3f2" aria-label="Pick any colour"></div></div>
+      <label class="field"><span>Zoom this photo <b class="val" id="zv">100%</b></span><input type="range" id="zoom" min="100" max="250" value="100"></label>
+      <label class="field"><span>Space around the photo</span><input type="range" id="pad" min="0" max="18" value="0"></label>
+      <div class="field"><span>Save as</span><div class="seg" id="fmt" data-v="jpg"><button type="button" data-v="jpg">JPG</button><button type="button" data-v="png">PNG</button></div></div>
+      <div class="acts">
+        <button class="btn" id="one" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download this photo</button>
+        <button class="btn ghost" id="all" type="button" hidden>Download all as .zip</button>
+        <div class="row"><button class="btn ghost sm" id="rst" type="button">Reset photo</button><button class="btn ghost sm" id="more" type="button">Add photos</button><button class="btn ghost sm" id="clear" type="button">Start over</button></div>
+      </div>
+      <p class="note" id="info"></p>
+    </div>
+  </div>
+</section>
+<style>
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.thumbs button{position:relative;width:62px;height:62px;border-radius:12px;border:0;padding:0;overflow:hidden;background:var(--soft);outline:2px solid transparent;outline-offset:2px}
+.thumbs button[aria-current=true]{outline-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+</style>
+<script src="../kit.js"></script>
+<script>
+const SIZES={45:[1080,1350],11:[1080,1080],916:[1080,1920],191:[1080,566]};
+let items=[],cur=0,edge='auto';
+const cv=K.$('#cv'),work=K.$('#work'),drop=K.$('#drop');
+const size=K.seg(K.$('#size'),draw),fill=K.seg(K.$('#fill'),v=>{K.$('#colors').hidden=v!=='color';draw()}),fmt=K.seg(K.$('#fmt'));
+const dz=K.drop(drop,{multiple:true,onFiles:add});
+async function add(files){
+  const b=K.busy(files.length>1?`Getting ${files.length} photos ready…`:'Getting your photo ready…');
+  for(let i=0;i<files.length;i++){const f=files[i],bm=await K.bitmap(f);items.push({f,bm,url:URL.createObjectURL(f),z:1,x:0,y:0});b.set((i+1)/files.length)}
+  await b.done();drop.hidden=true;K.show(work);cur=items.length-files.length;thumbs();sync();draw()}
+function thumbs(){K.$('#thumbs').innerHTML=items.length>1?items.map((it,i)=>`<button type="button" data-i="${i}" aria-current="${i===cur}" aria-label="Photo ${i+1}"><img src="${it.url}" alt=""></button>`).join(''):'';K.$('#all').hidden=items.length<2;K.$('#one').lastChild.textContent=items.length>1?'Download this photo':'Download'}
+K.$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;thumbs();sync();draw()}};
+const sync=()=>{const it=items[cur];K.$('#zoom').value=Math.round(it.z*100);K.$('#zv').textContent=Math.round(it.z*100)+'%'};
+K.$('#zoom').oninput=e=>{items[cur].z=e.target.value/100;K.$('#zv').textContent=e.target.value+'%';later()};
+K.$('#rst').onclick=()=>{Object.assign(items[cur],{z:1,x:0,y:0});sync();draw()};
+const later=K.frame(()=>draw());
+K.drag(cv,{move:(dx,dy)=>{const it=items[cur],f=cv.width/cv.getBoundingClientRect().width;it.x+=dx*f;it.y+=dy*f;later()}});
+K.$('#sw').onclick=e=>{const b=e.target.closest('button');if(b){edge=b.dataset.c;mark();draw()}};
+K.$('#pick').oninput=e=>{edge=e.target.value;mark();draw()};
+const mark=()=>K.$$('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===edge));mark();
+K.$('#pad').oninput=draw;
+function render(it,c){
+  const [W,H]=SIZES[size.get()],x=c.getContext('2d'),src=it.bm,p=+K.$('#pad').value/100;c.width=W;c.height=H;
+  if(fill.get()==='blur'){
+    const [s,sx]=K.canvas(27,Math.round(27*H/W));sx.imageSmoothingQuality='high';K.cover(sx,src,0,0,s.width,s.height);
+    const [m,mx]=K.canvas(108,Math.round(108*H/W));mx.imageSmoothingQuality='high';mx.drawImage(s,0,0,m.width,m.height);
+    x.imageSmoothingQuality='high';x.drawImage(m,-W*.08,-H*.08,W*1.16,H*1.16);x.fillStyle='#00000014';x.fillRect(0,0,W,H);
+  }else{x.fillStyle=edge==='auto'?K.average(src):edge;x.fillRect(0,0,W,H)}
+  const bw=W*(1-2*p),bh=H*(1-2*p),k=Math.min(bw/src.width,bh/src.height)*it.z,w=src.width*k,h=src.height*k,ix=(W-w)/2+it.x,iy=(H-h)/2+it.y;
+  if(p>0&&it.z===1&&!it.x&&!it.y){x.save();x.shadowColor='#0000003a';x.shadowBlur=W*.03;x.shadowOffsetY=W*.01;x.fillRect(ix,iy,w,h);x.restore()}
+  x.save();x.beginPath();x.rect(W*p,H*p,bw,bh);x.clip();
+  x.imageSmoothingQuality='high';x.drawImage(src,ix,iy,w,h);x.restore();
+}
+function draw(){if(!items.length)return;render(items[cur],cv);const [W,H]=SIZES[size.get()];K.$('#info').textContent=`${W} × ${H} pixels. ${items.length>1?items.length+' photos, same settings for all.':''}`}
+const name=(it)=>`${K.base(it.f.name)}-${{45:'4x5',11:'1x1',916:'9x16',191:'wide'}[size.get()]}.${fmt.get()}`;
+const out=async it=>{const [c]=K.canvas(1,1);render(it,c);return K.blob(c,fmt.get()==='png'?'image/png':'image/jpeg',.93)};
+K.$('#one').onclick=async()=>{const it=items[cur];K.save(await out(it),name(it))};
+K.$('#all').onclick=()=>K.zipWith(items.map(it=>({name:name(it),make:()=>out(it)})),'kazama-kit-photos.zip');
+K.$('#more').onclick=()=>dz.pick();
+K.$('#clear').onclick=()=>{items=[];cur=0;K.$('#zoom').value=100;K.$('#zv').textContent='100%';work.hidden=true;drop.hidden=false};
+</script>
