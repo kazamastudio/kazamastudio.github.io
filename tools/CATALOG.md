@@ -8,10 +8,11 @@ Shared helpers: `tools/kit.js` (drop zone, image loading, zip, copy, progress, d
 
 Bar for a new tool: people must already search for it and use it every week. No novelty tools (the caption formatter and bio fonts were cut for this).
 
-## Built (23)
+## Built (24)
 
 | Tool | Page | Made for | Works for | What it does |
 |---|---|---|---|---|
+| Carousel designer | `/tools/carousel-designer/` | Instagram | Instagram, LinkedIn, TikTok | Design a carousel from ready layouts, themes and fonts. |
 | Video to vertical | `/tools/video-vertical/` | Instagram, TikTok, YouTube | Instagram, TikTok, YouTube | Turn a landscape clip into a 9:16 Reel, Short or TikTok. |
 | Reel cover maker | `/tools/reel-cover/` | Instagram, TikTok | Instagram, TikTok | Pick your best frame, add a title, check it on your grid. |
 | Fit to Instagram | `/tools/fit-to-instagram/` | Instagram | Instagram, Facebook | Post a whole photo at 4:5, 1:1 or 9:16 without cropping. |
@@ -40,11 +41,11 @@ Bar for a new tool: people must already search for it and use it every week. No 
 
 | App | Page | Made for it | Also works |
 |---|---|---|---|
-| Instagram | `/tools/instagram/` | 8 | 11 |
+| Instagram | `/tools/instagram/` | 9 | 11 |
 | YouTube | `/tools/youtube/` | 4 | 5 |
-| LinkedIn | `/tools/linkedin/` | 1 | 8 |
+| LinkedIn | `/tools/linkedin/` | 1 | 9 |
 | X & Threads | `/tools/x/` | 2 | 7 |
-| TikTok | `/tools/tiktok/` | 3 | 6 |
+| TikTok | `/tools/tiktok/` | 3 | 7 |
 
 ## Planned (4)
 

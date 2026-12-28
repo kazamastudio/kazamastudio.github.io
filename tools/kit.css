@@ -294,3 +294,11 @@ textarea{resize:vertical;min-height:150px;max-height:60vh;line-height:1.5}
   .made img{width:32px}
   #toast{bottom:calc(18px + env(safe-area-inset-bottom))}
 }
+
+/* laptop: app tiles as compact rows, so tools show sooner */
+@media(min-width:641px){
+ .approw .lab{margin-bottom:8px}
+ .approw a{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;text-align:left;gap:0 12px;padding:10px 14px;border-radius:18px}
+ .approw .bi{grid-row:1/3;width:38px;height:38px;border-radius:11px;margin:0}.approw .bi svg{width:21px;height:21px}
+ .approw b{font-size:15px;align-self:end;line-height:1.15}.approw small{align-self:start;line-height:1.3}
+}

@@ -23,6 +23,7 @@ ICONS = {
  'ai': '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
 }
 ICONS.update({
+ 'deck': '<rect x="3.5" y="7" width="12" height="14" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2V16M7 12h5M7 15.5h3"/>',
  'wa': '<path d="M20 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/>',
  'qr': '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
  'pdf': '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
@@ -82,6 +83,18 @@ TOOLS = [
        ('Why does Instagram crop my photos?', 'The feed only allows shapes between 4:5 tall and 1.91:1 wide. Anything outside that gets cut. Adding edges keeps the whole picture.'),
        ('Will it lower the quality?', 'Photos are saved at 1080 pixels wide, the size Instagram shows, as high-quality JPG or PNG.'),
        ('Are my photos uploaded anywhere?', 'No. Everything happens inside your browser. Your photos never leave your phone or laptop.')]),
+ dict(slug='carousel-designer', apps=['instagram', 'linkedin', 'tiktok'], icon='deck', cat='img', name='Carousel designer',
+  short='Design a carousel from ready layouts, themes and fonts.',
+  title='Instagram carousel maker: free carousel templates, layouts and fonts',
+  h1='Design a carousel people swipe to the end.',
+  lede='Pick a theme and fonts, then build each slide from ready layouts: a cover, lists, big numbers, quotes, photos and a save-and-follow ending.',
+  steps=[('Start from the example', 'Six slides are ready. Change the words, or add and remove slides.'), ('Pick layouts and a theme', 'Each slide can be a cover, list, number, quote or photo. Themes and fonts change every slide at once.'), ('Download', 'Every slide as a 1080 × 1350 PNG in one zip, in the right order.')],
+  faq=[('What size are the slides?', '1080 × 1350 (4:5), which fills the most screen on Instagram. 1:1 is there too.'),
+       ('How many slides can I make?', 'Up to 20, the most Instagram allows in one carousel.'),
+       ('How do I colour a word?', 'Put stars around it, like *this*. It turns the accent colour, or gets a highlight on bold slides.'),
+       ('Can I use it for LinkedIn?', 'Yes. Download the slides, then turn them into a PDF with the LinkedIn carousel tool.'),
+       ('Is my work saved?', 'Your words and design are saved in this browser. Photos are not saved, so add them again if you come back later.'),
+       ('Are my photos uploaded?', 'No. Everything happens on your device.')]),
  dict(slug='carousel-splitter', apps=['instagram'], icon='carousel', cat='img', name='Panorama carousel',
   short='Cut one wide image into seamless carousel slides.',
   title='Panorama carousel splitter for Instagram (seamless slides)',
@@ -305,7 +318,7 @@ TOOLS = [
        ('How often should I update it?', 'Every month or two, or after a big jump in followers. Your details stay saved in this browser.'),
        ('Is my information uploaded?', 'No. It is saved only in this browser on this device.')]),
 ]
-ORDER = ['video-vertical', 'reel-cover', 'fit-to-instagram', 'carousel-splitter', 'resize-all', 'compress-image', 'grid-maker', 'feed-preview',
+ORDER = ['carousel-designer', 'video-vertical', 'reel-cover', 'fit-to-instagram', 'carousel-splitter', 'resize-all', 'compress-image', 'grid-maker', 'feed-preview',
          'youtube-thumbnail', 'youtube-chapters', 'post-to-image', 'thread-splitter', 'linkedin-carousel', 'before-after', 'watermark',
          'rate-calculator', 'media-kit', 'engagement-rate', 'safe-zones', 'ai-label-checker', 'character-counter', 'qr-code', 'whatsapp-link']
 TOOLS.sort(key=lambda t: ORDER.index(t['slug']))
@@ -321,7 +334,7 @@ for t in TOOLS:
 del APPS['threads']
 # Every app gets a page. Tools made for that app come first, then common tools that also work there.
 PAGES = [a for a in APPS if a not in ('whatsapp', 'facebook')]  # not where creators publish, so no page of their own
-MADE = {'fit-to-instagram': ['instagram'], 'carousel-splitter': ['instagram'], 'grid-maker': ['instagram'], 'feed-preview': ['instagram'],
+MADE = {'carousel-designer': ['instagram'], 'fit-to-instagram': ['instagram'], 'carousel-splitter': ['instagram'], 'grid-maker': ['instagram'], 'feed-preview': ['instagram'],
         'ai-label-checker': ['instagram'], 'safe-zones': ['instagram', 'tiktok', 'youtube'], 'reel-cover': ['instagram', 'tiktok'],
         'video-vertical': ['instagram', 'tiktok', 'youtube'], 'linkedin-carousel': ['linkedin'], 'thread-splitter': ['x'], 'post-to-image': ['x'],
         'youtube-thumbnail': ['youtube'], 'youtube-chapters': ['youtube']}
@@ -508,6 +521,13 @@ def hub():
 .soon li{{padding:12px 0;border-bottom:1px solid var(--line);color:var(--mut);font-size:15px}}
 .soon b{{color:var(--ink);margin-right:6px}}
 @media(max-width:700px){{.soon{{grid-template-columns:minmax(0,1fr)}}}}
+@media(min-width:641px){{
+ .hub{{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);gap:8px 40px;align-items:end;padding:10px 0 22px}}
+ .hub h1{{font-size:clamp(34px,3.7vw,50px);grid-column:1}}.hub p:not(.mtag){{grid-column:1;font-size:17px;margin-top:6px;max-width:44em}}
+ .hub .find{{grid-column:2;grid-row:1/3;margin:0;max-width:none}}.hub .find input{{min-height:52px}}
+ #all.sec.first{{padding-top:26px}}.allhead{{margin-bottom:12px}}.allhead h2{{font-size:clamp(26px,2.6vw,34px)}}
+}}
+@media(min-width:641px) and (max-width:900px){{.hub{{grid-template-columns:minmax(0,1fr)}}.hub .find{{grid-column:1;grid-row:auto;margin-top:12px}}}}
 .find{{position:relative}}.find svg{{position:absolute;left:22px;top:50%;translate:0 -50%;width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2.2;stroke-linecap:round;pointer-events:none}}
 .find input{{padding-left:52px}}.mtag{{display:none}}
 @media(max-width:640px){{

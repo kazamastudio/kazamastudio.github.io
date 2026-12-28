@@ -22,6 +22,7 @@ The WhatsApp and Facebook app pages went too, because those aren't where creator
 | Reel cover maker | Covers decide what new visitors watch on a grid. Needed for every reel. |
 | Brand deal rate calculator | "What do I charge?" comes up for every brand email. It uses views × price per 1,000 views, with engagement, usage rights, exclusivity and market added. |
 | Media kit maker | Every brand pitch needs one. Saved in the browser, so a monthly update takes a minute. |
+| Carousel designer | Carousels get saved and shared the most, and creators make them in Canva. Eight layouts, eight themes plus custom colours, four font pairs, five backgrounds, plain/bold/dark per slide, *stars* to highlight words, up to 20 slides as a zip of 1080 × 1350 PNGs. Added 2026-12-28. |
 
 ## Improved
 
