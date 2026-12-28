@@ -32,8 +32,9 @@
 <section class="hero hub">
   <h1>Small tools for people who post.</h1>
   <p>Turn videos vertical, make covers, split carousels and price brand deals, right in your browser. Free, no sign-up, and your files never leave your phone or laptop.</p>
+  <p class="mtag">Free, no sign-up. Your files stay on your phone.</p>
   <div class="find">
-    <label class="sr" for="q">Find a tool</label>
+    <label class="sr" for="q">Find a tool</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="text" placeholder="Search: resize, QR, WhatsApp…" autocomplete="off">
   </div>
 </section>
@@ -59,6 +60,18 @@
 .soon li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--mut);font-size:15px}
 .soon b{color:var(--ink);margin-right:6px}
 @media(max-width:700px){.soon{grid-template-columns:minmax(0,1fr)}}
+.find{position:relative}.find svg{position:absolute;left:22px;top:50%;translate:0 -50%;width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.find input{padding-left:52px}.mtag{display:none}
+@media(max-width:640px){
+ .hub{padding:16px 0 18px}.hub h1{font-size:31px}.hub p{display:none}.hub .mtag{display:block;font-size:14px;margin-top:6px}
+ .find{margin-top:16px}.find input{min-height:46px;border-radius:14px;font-size:16px;padding-left:42px;box-shadow:none}.find svg{left:14px;width:18px;height:18px}
+ .allhead{display:block;margin-bottom:10px}.allhead h2{margin-bottom:10px}
+ .allhead .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.allhead .seg::-webkit-scrollbar{display:none}
+ .allhead .seg button{flex:none;min-height:34px;font-size:14px}
+ .cards.plain div{padding:13px 16px;border-radius:0;gap:2px}.cards.plain li+li div{box-shadow:inset 0 1px 0 var(--line)}
+ .cards.plain b{font-size:15.5px}.cards.plain span{white-space:normal}
+ .soon li{padding:10px 0;font-size:14px}
+}
 </style>
 <script src="kit.js"></script>
 <script>

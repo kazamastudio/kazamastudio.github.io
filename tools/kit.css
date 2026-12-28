@@ -215,3 +215,82 @@ textarea{resize:vertical;min-height:150px;max-height:60vh;line-height:1.5}
 .cards a{padding:16px 18px}.cards .i{width:46px;height:46px;border-radius:13px}.cards b{font-size:17px}
 @media(min-width:1180px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.cards span{font-size:14px}}
 .sec{padding-top:clamp(36px,5vw,56px)}
+
+/* phone: feels like a native app. Short heroes, an icon row for apps, grouped lists, compact sections */
+@media(max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .top{padding:8px 0;background:#f1f1efe8;backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 var(--line)}
+  .brand{font-size:17px;gap:8px}.brand img{width:22px;height:22px}
+  .top .pill{min-height:36px;padding:5px 12px;font-size:14px;gap:6px}.top .pill svg{width:16px;height:16px}
+  .crumb{font-size:13px;margin-bottom:6px}
+  .hero{padding:18px 0 14px}
+  .hero h1{font-size:28px;line-height:1.08;letter-spacing:-.04em;max-width:none;text-wrap:balance}
+  .hero p{font-size:15px;line-height:1.45;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hero.tool{padding:14px 0 12px;gap:0}
+  .hero.tool h1{font-size:25px}
+  .hero.tool p{font-size:14.5px}
+  .hero.tool .works{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px}
+  .hero.tool .works::-webkit-scrollbar{display:none}
+  .works>span{display:none}
+  .works a,.works>span+span{flex:none;font-size:13px;padding:3px 10px 3px 4px}
+  .safe{background:none;padding:0;margin-top:10px;font-size:12.5px;font-weight:500;color:var(--mut);gap:6px}
+  .safe svg{width:14px;height:14px}
+  .hero .safe{display:flex}
+  .app{border-radius:22px;padding:10px}
+  .drop{min-height:180px;padding:20px 16px;gap:8px;border-radius:16px}
+  .drop .ico{width:52px;height:52px;border-radius:15px}.drop .ico svg{width:26px;height:26px}
+  .drop b{font-size:17.5px}.drop span{font-size:13.5px}
+  .stage{min-height:240px;border-radius:14px}
+  .btn{min-height:48px}
+
+  .sec{padding-top:34px}.sec.first{padding-top:22px}
+  .sec h2{font-size:21px;letter-spacing:-.03em;margin-bottom:10px}
+  .sec .sub2{margin:-4px 0 10px;font-size:13.5px}
+
+  /* grouped list, like a settings screen */
+  .cards{gap:0;background:var(--card);border-radius:18px;overflow:hidden}
+  .cards li{animation:none}
+  .cards a{position:relative;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:10px 14px;border-radius:0;transition:background .15s}
+  .cards a:hover{transform:none;box-shadow:none}
+  .cards a:active{background:var(--soft)}
+  .cards li+li a::before{content:"";position:absolute;left:66px;right:0;top:0;height:1px;background:var(--line)}
+  .cards a::after{content:"";grid-column:3;grid-row:1/3;width:7px;height:7px;margin-right:3px;border:solid #12121252;border-width:2px 2px 0 0;rotate:45deg}
+  .cards .i{width:40px;height:40px;border-radius:11px}.cards .i svg{width:21px;height:21px}
+  .cards b{font-size:15.5px;letter-spacing:-.02em}
+  .cards span:not(.i){font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* app icons, like a home screen */
+  .approw{margin-top:2px}
+  .approw .lab{font-size:13px;margin-bottom:8px}
+  .approw ul{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:2px;margin:0;padding:0;overflow:visible}
+  .approw li{flex:none}
+  .approw a{background:none;padding:2px 0 4px;gap:6px;border-radius:14px}
+  .approw a:hover{transform:none;box-shadow:none}
+  .approw a:active .bi{transform:scale(.92)}
+  .approw .bi{width:54px;height:54px;border-radius:16px;margin:0}.approw .bi svg{width:27px;height:27px}
+  .approw b{font-size:11.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+  .approw small{display:none}
+  .approw [aria-current=page]{background:none;color:var(--ink)}
+  .approw [aria-current=page] .bi{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--ink)}
+  .approw [aria-current=page] b{font-weight:800}
+
+  /* how it works as one list */
+  .steps{gap:0;background:var(--card);border-radius:18px;overflow:hidden}
+  .steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:1px 12px;padding:13px 16px;border-radius:0;background:none}
+  .steps li+li{box-shadow:inset 0 1px 0 var(--line)}
+  .steps li::before{grid-row:1/3;width:26px;height:26px;margin:0;font-size:13px}
+  .steps b{font-size:15.5px;margin:0}.steps p{font-size:13.5px}
+  .faq{gap:0;background:var(--card);border-radius:18px;overflow:hidden}
+  .faq details{border-radius:0;padding:0 16px;background:none}
+  .faq details+details{box-shadow:inset 0 1px 0 var(--line)}
+  .faq summary{font-size:15px;padding:14px 28px 14px 0}
+  .faq details p{font-size:14px;padding-bottom:14px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .facts div{padding:12px 14px;border-radius:16px}
+  .facts dt{font-size:12.5px}.facts dd{font-size:15.5px}
+
+  .foot{padding:40px 0 calc(20px + env(safe-area-inset-bottom))}
+  .foot .wrap{font-size:13.5px;gap:10px;padding-top:16px}
+  .made img{width:32px}
+  #toast{bottom:calc(18px + env(safe-area-inset-bottom))}
+}
