@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kazama Studio: small websites with big personality</title>
 <meta name="claude:search" content="Website of Kazama Studio, a one-person studio making small, low-cost websites for solo and small businesses. A fan of bold illustrated covers scatters as you scroll, and each is a type of business: pick one to see what a website could do for it and start a request. Then a scroll story about why a small business needs a website as well as Instagram, told as a bird walking down an ink-drawn street from day to night to a house with its light on. Then a bento grid of sites made so far (a bakery, a hair salon, a folk art school redesign and a year-in-a-bill tool) linking to a page of all sites, services (web design now, illustration soon), how it works, Gubbi the sparrow who runs it, two prices (in rupees for India, dollars for everywhere else), questions and a contact form, and a footer where plants grow on a giant wordmark. Neutral grey and white with bright covers and potted plants. Also: portfolio, agency landing page.">
-<meta name="description" content="Cute, low-cost websites for solo and small businesses. Made by Gubbi, a small sparrow with a laptop.">
+<meta name="description" content="Small, low-cost websites for tiny businesses, plus hand-drawn house portraits and journey maps. Made by Gubbi, a small sparrow with a laptop and a pencil.">
 <meta name="google-site-verification" content="J0RSWz-_NvV8WvTGMMzt4hKi1QZkWM8crx3iPWsAkFo">
 <link rel="canonical" href="https://kazamastudio.github.io/">
 <meta name="theme-color" content="#f1f1f0">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Kazama Studio">
 <meta property="og:url" content="https://kazamastudio.github.io/">
 <meta property="og:title" content="Kazama Studio: small websites with big personality">
-<meta property="og:description" content="Cute, low-cost websites for solo and small businesses. Made by Gubbi, a small sparrow with a laptop.">
+<meta property="og:description" content="Small, low-cost websites for tiny businesses, plus hand-drawn house portraits and journey maps. Made by Gubbi, a small sparrow with a laptop and a pencil.">
 <meta property="og:image" content="https://kazamastudio.github.io/assets/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Gubbi the sparrow standing on a row of colourful cards under the words: Small websites with big personality">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://kazamastudio.github.io/#site", "url": "https://kazamastudio.github.io/", "name": "Kazama Studio", "alternateName": ["Kazama", "kazama_studio"], "publisher": {"@id": "https://kazamastudio.github.io/#studio"}}, {"@type": "Organization", "@id": "https://kazamastudio.github.io/#studio", "name": "Kazama Studio", "url": "https://kazamastudio.github.io/", "logo": "https://kazamastudio.github.io/assets/icon-512.png", "sameAs": ["https://www.instagram.com/kazama_studio/"], "image": "https://kazamastudio.github.io/assets/share.jpg", "description": "Cute, low-cost websites for solo and small businesses. Made by Gubbi, a small sparrow with a laptop."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://kazamastudio.github.io/#site", "url": "https://kazamastudio.github.io/", "name": "Kazama Studio", "alternateName": ["Kazama", "kazama_studio"], "publisher": {"@id": "https://kazamastudio.github.io/#studio"}}, {"@type": "Organization", "@id": "https://kazamastudio.github.io/#studio", "name": "Kazama Studio", "url": "https://kazamastudio.github.io/", "logo": "https://kazamastudio.github.io/assets/icon-512.png", "sameAs": ["https://www.instagram.com/kazama_studio/"], "image": "https://kazamastudio.github.io/assets/share.jpg", "description": "Small, low-cost websites for tiny businesses, plus hand-drawn house portraits and journey maps. Made by Gubbi, a small sparrow with a laptop and a pencil."}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
@@ -169,10 +169,13 @@ nav .btn{min-height:44px;padding:8px 20px}
 @keyframes lean{from{transform:skewX(-1.1deg)}to{transform:skewX(1.1deg)}}
 
 /* services */
-#services{background:var(--bg)}
+#services{background:#fff}
 .serv{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(12px,1.5vw,22px);max-height:640px}
 .serv article{position:relative;display:flex;flex-direction:column;border-radius:30px;overflow:hidden;min-height:290px;padding:clamp(20px,2.6vw,40px);background:#e6f21a}
 .serv .ill{background:#a9d3f2}
+.serv article::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23d3df00' stroke-width='38'%3E%3Ccircle cx='600' cy='600' r='120'/%3E%3Ccircle cx='600' cy='600' r='230'/%3E%3Ccircle cx='600' cy='600' r='340'/%3E%3Ccircle cx='600' cy='600' r='450'/%3E%3C/g%3E%3C/svg%3E") right bottom/min(90%,560px) no-repeat}
+.serv .ill::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%2395c6ec' stroke-width='34' stroke-linecap='round'%3E%3Cpath d='M-20 120q75-70 150 0t150 0 150 0 150 0 150 0'/%3E%3Cpath d='M-20 230q75-70 150 0t150 0 150 0 150 0 150 0'/%3E%3Cpath d='M-20 340q75-70 150 0t150 0 150 0 150 0 150 0'/%3E%3C/g%3E%3C/svg%3E") right top/min(110%,640px) no-repeat}
+.serv .pict{z-index:1}
 .serv .tx{position:relative;z-index:1;display:grid;justify-items:start;gap:clamp(8px,1.6svh,14px);max-width:25em}
 .serv h3{font-size:clamp(28px,min(3vw,5.6svh),46px)}.serv p{font-size:clamp(17px,1.4vw,20px);line-height:1.4}
 .serv .btn{margin-top:clamp(2px,.8svh,8px)}
@@ -185,33 +188,42 @@ nav .btn{min-height:44px;padding:8px 20px}
 
 /* my drawings: the page borrows the drawing's own grass, so it needs no frame */
 #art{background:#beff96}
-#art>div{flex:1;max-width:1440px;display:grid;grid-template-columns:minmax(210px,.3fr) minmax(0,1fr);gap:clamp(16px,3.4svh,34px) clamp(20px,3vw,48px)}
-#art .tx{align-self:end}#art .walk{grid-area:1/2/3/3;align-self:center}
-.next{align-self:start;border-top:2.5px solid;padding-top:clamp(12px,2.4svh,22px);max-width:300px}.next ul{display:grid;gap:10px;margin-top:10px;line-height:1.35}.next b{display:block;font-weight:600}
-#art .sub{color:var(--ink);margin-top:14px;max-width:26ch;font-size:clamp(18px,1.5vw,21px)}
-#look{display:block;width:min(100%,calc((100svh - 130px)*1.485));margin-left:auto;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in;touch-action:pan-x pan-y}
-#look img{width:100%;height:auto;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
-#look[aria-pressed=true]{cursor:zoom-out;border-radius:24px}#look[aria-pressed=true] img{transform:scale(2.2)}
+#art .wtop .sub{color:#121212b8}
+.arts .cap{color:#fff}.arts .a-more .cap{color:var(--ink)}
+.arts{grid-template-columns:minmax(0,1.67fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:0;max-height:none;flex:none;margin-block:auto}
+.a-street{grid-row:1/3}.a-street a{aspect-ratio:5/3}.a-more a{min-height:clamp(120px,19svh,170px)}.arts .pic img{object-position:50% 50%}
 
 
 /* prices */
-#money{background:var(--ink);color:#fff}#money :focus-visible{outline-color:#e6f21a}#money .pop :focus-visible{outline-color:var(--ink)}
-#money .wtop>div:first-child{flex:1 1 300px}#money .wtop .sub{max-width:44em;margin-top:6px;text-wrap:balance}
+#money{background:var(--ink);color:#fff}#money :focus-visible{outline-color:#e6f21a}#money 
+#money .wtop>div:first-child{flex:1 1 300px}.plans{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,22px);margin-block:auto}
+.plans>li{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:28px;padding:clamp(22px,2.3vw,36px)}
+.plans>.pop{background:#e6f21a}.plans>.drw{background:#a9d3f2}
+.plans .pk{font-size:14px;font-weight:600;letter-spacing:.01em;color:#121212a6;margin-bottom:clamp(12px,3svh,36px)}
+.plans h3{font-size:clamp(20px,1.6vw,24px)}
+.amt{font-size:clamp(40px,min(4vw,7.5svh),60px);font-weight:700;letter-spacing:-.045em;line-height:1.05;margin:2px 0 10px;white-space:nowrap}
+.amt small{font-size:.34em;font-weight:600;letter-spacing:0;margin-right:.25em}
+.plans .ln{line-height:1.4;color:#121212cc}
+.plans ul{display:grid;gap:9px;margin:clamp(16px,3svh,26px) 0 clamp(18px,3.4svh,30px);padding-top:clamp(16px,3svh,24px);border-top:1px solid #1212121f;font-size:16px;line-height:1.35}
+.plans ul li{position:relative;padding-left:26px}
+.plans ul li::before{content:"";position:absolute;left:3px;top:.36em;width:11px;height:5px;border-left:2px solid;border-bottom:2px solid;rotate:-45deg}
+.plans .btn{margin-top:auto}
+#money .wtop .sub{max-width:44em;margin-top:6px;text-wrap:balance}
 .cur{display:flex;gap:4px;padding:5px;border-radius:99px;background:#ffffff1f}
 .cur button{min-height:44px;padding:6px 18px;border:0;border-radius:99px;background:none;font-weight:600;font-size:16px;white-space:nowrap;transition:background .2s,color .2s}
 .cur button:hover{background:#ffffff24}.cur [aria-pressed=true]{background:#fff!important;color:var(--ink)}
-.plans{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(12px,1.5vw,22px);max-height:640px}
-.plans>li{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:28px;padding:clamp(16px,1.9vw,28px);overflow:hidden}
-.plans>.pop{background:#e6f21a}
-.fan{flex:1 1 0;min-height:70px;max-height:210px;display:flex;justify-content:center;align-items:center;margin-bottom:clamp(8px,1.8svh,18px)}
-.fan img{height:88%;width:auto;border-radius:6px;box-shadow:0 8px 20px -6px #0006;rotate:-4deg;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
-.fan img+img{margin-left:-6%;rotate:2deg;translate:0 -4%;z-index:1}.fan img+img+img{rotate:-3deg;translate:0 2%}.fan img+img+img+img{rotate:7deg;translate:0 -2%}
-.plans>li:hover .fan img{transform:translateY(-5%) rotate(-2deg)}
-.amt{font-size:clamp(36px,min(3.9vw,7svh),58px);font-weight:700;letter-spacing:-.045em;line-height:1.1;margin:2px 0 6px}
-.plans p:not(.amt){line-height:1.38}
-.plans ul{display:grid;gap:4px;margin:clamp(8px,1.7svh,16px) 0 clamp(12px,2.2svh,20px);font-size:16px;line-height:1.35}
-.plans ul li{padding-left:20px;position:relative}.plans ul li::before{content:"";position:absolute;left:1px;top:.5em;width:8px;height:8px;border-radius:50%;background:currentColor}
-.plans .btn{margin-top:auto;padding-inline:14px}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #ask{background:#fff}
 #ask>div{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,6vw,100px);align-items:center}
@@ -287,7 +299,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
  nav a:not(.logo):not(.btn){display:none}
  .work{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;max-height:none;min-height:0;flex:none;margin-block:auto}.w-loaf,.w-pav,.w-bill{grid-row:auto;grid-column:auto}.w-loaf,.w-pav,.w-more{grid-column:1/-1}.w-loaf a,.w-pav a{aspect-ratio:16/10}.w-bill a,.w-part a{aspect-ratio:.86}.w-more a{min-height:120px}.w-more .cap{padding-bottom:18px}.w-more .pic img{inset:auto 6% -10% auto;height:100%}
  .serv{grid-template-columns:minmax(0,1fr);max-height:none}.serv .tx{max-width:22em}.pict{max-height:260px}
- .plans{grid-template-columns:minmax(0,1fr);max-height:none;flex:none}.plans>li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px}.plans>li>*{grid-column:1/-1}.plans>li>h3{grid-area:1/1}.plans>li>.amt{grid-area:2/1}.fan{grid-area:1/2/3/3!important;height:84px;min-height:0;margin:0}
+ 
  .steps{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.steps li{border-radius:20px}
  #ask>div,#hello>.duo2{grid-template-columns:minmax(0,1fr);align-content:center}
  #hello .left{padding-top:0;flex-direction:row;align-items:end}#hello .left>img{height:clamp(84px,15svh,170px);margin:0;flex:none}
@@ -303,15 +315,13 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
  .steps p{font-size:15px}.sill{gap:0;justify-content:center;margin-inline:-18px;width:calc(100% + 36px)}.sill img{height:min(25svh,47vw);margin-inline:-2.5vw;flex:none}.sill img:nth-child(even){height:min(20svh,39vw)}
  #work{padding-bottom:14px}.peek{height:40px!important;right:22px}.work{gap:10px}.work a{border-radius:18px}.w-loaf a,.w-pav a{aspect-ratio:1.5}.w-bill a,.w-part a{aspect-ratio:.8}.work h3{font-size:20px}.work p{font-size:14px}.work .cap{padding:40px 13px 12px}.chip{top:10px;left:10px;font-size:12px}.wtop h2{font-size:33px}
  .sill .gub{height:min(15svh,29vw)!important;margin-inline:-1vw!important}
- .fan{height:62px}.fan img{border-radius:4px}.fan img+img{margin-left:-24px}.plans>li>h3{white-space:nowrap}.amt{font-size:33px;white-space:nowrap}.pop .fan{align-self:start}.pop>.amt{grid-column:1/-1!important}
+ 
  #how,#money,#ask,#services,#hello,#bye{padding-bottom:14px}
  #ask .tag{width:112px}
 }
-@media(min-width:861px) and (max-height:760px){.plans>li{position:relative}.fan{position:absolute;top:20px;right:26px;height:min(80px,6.4vw);margin:0;min-height:0}}
-/* on phones you walk through the house sideways */
-@media(max-width:860px){#art{min-height:0;padding-bottom:34px}#art>div{display:block}#art .sub{margin:8px 0 20px;max-width:34ch}.next{max-width:none;margin-top:22px}
-.walk{overflow-x:auto;margin-inline:calc(-1*clamp(18px,4vw,60px));padding-inline:clamp(8px,2vw,30px);scrollbar-width:none}.walk::-webkit-scrollbar{display:none}
-#look{width:max-content;margin:0;cursor:default}#look img{width:auto;max-width:none;height:clamp(270px,50svh,560px)}#look[aria-pressed=true] img{transform:none}}
+/* art bento on phones */
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}.plans .pk{margin-bottom:8px}}
+@media(max-width:860px){#art{min-height:0}.arts{grid-template-rows:none}.a-street,.a-house,.a-more{grid-row:auto;grid-column:1/-1}.a-street a,.a-house a{aspect-ratio:1.5}}
 @media(max-width:860px) and (max-height:740px){#hello .left .sub{display:none}#hello h2,#ask h2{font-size:29px}form{padding:15px}input{min-height:46px}#fields{gap:8px}textarea{height:70px}#hello .left>img{height:74px}.top{padding:0 0 12px}.talk1 h1{font-size:clamp(34px,10.4vw,46px)}.talk1 p{font-size:16px;margin:10px auto 14px}.talk2 h2{font-size:29px}.talk2 p{font-size:15px;margin:8px auto 10px}.talk2 .btn{min-height:46px}.links>p{font-size:26px}.links a{font-size:16px;padding:4px 0}.word{--k:1.3}.word::before{padding-top:23cqw}.big{font-size:clamp(23px,7vw,28px)}#who .sub{font-size:15px}#ask .tag{width:84px;margin-bottom:6px}#ask .sub{margin-top:6px}summary{padding-block:11px}details p{padding-bottom:11px}.steps p{min-height:0}#ask>div{gap:12px}}
 @media(max-width:520px) and (max-height:600px){#ask .tag{display:none}summary{padding-block:8px}#ask .sub{display:none}#hello .left>img{display:none}#direct:not(:empty){margin-top:6px}#hello h2{font-size:26px}textarea{height:56px}}
 @media(min-width:861px) and (max-height:640px){#hello{padding-bottom:10px}textarea{height:72px}}
@@ -327,16 +337,67 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 </style>
 </head>
 <body>
-<header class="barr"><nav aria-label="Main"><a class="logo" href="#top"><img src="assets/logo.svg" alt="">Kazama</a><a href="#work">Our sites</a><a href="#services">Services</a><a href="#money">Prices</a><a class="btn" href="#hello">Say hello</a></nav></header>
+<header class="barr"><nav aria-label="Main"><a class="logo" href="#top"><img src="assets/logo.svg" alt="">Kazama</a><a href="#services">Services</a><a href="#work">Sites</a><a href="#art">Art</a><a href="#money">Prices</a><a class="btn" href="#hello">Say hello</a></nav></header>
 <main>
 <section id="top"><i id="ideas"></i>
   <div class="stage" id="stage">
-    <div class="talk1" id="t1"><h1>Small websites <br>with big personality.</h1>
-      <p>For solo and small businesses, all at small prices.</p></div>
+    <div class="talk1" id="t1"><h1>Small websites <br>&amp; hand-drawn art.</h1>
+      <p>Websites for tiny businesses, and house portraits and journey maps drawn by hand. All at small prices.</p></div>
     <div class="talk2" id="t2"><h2>Which one sounds like you?</h2>
       <p>Pick a card and see what a website could do for you.</p>
       <a class="btn" href="#hello">I’m something else</a></div>
   </div>
+</section>
+
+<section class="s" id="services">
+  <div class="top"><h2>What I can make for you</h2></div>
+  <div class="serv">
+    <article class="web1"><div class="tx"><h3>Websites</h3><p>A small website for your business that looks like you, not a template. I write it, draw it, build it and put it online.</p><a class="btn" href="#money">See prices</a></div><div class="pict"><img src="assets/gubbi-laptop.svg" alt="Gubbi working on a laptop, with a mug of something hot"></div></article>
+    <article class="ill"><div class="tx"><h3>Illustrations</h3><p>House portraits, journey maps and little drawings for your website, or as a gift. All drawn by hand.</p><a class="btn" href="#art">See my art</a></div><div class="pict"><img src="assets/gubbi-artist.svg" alt="Gubbi in an artist’s beret, carrying a big pencil"></div></article>
+  </div>
+</section>
+
+<section class="s" id="work">
+  <div class="wtop"><h2>Sites we’ve made</h2><p class="sub">Every one works. Tap any to try it: on one you can bite the bread, on another you can print your year as a bill.</p></div>
+  <ul class="work">
+    <li class="w-loaf"><a href="saturday-loaf/"><div class="pic"><picture><source media="(min-width:861px)" srcset="assets/site-saturday-loaf-tall.webp"><img src="assets/site-saturday-loaf.webp" alt="The Saturday Loaf homepage: breads on a blue gingham tablecloth" loading="lazy"></picture></div><span class="chip">Bakery</span><div class="cap"><h3>Saturday Loaf</h3><p>A home bakery where you can bite the bread</p></div></a></li>
+    <li class="w-pav"><a href="pavleona/"><div class="pic"><img src="assets/site-pavleona.webp" alt="The Pavleona homepage: Paint the stories of India, above students’ folk paintings in arched frames" loading="lazy" width="1200" height="750"></div><span class="chip">Redesign</span><div class="cap"><h3>Pavleona</h3><p>Folk art classes, in a site that looks like the art</p></div></a></li>
+    <li class="w-bill"><a href="bill/"><div class="pic"><img class="rc rc1" src="assets/bill-vintage.webp" alt="" width="720" height="1743" loading="lazy"><img class="rc rc2" src="assets/bill-modern.webp" alt="" width="720" height="1778" loading="lazy"></div><span class="chip">Free tool</span><div class="cap"><h3>My 2026 Bill</h3><p>Your year, itemised and printed</p></div></a></li>
+    <li class="w-part"><a href="parting/"><div class="pic"><picture><source media="(max-width:860px)" srcset="assets/site-parting-tall.webp"><img style="object-position:0 50%" src="assets/site-parting.webp" alt="The Parting homepage: a headline asking what the last place did to you, beside a photo of neat braids" loading="lazy"></picture></div><span class="chip">Hair studio</span><div class="cap"><h3>Parting</h3><p>A hair studio that wants to hear all about it</p></div></a></li>
+    <li class="w-more"><a href="work/"><div class="pic"><img src="assets/gubbi-pencil.svg" alt="" loading="lazy"></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span><div class="cap"><h3>See all sites</h3><p>Every one, in one place</p></div></a></li>
+  </ul>
+</section>
+
+<section class="s" id="art">
+  <div class="wtop"><h2>Drawn by hand</h2><p class="sub">A little street and a whole house from above. I can draw your home, your journey or your shop like this.</p></div>
+  <ul class="work arts">
+    <li class="a-street"><a href="art/#street"><div class="pic"><img src="assets/art-street.webp" alt="A hand-painted street: a yellow book shop full of plants, a green cottage café and a blue shop called Gubbi Fish Shop" loading="lazy" width="2000" height="1200"></div><span class="chip">Procreate</span><div class="cap"><h3>The Book Shop &amp; Gubbi Fish Shop</h3><p>A tiny street I’d love to live on</p></div></a></li>
+    <li class="a-house"><a href="art/#house"><div class="pic"><img src="assets/art-house.webp" alt="A hand-drawn house seen from above, with a kitchen, a yellow living room, bedrooms and a garden with washing lines" loading="lazy" width="2400" height="1616"></div><span class="chip">Home portrait</span><div class="cap"><h3>A house from above</h3><p>Nobody’s home, but something left paw prints</p></div></a></li>
+    <li class="w-more a-more"><a href="art/"><div class="pic"><img src="assets/gubbi-artist.svg" alt="" loading="lazy"></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span><div class="cap"><h3>See all art</h3><p>Look closer at every detail</p></div></a></li>
+  </ul>
+</section>
+
+<section class="s" id="money">
+  <div class="wtop"><div><h2>Small work, small bill.</h2><p class="sub">You pay once and it’s yours. These are starting prices while the studio is new. They’ll go up later, but never after we’ve agreed on one.</p></div>
+    <div class="cur" id="cur" role="group" aria-label="Where are you?"><button type="button" data-c="in" aria-pressed="true">₹ India</button><button type="button" data-c="out" aria-pressed="false">$ Outside India</button></div></div>
+  <ul class="plans">
+    <li><p class="pk">Website</p><h3>One page</h3><p class="amt"><span data-p="one">₹3,000</span></p><p class="ln">One page you scroll through, like the one you’re on now.</p>
+      <ul><li>SEO, so Google can find you</li><li>WhatsApp and call buttons</li><li>See it first, pay if you like it</li></ul><a class="btn" href="#hello" data-plan="one">Start with one page</a></li>
+    <li class="pop"><p class="pk">Website</p><h3>Small site</h3><p class="amt"><span data-p="site">₹9,000</span></p><p class="ln">Up to four pages, like home, menu, gallery and your story.</p>
+      <ul><li>SEO on every page</li><li>A form that lands in your inbox</li><li>Half to start, half when you’re happy</li></ul><a class="btn" href="#hello" data-plan="site">Get a small site</a></li>
+    <li class="drw"><p class="pk">Illustration</p><h3>A drawing</h3><p class="amt"><small>from</small><span data-p="draw">₹1,500</span></p><p class="ln">A house portrait, a journey map or art for your website.</p>
+      <ul><li>Drawn by hand in Procreate</li><li>A big file, ready to print or post</li><li>One round of changes</li></ul><a class="btn" href="#hello" data-plan="draw">Ask about a drawing</a></li>
+  </ul>
+</section>
+
+<section class="s" id="how">
+  <div class="top"><h2>From “hi” to open</h2><p class="sub">You’ll know the full price before I start.</p></div>
+  <ol class="steps">
+    <li class="hi"><img src="assets/obj-note.svg" alt=""><h3><a href="#hello">Say hi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500"/></svg></a></h3><p>Tell me what you do and what you can spend.</p></li>
+    <li><img src="assets/obj-cups.svg" alt=""><h3>Have a chat</h3><p>I ask who it’s for and what you like.</p></li>
+    <li><img src="assets/obj-pencil.svg" alt=""><h3>See a draft</h3><p>You tell me what feels off and I fix it.</p></li>
+    <li><img src="assets/obj-live.svg" alt=""><h3>Go live</h3><p>You get a link to send to everyone.</p></li>
+  </ol>
 </section>
 
 <section id="why" aria-label="Why have a website">
@@ -350,56 +411,17 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
   </div>
 </section>
 
-<section class="s" id="work">
-  <div class="wtop"><h2>Sites we’ve made</h2><p class="sub">Have a poke around. One has bread you can bite, one has a hair on the screen, and one prints your year as a bill.</p></div>
-  <ul class="work">
-    <li class="w-loaf"><a href="saturday-loaf/"><div class="pic"><picture><source media="(min-width:861px)" srcset="assets/site-saturday-loaf-tall.webp"><img src="assets/site-saturday-loaf.webp" alt="The Saturday Loaf homepage: breads on a blue gingham tablecloth" loading="lazy"></picture></div><span class="chip">Concept</span><div class="cap"><h3>Saturday Loaf</h3><p>A home bakery where you can bite the bread</p></div></a></li>
-    <li class="w-pav"><a href="pavleona/"><div class="pic"><img src="assets/site-pavleona.webp" alt="The Pavleona homepage: Paint the stories of India, above students’ folk paintings in arched frames" loading="lazy" width="1200" height="750"></div><span class="chip">Redesign</span><div class="cap"><h3>Pavleona</h3><p>Folk art classes, in a site that looks like the art</p></div></a></li>
-    <li class="w-bill"><a href="bill/"><div class="pic"><img class="rc rc1" src="assets/bill-vintage.webp" alt="" width="720" height="1743" loading="lazy"><img class="rc rc2" src="assets/bill-modern.webp" alt="" width="720" height="1778" loading="lazy"></div><span class="chip">Free tool</span><div class="cap"><h3>My 2026 Bill</h3><p>Your year, itemised and printed</p></div></a></li>
-    <li class="w-part"><a href="parting/"><div class="pic"><picture><source media="(max-width:860px)" srcset="assets/site-parting-tall.webp"><img style="object-position:0 50%" src="assets/site-parting.webp" alt="The Parting homepage: a headline asking what the last place did to you, beside a photo of neat braids" loading="lazy"></picture></div><span class="chip">Concept</span><div class="cap"><h3>Parting</h3><p>A hair studio that wants to hear all about it</p></div></a></li>
-    <li class="w-more"><a href="work/"><div class="pic"><img src="assets/gubbi-pencil.svg" alt="" loading="lazy"></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span><div class="cap"><h3>See all sites</h3><p>Every one, in one place</p></div></a></li>
-  </ul>
-</section>
-
-<section class="s" id="services">
-  <div class="top"><h2>What I can make for you</h2></div>
-  <div class="serv">
-    <article class="web1"><div class="tx"><h3>Web design</h3><p>A website that looks like you and nobody else. I write it, draw it, build it and put it online.</p><a class="btn" href="#money">See prices</a></div><div class="pict"><img src="assets/gubbi-laptop.svg" alt="Gubbi working on a laptop, with a mug of something hot"></div></article>
-    <article class="ill"><div class="tx"><h3>Illustration</h3><p>Home portraits and journey maps, drawn by hand. I’m not taking orders yet, but you can have a look.</p><a class="btn" href="#art">See my art</a></div><div class="pict"><img src="assets/gubbi-artist.svg" alt="Gubbi in an artist’s beret, carrying a big pencil"></div></article>
-  </div>
-</section>
-
-<section class="s" id="how">
-  <div class="top"><h2>From “hi” to open</h2><p class="sub">You’ll know the full price before I start.</p></div>
-  <ol class="steps">
-    <li class="hi"><img src="assets/obj-note.svg" alt=""><h3><a href="#hello">Say hi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500"/></svg></a></h3><p>Tell me what you do and what you can spend.</p></li>
-    <li><img src="assets/obj-cups.svg" alt=""><h3>Have a chat</h3><p>I ask who it’s for and what you like.</p></li>
-    <li><img src="assets/obj-pencil.svg" alt=""><h3>See a draft</h3><p>You tell me what feels off and I fix it.</p></li>
-    <li><img src="assets/obj-live.svg" alt=""><h3>Go live</h3><p>You get a link to send to everyone.</p></li>
-  </ol>
-</section>
-
 <section class="s" id="who">
-  <div class="say"><h2 class="big">Hi, I’m Gubbi. I’m a small sparrow with a laptop <img src="assets/obj-laptop.svg" alt=""> and a pencil <img src="assets/obj-pencil.svg" alt=""> who loves building cute little things, like websites at small prices <img src="assets/obj-tag.svg" alt="">.</h2>
+  <div class="say"><h2 class="big">Hi, I’m Gubbi. I’m a small sparrow with a laptop <img src="assets/obj-laptop.svg" alt=""> and a pencil <img src="assets/obj-pencil.svg" alt=""> who loves making cute little things, like websites and drawings at small prices <img src="assets/obj-tag.svg" alt="">.</h2>
     <p class="sub">Huge projects scare me, so I only take small ones. If you run a business on your own or with a tiny team, you’re exactly who I want to work with. Need a personal site? I make those too.</p></div>
   <div class="sill"><img src="assets/plant-snake.svg" alt=""><img src="assets/plant-pilea.svg" alt=""><img class="gub" src="assets/gubbi.svg" alt="Gubbi the sparrow"><img src="assets/plant-monstera.svg" alt=""><img src="assets/plant-cactus.svg" alt=""></div>
-</section>
-
-<section class="s" id="money">
-  <div class="wtop"><div><h2>Small website, small bill.</h2><p class="sub">You pay once and it’s yours. These are starting prices while the studio is new. They’ll go up later, but never after we’ve agreed on one.</p></div>
-    <div class="cur" id="cur" role="group" aria-label="Where are you?"><button type="button" data-c="in" aria-pressed="true">₹ India</button><button type="button" data-c="out" aria-pressed="false">$ Outside India</button></div></div>
-  <ul class="plans">
-    <li><div class="fan"><img src="assets/cover-baker.svg" alt=""></div><h3>One page</h3><p class="amt"><span data-p="one">₹3,000</span></p><p>One long page you scroll through, just like the one you’re on now. Some people call it a landing page.</p>
-      <ul><li><b>SEO included</b>, so Google can find and understand you</li><li>What you do, photos, prices or links</li><li>WhatsApp and call buttons</li><li>One round of changes</li><li>See it finished first, pay if you like it</li></ul><a class="btn" href="#hello" data-plan="one">Start with one page</a></li>
-    <li class="pop"><div class="fan"><img src="assets/cover-potter.svg" alt=""><img src="assets/cover-plants.svg" alt=""><img src="assets/cover-cafe.svg" alt=""><img src="assets/cover-bikes.svg" alt=""></div><h3>Small site</h3><p class="amt"><span data-p="site">₹9,000</span></p><p>Four single pages would be <span data-p="four">₹12,000</span>. Together they’re <span data-p="site">₹9,000</span>.</p>
-      <ul><li><b>SEO on every page</b>, so each one can show up for its own search</li><li>Up to four separate pages, like home, menu, gallery and your story</li><li>A form that lands in your inbox</li><li>Two rounds of changes</li><li>Half to start, half when you’re happy</li></ul><a class="btn" href="#hello" data-plan="site">Get a small site</a></li>
-  </ul>
 </section>
 
 <section class="s" id="ask"><div>
   <div><img class="tag" src="assets/obj-note.svg" alt=""><h2>Small questions</h2><p class="sub">Got a different one? <a href="#hello">Ask me</a>, I like questions.</p></div>
   <div>
     <details name="q" open><summary>Can’t AI make me a website for free?</summary><p>It can, and if you just need something up today, go for it. But those sites often end up looking like each other. I get to know you first, then make one with its own personality, so it feels like you and not like a template.</p></details>
+    <details name="q"><summary>Can I order just a drawing?</summary><p>Yes. You don’t need a website or a business. House portraits and journey maps make lovely gifts too. Tell me about the place or the journey, and I’ll give you a price before I start.</p></details>
     <details name="q"><summary>Will people find me on Google?</summary><p>That’s what the SEO is for. I write clear titles and descriptions, make the site quick and good on phones, add a nice preview for when you share the link, and tell Google it exists. All of that is in the price. Nobody can honestly promise you the first spot, but someone searching your name should have a home to land on.</p></details>
     <details name="q"><summary>What if my budget is smaller?</summary><p>Tell me your number anyway. I’ll be straight about what it can get you, even if that’s a smaller page than you had in mind.</p></details>
     <details name="q"><summary>Will I have to pay every month?</summary><p>Not to me. You’ll need a web address, which you buy in your own name and renew once a year. I’ll help you choose one and tell you the cost before we start.</p></details>
@@ -409,19 +431,13 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
   </div>
 </div></section>
 
-<section class="s" id="art">
-  <div><div class="tx"><h2>Drawn by hand</h2><p class="sub">A whole house from above. Nobody’s home, but something left paw prints on the rug.</p></div>
-    <div class="walk" tabindex="-1"><button type="button" id="look" aria-pressed="false" aria-label="Look closer at the drawing"><img src="assets/art-house.webp" alt="Hand-drawn house seen from above: a kitchen with a long table, a yellow living room with blue sofas and scattered toys, bedrooms, bathrooms, a laundry room, and a garden with clothes on washing lines" loading="lazy" width="2400" height="1616"></button></div>
-    <div class="next"><h3>Soon, I’ll draw yours</h3><ul><li><b>Home portraits</b>Your rooms, your mess, your cat.</li><li><b>Journey maps</b>The places that made you, on one long road.</li></ul></div></div>
-</section>
-
 <section class="s" id="hello">
   <div class="duo2">
-    <div class="left"><div><h2>What are you growing?</h2><p class="sub">One line is enough to start. I read every note myself.</p><div id="direct"></div></div><img src="assets/plant-cactus.svg" alt=""></div>
+    <div class="left"><div><h2>Tell me what you need</h2><p class="sub">A website, a drawing, or both. One line is enough to start. I read every note myself.</p><div id="direct"></div></div><img src="assets/plant-cactus.svg" alt=""></div>
     <form id="f" novalidate><img class="peek" src="assets/gubbi-peek.svg" alt="">
       <div id="fields">
         <div class="duo"><div><label for="fn">Your name</label><input id="fn" name="name" autocomplete="name"></div><div><label for="fr">Email or phone</label><input id="fr" name="reply" autocomplete="email"></div></div>
-        <div><label for="fm">What do you do?</label><textarea id="fm" name="message"></textarea></div>
+        <div><label for="fm">What do you need?</label><textarea id="fm" name="message"></textarea></div>
         <div><label for="fb">Budget (optional)</label><input id="fb" name="budget" placeholder="Any number is fine"></div>
         <p class="err" id="err" role="alert" hidden></p>
         <button class="btn" type="submit" id="send">Send my note</button>
@@ -434,7 +450,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
 
 <footer class="s" id="bye">
   <div class="links"><p>Small websites with big personality, made by Gubbi, a small sparrow.</p>
-    <div id="fl"><b>Look around</b><a href="#why">Why a website</a><a href="#work">Our sites</a><a href="work/">All sites</a><a href="bill/">My 2026 Bill</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#who">About</a><a href="#money">Prices</a><a href="#ask">Questions</a><a href="#art">Drawings</a></div>
+    <div id="fl"><b>Look around</b><a href="#services">Services</a><a href="#work">Our sites</a><a href="work/">All sites</a><a href="#art">Drawings</a><a href="art/">All art</a><a href="#money">Prices</a><a href="#how">How it works</a><a href="#why">Why a website</a><a href="#who">About</a><a href="#ask">Questions</a><a href="bill/">My 2026 Bill</a></div>
     <div id="fc"><b>Get in touch</b><a href="#hello">Write me a note</a></div></div>
   <div class="word">
     <i class="bk" style="--x:9%;--h:22cqw;--r:-7deg"><img src="assets/cover-dog.svg" alt=""></i>
@@ -445,7 +461,7 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
     <i class="bk" style="--x:91.5%;--h:20cqw;--r:8deg"><img src="assets/cover-yoga.svg" alt=""></i>
     <img src="assets/wordmark.svg" alt="Kazama">
   </div>
-  <div class="end"><span>© 2026 Kazama Studio. Saturday Loaf and Parting are concept sites. Pavleona is a redesign concept, not their official site.</span><a href="#top">Back to top</a></div>
+  <div class="end"><span>© 2026 Kazama Studio</span><a href="#top">Back to top</a></div>
 </footer>
 
 <a class="nb" id="nb" href="#why" aria-label="Why have a website when you have Instagram?"><b>Why a website?</b><svg class="walker" viewBox="-12 8 140 92" aria-hidden="true"><path class="n l1" d="M53.8 84.4l-3.9 11.8"/><path class="n l2" d="M68 85.4l0.8 11.2"/><path d="M27 58.2l-6.1 -1.1 -7.2 -3.8 -7.1 -4.7 -6 -4 -3.8 -1.6 -1.5 1.4 0.1 3.2 1.4 4.3 2.5 4.5 3.2 4.1 4.1 3.7 5.4 3.9 6.1 3.8 6.2 3.7 6 3.3 5.8 3 6 2.8 6.2 2.4 6.1 1.6 6 0.5 6.1 -0.6 6.3 -1.4 6 -2.3 5.3 -2.8 4.2 -3.3 3.1 -4.1 2.4 -4.9 1.5 -5.3 0.8 -5.4 0.1 -5.2 -0.6 -5.3 -1.3 -5.5 -1.9 -5.5 -2.4 -4.9 -2.9 -4 -3.7 -3.1 -4.5 -2.5 -4.9 -1.8 -4.8 -0.9 -4.4 0.1 -3.9 1.3 -3.5 2.5 -3.4 3.3 -3.4 3.7 -3.7 3.9 -3.8 4.6 -3.7 5.8 -3.8 5.7 -4.1 4.6z"/><path class="beak" d="M96.8 40.9l9.4 3.8 9.3 3.7 -10.2 3.1 -10.2 3.1z"/><path class="n" d="M38.9 56.2l1.9 2.8 2.8 4.4 3.4 4.7 3.7 3.8 3.5 1.8 3.7 -1.2 4.2 -3.2 4 -4.1 3.4 -4 2.4 -2.6"/><circle class="d" cx="81" cy="42" r="4"/></svg><svg class="mh" viewBox="0 0 100 100" aria-hidden="true"><path d="M66.5 33.3l0 -12 -0.1 -11.8 10.9 0.2 0 10.8 0.1 10.7 0.1 10.7z" stroke-width="5"/><path d="M20.4 50.9l10 -0.1 9.8 -0.2 9.7 -0.3 9.6 -0.2 9.8 -0.3 9.9 0 0.1 10.5 0.2 10.5 0.2 10.6 0.1 10.4 -10.1 -0.2 -10 -0.2 -10 -0.2 -9.8 0 -9.7 0.1 -9.7 0.2 0.3 -10.2 0 -10.1 -0.1 -10.3z" stroke-width="5"/><path d="M9.3 52.4l6.9 -5.8 7 -5.9 6.9 -5.9 6.8 -6 6.6 -6.2 6.5 -6.2 6.5 5.7 6.5 5.7 6.8 5.8 6.9 6 7 6 6.9 6.1 -9 0 -9.1 0 -9.2 0 -9.2 -0.2 -9.1 -0.1 -9 -0.1 -8.8 0 -8.8 0.1z" stroke-width="5"/><path class="lit" d="M54.8 92.2l0.2 -9.1 0.1 -9.1 0 -9.1 15.9 0 0 9 0.1 9 0.1 9z" stroke-width="5"/><path class="lit" d="M29.1 61.9l17 0.2 0 16 -16.8 0z" stroke-width="5"/></svg><span class="card"><strong>“But I already have Instagram…”</strong><i>Take a little walk with me</i></span></a>
@@ -523,9 +539,6 @@ stage.addEventListener('pointermove',e=>{if(calm||e.pointerType==='touch')return
 /* keyboard: a focused cover that is still in the fan stays in view */
 const ro=new ResizeObserver(size);ro.observe(stage);size();document.fonts?.ready.then(size);
 
-/* the drawing: click to look closer, move to look around */
-{const b=$('look'),i=b.firstElementChild,at=e=>{const r=b.getBoundingClientRect();i.style.transformOrigin=e.detail||e.type==='pointermove'?cl((e.clientX-r.left)/r.width)*100+'% '+cl((e.clientY-r.top)/r.height)*100+'%':'50% 50%'};
- const set=v=>b.setAttribute('aria-pressed',v);b.onclick=e=>{at(e);set(b.getAttribute('aria-pressed')!=='true')};b.onpointermove=e=>{if(b.getAttribute('aria-pressed')==='true')at(e)};b.onpointerleave=()=>set(false);b.onkeydown=e=>{if(e.key==='Escape')set(false)}}
 
 /* why a website: scroll walks the street */
 {const why=$('why'),pin=$('pin'),beats=[...why.querySelectorAll('.beat')],near=$('near'),far=$('far'),vis=$('vis'),stops=[0,855,1700,2630],at=[.04,.34,.64,.92];
@@ -562,9 +575,9 @@ $('iy').onclick=()=>{$('idea').close();const m=$('fm'),t=`I need a website for $
 
 /* prices: India in rupees, everywhere else in dollars. Change them here.
    "four" is four single pages, so keep it at 4 x "one". */
-const prices={in:{one:'₹3,000',site:'₹9,000',four:'₹12,000'},out:{one:'$59',site:'$179',four:'$236'}},plans={one:'One page',site:'Small site'};
+const prices={in:{one:'₹3,000',site:'₹9,000',four:'₹12,000',draw:'₹1,500'},out:{one:'$59',site:'$179',four:'$236',draw:'$29'}},plans={one:'One page',site:'Small site',draw:'A drawing'};
 let where='in',plan='';
-const fillBudget=()=>{const b=$('fb');if(plan&&(!b.value.trim()||b.value===b.dataset.auto))b.value=b.dataset.auto=`${plans[plan]}, ${prices[where][plan]}`};
+const fillBudget=()=>{const b=$('fb');if(plan&&(!b.value.trim()||b.value===b.dataset.auto))b.value=b.dataset.auto=`${plans[plan]}, ${plan==='draw'?'from ':''}${prices[where][plan]}`};
 const setWhere=w=>{where=w;document.querySelectorAll('[data-p]').forEach(e=>e.textContent=prices[w][e.dataset.p]);[...$('cur').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===w));if($('fb').value)fillBudget()};
 $('cur').onclick=e=>{const b=e.target.closest('button');if(b)setWhere(b.dataset.c)};
 document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{plan=a.dataset.plan;fillBudget()}));
