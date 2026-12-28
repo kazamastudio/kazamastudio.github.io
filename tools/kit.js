@@ -5,6 +5,7 @@ const K = (() => {
   /* toast */
   let tt;
   const toast = msg => {
+    if (msg === 'Downloaded' && document.querySelector('.savesheet')) return; /* the save sheet says it instead */
     let t = $('#toast');
     if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
     t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800);
@@ -47,7 +48,48 @@ const K = (() => {
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return [c, c.getContext('2d')]; };
   const blob = (c, type = 'image/jpeg', q = .92) => new Promise(r => c.toBlob(r, type, q));
   const base = name => (name || 'image').replace(/\.[^.]+$/, '').replace(/[^\w\- ]+/g, '').trim().slice(0, 40) || 'image';
-  const save = (b, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  const fileSave = (b, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
+  /* On phones a plain download lands in Files or Downloads, not the gallery, and iPhones show no alert.
+     So on touch screens the file goes into a small sheet: "Save to Photos" opens the phone's share menu
+     (Save Image / Save Video), and "Download file" is still there. Files saved together share one sheet. */
+  const touch = matchMedia('(pointer:coarse)').matches;
+  const inApp = /Instagram|FBAN|FBAV|FB_IAB|Snapchat|musical_ly|Bytedance|TikTok|LinkedInApp|Line\//i.test(navigator.userAgent);
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let sheet = null, files = [];
+  const closeSheet = () => { if (!sheet) return; sheet.classList.remove('on'); const s = sheet; sheet = null; setTimeout(() => { s.querySelectorAll('img,video').forEach(m => URL.revokeObjectURL(m.src)); s.remove(); }, 250); files = []; };
+  const openSheet = () => {
+    sheet = document.createElement('div'); sheet.className = 'savesheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Save your file');
+    sheet.innerHTML = `<div class="ss-bg"></div><div class="ss-card"><div class="ss-prev"></div><b class="ss-t"></b><p class="ss-n"></p>
+      <button type="button" class="btn ss-share"></button><button type="button" class="btn ghost ss-file">Download file instead</button><button type="button" class="ss-x">Close</button></div>`;
+    document.body.append(sheet); requestAnimationFrame(() => sheet && sheet.classList.add('on'));
+    $('.ss-bg', sheet).onclick = $('.ss-x', sheet).onclick = closeSheet;
+    $('.ss-share', sheet).onclick = async () => {
+      try { await navigator.share({ files: files.map(f => f.file) }); closeSheet(); toast(files.length ? 'Saved' : 'Done'); }
+      catch (e) { if (e && e.name === 'AbortError') return; toast('Sharing did not work here. Try “Download file instead”.'); }
+    };
+    $('.ss-file', sheet).onclick = () => { files.forEach(f => fileSave(f.b, f.name)); closeSheet(); toast(ios ? 'Saved to the Files app, in Downloads' : 'Saved to your Downloads folder'); };
+  };
+  const fillSheet = () => {
+    const media = files.every(f => /^(image|video)\//.test(f.b.type)), vid = files.some(f => /^video\//.test(f.b.type)), n = files.length;
+    const canShare = !!navigator.canShare && (() => { try { return navigator.canShare({ files: files.map(f => f.file) }); } catch { return false; } })();
+    $('.ss-t', sheet).textContent = n > 1 ? `${n} files ready` : 'Your file is ready';
+    $('.ss-share', sheet).hidden = !canShare;
+    $('.ss-share', sheet).textContent = media ? (n > 1 ? `Save ${n} to Photos` : vid ? 'Save video to Photos' : 'Save to Photos') : 'Save or send';
+    $('.ss-file', sheet).textContent = canShare ? 'Download file instead' : 'Download file';
+    $('.ss-file', sheet).classList.toggle('ghost', canShare);
+    $('.ss-n', sheet).textContent = inApp ? 'You are in an app’s built-in browser, where saving often fails. If nothing happens, tap ⋯ and choose “Open in browser”.'
+      : canShare && media ? (ios ? `Then tap “${vid ? 'Save Video' : n > 1 ? 'Save Images' : 'Save Image'}” in the menu.` : 'Then pick Photos, Gallery or Files in the menu.')
+      : (ios ? 'It goes to the Files app, in Downloads.' : 'It goes to your Downloads folder.');
+    const pv = $('.ss-prev', sheet), last = files[n - 1];
+    pv.innerHTML = /^image\//.test(last.b.type) ? `<img alt="" src="${URL.createObjectURL(last.b)}">` : /^video\//.test(last.b.type) ? `<video muted playsinline src="${URL.createObjectURL(last.b)}"></video>`
+      : `<span class="ss-doc">${(last.name.split('.').pop() || 'file').toUpperCase()}</span>`;
+    if (n > 1) pv.insertAdjacentHTML('beforeend', `<span class="ss-count">${n}</span>`);
+  };
+  const save = (b, name) => {
+    if (!touch) return fileSave(b, name);
+    let file = null; try { file = new File([b], name, { type: b.type || 'application/octet-stream' }); } catch { return fileSave(b, name); }
+    files.push({ b, name, file }); if (!sheet) openSheet(); fillSheet();
+  };
   /* draw src to cover (crop) or contain (fit) a box */
   const cover = (ctx, src, x, y, w, h, fx = .5, fy = .5) => {
     const s = Math.max(w / src.width, h / src.height), sw = w / s, sh = h / s;

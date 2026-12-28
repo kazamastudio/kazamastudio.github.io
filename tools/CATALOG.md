@@ -8,24 +8,26 @@ Shared helpers: `tools/kit.js` (drop zone, image loading, zip, copy, progress, d
 
 Bar for a new tool: people must already search for it and use it every week. No novelty tools (the caption formatter and bio fonts were cut for this).
 
-## Built (30)
+## Built (34)
 
 | Tool | Page | Made for | Works for | What it does |
 |---|---|---|---|---|
 | Carousel designer | `/tools/carousel-designer/` | Instagram | Instagram, LinkedIn, TikTok | Design a carousel from ready layouts, themes and fonts. |
 | Auto captions | `/tools/auto-captions/` | Instagram, TikTok, YouTube | Instagram, TikTok, YouTube, LinkedIn, Facebook | Word-by-word captions on your reel, made on your device. |
-| Remove background | `/tools/remove-background/` | all (common) | Instagram, YouTube, TikTok, LinkedIn, X & Threads, Facebook, WhatsApp | Cut out a person or product, free, at full size. |
 | Video to vertical | `/tools/video-vertical/` | Instagram, TikTok, YouTube | Instagram, TikTok, YouTube | Turn a landscape clip into a 9:16 Reel, Short or TikTok. |
 | Shrink a video | `/tools/video-compress/` | all (common) | WhatsApp, Instagram, YouTube, TikTok, LinkedIn, X & Threads, Facebook | Make a video small enough for WhatsApp or email. |
 | Reel cover maker | `/tools/reel-cover/` | Instagram, TikTok | Instagram, TikTok | Pick your best frame, add a title, check it on your grid. |
 | Fit to Instagram | `/tools/fit-to-instagram/` | Instagram | Instagram, Facebook | Post a whole photo at 4:5, 1:1 or 9:16 without cropping. |
 | Photo collage maker | `/tools/collage-maker/` | Instagram | Instagram, Facebook, WhatsApp, X & Threads | 2 to 9 photos in one post, with neat gaps. |
+| Meme maker | `/tools/meme-maker/` | all (common) | Instagram, X & Threads, WhatsApp, Facebook | Classic, caption, two-photo and poster memes. |
+| Video frame grabber | `/tools/video-frame/` | all (common) | YouTube, Instagram, TikTok | Save sharp, full-size stills from any video. |
 | Panorama carousel | `/tools/carousel-splitter/` | Instagram | Instagram | Cut one wide image into seamless carousel slides. |
 | Resize for every app | `/tools/resize-all/` | all (common) | Instagram, YouTube, X & Threads, LinkedIn, Facebook, TikTok, WhatsApp | One image, every size: posts, stories, banners, thumbnails. |
 | Make photos smaller | `/tools/compress-image/` | all (common) | WhatsApp, Instagram, Facebook, LinkedIn, X & Threads | Shrink photos for WhatsApp, email, forms and websites. |
 | Profile grid maker | `/tools/grid-maker/` | Instagram | Instagram | Split one image into a 3-wide grid for your profile. |
 | Feed preview | `/tools/feed-preview/` | Instagram | Instagram | See how your next posts look on your profile grid. |
 | Thumbnail preview | `/tools/youtube-thumbnail/` | YouTube | YouTube | See your thumbnail on the home page, in search and up next. |
+| YouTube thumbnail downloader | `/tools/youtube-thumbnail-download/` | YouTube | YouTube | Save any video’s thumbnail in HD, or make a mood board. |
 | Profile banner maker | `/tools/banner-maker/` | YouTube, LinkedIn, X & Threads | YouTube, LinkedIn, X & Threads, Facebook | YouTube, LinkedIn, X and Facebook banners at the right size. |
 | Chapters checker | `/tools/youtube-chapters/` | YouTube | YouTube | Check your timestamps work as YouTube chapters. |
 | Post as image | `/tools/post-to-image/` | X & Threads | Instagram, X & Threads, LinkedIn | Turn a text post into a clean image for Instagram. |
@@ -41,17 +43,19 @@ Bar for a new tool: people must already search for it and use it every week. No 
 | Character counter | `/tools/character-counter/` | all (common) | Instagram, X & Threads, LinkedIn, YouTube, TikTok | Limits for Instagram, X, Threads, LinkedIn and more. |
 | QR code maker | `/tools/qr-code/` | all (common) | WhatsApp, Instagram | QR codes for links and Wi-Fi, in your colours, free forever. |
 | WhatsApp link maker | `/tools/whatsapp-link/` | all (common) | WhatsApp, Instagram | A wa.me chat link and QR code, with a message ready. |
+| Follow button maker | `/tools/follow-buttons/` | all (common) | Instagram, YouTube, TikTok, LinkedIn, X & Threads, Facebook, WhatsApp | Follow and subscribe buttons for your website, in 8 styles. |
+| Giveaway picker | `/tools/giveaway-picker/` | all (common) | Instagram, YouTube, TikTok, X & Threads, Facebook | Pick fair, random giveaway winners from comments. |
 | Post planner | `/tools/content-calendar/` | all (common) | Instagram, TikTok, YouTube, LinkedIn, X & Threads, Facebook | Plan the week’s posts, drag them between days. |
 
 ## App pages (5)
 
 | App | Page | Made for it | Also works |
 |---|---|---|---|
-| Instagram | `/tools/instagram/` | 11 | 14 |
-| YouTube | `/tools/youtube/` | 6 | 8 |
+| Instagram | `/tools/instagram/` | 11 | 17 |
+| YouTube | `/tools/youtube/` | 7 | 10 |
 | LinkedIn | `/tools/linkedin/` | 2 | 13 |
-| X & Threads | `/tools/x/` | 3 | 11 |
-| TikTok | `/tools/tiktok/` | 4 | 10 |
+| X & Threads | `/tools/x/` | 3 | 13 |
+| TikTok | `/tools/tiktok/` | 4 | 12 |
 
 ## Planned (0)
 

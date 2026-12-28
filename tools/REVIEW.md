@@ -49,7 +49,6 @@ The WhatsApp and Facebook app pages went too, because those aren't where creator
 | Tool | Notes |
 |---|---|
 | Auto captions | Whisper tiny/base `_timestamped` (MIT) via Transformers.js 3.8.1 from jsDelivr. Word timings, editable captions, 4 styles, .srt and burned-in MP4. Phones default to tiny (40 MB). |
-| Remove background | BiRefNet_lite fp16 (MIT, 115 MB) on WebGPU, else ORMBG q8 (Apache 2.0, 44 MB) on the processor, MODNet for people. If the GPU fails, it sets a flag, keeps the photo in IndexedDB and reloads (the AI engine can't recover on the same page). |
 | Shrink a video | MediaRecorder at a computed bitrate for a 16/25/50 MB goal. Records in real time. |
 | Post planner | Week grid, ideas backlog, .ics with reminders, CSV. Saved in localStorage. |
 | Banner maker | YouTube, LinkedIn, X, Facebook, with cut-off guides. |
@@ -63,9 +62,21 @@ Also: a colour wheel and photo backgrounds everywhere a colour is picked (`K.col
 
 **After every build:** run `node tools/_share.js` (with PLAYWRIGHT set) to refresh the share images.
 
+## Round 5 (29 December 2026)
+
+- **Follow button maker:** 14 apps, 8 styles, website code (plain HTML, nothing loaded from elsewhere), one PNG or each button as its own PNG for email signatures.
+- **Collage maker:** up to 16 layouts for each photo count, made from rows, columns and one-big-photo patterns.
+- **Carousel designer:** "Flow across slides" (line, wave, circles on the edges) and a background photo that can stretch across all slides.
+- **Saving on phones:** files go to a sheet with "Save to Photos" (the phone's share menu), because plain downloads land in Files or Downloads and iPhones show no alert. Instagram's in-app browser gets a note to open the page in a real browser.
+
+- **Four new tools, chosen from research:** Giveaway picker (Iconosquare reports 52K users of theirs; Gleam and CommentPicker cap free draws at 200 comments, ours has no cap), YouTube thumbnail downloader (vidIQ, CapCut and many others offer one; i.ytimg.com and oEmbed allow cross-site use), Video frame grabber (sharpest-frame finder by Laplacian variance), and Meme maker (the fun one: classic, caption, two-photo, poster).
+- **Compact controls:** choices sit in one segmented track; outside side panels each setting is one row with the label on the left. Side panels keep labels above with full-width tracks.
+- **Tools page:** a "Popular right now" row (swipes on phones).
+
 ## Next ideas
 
 - Link to Ko-fi once the account exists.
+- Video to GIF (needs a small GIF encoder such as gifenc, MIT).
 - Hook and caption checker for reels (on-screen text length, safe zones) only if creators ask for it.
 
-Ideas that failed the bar: hashtag generators (they don't help reach), "best time to post" (we have no real data), link-in-bio pages (they need hosting), fancy-font bio text, DP checkers.
+Ideas that failed the bar: hashtag generators (they don't help reach), "best time to post" (we have no real data), link-in-bio pages (they need hosting), fancy-font bio text, DP checkers, background remover (built, then removed on 2026-12-29: small in-browser models cut out worse than the free apps people already use, and the download was large).

@@ -1,0 +1,107 @@
+<section class="app" aria-label="Giveaway winner picker">
+  <div class="work">
+    <div class="col">
+      <label class="field"><span>Paste the entries <small>(one per line: names, @handles, or comments copied from Instagram, YouTube or a sheet)</small></span>
+        <textarea id="in" rows="9" spellcheck="false" placeholder="@priya.cooks Love this! @asha @meera&#10;@rahul_eats count me in @dev&#10;@asha me please 🙏 @neha"></textarea></label>
+      <div class="rules">
+        <div class="field"><span>Who counts</span><div class="seg" id="who" data-v="first"><button type="button" data-v="first">First @name on each line</button><button type="button" data-v="line">Whole line</button></div></div>
+        <label class="check"><input type="checkbox" id="once" checked> One entry per person, even if they commented more than once</label>
+        <div class="field"><span>Must tag friends</span><div class="seg" id="tags" data-v="0"><button type="button" data-v="0">No rule</button><button type="button" data-v="1">1+</button><button type="button" data-v="2">2+</button><button type="button" data-v="3">3+</button></div></div>
+        <label class="field"><span>Leave out <small>(you, your team, past winners)</small></span><input type="text" id="ex" placeholder="@yourname, @yourteam" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      </div>
+      <dl class="facts" id="facts"></dl>
+    </div>
+    <div class="panel">
+      <div class="stage draw" id="draw"><div class="reel" id="reel" aria-live="polite"><b id="name">Ready when you are</b><span id="sub">Paste the entries, then pick</span></div><canvas id="fx" aria-hidden="true"></canvas></div>
+      <div class="grid2">
+        <div class="field"><span>Winners</span><div class="seg" id="nw" data-v="1"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button></div></div>
+        <div class="field"><span>Backups</span><div class="seg" id="nb" data-v="1"><button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
+      </div>
+      <ol class="res" id="res" hidden></ol>
+      <div class="field" id="cardf" hidden><span>Winner post</span><label class="field"><span class="sr">Title on the post</span><input type="text" id="ttl" maxlength="40" value="Giveaway winner"></label>
+        <div class="sw" id="cc"><button type="button" data-c="#ff4d1f" aria-label="Orange" style="background:#ff4d1f"></button><button type="button" data-c="#151515" aria-label="Black" style="background:#151515"></button><button type="button" data-c="#7c3aed" aria-label="Purple" style="background:#7c3aed"></button><button type="button" data-c="#0f766e" aria-label="Teal" style="background:#0f766e"></button><button type="button" data-c="#e6f21a" aria-label="Yellow" style="background:#e6f21a"></button></div>
+        <div class="seg" id="fmt" data-v="story"><button type="button" data-v="story">Story 9:16</button><button type="button" data-v="post">Post 4:5</button></div></div>
+      <div class="acts"><button class="btn" id="go" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>Pick a winner</span></button>
+        <div class="two" id="after" hidden><button class="btn ghost sm" id="img" type="button">Winner post</button><button class="btn ghost sm" id="cp" type="button">Copy results</button></div></div>
+    </div>
+  </div>
+</section>
+<style>
+.col{display:grid;gap:16px;align-content:start}
+.col textarea{font:14.5px/1.55 ui-monospace,Consolas,monospace;min-height:220px;resize:vertical}
+.rules{display:grid;gap:12px;padding:14px 16px;border-radius:16px;background:var(--soft)}
+.rules .seg:not(.tabs){background:var(--card)}
+.rules input{background:var(--card)}
+.draw{min-height:190px;background:var(--ink);color:#fff;place-items:center;text-align:center;overflow:hidden}
+.reel{display:grid;gap:6px;position:relative;z-index:1;padding:10px}
+.reel b{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;word-break:break-word}
+.reel span{font-size:14px;opacity:.7}
+.reel.spin b{opacity:.85;filter:blur(.4px)}
+.reel.won b{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.7);opacity:.2}100%{transform:none;opacity:1}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.res li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--soft);font-weight:600;font-size:15px}
+.res li i{font-style:normal;font-size:12px;font-weight:700;color:var(--mut);min-width:54px}
+.res li.bk{opacity:.7}
+.facts{margin:0}
+@media(prefers-reduced-motion:reduce){.reel.won b{animation:none}}
+</style>
+<script src="../kit.js"></script>
+<script>
+/* Fair draw: crypto.getRandomValues picks every winner, with no bias between entries. Nothing leaves the browser. */
+const inp=K.$('#in'),KEY='kazama-kit-giveaway';
+const who=K.seg(K.$('#who'),()=>count()),tags=K.seg(K.$('#tags'),()=>count()),nw=K.seg(K.$('#nw')),nb=K.seg(K.$('#nb')),fmt=K.seg(K.$('#fmt'));
+const cc=K.colors(K.$('#cc'),{value:'#ff4d1f'});
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.t)inp.value=s.t;if(s.ex)K.$('#ex').value=s.ex}catch{}
+const norm=s=>s.trim().replace(/^@/,'').toLowerCase();
+const ex=()=>new Set(K.$('#ex').value.split(/[\s,]+/).map(norm).filter(Boolean));
+/* every line becomes an entry: the person is the first @name (or first word) on it, and @mentions after it are tags */
+function entries(){const out=[];for(const raw of inp.value.split(/\r?\n/)){const line=raw.trim();if(!line)continue;
+  const ats=[...line.matchAll(/@([\w.]{1,30})/g)].map(m=>m[1]);let person,tagged;
+  if(who.get()==='first'){const first=line.match(/^@?([\w.]{1,30})/);person=first?first[1]:line.split(/\s+/)[0];tagged=new Set(ats.filter(a=>a.toLowerCase()!==person.toLowerCase()).map(a=>a.toLowerCase()))}
+  else{person=line;tagged=new Set(ats.map(a=>a.toLowerCase()))}
+  out.push({person,key:norm(person),tags:tagged.size,line})}return out}
+function pool(){const all=entries(),x=ex(),need=+tags.get();let ok=all.filter(e=>!x.has(e.key)&&e.tags>=need);
+  if(K.$('#once').checked){const seen=new Set();ok=ok.filter(e=>!seen.has(e.key)&&seen.add(e.key))}
+  return{all,ok,people:new Set(all.map(e=>e.key)).size,out:all.filter(e=>x.has(e.key)).length,few:all.filter(e=>e.tags<need).length}}
+function count(){const p=pool();K.$('#facts').innerHTML=`<div><dt>Lines</dt><dd>${p.all.length}</dd></div><div><dt>People</dt><dd>${p.people}</dd></div><div><dt>Can win</dt><dd>${p.ok.length}</dd></div>`+(+tags.get()?`<div><dt>Too few tags</dt><dd>${p.few}</dd></div>`:'');
+  K.$('#go').disabled=!p.ok.length;try{localStorage.setItem(KEY,JSON.stringify({t:inp.value.slice(0,200000),ex:K.$('#ex').value}))}catch{}}
+inp.addEventListener('input',count);K.$('#ex').addEventListener('input',count);K.$('#once').onchange=count;
+const rnd=n=>{const a=new Uint32Array(1),lim=Math.floor(2**32/n)*n;let v;do{crypto.getRandomValues(a);v=a[0]}while(v>=lim);return v%n};
+let last=null;
+K.$('#go').onclick=async()=>{const p=pool(),k=Math.min(p.ok.length,+nw.get()+ +nb.get()),bag=p.ok.slice(),pick=[];
+  for(let i=0;i<k;i++){const j=rnd(bag.length);pick.push(bag.splice(j,1)[0])}
+  const w=Math.min(+nw.get(),pick.length);last={win:pick.slice(0,w),bk:pick.slice(w),n:p.ok.length,at:new Date()};
+  const reel=K.$('#reel'),nm=K.$('#name'),sb=K.$('#sub');K.$('#go').disabled=true;reel.classList.remove('won');reel.classList.add('spin');sb.textContent=`Drawing from ${p.ok.length} ${p.ok.length===1?'entry':'entries'}…`;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,steps=calm?1:28;
+  for(let i=0;i<steps;i++){nm.textContent=at(p.ok[rnd(p.ok.length)]);await new Promise(r=>setTimeout(r,35+i*i*.26))}
+  reel.classList.remove('spin');reel.classList.add('won');nm.textContent=last.win.map(at).join('  ·  ');sb.textContent=last.win.length>1?'Your winners':'Your winner';
+  if(!calm)confetti();show();K.$('#go').disabled=false;K.$('#go').querySelector('span').textContent='Pick again'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const at=e=>who.get()==='first'?'@'+e.person.replace(/^@/,''):e.person;
+function show(){const r=K.$('#res');r.hidden=false;
+  r.innerHTML=last.win.map((e,i)=>`<li><i>Winner${last.win.length>1?' '+(i+1):''}</i>${esc(at(e))}</li>`).join('')+last.bk.map((e,i)=>`<li class="bk"><i>Backup ${i+1}</i>${esc(at(e))}</li>`).join('');
+  K.$('#after').hidden=false;K.show(K.$('#cardf'))}
+function confetti(){const c=K.$('#fx'),x=c.getContext('2d'),W=c.width=c.offsetWidth*devicePixelRatio,H=c.height=c.offsetHeight*devicePixelRatio,cols=['#ff4d1f','#e6f21a','#ffffff','#7c3aed','#22c55e'];
+  const ps=Array.from({length:110},()=>({x:W/2,y:H*.55,vx:(Math.random()-.5)*W*.022,vy:-Math.random()*H*.03-H*.012,r:Math.random()*6+3,c:cols[rnd(cols.length)],a:Math.random()*6}));let t=0;
+  (function f(){x.clearRect(0,0,W,H);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=H*.0011;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()}if(++t<110)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})()}
+const text=()=>`${last.win.map((e,i)=>`${last.win.length>1?`Winner ${i+1}`:'Winner'}: ${at(e)}`).join('\n')}${last.bk.length?'\n'+last.bk.map((e,i)=>`Backup ${i+1}: ${at(e)}`).join('\n'):''}\nDrawn at random from ${last.n} entries on ${last.at.toLocaleString()}.`;
+K.$('#cp').onclick=()=>K.copy(text(),'Results copied');
+/* the winner post: big @name, title and the date, in the chosen colour */
+async function card(){const st=fmt.get()==='story',W=1080,H=st?1920:1350,[c,x]=K.canvas(W,H),bg=cc.get(),light=(()=>{const h=bg.replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255);return .2126*r+.7152*g+.0722*b>.55})(),ink=light?'#151515':'#ffffff';
+  await document.fonts.ready;x.fillStyle=bg;x.fillRect(0,0,W,H);
+  x.globalAlpha=.12;x.fillStyle=ink;for(let i=0;i<46;i++){const px=(i*197)%W,py=(i*331)%H;x.beginPath();x.arc(px,py,8+(i%5)*5,0,7);x.fill()}x.globalAlpha=1;
+  const F='system-ui,-apple-system,Segoe UI,Roboto,sans-serif';x.textAlign='center';x.fillStyle=ink;
+  const ttl=K.$('#ttl').value.trim()||'Giveaway winner',names=last.win.map(at);
+  x.font=`700 46px ${F}`;x.letterSpacing='6px';x.globalAlpha=.8;x.fillText(ttl.toUpperCase(),W/2,H*.36);x.letterSpacing='0px';x.globalAlpha=1;
+  const lh=names.length>2?110:150;let y=H*.36+60+lh*.8;
+  for(const n of names){let fs=names.length>2?96:132;x.font=`800 ${fs}px ${F}`;while(x.measureText(n).width>W-140&&fs>40){fs-=4;x.font=`800 ${fs}px ${F}`}x.fillText(n,W/2,y);y+=lh}
+  x.font=`500 36px ${F}`;x.globalAlpha=.75;x.fillText('Congratulations! Check your messages.',W/2,y+20);
+  x.font=`500 28px ${F}`;x.globalAlpha=.6;x.fillText(`Picked at random from ${last.n} entries · ${last.at.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}`,W/2,H-(st?260:110));x.globalAlpha=1;
+  return K.blob(c,'image/png')}
+K.$('#img').onclick=async()=>{const b=K.busy('Making your post…');try{K.save(await card(),'giveaway-winner.png');await b.done();K.toast('Downloaded')}catch(e){console.error(e);await b.done();K.toast('That image could not be made')}};
+count();
+</script>

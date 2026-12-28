@@ -1,0 +1,66 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif&display=swap">
+<section class="app" aria-label="Meme maker">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop a photo here or tap to choose</b><span>Or two photos, for a before and after or a this-vs-that meme.</span></div>
+  <div class="work" id="work" hidden>
+    <div><div class="stage mstage"><canvas id="cv" aria-label="Your meme"></canvas></div></div>
+    <div class="panel">
+      <div class="field"><span>Style</span><div class="seg" id="sty" data-v="classic"><button type="button" data-v="classic">Classic</button><button type="button" data-v="caption">Caption</button><button type="button" data-v="two">Two photos</button><button type="button" data-v="poster">Poster</button></div></div>
+      <label class="field"><span id="l1">Top text</span><textarea id="t1" rows="2" maxlength="160">When the reel finally</textarea></label>
+      <label class="field" id="f2"><span id="l2">Bottom text</span><textarea id="t2" rows="2" maxlength="160">hits 1K views</textarea></label>
+      <div class="field" id="p2f" hidden><span>Second photo</span><div class="row"><button class="btn ghost sm" id="add2" type="button">Add a photo</button></div></div>
+      <div class="grid2">
+        <div class="field"><span>Shape</span><div class="seg" id="shp" data-v="photo"><button type="button" data-v="photo">As is</button><button type="button" data-v="11">1:1</button><button type="button" data-v="45">4:5</button><button type="button" data-v="916">9:16</button></div></div>
+        <div class="field" id="capsf"><span>Letters</span><div class="seg" id="caps" data-v="on"><button type="button" data-v="on">CAPS</button><button type="button" data-v="off">Aa</button></div></div>
+      </div>
+      <label class="field"><span>Text size <b class="val" id="szv">100%</b></span><input type="range" id="sz" min="60" max="150" value="100"></label>
+      <div class="field" id="tcf"><span>Text colour</span><div class="sw" id="tc"><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button><button type="button" data-c="#ffe14d" aria-label="Yellow" style="background:#ffe14d"></button><button type="button" data-c="#111111" aria-label="Black" style="background:#111"></button></div></div>
+      <div class="acts"><button class="btn" id="dl" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span>Download meme</span></button>
+        <button class="btn ghost sm" id="new" type="button">Use another photo</button></div>
+    </div>
+  </div>
+</section>
+<style>
+.mstage{min-height:0;padding:clamp(10px,1.6vw,18px)}
+.mstage canvas{max-height:68vh;max-width:100%;width:auto;height:auto;border-radius:6px;display:block;margin:0 auto}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel textarea{min-height:0;resize:none;font-size:15px}
+</style>
+<script src="../kit.js"></script>
+<script>
+const cv=K.$('#cv');let A=null,B=null;
+const sty=K.seg(K.$('#sty'),()=>{labels();later()}),shp=K.seg(K.$('#shp'),()=>later()),caps=K.seg(K.$('#caps'),()=>later()),tc=K.colors(K.$('#tc'),{value:'#ffffff',on:()=>later()});
+const LAB={classic:['Top text','Bottom text'],caption:['Caption',''],two:['First photo says','Second photo says'],poster:['Big title','Small line']};
+function labels(){const s=sty.get(),[a,b]=LAB[s];K.$('#l1').textContent=a;K.$('#l2').textContent=b;K.$('#f2').hidden=!b;K.$('#p2f').hidden=s!=='two';K.$('#add2').textContent=B?'Change photo':'Add a photo';
+  K.$('#tcf').hidden=K.$('#capsf').hidden=!(s==='classic'||s==='two')}
+let raf;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(render)};
+['t1','t2'].forEach(i=>K.$('#'+i).addEventListener('input',later));K.$('#sz').addEventListener('input',e=>{K.$('#szv').textContent=e.target.value+'%';later()});
+/* words into lines that fit a width; the size shrinks until the lines also fit the height */
+function wrap(x,t,w){const out=[];for(const para of t.split('\n')){let line='';for(const word of para.split(/\s+/).filter(Boolean)){const tr=line?line+' '+word:word;if(x.measureText(tr).width<=w||!line)line=tr;else{out.push(line);line=word}}out.push(line)}return out.filter((l,i,a)=>l||a.length===1)}
+function fitText(x,t,font,w,h,start,lh=1.08){let s=start;for(;s>12;s-=2){x.font=font(s);const L=wrap(x,t,w);if(L.length*s*lh<=h&&L.every(l=>x.measureText(l).width<=w))return{s,L,lh}}x.font=font(s);return{s,L:wrap(x,t,w),lh}}
+function impact(x,t,cx,y,w,h,from){if(!t.trim())return;const up=caps.get()==='on'?t.toUpperCase():t,k=+K.$('#sz').value/100,f=s=>`${s}px Anton, Impact, 'Arial Black', sans-serif`;
+  const r=fitText(x,up,f,w,h,Math.round(w*.13*k));x.font=f(r.s);x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';x.miterLimit=2;
+  const col=tc.get(),dark=col==='#111111';x.strokeStyle=dark?'#ffffff':'#000000';x.lineWidth=Math.max(3,r.s*.13);x.fillStyle=col;
+  const tot=r.L.length*r.s*r.lh;let y0=from==='top'?y+r.s*.95:y+h-tot+r.s*.95;
+  for(const l of r.L){x.strokeText(l,cx,y0);x.fillText(l,cx,y0);y0+=r.s*r.lh}}
+const RAT={11:1,45:4/5,916:9/16};
+function render(){if(!A)return;const s=sty.get(),max=1600;let W,H,x;
+  const base=(img)=>{const r=RAT[shp.get()]||img.width/img.height;let w=Math.min(max,img.width),h=w/r;if(h>max){h=max;w=h*r}return[Math.round(w),Math.round(h)]};
+  if(s==='classic'){[W,H]=base(A);cv.width=W;cv.height=H;x=cv.getContext('2d');K.cover(x,A,0,0,W,H);const p=W*.04;impact(x,K.$('#t1').value,W/2,p,W-2*p,H*.3,'top');impact(x,K.$('#t2').value,W/2,H*.7-p,W-2*p,H*.3,'bottom')}
+  else if(s==='caption'){const [w,h]=base(A);W=w;const p=W*.05,F=v=>`600 ${v}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`,c=document.createElement('canvas').getContext('2d'),k=+K.$('#sz').value/100;
+    const r=fitText(c,K.$('#t1').value||' ',F,W-2*p,h*.6,Math.round(W*.058*k),1.22),bar=Math.round(r.L.length*r.s*r.lh+p*1.5);H=h+bar;cv.width=W;cv.height=H;x=cv.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,W,bar);K.cover(x,A,0,bar,W,h);x.fillStyle='#111';x.font=F(r.s);x.textAlign='left';x.textBaseline='alphabetic';let y=p*.75+r.s*.9;for(const l of r.L){x.fillText(l,p,y);y+=r.s*r.lh}}
+  else if(s==='two'){const r=RAT[shp.get()]||4/5;W=1200;H=Math.round(W/r);cv.width=W;cv.height=H;x=cv.getContext('2d');const g=Math.round(W*.012),h=(H-g)/2;x.fillStyle='#fff';x.fillRect(0,0,W,H);
+    K.cover(x,A,0,0,W,h);if(B)K.cover(x,B,0,h+g,W,h);else{x.fillStyle='#e9e9e6';x.fillRect(0,h+g,W,h);x.fillStyle='#8a8a86';x.font=`600 ${W*.035}px system-ui,sans-serif`;x.textAlign='center';x.fillText('Add a second photo',W/2,h+g+h/2)}
+    const p=W*.04;impact(x,K.$('#t1').value,W/2,h-h*.32-p*.2,W-2*p,h*.32,'bottom');impact(x,K.$('#t2').value,W/2,H-h*.32-p*.2,W-2*p,h*.32,'bottom')}
+  else{const r=RAT[shp.get()]||4/5;W=1200;H=Math.round(W/r);cv.width=W;cv.height=H;x=cv.getContext('2d');x.fillStyle='#0b0b0b';x.fillRect(0,0,W,H);
+    const m=W*.09,iw=W-2*m,ih=Math.min(iw*.8,H*.62);x.strokeStyle='#fff';x.lineWidth=4;K.cover(x,A,m,m,iw,ih);x.strokeRect(m-12,m-12,iw+24,ih+24);
+    const k=+K.$('#sz').value/100,y0=m+ih+60,room=H-y0-m*.6,T=K.$('#t1').value,S=K.$('#t2').value;
+    const tr=fitText(x,T,v=>`${v}px 'Instrument Serif', Georgia, serif`,iw,room*.58,Math.round(W*.11*k),1.02);x.fillStyle='#fff';x.textAlign='center';x.font=`${tr.s}px 'Instrument Serif', Georgia, serif`;let y=y0+tr.s*.8;for(const l of tr.L){x.fillText(l,W/2,y);y+=tr.s*tr.lh}
+    const sr=fitText(x,S,v=>`400 ${v}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`,iw,H-y-m*.4,Math.round(W*.034*k),1.35);x.font=`400 ${sr.s}px system-ui,-apple-system,Segoe UI,Roboto,sans-serif`;x.globalAlpha=.8;y+=sr.s*.6;for(const l of sr.L){x.fillText(l,W/2,y);y+=sr.s*sr.lh}x.globalAlpha=1}}
+async function openImg(f){const b=K.busy('Opening your photo…');try{const bm=await K.bitmap(f);await b.done();return bm}catch{await b.done();K.toast('That photo could not be opened');return null}}
+K.drop(K.$('#drop'),{multiple:true,onFiles:async fs=>{A=await openImg(fs[0]);if(!A)return;B=fs[1]?await openImg(fs[1]):null;if(B)sty.set('two',false);labels();K.$('#drop').hidden=true;K.show(K.$('#work'));await document.fonts.load('40px Anton');await document.fonts.load("40px 'Instrument Serif'");render()}});
+const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(f){B=await openImg(f);labels();render()}};K.$('#add2').onclick=()=>fi.click();
+K.$('#dl').onclick=async()=>{render();K.save(await K.blob(cv,'image/jpeg',.92),'meme.jpg');K.toast('Downloaded')};
+K.$('#new').onclick=()=>{A=B=null;K.$('#work').hidden=true;K.$('#drop').hidden=false};
+labels();
+</script>

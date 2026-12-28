@@ -1,0 +1,85 @@
+<section class="app" aria-label="Video frame grabber">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop a video here or tap to choose</b><span>MP4, MOV or WebM. Get sharp, full-size stills for covers and thumbnails.</span></div>
+  <div class="work" id="work" hidden>
+    <div>
+      <div class="stage vstage"><video id="pv" playsinline muted preload="auto"></video></div>
+      <div class="player">
+        <button class="btn ghost sm ic" id="back" type="button" aria-label="One frame back" title="One frame back (←)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="btn sm ic" id="play" type="button" aria-label="Play" title="Play (space)"><svg viewBox="0 0 24 24" id="pi"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="btn ghost sm ic" id="fwd" type="button" aria-label="One frame forward" title="One frame forward (→)"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <input type="range" id="scrub" min="0" max="10000" value="0" aria-label="Position in the video">
+        <span class="tm" id="tm">0:00.0</span>
+      </div>
+      <div class="tray" id="trayw" hidden><span class="lab">Your stills <small>(tap one to remove it)</small></span><ul id="tray"></ul></div>
+    </div>
+    <div class="panel">
+      <button class="btn" id="grab" type="button" title="Grab this frame (G)"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg><span>Grab this frame</span></button>
+      <button class="btn ghost" id="auto" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg><span>Find the sharpest frames</span></button>
+      <p class="note">Checks 40 moments, skips blurry and dark ones, and keeps the 6 sharpest.</p>
+      <div class="field"><span>Save as</span><div class="seg" id="fmt" data-v="jpg"><button type="button" data-v="jpg">JPG</button><button type="button" data-v="png">PNG</button></div></div>
+      <p class="note" id="res"></p>
+      <div class="acts"><button class="btn" id="dl" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span>Download stills</span></button>
+        <button class="btn ghost sm" id="clr" type="button" hidden>Clear stills</button><button class="btn ghost sm" id="new" type="button">Use another video</button></div>
+    </div>
+  </div>
+</section>
+<style>
+.vstage{min-height:0;padding:0;background:#111}
+.vstage video{width:100%;max-height:62vh;display:block;background:#111}
+.player{display:flex;align-items:center;gap:8px;margin-top:10px}
+.player input{flex:1}
+.player .ic{width:40px;padding:0;justify-content:center}
+.tm{font:600 13px ui-monospace,Consolas,monospace;color:var(--mut);min-width:64px;text-align:right}
+.tray{margin-top:14px;display:grid;gap:8px}
+.tray ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.tray li{position:relative;border-radius:10px;overflow:hidden;background:#111;cursor:pointer;aspect-ratio:var(--ar,16/9)}
+.tray li img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .15s}
+.tray li span{position:absolute;left:6px;bottom:6px;background:#000a;color:#fff;font:600 11px ui-monospace,Consolas,monospace;padding:2px 6px;border-radius:6px}
+.tray li:hover img{opacity:.6}
+.tray li:hover::after{content:'×';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:300}
+</style>
+<script src="../kit.js"></script>
+<script>
+const v=K.$('#pv'),fmt=K.seg(K.$('#fmt'));let file=null,stills=[],fps=30;
+const fmtT=t=>`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
+const seek=t=>new Promise(r=>{t=Math.max(0,Math.min(v.duration-.001,t));if(Math.abs(v.currentTime-t)<.0005)return r();const to=setTimeout(r,2500);v.addEventListener('seeked',()=>{clearTimeout(to);r()},{once:true});v.currentTime=t});
+function ui(){K.$('#scrub').value=Math.round(v.currentTime/v.duration*10000)||0;K.$('#tm').textContent=fmtT(v.currentTime)}
+v.addEventListener('timeupdate',ui);v.addEventListener('seeked',ui);
+K.$('#scrub').addEventListener('input',e=>{v.pause();v.currentTime=e.target.value/10000*v.duration});
+K.$('#play').onclick=()=>v.paused?v.play():v.pause();
+v.addEventListener('play',()=>K.$('#pi').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>');v.addEventListener('pause',()=>K.$('#pi').innerHTML='<path d="M8 5v14l11-7z"/>');
+const step=d=>{v.pause();seek(v.currentTime+d/fps)};K.$('#back').onclick=()=>step(-1);K.$('#fwd').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(K.$('#work').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}else if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key===' '){e.preventDefault();K.$('#play').click()}else if(e.key.toLowerCase()==='g')K.$('#grab').click()});
+/* a still is the frame at full video size */
+function frame(){const [c,x]=K.canvas(v.videoWidth,v.videoHeight);x.drawImage(v,0,0);return c}
+/* sharpness: how much the brightness changes between neighbouring pixels (variance of a Laplacian) on a small copy; dark frames score 0 */
+function sharp(){const w=320,h=Math.round(320*v.videoHeight/v.videoWidth),[c,x]=K.canvas(w,h);x.drawImage(v,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);let lum=0;
+  for(let i=0;i<w*h;i++){g[i]=d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;lum+=g[i]}lum/=w*h;if(lum<28||lum>235)return 0;
+  let s=0,s2=0,n=0;for(let y=1;y<h-1;y++)for(let X=1;X<w-1;X++){const i=y*w+X,l=4*g[i]-g[i-1]-g[i+1]-g[i-w]-g[i+w];s+=l;s2+=l*l;n++}const m=s/n;return s2/n-m*m}
+function add(c,t){const u=c.toDataURL('image/jpeg',.7);stills.push({c,t,u});draw()}
+function draw(){K.$('#trayw').hidden=!stills.length;K.$('#clr').hidden=!stills.length;K.$('#dl').disabled=!stills.length;
+  K.$('#dl').querySelector('span').textContent=stills.length>1?`Download ${stills.length} stills (.zip)`:'Download still';
+  K.$('#tray').style.setProperty('--ar',`${v.videoWidth}/${v.videoHeight}`);
+  K.$('#tray').innerHTML=stills.map((s,i)=>`<li data-i="${i}" title="Remove"><img alt="Still at ${fmtT(s.t)}" src="${s.u}"><span>${fmtT(s.t)}</span></li>`).join('')}
+K.$('#tray').onclick=e=>{const li=e.target.closest('li');if(!li)return;stills.splice(+li.dataset.i,1);draw()};
+K.$('#grab').onclick=()=>{v.pause();add(frame(),v.currentTime);K.toast('Grabbed')};
+K.$('#auto').onclick=async()=>{v.pause();const b=K.busy('Looking for sharp frames…'),back=v.currentTime,N=40,cand=[];
+  for(let i=0;i<N;i++){const t=v.duration*(i+.5)/N;await seek(t);cand.push({t,s:sharp()});b.set((i+1)/N*.9)}
+  const pick=cand.filter(c=>c.s>0).sort((a,b)=>b.s-a.s).filter((c,i,a)=>a.slice(0,i).every(o=>Math.abs(o.t-c.t)>v.duration/20)).slice(0,6).sort((a,b)=>a.t-b.t);
+  for(const p of pick){await seek(p.t);add(frame(),p.t)}await seek(back);await b.done();K.toast(pick.length?`Added ${pick.length} sharp frames`:'No clear frames found. Try grabbing one by hand.')};
+const name=t=>`${K.base(file.name)}-${fmtT(t).replace(':','m').replace('.','s')}.${fmt.get()}`;
+const blob=s=>K.blob(s.c,fmt.get()==='png'?'image/png':'image/jpeg',.95);
+K.$('#dl').onclick=async()=>{if(stills.length===1){K.save(await blob(stills[0]),name(stills[0].t));K.toast('Downloaded');return}
+  K.zipWith(stills.map(s=>({name:name(s.t),make:()=>blob(s)})),`${K.base(file.name)}-stills.zip`)};
+K.$('#clr').onclick=()=>{stills=[];draw()};
+K.$('#new').onclick=()=>{v.pause();stills=[];draw();K.$('#work').hidden=true;K.$('#drop').hidden=false};
+K.drop(K.$('#drop'),{accept:'video/*,.mov,.mp4,.m4v,.webm',onFiles:async([f])=>{const b=K.busy('Opening your video…');file=f;
+  try{const t=await K.video(f,{muted:true});v.src=t.src;await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=no});
+    /* some videos (often WebM) only know their length after a jump to the end */
+    if(!isFinite(v.duration)){await new Promise(ok=>{v.ondurationchange=()=>{if(isFinite(v.duration))ok()};v.currentTime=1e7;setTimeout(ok,4000)});v.ondurationchange=null;await seek(0)}}catch{await b.done();K.toast('This video won’t open here. Try an MP4.');return}
+  /* frame rate: measured from the video's own frame timing when the browser can tell us, else 30 */
+  fps=30;if(v.requestVideoFrameCallback){try{let a=null;await new Promise(r=>{const cb=(n,m)=>{if(a===null){a=m;v.requestVideoFrameCallback(cb)}else{const d=m.mediaTime-a.mediaTime,f=m.presentedFrames-a.presentedFrames;if(d>0&&f>0)fps=Math.min(120,Math.max(12,Math.round(f/d)));r()}};v.requestVideoFrameCallback(cb);v.play().catch(r);setTimeout(r,800)});v.pause();await seek(0)}catch{}}
+  stills=[];draw();await b.done();K.$('#drop').hidden=true;K.show(K.$('#work'));ui();
+  K.$('#res').textContent=`${v.videoWidth} × ${v.videoHeight} pixels, about ${fps} frames a second. Arrow keys step one frame.`}});
+</script>

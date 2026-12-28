@@ -39,7 +39,19 @@ const T={1:[[[0,0,1,1]]],
  5:[[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,1/3,.5],[1/3,.5,1/3,.5],[2/3,.5,1/3,.5]],[[0,0,.6,.6],[.6,0,.4,.3],[.6,.3,.4,.3],[0,.6,.6,.4],[.6,.6,.4,.4]],[[0,0,1,.5],[0,.5,.25,.5],[.25,.5,.25,.5],[.5,.5,.25,.5],[.75,.5,.25,.5]]],
  6:[[[0,0,.5,1/3],[.5,0,.5,1/3],[0,1/3,.5,1/3],[.5,1/3,.5,1/3],[0,2/3,.5,1/3],[.5,2/3,.5,1/3]],[[0,0,1/3,.5],[1/3,0,1/3,.5],[2/3,0,1/3,.5],[0,.5,1/3,.5],[1/3,.5,1/3,.5],[2/3,.5,1/3,.5]],[[0,0,2/3,2/3],[2/3,0,1/3,1/3],[2/3,1/3,1/3,1/3],[0,2/3,1/3,1/3],[1/3,2/3,1/3,1/3],[2/3,2/3,1/3,1/3]]]};
 function grid(n){const c=Math.ceil(Math.sqrt(n)),r=Math.ceil(n/c),out=[];for(let i=0;i<n;i++){const row=Math.floor(i/c),inRow=row===r-1?n-c*(r-1):c,col=i-row*c;out.push([col/inRow,row/r,1/inRow,1/r])}return out}
-const lays=n=>T[n]?T[n]:[grid(n)];
+/* more layouts for every count: rows of photos (each row split evenly), the same as columns, and one big photo with the rest beside or under it */
+function comps(n,max){const out=[];const go=(left,acc)=>{if(!left){if(acc.length>1&&acc.length<=max)out.push(acc);return}for(let k=1;k<=Math.min(4,left);k++)go(left-k,[...acc,k])};go(n,[]);return out}
+function rowsOf(parts,hs){const out=[];let y=0;parts.forEach((k,r)=>{for(let i=0;i<k;i++)out.push([i/k,y,1/k,hs[r]]);y+=hs[r]});return out}
+const flip=l=>l.map(([x,y,w,h])=>[y,x,h,w]);
+function more(n){if(n<2)return[];const L=[];
+  for(const parts of comps(n,n>6?3:3)){const eq=parts.map(()=>1/parts.length);L.push(rowsOf(parts,eq));
+    if(parts[0]<parts[1])L.push(rowsOf(parts,parts.map((_,i)=>i?(.4/(parts.length-1)):.6)))}
+  const rest=n-1,side=rest<=4?rows1(rest):grid(rest);
+  L.push([[0,0,.62,1],...side.map(([x,y,w,h])=>[.62+x*.38,y,w*.38,h])]);
+  L.push([[0,0,1,.6],...flip(side).map(([x,y,w,h])=>[x,.6+y*.4,w,h*.4])]);
+  return L.flatMap(l=>[l,flip(l)])}
+const rows1=k=>Array.from({length:k},(_,i)=>[0,i/k,1,1/k]);
+function lays(n){const seen=new Set(),out=[];for(const l of [...(T[n]||[]),grid(n),...more(n)]){const key=JSON.stringify(l.map(b=>b.map(v=>Math.round(v*100))).sort());if(l.length===n&&!seen.has(key)){seen.add(key);out.push(l)}}return out.slice(0,16)}
 const S={45:[1080,1350],11:[1080,1080],916:[1080,1920],169:[1920,1080]};
 let items=[],li=0,sel=-1,bgv='#ffffff';
 const cv=K.$('#cv'),size=K.seg(K.$('#size'),()=>{icons();later()});

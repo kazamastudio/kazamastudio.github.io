@@ -13,6 +13,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://kazamastudio.github.io'
 
 ICONS = {
+ 'gift': '<rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M2.5 9h19v3.5h-19zM12 9v11M12 9c-1.5-3.5-5.5-4.5-6-2s3 2 6 2zM12 9c1.5-3.5 5.5-4.5 6-2s-3 2-6 2z"/>',
+ 'ytdl': '<rect x="2.5" y="4" width="19" height="12" rx="3.5"/><path d="m10 7.5 4 2.5-4 2.5z"/><path d="M12 18.5v3M9.5 20l2.5 2 2.5-2"/>',
+ 'frame': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/><circle cx="12" cy="12" r="2.2"/>',
+ 'meme': '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7 7.5h10M7 16.5h10"/><path d="M9 12.5c.8 1 1.8 1.5 3 1.5s2.2-.5 3-1.5"/><path d="M9.5 10.3v.01M14.5 10.3v.01"/>',
+ 'cta': '<rect x="2.5" y="6" width="15" height="8" rx="4"/><path d="m13 12 7.5 3-3.2 1.2L16 19.5z"/>',
  'fit': '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8.5h6v7H9z"/>',
  'carousel': '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M9 6v12M15 6v12"/>',
  'grid': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
@@ -26,7 +31,6 @@ ICONS.update({
  'banner': '<rect x="2.5" y="5" width="19" height="9" rx="2"/><circle cx="7" cy="16.5" r="3"/><path d="M12 9.5h6"/>',
  'collage': '<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M11 3v18M11 12h10"/>',
  'cc': '<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10.5 10.2a2.5 2.5 0 1 0 0 3.6M17.5 10.2a2.5 2.5 0 1 0 0 3.6"/>',
- 'cutout': '<path d="M8.5 4.5a3.5 3.5 0 1 0 7 0"/><path d="M6 21v-3.5A4.5 4.5 0 0 1 10.5 13h3a4.5 4.5 0 0 1 4.5 4.5V21"/><path d="M3 3h2M3 3v2M21 3h-2M21 3v2M3 21h2M3 21v-2M21 21h-2M21 21v-2"/>',
  'vshrink': '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/><path d="M8 2.5 12 4l4-1.5M8 21.5l4-1.5 4 1.5"/>',
  'cal': '<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13.5h3M7.5 17h6"/>',
  'deck': '<rect x="3.5" y="7" width="12" height="14" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2V16M7 12h5M7 15.5h3"/>',
@@ -193,6 +197,17 @@ TOOLS = [
        ('JPG or WebP?', 'JPG works everywhere. WebP is smaller and good for websites, but some older apps can’t open it.'),
        ('What about transparent PNGs?', 'Clear areas turn white, because JPG has no transparency.'),
        ('Are my photos uploaded?', 'No. They are shrunk on your device.')]),
+ dict(slug='follow-buttons', apps=['instagram', 'youtube', 'tiktok', 'linkedin', 'x', 'threads', 'facebook', 'whatsapp'], icon='cta', cat='link', name='Follow button maker',
+  short='Follow and subscribe buttons for your website, in 8 styles.',
+  title='Social media follow buttons for your website: free HTML and PNG, 8 styles',
+  h1='Follow buttons for your website.',
+  lede='Instagram, YouTube, TikTok, WhatsApp and more, in 8 styles. Copy the code into your site, or download images for your email signature or app.',
+  steps=[('Pick your apps', 'Tap the apps you are on and type your handle. The link is made for you.'), ('Choose a style', 'Solid, soft, outline, sticker and more, in each app’s colours or your own.'), ('Copy or download', 'Copy the code into your website, or download images for email and apps.')],
+  faq=[('How do I add the buttons to my website?', 'Copy the code, then paste it into an HTML or embed block: “Custom HTML” in WordPress, “Embed code” in Wix, a “Code” block in Squarespace, or “Custom Liquid” in Shopify.'),
+       ('Can I use them in my email signature?', 'Yes. Download “Each button”, add the images to your signature in Gmail or Outlook, and link each image to your profile.'),
+       ('Do the buttons slow my site down?', 'No. They are a few lines of plain HTML with small built-in icons. Nothing loads from another site.'),
+       ('Are the logos official?', 'They are simple drawn icons in each app’s colours, so they stay clear at small sizes. They link to your profiles; they do not mean the apps endorse you.'),
+       ('Is it free?', 'Yes, with no sign-up. The buttons are yours to use anywhere.')]),
  dict(slug='whatsapp-link', apps=['whatsapp', 'instagram'], icon='wa', cat='link', name='WhatsApp link maker',
   short='A wa.me chat link and QR code, with a message ready.',
   title='WhatsApp link generator: wa.me chat link and QR code',
@@ -326,17 +341,44 @@ TOOLS = [
        ('How often should I update it?', 'Every month or two, or after a big jump in followers. Your details stay saved in this browser.'),
        ('Is my information uploaded?', 'No. It is saved only in this browser on this device.')]),
 
- dict(slug='remove-background', apps=['instagram', 'youtube', 'tiktok', 'linkedin', 'x', 'facebook', 'whatsapp'], icon='cutout', cat='img', name='Remove background',
-  short='Cut out a person or product, free, at full size.',
-  title='Remove background from image free: full size, no sign-up, no upload',
-  h1='Remove the background from any photo.',
-  lede='Cut out a person, a product or a pet in seconds, at full size and with no watermark. Keep it see-through, put it on a colour or another photo, or blur the real background.',
-  steps=[('Add a photo', 'A person, a product, a pet or anything with a clear subject.'), ('Pick a new background', 'See-through, a colour, your own photo, or a soft blur of the real one.'), ('Download', 'A full-size PNG, or one trimmed close to the edges for thumbnails and stickers.')],
-  faq=[('Is it really free?', 'Yes, at full size and with no watermark. The cut-out runs on your device, so there is nothing for us to charge for.'),
-       ('Why does it download something the first time?', 'The cut-out is done by an AI model that runs in your browser. It downloads once (115 MB, or 25 MB for people only) and your browser keeps it for next time.'),
-       ('Is my photo uploaded?', 'No. The model comes to your device; your photo never leaves it.'),
-       ('Which models does it use?', 'BiRefNet lite (MIT licence) for anything, and MODNet (Apache 2.0) for people. Both are open models.'),
-       ('It is slow on my computer. Why?', 'Browsers with WebGPU (Chrome, Edge) use your graphics chip and take a second or two. Without it, it can take up to a minute. “A person” is quicker.')]),
+ dict(slug='giveaway-picker', apps=['instagram', 'youtube', 'tiktok', 'x', 'threads', 'facebook'], icon='gift', cat='chk', name='Giveaway picker',
+  short='Pick fair, random giveaway winners from comments.',
+  title='Instagram giveaway picker: random comment winner, free, no limits',
+  h1='Pick a giveaway winner, fairly.',
+  lede='Paste the comments, set your rules, and draw winners and backups at random. No login, no 200-comment limit, and a winner post ready to share.',
+  steps=[('Paste the entries', 'Copy the comments from Instagram, YouTube or TikTok on a computer, or paste names from a sheet.'), ('Set your rules', 'One entry per person, a number of friends they must tag, and anyone to leave out.'), ('Draw', 'Pick winners and backups, then download a winner post for your story.')],
+  faq=[('Is the draw really random?', 'Yes. Every winner is picked with your browser’s secure random numbers (crypto.getRandomValues), so every entry has the same chance.'),
+       ('How do I get the comments?', 'Open the post on a computer, scroll until every comment has loaded, select them and copy. Paste everything here: each line counts as one entry, and the first @name on a line is the person.'),
+       ('Can it check that people tagged friends?', 'Yes. Set “Must tag friends” and lines with fewer @mentions than that are left out.'),
+       ('Is there a limit on comments?', 'No. It is free, with no limit, and nothing is sent anywhere.'),
+       ('Does it check follows or likes?', 'No. Apps don’t let other sites see that. Check those by hand for the winner before you announce them; that’s what backups are for.')]),
+ dict(slug='youtube-thumbnail-download', apps=['youtube'], icon='ytdl', cat='img', name='YouTube thumbnail downloader',
+  short='Save any video’s thumbnail in HD, or make a mood board.',
+  title='YouTube thumbnail downloader: save thumbnails in HD (1280×720), free',
+  h1='Download any YouTube thumbnail in HD.',
+  lede='Paste a video or Shorts link to save its thumbnail in every size. Paste many links to see them side by side and study what gets clicks.',
+  steps=[('Paste a link', 'From the Share button on any video or Short.'), ('Pick a size', 'HD 1280 × 720 when the video has it, then smaller sizes.'), ('Save or compare', 'Download one, or paste many links for a mood board and a zip.')],
+  faq=[('Can I use other people’s thumbnails?', 'They belong to the people who made them. Use them to study what works and for your own research, not to post as yours.'),
+       ('Why is there no HD size for some videos?', 'Older or small videos sometimes have no 1280 × 720 version. The tool then picks the biggest one there is.'),
+       ('Does it work with Shorts?', 'Yes, and with live streams and youtu.be links.'),
+       ('Is it free?', 'Yes, with no sign-up.')]),
+ dict(slug='video-frame', apps=['youtube', 'instagram', 'tiktok'], icon='frame', cat='img', name='Video frame grabber',
+  short='Save sharp, full-size stills from any video.',
+  title='Extract frames from video: save a still image from MP4 or MOV, free',
+  h1='Grab sharp stills from your video.',
+  lede='Step through your video frame by frame and save any moment at full size, or let it find the sharpest frames for you. For covers, thumbnails and carousels.',
+  steps=[('Add a video', 'MP4, MOV or WebM from your phone or camera.'), ('Find the moment', 'Scrub, step one frame at a time, or tap “Find the sharpest frames”.'), ('Download', 'As JPG or PNG, one still or a zip of all of them.')],
+  faq=[('Is it full quality?', 'Yes. Each still is the frame at the video’s own size, like 1920 × 1080 or 3840 × 2160.'),
+       ('How does it pick the sharpest frames?', 'It checks 40 moments, scores how crisp the edges are, skips dark and blurry ones, and keeps the 6 sharpest that aren’t too close together.'),
+       ('Is my video uploaded?', 'No. It stays on your device.')]),
+ dict(slug='meme-maker', apps=['instagram', 'x', 'threads', 'whatsapp', 'facebook'], icon='meme', cat='img', name='Meme maker',
+  short='Classic, caption, two-photo and poster memes.',
+  title='Meme maker: make a meme from your photo, free, no watermark',
+  h1='Make a meme from any photo.',
+  lede='The classic top and bottom text, a caption above, two photos for this-vs-that, or a poster. Sized for posts and stories, with no watermark.',
+  steps=[('Add a photo', 'Or two, for a before and after.'), ('Write it', 'The text fits itself. Change the size, colour and caps.'), ('Download', 'As it is, square, 4:5 for the feed or 9:16 for stories.')],
+  faq=[('Is there a watermark?', 'No.'), ('Which font is the classic one?', 'Anton, a free font that looks like the classic meme letters and works on every phone.'),
+       ('Can I use any photo?', 'Use your own photos, or ones you have the right to use.')]),
  dict(slug='video-compress', apps=['whatsapp', 'instagram', 'youtube', 'tiktok', 'linkedin', 'x', 'facebook'], icon='vshrink', cat='img', name='Shrink a video',
   short='Make a video small enough for WhatsApp or email.',
   title='Compress video free: shrink to 16 MB for WhatsApp or 25 MB for email, no upload',
@@ -391,9 +433,9 @@ TOOLS = [
        ('Can I change the order?', 'Yes. Tap a photo, then use the arrows on it to swap it with the one next to it.'),
        ('Are my photos uploaded?', 'No. The collage is made on your device.')]),
 ]
-ORDER = ['carousel-designer', 'auto-captions', 'remove-background', 'video-vertical', 'video-compress', 'reel-cover', 'fit-to-instagram', 'collage-maker', 'carousel-splitter', 'resize-all', 'compress-image', 'grid-maker', 'feed-preview',
-         'youtube-thumbnail', 'banner-maker', 'youtube-chapters', 'post-to-image', 'thread-splitter', 'linkedin-carousel', 'before-after', 'watermark',
-         'rate-calculator', 'media-kit', 'engagement-rate', 'safe-zones', 'ai-label-checker', 'character-counter', 'qr-code', 'whatsapp-link', 'content-calendar']
+ORDER = ['carousel-designer', 'auto-captions', 'video-vertical', 'video-compress', 'reel-cover', 'fit-to-instagram', 'collage-maker', 'meme-maker', 'video-frame', 'carousel-splitter', 'resize-all', 'compress-image', 'grid-maker', 'feed-preview',
+         'youtube-thumbnail', 'youtube-thumbnail-download', 'banner-maker', 'youtube-chapters', 'post-to-image', 'thread-splitter', 'linkedin-carousel', 'before-after', 'watermark',
+         'rate-calculator', 'media-kit', 'engagement-rate', 'safe-zones', 'ai-label-checker', 'character-counter', 'qr-code', 'whatsapp-link', 'follow-buttons', 'giveaway-picker', 'content-calendar']
 TOOLS.sort(key=lambda t: ORDER.index(t['slug']))
 
 # X and Threads are the same kind of app (short text posts), so they share one page.
@@ -407,7 +449,7 @@ for t in TOOLS:
 del APPS['threads']
 # Every app gets a page. Tools made for that app come first, then common tools that also work there.
 PAGES = [a for a in APPS if a not in ('whatsapp', 'facebook')]  # not where creators publish, so no page of their own
-MADE = {'carousel-designer': ['instagram'], 'banner-maker': ['youtube', 'linkedin', 'x'], 'collage-maker': ['instagram'], 'auto-captions': ['instagram', 'tiktok', 'youtube'], 'fit-to-instagram': ['instagram'], 'carousel-splitter': ['instagram'], 'grid-maker': ['instagram'], 'feed-preview': ['instagram'],
+MADE = {'youtube-thumbnail-download': ['youtube'], 'carousel-designer': ['instagram'], 'banner-maker': ['youtube', 'linkedin', 'x'], 'collage-maker': ['instagram'], 'auto-captions': ['instagram', 'tiktok', 'youtube'], 'fit-to-instagram': ['instagram'], 'carousel-splitter': ['instagram'], 'grid-maker': ['instagram'], 'feed-preview': ['instagram'],
         'ai-label-checker': ['instagram'], 'safe-zones': ['instagram', 'tiktok', 'youtube'], 'reel-cover': ['instagram', 'tiktok'],
         'video-vertical': ['instagram', 'tiktok', 'youtube'], 'linkedin-carousel': ['linkedin'], 'thread-splitter': ['x'], 'post-to-image': ['x'],
         'youtube-thumbnail': ['youtube'], 'youtube-chapters': ['youtube']}
@@ -570,7 +612,7 @@ def app_page(a):
 
 def hub():
     url = SITE + '/tools/'
-    desc = ('Free tools for creators: auto captions, background remover, carousel designer, video to vertical, QR codes, '
+    desc = ('Free tools for creators: auto captions, carousel designer, collage maker, video to vertical, QR codes, '
             'banners and more for Instagram, YouTube and TikTok. No sign-up, nothing uploaded.')
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Kazama Kit', 'url': url, 'description': desc,
         'publisher': {'@type': 'Organization', 'name': 'Kazama Studio', 'url': SITE + '/'},
@@ -578,6 +620,10 @@ def hub():
     chips = ''.join(f'<button type="button" data-v="{k}">{n}</button>' for k, (n, _) in CATS.items())
     def key(t): return e((t['name'] + ' ' + t['short'] + ' ' + t['title'] + ' ' + ' '.join(APPS[a][0] for a in t['apps'])).lower())
     items = ''.join(card(t).replace('<li>', f'<li data-c="{t["cat"]}" data-k="{key(t)}">', 1) for t in TOOLS)
+    # what people search for most among free creator tools (see REVIEW.md), shown first
+    POP = [('carousel-designer', 'Most used'), ('auto-captions', 'New'), ('giveaway-picker', 'New'), ('youtube-thumbnail-download', 'New'), ('qr-code', 'Most used'), ('collage-maker', '')]
+    byslug = {t['slug']: t for t in TOOLS}
+    popular = ''.join(f'<li><a href="{s}/"><span class="i {CATS[byslug[s]["cat"]][1]}">{svg(byslug[s]["icon"])}</span><span class="pt">{f"<em>{tag}</em>" if tag else ""}<b>{e(byslug[s]["name"])}</b><span>{e(byslug[s]["short"])}</span></span></a></li>' for s, tag in POP if s in byslug)
     SHARE.append({'file': 'share.jpg', 'kick': 'Kazama Kit', 'title': 'Free tools for people who post', 'sub': f'{len(TOOLS)} tools for Instagram, YouTube, TikTok and more. Nothing uploaded.', 'icon': ICONS['deck'], 'cat': 'img'})
     out = HEAD.format(title='Kazama Kit: free tools for creators on Instagram, YouTube, TikTok and LinkedIn', desc=e(desc), url=url, site=SITE, up='../', kit='./', ld=ld,
                       img=f'{SITE}/tools/share.jpg', alt='Kazama Kit: free tools for creators',
@@ -593,6 +639,7 @@ def hub():
   </div>
 </section>
 <nav class="approw" aria-label="Tools by app"><h2 class="lab">Pick your app</h2><ul style="--n:{len(PAGES)}">{app_tiles("")}</ul></nav>
+<section class="sec pop" aria-labelledby="poph"><h2 id="poph" class="lab">Popular right now</h2><ul class="popl">{popular}</ul></section>
 <section id="all" class="sec first"><div class="allhead"><h2>All tools</h2><div class="seg" id="cat" data-v="all"><button type="button" data-v="all">All</button>{chips}</div></div>
 <ul class="cards" id="list">{items}</ul>
 <p class="note" id="none" hidden>Nothing matches that yet. <a href="../#hello">Tell me what you need</a> and I might build it.</p></section>
@@ -601,14 +648,22 @@ def hub():
   <li><div><b>Your files stay with you</b><span>Everything runs inside your browser. Nothing is uploaded to a server.</span></div></li>
   <li><div><b>Made for posting</b><span>Sizes, limits and crops for each app, kept up to date.</span></div></li>
 </ul></section>
-<section class="sec"><h2>Coming next</h2><ul class="soon">{"".join(f"<li><b>{e(n)}</b> {e(d)}</li>" for _, n, d in PLANNED)}</ul></section>
+{f'<section class="sec"><h2>Coming next</h2><ul class="soon">{"".join(f"<li><b>{e(n)}</b> {e(d)}</li>" for _, n, d in PLANNED)}</ul></section>' if PLANNED else ''}
 </main>
 <style>
 .hub{{padding-top:8px}}.hub h1{{font-size:clamp(38px,5.4vw,68px);max-width:none}}.hub p{{margin-top:10px}}
 .find{{margin-top:20px;max-width:720px}}
 .find input{{min-height:58px;border-radius:99px;padding:0 24px;background:var(--card);font-size:17px;box-shadow:0 1px 2px #0000000d}}
 .allhead{{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}}.allhead h2{{margin:0}}
-.allhead .seg button{{background:var(--card)}}.allhead .seg button:not([aria-pressed=true]):hover{{background:#e4e4e1}}.allhead .seg [aria-pressed=true]{{background:var(--ink)}}
+.allhead .seg{{background:var(--card)}}.allhead .seg [aria-pressed=true]{{background:var(--ink);color:#fff;box-shadow:none}}
+.sec.pop{{margin-top:22px}}.pop h2.lab{{display:block;margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--mut)}}
+.popl .i{{width:44px;height:44px;border-radius:13px;display:grid;place-items:center}}.popl .i svg{{width:23px;height:23px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
+.popl{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+.popl a{{position:relative;display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:var(--card);text-decoration:none;color:inherit;box-shadow:0 1px 2px #0000000d;transition:transform .15s,box-shadow .15s}}
+.popl a:hover{{transform:translateY(-2px);box-shadow:0 8px 24px #0000001a}}
+.popl .i{{flex:none}}.popl .pt{{display:grid;gap:2px;min-width:0}}.popl b{{font-size:15.5px}}.popl .pt span{{font-size:13px;color:var(--mut);line-height:1.35}}
+.popl em{{justify-self:start;font-style:normal;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--ink);color:#fff;margin-bottom:2px;letter-spacing:.02em}}
+@media(max-width:900px){{.popl{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}}.popl li{{flex:0 0 78%;scroll-snap-align:start}}.popl::-webkit-scrollbar{{display:none}}}}
 .cards.plain div{{display:grid;gap:6px;height:100%;padding:22px;border-radius:var(--r);background:var(--card)}}
 .soon{{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;max-width:960px}}
 .soon li{{padding:12px 0;border-bottom:1px solid var(--line);color:var(--mut);font-size:15px}}
@@ -670,7 +725,7 @@ def catalog():
               '- See tools/REVIEW.md for why each tool is in or out.', '']
     open(os.path.join(ROOT, 'CATALOG.md'), 'w', encoding='utf8', newline='\n').write('\n'.join(lines))
 
-GONE = ['caption-formatter', 'fancy-fonts', 'whatsapp-dp', 'profile-picture', 'facebook-cover'] + [a for a in ['instagram', 'whatsapp', 'youtube', 'linkedin', 'x', 'threads', 'tiktok', 'facebook'] if a not in PAGES]
+GONE = ['remove-background', 'caption-formatter', 'fancy-fonts', 'whatsapp-dp', 'profile-picture', 'facebook-cover'] + [a for a in ['instagram', 'whatsapp', 'youtube', 'linkedin', 'x', 'threads', 'tiktok', 'facebook'] if a not in PAGES]
 def sitemap():
     p = os.path.join(ROOT, '..', 'sitemap.xml'); s = open(p, encoding='utf8').read()
     lm_path = os.path.join(ROOT, '_lastmod.json')
