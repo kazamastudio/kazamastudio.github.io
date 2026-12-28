@@ -80,6 +80,38 @@ const K = (() => {
     return { get: () => el.dataset.v, set };
   };
 
+
+  /* colour choices: <div class="sw"> with <button data-c="#hex"> swatches. Adds a colour wheel for any colour,
+     and with photo:true a button to use a photo instead. on(v) gets '#hex', 'photo' (the bitmap is .img) or any other data-c. */
+  const colors = (el, { value, photo = false, on } = {}) => {
+    let v = value ?? $('button[data-c]', el)?.dataset.c, img = null, url = '';
+    let wheel = $('input[type=color]', el);
+    if (!wheel) { wheel = document.createElement('input'); wheel.type = 'color'; el.append(wheel); }
+    wheel.title = 'Any colour'; wheel.setAttribute('aria-label', 'Pick any colour');
+    let pb = null;
+    if (photo) {
+      pb = document.createElement('button'); pb.type = 'button'; pb.className = 'swp'; pb.dataset.c = 'photo'; pb.title = 'Use a photo'; pb.setAttribute('aria-label', 'Use a photo');
+      pb.innerHTML = '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m4.5 17 5-5 4 4 2.5-2.5 3.5 3.5"/><circle cx="15.5" cy="9.5" r="1.4"/></svg>'; el.append(pb);
+    }
+    const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*';
+    const swatch = () => $$('button[data-c]', el).filter(b => b !== pb);
+    const mark = () => {
+      $$('button[data-c]', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.c === v));
+      wheel.classList.toggle('on', /^#/.test(v) && !swatch().some(b => b.dataset.c === v));
+      if (pb) { pb.classList.toggle('has', !!img); pb.style.backgroundImage = img ? `url("${url}")` : ''; pb.title = img ? 'Your photo. Tap again to change it.' : 'Use a photo'; }
+    };
+    const set = (nv, fire = true) => { v = nv; if (/^#[0-9a-f]{6}$/i.test(v)) wheel.value = v; mark(); if (fire) on?.(v); };
+    el.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b) return; if (b === pb) { if (img && v !== 'photo') set('photo'); else fi.click(); return; } set(b.dataset.c); });
+    wheel.addEventListener('input', () => set(wheel.value));
+    fi.onchange = async () => {
+      const f = fi.files[0]; fi.value = ''; if (!f) return; const bb = busy('Adding your photo…');
+      try { img = await bitmap(f); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f); await bb.done(); set('photo'); }
+      catch { await bb.done(); toast('That photo could not be opened'); }
+    };
+    mark();
+    return { get: () => v, set, get img() { return img; }, pick: () => fi.click() };
+  };
+
   /* text helpers */
   const seg8 = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter() : null;
   const chars = s => seg8 ? [...seg8.segment(s)].length : [...s].length;
@@ -100,12 +132,12 @@ const K = (() => {
   const busy = (label = 'Getting things ready…', host = $('.app'), min = 650) => {
     const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'status');
     el.innerHTML = `<div><b>${label}</b><div class="bar"><i></i></div></div>`; host.append(el);
-    const bar = $('i', el), t0 = performance.now(); let real = 0, shown = 0, raf;
+    const bar = $('i', el), t0 = performance.now(); let real = 0, shown = 0, raf, told = false;
     requestAnimationFrame(() => el.classList.add('on'));
-    const tick = () => { const fake = 1 - Math.exp(-(performance.now() - t0) / 500); shown = Math.max(shown, Math.min(.92, Math.max(real, fake * .9))); bar.style.width = shown * 100 + '%'; raf = requestAnimationFrame(tick); };
+    const tick = () => { const fake = 1 - Math.exp(-(performance.now() - t0) / 500); shown = Math.max(shown, Math.min(.96, told ? real : fake * .9)); bar.style.width = shown * 100 + '%'; raf = requestAnimationFrame(tick); };
     tick();
     return {
-      set: p => { real = Math.min(.96, p); },
+      set: p => { told = true; real = Math.min(.96, Math.max(real, p)); },
       done: () => new Promise(res => setTimeout(() => {
         cancelAnimationFrame(raf); bar.style.width = '100%';
         setTimeout(() => { el.classList.remove('on'); setTimeout(() => { el.remove(); res(); }, 220); }, 180);
@@ -142,5 +174,5 @@ const K = (() => {
   /* run fn at most once per frame */
   const frame = fn => { let q = 0; return () => { if (!q) q = requestAnimationFrame(() => { q = 0; fn(); }); }; };
 
-  return { video, $, $$, toast, busy, show, zipWith, drag, frame, copy, drop, bitmap, canvas, blob, base, save, cover, average, zip, seg, chars, xlen };
+  return { colors, video, $, $$, toast, busy, show, zipWith, drag, frame, copy, drop, bitmap, canvas, blob, base, save, cover, average, zip, seg, chars, xlen };
 })();

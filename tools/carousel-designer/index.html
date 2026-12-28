@@ -12,8 +12,16 @@
 <meta property="og:url" content="https://kazamastudio.github.io/tools/carousel-designer/">
 <meta property="og:title" content="Instagram carousel maker: free carousel templates, layouts and fonts · Kazama Kit">
 <meta property="og:description" content="Pick a theme and fonts, then build each slide from ready layouts: a cover, lists, big numbers, quotes, photos and a save-and-follow ending.">
-<meta property="og:image" content="https://kazamastudio.github.io/assets/share.jpg">
+<meta property="og:image" content="https://kazamastudio.github.io/tools/carousel-designer/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carousel designer – free, runs on your device">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Instagram carousel maker: free carousel templates, layouts and fonts · Kazama Kit">
+<meta name="twitter:description" content="Pick a theme and fonts, then build each slide from ready layouts: a cover, lists, big numbers, quotes, photos and a save-and-follow ending.">
+<meta name="twitter:image" content="https://kazamastudio.github.io/tools/carousel-designer/share.jpg">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/icon-180.png">
@@ -44,6 +52,7 @@
         <canvas id="cv" aria-label="The slide you are editing"></canvas>
         <button class="navb l" id="prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
         <button class="navb r" id="next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="stools" role="toolbar" aria-label="This slide"><button type="button" id="ml" aria-label="Move slide earlier" title="Move earlier"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button type="button" id="mr" aria-label="Move slide later" title="Move later"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button><i></i><button type="button" id="dup" aria-label="Duplicate this slide" title="Duplicate"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button><button type="button" id="del" class="del" aria-label="Delete this slide" title="Delete"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.3h6.2a1.5 1.5 0 0 0 1.5-1.3L17.5 7M10 11v6M14 11v6"/></svg></button></div>
       </div>
       <div class="strip" id="strip" aria-label="Your slides"></div>
     </div>
@@ -60,19 +69,16 @@
         <label class="field" id="fb"><span id="bL">Text</span><textarea id="b" rows="3" maxlength="420"></textarea></label>
         <p class="note">Put <b>*stars*</b> around words to make them stand out.</p>
         <div class="field" id="fp"><span>Photo</span><div class="row"><button class="btn ghost sm" id="addp" type="button">Add a photo</button><button class="btn ghost sm" id="rmp" type="button">Remove</button></div><span class="note" id="dragh">Drag the photo on the slide to move it.</span></div>
-        <div class="row sacts">
-          <button class="btn ghost sm" id="ml" type="button" aria-label="Move slide earlier">←</button>
-          <button class="btn ghost sm" id="mr" type="button" aria-label="Move slide later">→</button>
-          <button class="btn ghost sm" id="dup" type="button">Duplicate</button>
-          <button class="btn ghost sm" id="del" type="button">Delete</button>
-        </div>
       </div>
 
       <div id="pD" class="pgrp" hidden>
         <div class="field"><span>Theme</span><div class="themes" id="themes"></div>
           <div class="row cpick"><label>Background <input type="color" id="cbg"></label><label>Accent <input type="color" id="cacc"></label></div></div>
         <div class="field"><span>Fonts</span><div class="seg" id="font" data-v="editorial"><button type="button" data-v="modern">Modern</button><button type="button" data-v="editorial">Editorial</button><button type="button" data-v="bold">Bold</button><button type="button" data-v="soft">Soft</button></div></div>
+        <div class="field"><span>Text</span><div class="seg" id="al" data-v="left"><button type="button" data-v="left">Left</button><button type="button" data-v="center">Centred</button></div></div>
         <div class="field"><span>Background</span><div class="seg" id="tex" data-v="plain"><button type="button" data-v="plain">Plain</button><button type="button" data-v="grid">Grid</button><button type="button" data-v="ruled">Ruled</button><button type="button" data-v="grain">Grain</button><button type="button" data-v="glow">Glow</button></div></div>
+        <div class="field"><span>Photo behind every slide</span><div class="row"><button class="btn ghost sm" id="bgadd" type="button">Add a photo</button><button class="btn ghost sm" id="bgrm" type="button" hidden>Remove</button></div>
+          <label class="field" id="bgff" hidden><span>Fade it so words stay clear <b class="val" id="bgfv"></b></span><input type="range" id="bgf" min="0" max="92" value="62"></label></div>
         <label class="field"><span>Your handle</span><input type="text" id="hd" maxlength="30" autocomplete="off" placeholder="@yourname"></label>
         <div class="field"><span>On every slide</span><div class="row"><label class="check"><input type="checkbox" id="oh"> Handle</label><label class="check"><input type="checkbox" id="on"> Slide number</label><label class="check"><input type="checkbox" id="oa"> Swipe arrow</label></div></div>
         <div class="field"><span>Size</span><div class="seg" id="size" data-v="45"><button type="button" data-v="45">4:5 <small>best</small></button><button type="button" data-v="11">1:1</button></div></div>
@@ -104,15 +110,21 @@
 .grid2 .seg{flex-wrap:nowrap}.grid2 .seg button{padding:5px 10px;flex:1}
 #t{min-height:64px}#b{min-height:92px}
 select{appearance:none;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23121212' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center/16px;padding-right:36px;min-height:40px;cursor:pointer}
-.sacts{gap:6px}.sacts .btn{padding:6px 13px}
+.stools{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:2px;padding:4px;border-radius:99px;background:#ffffffeb;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 20px -8px #00000066,0 0 0 1px #1212120f}
+.stools button{width:38px;height:38px;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--ink);transition:background .15s,transform .15s}
+.stools button:hover{background:#1212120d}.stools button:active{transform:scale(.9)}.stools button[disabled]{opacity:.3;pointer-events:none}
+.stools .del{color:#c62828}
+.stools i{width:1px;height:20px;background:#1212121f;margin:0 3px}
+.stools svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bgph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
+.bgph .row{grid-column:1/-1}
 .themes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 .themes button{aspect-ratio:1;border:0;border-radius:50%;padding:0;box-shadow:inset 0 0 0 1px #1212122a;position:relative;overflow:hidden}
 .themes button::after{content:"";position:absolute;right:-1px;bottom:-1px;width:52%;height:52%;border-radius:50% 0 0 0;background:var(--a)}
 .themes [aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
 .cpick{gap:14px;font-size:13.5px;font-weight:600;color:var(--mut)}
 .cpick label{display:flex;align-items:center;gap:8px;cursor:pointer}
-.cpick input{width:30px;height:30px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer}
-.cpick input::-webkit-color-swatch-wrapper{padding:0}.cpick input::-webkit-color-swatch{border:0;border-radius:50%;box-shadow:inset 0 0 0 1px #1212122e}
+
 #reset{justify-self:start}
 @media(max-width:640px){.cstage canvas{max-height:62vh}.navb{display:none}.strip button canvas,.strip .add{width:54px}.themes{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}}
 </style>
@@ -152,7 +164,7 @@ const starter=()=>({theme:'cream',cbg:null,cacc:null,font:'editorial',tex:'plain
   {l:'end',tone:'base',t:'Found this *useful?*',b:'Save it for later and follow for more.'}]});
 let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(!D||!Array.isArray(D.slides)||!D.slides.length)D=starter();
-let cur=0;
+let cur=0,BG=null;
 const clamp=v=>Math.max(0,Math.min(1,v));
 
 /* colour helpers */
@@ -202,11 +214,13 @@ function render(c,i){const s=D.slides[i],n=D.slides.length,[W,H]=SIZES[D.size]||
   if(c.width!==W||c.height!==H){c.width=W;c.height=H}
   const photo=lay0==='photo',C=pal(s.tone,photo),P=Math.round(W*.083),top=P+74,bot=H-P-86,cw=W-2*P,av=bot-top;
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle=C.bg;x.fillRect(0,0,W,H);
+  if(!photo&&BG){K.cover(x,BG,0,0,W,H);x.globalAlpha=(D.bgf??62)/100;x.fillStyle=C.bg;x.fillRect(0,0,W,H);x.globalAlpha=1}
   if(!photo)texture(x,W,H,C);
+  const AL=D.al==='center'&&!['list','split'].includes(lay0),mid=AL?'center':'left';
   const B=F.B,T=F.T;
-  const kick=(txt,gap=26)=>{if(!txt)return null;const fs=29;return{h:fs*1.2,gap,draw:y=>{x.font=`700 ${fs}px ${B.f}`;x.letterSpacing=(fs*.09)+'px';x.fillStyle=photo?'#ffffff':C.dot;x.textBaseline='alphabetic';x.textAlign='left';x.fillText(txt.toUpperCase(),P,y+fs*.95);x.letterSpacing='0px'}}};
-  const pill=(txt,gap=40)=>{if(!txt)return null;const fs=30;x.font=`600 ${fs}px ${B.f}`;const w=x.measureText(txt).width+48;return{h:60,gap,draw:y=>{x.fillStyle=C.dot;x.beginPath();x.roundRect(P,y,w,60,30);x.fill();x.font=`600 ${fs}px ${B.f}`;x.fillStyle=C.dotInk;x.textBaseline='middle';x.fillText(txt,P+24,y+31);x.textBaseline='alphabetic'}}};
-  const txt=(r,gap,col=C.ink,align='left',alpha=1,X=P,w=cw)=>r&&r.lines.some(l=>l.ws.length)?{h:r.h,gap,draw:y=>draw(x,r,X,y,w,align,col,C,alpha)}:null;
+  const kick=(txt,gap=26)=>{if(!txt)return null;const fs=29;return{h:fs*1.2,gap,draw:y=>{x.font=`700 ${fs}px ${B.f}`;x.letterSpacing=(fs*.09)+'px';x.fillStyle=photo?'#ffffff':C.dot;x.textBaseline='alphabetic';x.textAlign=mid;x.fillText(txt.toUpperCase(),AL?W/2:P,y+fs*.95);x.letterSpacing='0px';x.textAlign='left'}}};
+  const pill=(txt,gap=40)=>{if(!txt)return null;const fs=30;x.font=`600 ${fs}px ${B.f}`;const w=x.measureText(txt).width+48;const X0=AL?(W-w)/2:P;return{h:60,gap,draw:y=>{x.fillStyle=C.dot;x.beginPath();x.roundRect(X0,y,w,60,30);x.fill();x.font=`600 ${fs}px ${B.f}`;x.fillStyle=C.dotInk;x.textBaseline='middle';x.fillText(txt,X0+24,y+31);x.textBaseline='alphabetic'}}};
+  const txt=(r,gap,col=C.ink,align='left',alpha=1,X=P,w=cw)=>(align==='left'&&AL&&(align='center'),r)&&r.lines.some(l=>l.ws.length)?{h:r.h,gap,draw:y=>draw(x,r,X,y,w,align,col,C,alpha)}:null;
   const ok=b=>b.filter(Boolean);
   if(lay0==='cover'){const k=pill(s.k),tr=fit(x,s.t,T,cw,av*.6,158,64,1.0),br=fit(x,s.b,B,cw*.9,av*.2,46,28,1.32);stack(ok([k,txt(tr,34),txt(br,0,C.ink,'left',.72)]),top,av,.56)}
   else if(lay0==='text'){const tr=fit(x,s.t,T,cw,av*.42,106,48,1.04),br=fit(x,s.b,B,cw,av*.44,46,26,1.42);stack(ok([kick(s.k),txt(tr,34),txt(br,0,C.ink,'left',.78)]),top,av,.45)}
@@ -215,7 +229,7 @@ function render(c,i){const s=D.slides[i],n=D.slides.length,[W,H]=SIZES[D.size]||
     rs=rs||[];rs.forEach(r=>{r.lh=1.3;r.h=r.lines.length*sz*1.3});const rows=rs.map((r,j)=>({h:Math.max(d,(d-sz*1.3)/2+r.h),gap:j<rs.length-1?gap:0,draw:y=>{x.fillStyle=C.dot;x.beginPath();x.arc(P+d/2,y+d/2,d/2,0,7);x.fill();x.fillStyle=C.dotInk;x.font=`700 ${26}px ${B.f}`;x.textAlign='center';x.textBaseline='middle';x.fillText(String(j+1),P+d/2,y+d/2+1);x.textAlign='left';x.textBaseline='alphabetic';draw(x,r,P+d+32,y+(d-sz*1.3)/2,tw,'left',C.ink,C)}}));
     stack(ok([k,txt(tr,50),...rows]),top,av,.42)}
   else if(lay0==='stat'){const tr=fit(x,s.t,T,cw,av*.46,360,110,.98),br=fit(x,s.b,B,cw*.92,av*.3,56,30,1.28);stack(ok([kick(s.k,18),txt(tr,22,C.mark?C.ink:C.hl),txt(br,0)]),top,av,.5)}
-  else if(lay0==='quote'){const qs=260,q={h:qs*.42,gap:30,draw:y=>{x.font=`${T.w} ${qs}px ${T.f}`;x.fillStyle=C.dot;x.textBaseline='alphabetic';x.fillText('\u201C',P-qs*.04,y+qs*.62)}};const tr=fit(x,s.t,T,cw,av*.58,88,40,1.14),who=s.b?{h:40,gap:0,draw:y=>{x.font=`600 32px ${B.f}`;x.globalAlpha=.7;x.fillStyle=C.ink;x.fillText('\u2014 '+s.b,P,y+32);x.globalAlpha=1}}:null;stack(ok([q,txt(tr,40),who]),top,av,.5)}
+  else if(lay0==='quote'){const qs=260,q={h:qs*.42,gap:30,draw:y=>{x.font=`${T.w} ${qs}px ${T.f}`;x.fillStyle=C.dot;x.textBaseline='alphabetic';x.textAlign=mid;x.fillText('\u201C',AL?W/2:P-qs*.04,y+qs*.62);x.textAlign='left'}};const tr=fit(x,s.t,T,cw,av*.58,88,40,1.14),who=s.b?{h:40,gap:0,draw:y=>{x.font=`600 32px ${B.f}`;x.globalAlpha=.7;x.fillStyle=C.ink;x.textAlign=mid;x.fillText('\u2014 '+s.b,AL?W/2:P,y+32);x.textAlign='left';x.globalAlpha=1}}:null;stack(ok([q,txt(tr,40),who]),top,av,.5)}
   else if(lay0==='photo'){if(s.img)K.cover(x,s.img,0,0,W,H,s.fx??.5,s.fy??.5);else{x.fillStyle=theme().ink;x.fillRect(0,0,W,H);placeholder(x,0,0,W,H*.62,{ink:'#ffffff'})}
     const g=x.createLinearGradient(0,H*.22,0,H);g.addColorStop(0,'#0000');g.addColorStop(.5,'#0000008c');g.addColorStop(1,'#000000e6');x.fillStyle=g;x.fillRect(0,0,W,H);const g2=x.createLinearGradient(0,0,0,H*.16);g2.addColorStop(0,'#00000073');g2.addColorStop(1,'#0000');x.fillStyle=g2;x.fillRect(0,0,W,H*.16);
     const tr=fit(x,s.t,T,cw,av*.38,114,48,1.02),br=fit(x,s.b,B,cw*.92,av*.2,40,26,1.36);stack(ok([kick(s.k,22),txt(tr,24),txt(br,0,C.ink,'left',.85)]),top,av,1)}
@@ -236,7 +250,7 @@ const cv=K.$('#cv'),off=document.createElement('canvas'),strip=K.$('#strip');
 K.$('#lay').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 K.$('#themes').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button type="button" data-t="${k}" aria-label="${k} theme" style="background:${t.bg};--a:${t.acc}"></button>`).join('');
 const tab=K.seg(K.$('#tab'),v=>{K.$('#pS').hidden=v!=='slide';K.$('#pD').hidden=v!=='design'});
-const tone=K.seg(K.$('#tone'),v=>{S().tone=v;later(1)}),font=K.seg(K.$('#font'),v=>{D.font=v;later()}),tex=K.seg(K.$('#tex'),v=>{D.tex=v;later()}),size=K.seg(K.$('#size'),v=>{D.size=v;later()});
+const tone=K.seg(K.$('#tone'),v=>{S().tone=v;later(1)}),font=K.seg(K.$('#font'),v=>{D.font=v;later()}),tex=K.seg(K.$('#tex'),v=>{D.tex=v;later()}),size=K.seg(K.$('#size'),v=>{D.size=v;later()}),al=K.seg(K.$('#al'),v=>{D.al=v;later()});
 const S=()=>D.slides[cur];
 let dirty='all';
 const fonts=async()=>{const F=FONTS[D.font]||FONTS.editorial;await Promise.all([`${F.T.w} 80px ${F.T.f}`,`italic ${F.T.w} 80px ${F.T.f}`,`${F.B.w} 40px ${F.B.f}`,`600 40px ${F.B.f}`,`700 40px ${F.B.f}`].map(f=>document.fonts.load(f).catch(()=>0)))};
@@ -254,7 +268,7 @@ function sync(){const s=S(),l=L[s.l]||L.text;K.$('#lay').value=s.l;tone.set(s.to
   K.$('#fp').hidden=!l.img;K.$('#addp').textContent=s.img?'Change photo':'Add a photo';K.$('#rmp').hidden=!s.img;K.$('#dragh').hidden=!s.img;
   const n=D.slides.length;K.$('#ml').disabled=cur===0;K.$('#mr').disabled=cur>=n-1;K.$('#dup').disabled=n>=20;K.$('#del').disabled=n<2;
   K.$$('#themes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===D.theme));const t=theme();K.$('#cbg').value=t.bg;K.$('#cacc').value=t.acc;
-  font.set(D.font,false);tex.set(D.tex,false);size.set(D.size,false);K.$('#hd').value=D.hd||'';K.$('#oh').checked=!!D.oh;K.$('#on').checked=!!D.on;K.$('#oa').checked=!!D.oa}
+  font.set(D.font,false);tex.set(D.tex,false);al.set(D.al||'left',false);K.$('#bgf').value=D.bgf??62;K.$('#bgfv').textContent=(D.bgf??62)+'%';K.$('#bgff').hidden=!BG;K.$('#bgrm').hidden=!BG;K.$('#bgadd').textContent=BG?'Change photo':'Add a photo';size.set(D.size,false);K.$('#hd').value=D.hd||'';K.$('#oh').checked=!!D.oh;K.$('#on').checked=!!D.on;K.$('#oa').checked=!!D.oa}
 function go(i){cur=Math.max(0,Math.min(D.slides.length-1,i));sync();dirty=dirty||'one';thumbs();run();strip.querySelector(`[data-i="${cur}"]`)?.scrollIntoView({block:'nearest',inline:'nearest'})}
 K.$('#lay').onchange=e=>{S().l=e.target.value;sync();later(1)};
 ['k','t','b'].forEach(f=>K.$('#'+f).addEventListener('input',e=>{S()[f]=e.target.value;later(1)}));
@@ -270,6 +284,10 @@ K.$('#del').onclick=()=>{if(D.slides.length<2)return;D.slides.splice(cur,1);cur=
 const fi=document.createElement('input');fi.type='file';fi.accept='image/*';K.$('#addp').onclick=()=>fi.click();
 fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;const b=K.busy('Adding your photo…');try{const s=S();s.img=await K.bitmap(f);s.fx=s.fy=.5;await b.done();sync();later(1)}catch{await b.done();K.toast('That photo could not be opened')}};
 K.$('#rmp').onclick=()=>{S().img=null;sync();later(1)};
+const bfi=document.createElement('input');bfi.type='file';bfi.accept='image/*';K.$('#bgadd').onclick=()=>bfi.click();
+bfi.onchange=async()=>{const f=bfi.files[0];bfi.value='';if(!f)return;const b=K.busy('Adding your photo…');try{BG=await K.bitmap(f);await b.done();sync();later()}catch{await b.done();K.toast('That photo could not be opened')}};
+K.$('#bgrm').onclick=()=>{BG=null;sync();later()};
+K.$('#bgf').oninput=e=>{D.bgf=+e.target.value;K.$('#bgfv').textContent=e.target.value+'%';later()};
 K.drag(cv,{start:()=>!!(S().img&&L[S().l]?.img),move:(dx,dy)=>{const s=S(),r=cv.getBoundingClientRect();s.fx=clamp((s.fx??.5)-dx/r.width*1.4);s.fy=clamp((s.fy??.5)-dy/r.height*1.4);later(1)}});
 K.$('#themes').onclick=e=>{const b=e.target.closest('button');if(!b)return;D.theme=b.dataset.t;sync();later()};
 const custom=()=>{const t=theme();D.cbg=K.$('#cbg').value||t.bg;D.cacc=K.$('#cacc').value||t.acc;D.theme='custom';K.$$('#themes button').forEach(b=>b.setAttribute('aria-pressed',false));later()};
@@ -285,7 +303,7 @@ sync();later();
 </script>
 <section class="sec"><h2>How it works</h2><ol class="steps"><li><b>Start from the example</b><p>Six slides are ready. Change the words, or add and remove slides.</p></li><li><b>Pick layouts and a theme</b><p>Each slide can be a cover, list, number, quote or photo. Themes and fonts change every slide at once.</p></li><li><b>Download</b><p>Every slide as a 1080 × 1350 PNG in one zip, in the right order.</p></li></ol></section>
 <section class="sec"><h2>Questions</h2><div class="faq"><details><summary>What size are the slides?</summary><p>1080 × 1350 (4:5), which fills the most screen on Instagram. 1:1 is there too.</p></details><details><summary>How many slides can I make?</summary><p>Up to 20, the most Instagram allows in one carousel.</p></details><details><summary>How do I colour a word?</summary><p>Put stars around it, like *this*. It turns the accent colour, or gets a highlight on bold slides.</p></details><details><summary>Can I use it for LinkedIn?</summary><p>Yes. Download the slides, then turn them into a PDF with the LinkedIn carousel tool.</p></details><details><summary>Is my work saved?</summary><p>Your words and design are saved in this browser. Photos are not saved, so add them again if you come back later.</p></details><details><summary>Are my photos uploaded?</summary><p>No. Everything happens on your device.</p></details></div></section>
-<section class="sec"><h2>More tools</h2><ul class="cards"><li><a href="../resize-all/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2"/><path d="M12 3h9v9M21 3l-8 8"/></svg></span><b>Resize for every app</b><span>One image, every size: posts, stories, banners, thumbnails.</span></a></li><li><a href="../media-kit/"><span class="i c-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="8.5" r="2"/><path d="M13 8h4M7 13h10M7 16.5h6"/></svg></span><b>Media kit maker</b><span>A one-page PDF of your numbers to send to brands.</span></a></li><li><a href="../engagement-rate/"><span class="i c-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Engagement rate</b><span>Your engagement rate, and whether it is good.</span></a></li></ul></section>
+<section class="sec"><h2>More tools</h2><ul class="cards"><li><a href="../auto-captions/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10.5 10.2a2.5 2.5 0 1 0 0 3.6M17.5 10.2a2.5 2.5 0 1 0 0 3.6"/></svg></span><b>Auto captions</b><span>Word-by-word captions on your reel, made on your device.</span></a></li><li><a href="../remove-background/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5a3.5 3.5 0 1 0 7 0"/><path d="M6 21v-3.5A4.5 4.5 0 0 1 10.5 13h3a4.5 4.5 0 0 1 4.5 4.5V21"/><path d="M3 3h2M3 3v2M21 3h-2M21 3v2M3 21h2M3 21v-2M21 21h-2M21 21v-2"/></svg></span><b>Remove background</b><span>Cut out a person or product, free, at full size.</span></a></li><li><a href="../video-compress/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/><path d="M8 2.5 12 4l4-1.5M8 21.5l4-1.5 4 1.5"/></svg></span><b>Shrink a video</b><span>Make a video small enough for WhatsApp or email.</span></a></li></ul></section>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="made"><img src="../../assets/gubbi-laptop.svg" alt="" width="40" height="40"><span>Made by <a href="../../">Kazama Studio</a>, a tiny studio that makes small websites and hand-drawn art.</span></div>

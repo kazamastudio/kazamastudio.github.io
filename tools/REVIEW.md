@@ -44,11 +44,28 @@ The WhatsApp and Facebook app pages went too, because those aren't where creator
 | Engagement rate, Safe zones, AI label checker, Character counter | Checks done before posting or pitching. |
 | QR code, WhatsApp link | Creators who sell (courses, products, bookings). Kept as common tools. |
 
-## Next, in order
+## Built in round 4 (December 2026)
 
-1. **Auto captions:** word-by-word captions burned into a reel. It's the most-wanted missing tool, but speech-to-text in the browser needs a large model download, so it's planned carefully.
-2. **Remove background:** for thumbnails and covers. It needs an in-browser model with a licence that allows this use.
-3. **Shrink a video:** for upload and send limits.
-4. **Post planner:** a simple week view, saved in the browser.
+| Tool | Notes |
+|---|---|
+| Auto captions | Whisper tiny/base `_timestamped` (MIT) via Transformers.js 3.8.1 from jsDelivr. Word timings, editable captions, 4 styles, .srt and burned-in MP4. Phones default to tiny (40 MB). |
+| Remove background | BiRefNet_lite fp16 (MIT, 115 MB) on WebGPU, else ORMBG q8 (Apache 2.0, 44 MB) on the processor, MODNet for people. If the GPU fails, it sets a flag, keeps the photo in IndexedDB and reloads (the AI engine can't recover on the same page). |
+| Shrink a video | MediaRecorder at a computed bitrate for a 16/25/50 MB goal. Records in real time. |
+| Post planner | Week grid, ideas backlog, .ics with reminders, CSV. Saved in localStorage. |
+| Banner maker | YouTube, LinkedIn, X, Facebook, with cut-off guides. |
+| Collage maker | 2 to 9 photos, templates for each count. |
 
-Ideas that failed the bar: hashtag generators (they don't help reach), "best time to post" (we have no real data), link-in-bio pages (they need hosting).
+Also: a colour wheel and photo backgrounds everywhere a colour is picked (`K.colors`), a QR maker with styles that all scan (alignment patterns stay solid), an on-slide toolbar in the carousel designer, sticky action bars on phones, and bigger tap targets.
+
+**Research-based numbers:** engagement medians by follower tier (Socialinsider, Rival IQ, HypeAuditor) and India/US rate curves (Collabstr, influencer-agency rate cards). Revisit them yearly.
+
+**Cost:** models load from the Hugging Face CDN and code from jsDelivr, so GitHub Pages only serves the small pages. All the work runs on the visitor's device.
+
+**After every build:** run `node tools/_share.js` (with PLAYWRIGHT set) to refresh the share images.
+
+## Next ideas
+
+- Link to Ko-fi once the account exists.
+- Hook and caption checker for reels (on-screen text length, safe zones) only if creators ask for it.
+
+Ideas that failed the bar: hashtag generators (they don't help reach), "best time to post" (we have no real data), link-in-bio pages (they need hosting), fancy-font bio text, DP checkers.

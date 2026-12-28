@@ -1,0 +1,85 @@
+<section class="app" aria-label="Shrink a video">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop a video here or tap to choose</b><span>MP4, MOV or WebM from your phone or camera.</span></div>
+  <div class="work" id="work" hidden>
+    <div>
+      <div class="stage vstage"><video id="pv" playsinline muted></video></div>
+      <div class="player">
+        <button class="btn sm" id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" id="pi"><path d="M8 5v14l11-7z"/></svg></button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Position in the video">
+        <span class="tm" id="tm">0:00</span>
+      </div>
+      <dl class="facts mini" id="facts"></dl>
+    </div>
+    <div class="panel">
+      <div class="field"><span>Make it fit</span><div class="seg" id="goal" data-v="16"><button type="button" data-v="16">16 MB <small>WhatsApp</small></button><button type="button" data-v="25">25 MB <small>email</small></button><button type="button" data-v="50">50 MB</button><button type="button" data-v="q">Best look</button></div></div>
+      <label class="field" id="customf"><span>Or any size, in MB</span><input type="text" inputmode="decimal" id="mb" placeholder="for example 8"></label>
+      <div class="field"><span>Picture size</span><div class="seg" id="res" data-v="720"><button type="button" data-v="0">Same</button><button type="button" data-v="1080">1080p</button><button type="button" data-v="720">720p</button><button type="button" data-v="480">480p</button></div></div>
+      <div class="field"><span>Keep from <b class="val" id="trimv"></b></span>
+        <div class="trim"><input type="range" id="t0" min="0" max="1000" value="0" aria-label="Start"><input type="range" id="t1" min="0" max="1000" value="1000" aria-label="End"></div></div>
+      <label class="check"><input type="checkbox" id="snd" checked> Keep the sound</label>
+      <div class="acts">
+        <button class="btn" id="go" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Shrink video</button>
+        <button class="btn ghost sm" id="clear" type="button">Use another video</button>
+      </div>
+      <p class="note" id="info"></p>
+    </div>
+  </div>
+</section>
+<style>
+.vstage{min-height:0}
+.vstage video{max-height:56vh;max-width:100%;border-radius:6px;box-shadow:0 10px 30px -12px #0000005c;background:#000}
+.player{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:12px}
+.player .btn.sm{min-height:40px;width:44px;padding:0}
+.player svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.tm{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mut);min-width:84px;text-align:right}
+.trim{position:relative;height:28px}
+.trim input{position:absolute;inset:0;width:100%;pointer-events:none;background:none}
+.trim input::-webkit-slider-thumb{pointer-events:auto}.trim input::-moz-range-thumb{pointer-events:auto}
+.facts.mini{margin-top:14px}.facts.mini div{padding:12px 16px}.facts.mini dd{font-size:17px}
+</style>
+<script src="../kit.js"></script>
+<script>
+/* How it works: the video plays once, hidden, and is redrawn at the chosen picture size while the browser's own
+   encoder records it at a bitrate worked out from the size you want: bits = MB × 8,388,608 ÷ seconds, minus the sound. */
+let v=null,file=null,actx=null,dest=null,busy=false;
+const pv=K.$('#pv');
+const goal=K.seg(K.$('#goal'),()=>{K.$('#mb').value='';info()}),res=K.seg(K.$('#res'),()=>info());
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const mbs=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
+const t0=()=>v.duration*K.$('#t0').value/1000,t1=()=>v.duration*K.$('#t1').value/1000;
+K.drop(K.$('#drop'),{accept:'video/*,.mov,.mp4,.m4v,.webm',onFiles:async([f])=>{const b=K.busy('Opening your video…');file=f;if(v){v.pause();actx&&actx.close();actx=null}
+  try{v=await K.video(f)}catch{await b.done();K.toast('This video won’t open here. Try an MP4.');return}
+  pv.src=v.src;K.$('#t0').value=0;K.$('#t1').value=1000;
+  pv.ontimeupdate=()=>{if(pv.currentTime>=t1()){pv.pause();pv.currentTime=t0()}tick()};pv.onplay=()=>icon(true);pv.onpause=()=>icon(false);
+  trimText();await b.done();K.$('#drop').hidden=true;K.show(K.$('#work'));info();tick()}});
+function out(){const r=+res.get(),w=v.videoWidth,h=v.videoHeight,short=Math.min(w,h);if(!r||short<=r)return[w&~1,h&~1];const k=r/short;return[Math.round(w*k/2)*2,Math.round(h*k/2)*2]}
+function plan(){const d=Math.max(1,t1()-t0()),[W,H]=out(),ab=K.$('#snd').checked?96e3:0,want=parseFloat(K.$('#mb').value)||(goal.get()==='q'?0:+goal.get());
+  /* best look: about 0.1 bits per pixel per frame at 30 fps, which looks clean for phone video */
+  let vb=want?want*8388608*.93/d-ab:W*H*30*.1;vb=Math.max(150e3,Math.min(vb,W*H*30*.2,12e6));return{d,W,H,ab,vb,want,est:(vb+ab)*d/8}}
+function info(){if(!v)return;const p=plan(),src=file.size*Math.min(1,p.d/v.duration);
+  K.$('#facts').innerHTML=`<div><dt>Now</dt><dd>${mbs(file.size)}</dd></div><div><dt>About after</dt><dd>${mbs(Math.min(p.est,src))}</dd></div><div><dt>Picture</dt><dd>${p.W} × ${p.H}</dd></div>`;
+  const tight=p.want&&p.vb<=150e3+1;K.$('#info').textContent=`${v.videoWidth} × ${v.videoHeight} in. ${tight?'That size is very small for this length: trim it or pick 480p so it still looks okay. ':''}${p.est>=src*.95?'It is already about this small. ':''}Shrinking takes as long as the part you keep.`}
+function tick(){K.$('#tm').textContent=`${fmt(pv.currentTime)} / ${fmt(v.duration)}`;K.$('#scrub').value=pv.currentTime/v.duration*1000}
+const icon=p=>{K.$('#pi').innerHTML=p?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';K.$('#play').setAttribute('aria-label',p?'Pause':'Play')};
+K.$('#play').onclick=()=>{if(pv.paused){if(pv.currentTime<t0()||pv.currentTime>=t1())pv.currentTime=t0();pv.play()}else pv.pause()};
+K.$('#scrub').oninput=e=>{pv.currentTime=e.target.value/1000*v.duration};
+function trimText(){K.$('#trimv').textContent=`${fmt(t0())} to ${fmt(t1())} (${Math.round(t1()-t0())}s)`}
+['t0','t1'].forEach((id,i)=>K.$('#'+id).oninput=()=>{const a=K.$('#t0'),b=K.$('#t1');if(+a.value>+b.value-10){if(i)b.value=+a.value+10;else a.value=+b.value-10}pv.currentTime=i?t1():t0();trimText();info()});
+K.$('#mb').oninput=()=>{K.$$('#goal button').forEach(b=>b.setAttribute('aria-pressed',false));info()};K.$('#snd').onchange=info;
+K.$('#clear').onclick=()=>{if(v)v.pause();pv.pause();v=null;actx&&actx.close();actx=null;K.$('#work').hidden=true;K.$('#drop').hidden=false};
+const MIME=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+K.$('#go').onclick=async()=>{if(!MIME){K.toast('This browser can’t make videos. Try Chrome or Safari.');return}if(busy)return;
+  const p=plan();busy=true;pv.pause();
+  if(!actx){actx=new AudioContext();const src=actx.createMediaElementSource(v);dest=actx.createMediaStreamDestination();src.connect(dest)}await actx.resume();
+  const [c,x]=K.canvas(p.W,p.H);x.imageSmoothingQuality='high';
+  v.currentTime=t0();await new Promise(r=>v.addEventListener('seeked',r,{once:true}));x.drawImage(v,0,0,p.W,p.H);
+  const st=c.captureStream(30);if(p.ab)dest.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+  const rec=new MediaRecorder(st,{mimeType:p.ab?MIME:MIME.replace(/,mp4a\.40\.2|,opus/,''),videoBitsPerSecond:Math.round(p.vb),audioBitsPerSecond:p.ab||undefined}),parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  const b=K.busy('Shrinking your video… keep this tab open'),start=t0(),end=t1();
+  const done=new Promise(r=>rec.onstop=r);rec.start(500);v.muted=false;await v.play();
+  await new Promise(r=>{v.addEventListener('ended',()=>r(),{once:true});const step=()=>{x.drawImage(v,0,0,p.W,p.H);b.set((v.currentTime-start)/(end-start));if(v.currentTime>=end||v.ended){v.pause();r()}else(v.requestVideoFrameCallback?v.requestVideoFrameCallback(step):requestAnimationFrame(step))};step()});
+  rec.stop();await done;st.getVideoTracks().forEach(t=>t.stop());busy=false;await b.done();
+  const mp4=MIME.startsWith('video/mp4'),o=new Blob(parts,{type:mp4?'video/mp4':'video/webm'});K.save(o,`${K.base(file.name)}-small.${mp4?'mp4':'webm'}`);
+  K.toast(`${mbs(file.size)} → ${mbs(o.size)}${mp4?'':' (WebM)'}`);
+  K.$('#info').textContent=`Done: ${mbs(file.size)} became ${mbs(o.size)}.${p.want&&o.size>p.want*1048576?' A little over: pick a smaller picture size or trim it, then try again.':''}`};
+</script>

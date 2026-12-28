@@ -7,7 +7,7 @@ tools/CATALOG.md, and adds the tool pages to /sitemap.xml.
 To add a tool: write tools/_src/<slug>.html (the tool's markup and its <script>),
 add an entry to TOOLS below, move it out of PLANNED, and run this again.
 """
-import html, json, os, re, shutil
+import datetime, html, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://kazamastudio.github.io'
@@ -23,6 +23,12 @@ ICONS = {
  'ai': '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
 }
 ICONS.update({
+ 'banner': '<rect x="2.5" y="5" width="19" height="9" rx="2"/><circle cx="7" cy="16.5" r="3"/><path d="M12 9.5h6"/>',
+ 'collage': '<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M11 3v18M11 12h10"/>',
+ 'cc': '<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10.5 10.2a2.5 2.5 0 1 0 0 3.6M17.5 10.2a2.5 2.5 0 1 0 0 3.6"/>',
+ 'cutout': '<path d="M8.5 4.5a3.5 3.5 0 1 0 7 0"/><path d="M6 21v-3.5A4.5 4.5 0 0 1 10.5 13h3a4.5 4.5 0 0 1 4.5 4.5V21"/><path d="M3 3h2M3 3v2M21 3h-2M21 3v2M3 21h2M3 21v-2M21 21h-2M21 21v-2"/>',
+ 'vshrink': '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/><path d="M8 2.5 12 4l4-1.5M8 21.5l4-1.5 4 1.5"/>',
+ 'cal': '<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13.5h3M7.5 17h6"/>',
  'deck': '<rect x="3.5" y="7" width="12" height="14" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2V16M7 12h5M7 15.5h3"/>',
  'wa': '<path d="M20 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/>',
  'qr': '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
@@ -252,7 +258,8 @@ TOOLS = [
   h1='What is your engagement rate?',
   lede='Add your likes, comments, shares and followers to get your engagement rate, see how it compares, and copy a line for your media kit.',
   steps=[('Pick the app', 'Instagram, TikTok, YouTube, X, LinkedIn or Facebook.'), ('Add your numbers', 'From your last few posts, added up.'), ('Read the result', 'See the band, then copy it for a brand or your media kit.')],
-  faq=[('What is a good engagement rate?', 'By followers, 1 to 3% is average and above 3% is good. Small accounts often get more, so compare with accounts your size.'),
+  faq=[('What is a good engagement rate on Instagram?', 'It depends on your size. In 2025 studies, accounts under 10K followers usually got about 2% per post, 10K to 100K about 1%, and big accounts under 1%. The tool compares you only with accounts your size.'),
+       ('What is a good engagement rate on TikTok?', 'Higher than Instagram, because TikTok shows posts to people who don’t follow you. Small accounts often get 6 to 10% by followers; by views, about 4% is typical.'),
        ('Followers or views?', 'Followers is the common way brands ask for it. Views or reach shows how people who actually saw the post reacted, which is fairer for reels and TikTok.'),
        ('Where do I find my numbers?', 'In the app’s insights or analytics, or count them from your last 9 or 10 posts.'),
        ('Is anything saved?', 'No. The numbers stay in this tab.')]),
@@ -303,7 +310,8 @@ TOOLS = [
   h1='What should you charge a brand?',
   lede='Add your followers, views and engagement and get a fair starting price for a Reel, post, stories, TikTok or YouTube video, with usage rights and exclusivity counted in.',
   steps=[('Pick the app and format', 'Reel, post, stories, TikTok, a YouTube mention or a whole video.'), ('Add your numbers', 'Followers, your average views and your engagement rate.'), ('Add the extras', 'Ads, reposts and exclusivity cost brands more. Then copy the price for your rate card.')],
-  faq=[('How is the price worked out?', 'From your average views and a price per 1,000 views for that format, based on published creator rate guides. Good engagement, usage rights and exclusivity add to it.'),
+  faq=[('How is the price worked out?', 'From what creators your size were paid in 2025 rate cards, for India and for the US and UK. Your real views and engagement move it up or down a little, and usage rights and exclusivity add to it.'),
+       ('How much do Indian creators charge for a Reel?', 'In 2025 rate cards, 1K to 10K followers usually got ₹1,500 to ₹6,000 a Reel, and 10K to 100K followers ₹6,000 to ₹35,000. Your niche and engagement can move this a lot.'),
        ('Why does my audience’s country matter?', 'Brands pay different amounts in different markets. Budgets in India are usually lower than in the US or UK, so the tool adjusts for that.'),
        ('Should I quote the low or high number?', 'Start near the top of the range. It is easier to come down than to go up.'),
        ('Is this an official rate?', 'No. There is no official rate. It is a fair, explainable starting point to negotiate from.')]),
@@ -317,10 +325,75 @@ TOOLS = [
        ('Should I put my prices in it?', 'Many creators send prices separately, after a brand shows interest. You can turn prices off and keep the list of what you offer.'),
        ('How often should I update it?', 'Every month or two, or after a big jump in followers. Your details stay saved in this browser.'),
        ('Is my information uploaded?', 'No. It is saved only in this browser on this device.')]),
+
+ dict(slug='remove-background', apps=['instagram', 'youtube', 'tiktok', 'linkedin', 'x', 'facebook', 'whatsapp'], icon='cutout', cat='img', name='Remove background',
+  short='Cut out a person or product, free, at full size.',
+  title='Remove background from image free: full size, no sign-up, no upload',
+  h1='Remove the background from any photo.',
+  lede='Cut out a person, a product or a pet in seconds, at full size and with no watermark. Keep it see-through, put it on a colour or another photo, or blur the real background.',
+  steps=[('Add a photo', 'A person, a product, a pet or anything with a clear subject.'), ('Pick a new background', 'See-through, a colour, your own photo, or a soft blur of the real one.'), ('Download', 'A full-size PNG, or one trimmed close to the edges for thumbnails and stickers.')],
+  faq=[('Is it really free?', 'Yes, at full size and with no watermark. The cut-out runs on your device, so there is nothing for us to charge for.'),
+       ('Why does it download something the first time?', 'The cut-out is done by an AI model that runs in your browser. It downloads once (115 MB, or 25 MB for people only) and your browser keeps it for next time.'),
+       ('Is my photo uploaded?', 'No. The model comes to your device; your photo never leaves it.'),
+       ('Which models does it use?', 'BiRefNet lite (MIT licence) for anything, and MODNet (Apache 2.0) for people. Both are open models.'),
+       ('It is slow on my computer. Why?', 'Browsers with WebGPU (Chrome, Edge) use your graphics chip and take a second or two. Without it, it can take up to a minute. “A person” is quicker.')]),
+ dict(slug='video-compress', apps=['whatsapp', 'instagram', 'youtube', 'tiktok', 'linkedin', 'x', 'facebook'], icon='vshrink', cat='img', name='Shrink a video',
+  short='Make a video small enough for WhatsApp or email.',
+  title='Compress video free: shrink to 16 MB for WhatsApp or 25 MB for email, no upload',
+  h1='Make any video small enough to send.',
+  lede='Pick the size you need, like 16 MB for WhatsApp or 25 MB for email, and get a smaller MP4 that still looks good. Trim it and make the picture smaller in the same step.',
+  steps=[('Add a video', 'From your phone, camera or a screen recording.'), ('Pick a size', '16 MB, 25 MB, 50 MB, any size you type, or just the best look.'), ('Shrink and download', 'It plays through once while it shrinks, then saves an MP4.')],
+  faq=[('How does it hit the size?', 'It works out the bitrate from the size and length you want: megabytes × 8 ÷ seconds, minus room for the sound. Shorter clips and smaller pictures look better at the same size.'),
+       ('How long does it take?', 'As long as the part you keep. A 1-minute video takes about a minute. Keep the tab open.'),
+       ('Will it be MP4?', 'In Chrome, Edge and Safari, yes. Some browsers can only make WebM, and the tool says so.'),
+       ('Is my video uploaded?', 'No. It is shrunk on your device.')]),
+ dict(slug='content-calendar', apps=['instagram', 'tiktok', 'youtube', 'linkedin', 'x', 'threads', 'facebook'], icon='cal', cat='chk', name='Post planner',
+  short='Plan the week’s posts, drag them between days.',
+  title='Free content calendar and post planner for Instagram, TikTok and YouTube',
+  h1='Plan your week of posts in one place.',
+  lede='A simple weekly planner for creators: add post ideas, drag them onto days, track what is drafted and posted, and add the week to your phone calendar with reminders.',
+  steps=[('Add your ideas', 'A title, the app, the format and a caption if you have one.'), ('Drag them onto days', 'Set a time and a status: idea, drafted, ready or posted.'), ('Get reminders', 'Add the week to your phone calendar, with a reminder 15 minutes before each post.')],
+  faq=[('Where are my posts saved?', 'In this browser, on this device. Nothing is uploaded, so there is no account. Download the spreadsheet to keep a copy.'),
+       ('Can it post for me?', 'No. It plans and reminds you. Posting yourself also lets you use trending sounds and reply to early comments.'),
+       ('How do reminders work?', 'Tap “Add this week to my calendar”. Open the file and your phone or computer calendar adds each post with a reminder.'),
+       ('Can I use it on my phone?', 'Yes. Tap a post to change its day, time or status.')]),
+ dict(slug='auto-captions', apps=['instagram', 'tiktok', 'youtube', 'linkedin', 'facebook'], icon='cc', cat='img', name='Auto captions',
+  short='Word-by-word captions on your reel, made on your device.',
+  title='Auto captions for Reels, TikTok and Shorts: free, word by word, no watermark',
+  h1='Add captions that light up word by word.',
+  lede='Drop in a reel where you talk. It writes the captions for you, in English, Hindi, Telugu, Tamil and more, lets you fix any word, and burns them into your video in a bold style. Or download an .srt file.',
+  steps=[('Add your video', 'A reel, TikTok or Short where you speak.'), ('Make captions', 'Pick the language, or let it find it. Fix any word in the list.'), ('Style and download', 'Pick a style, the spoken-word colour and where they sit, then download the video or an .srt.')],
+  faq=[('Is it free with no watermark?', 'Yes. The captions are made on your device with an open speech model, so there is nothing to pay for and nothing added to your video.'),
+       ('Which languages work?', 'Most of them, including English, Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi and Bengali. Pick “Better” for anything but clear English.'),
+       ('Why does it download something?', 'The speech model (Whisper, by OpenAI, MIT licence) runs in your browser. It downloads once, 40 or 80 MB, and your browser keeps it.'),
+       ('Can I fix wrong words?', 'Yes. Every caption line is listed under the video. Type over any word and the preview updates.'),
+       ('What is an .srt file?', 'A plain captions file. YouTube, LinkedIn and Facebook let you upload it so viewers can turn captions on and off.'),
+       ('Is my video uploaded?', 'No. It never leaves your device.')]),
+ dict(slug='banner-maker', apps=['youtube', 'linkedin', 'x', 'facebook'], icon='banner', cat='img', name='Profile banner maker',
+  short='YouTube, LinkedIn, X and Facebook banners at the right size.',
+  title='YouTube banner, LinkedIn banner and X header maker: free, right size, safe areas shown',
+  h1='One banner, right for every app.',
+  lede='Make your YouTube channel art, LinkedIn banner, X header and Facebook cover at the exact size, with the safe area and your profile photo shown, so nothing important gets cut off.',
+  steps=[('Write your lines', 'Your name, what you make, and a small corner line like upload days.'), ('Pick a background', 'A colour, a gradient, a pattern or your own photo.'), ('Download', 'One banner, or all four sizes at once.')],
+  faq=[('What size is a YouTube banner?', '2560 × 1440 pixels. Only the middle 1546 × 423 shows on every device, so keep words and logos there.'),
+       ('What size is a LinkedIn banner?', '1584 × 396 pixels. Your profile photo covers the lower left on a computer.'),
+       ('What size is an X header?', '1500 × 500 pixels. Your photo covers the lower left, and phones cut a little from the top and bottom.'),
+       ('What size is a Facebook cover?', 'It shows at 820 × 312 on computers and 640 × 360 on phones. The tool makes it at twice the size, 1640 × 624, so it stays sharp.'),
+       ('Is my photo uploaded?', 'No. Everything is made on your device.')]),
+ dict(slug='collage-maker', apps=['instagram', 'facebook', 'whatsapp', 'x', 'threads'], icon='collage', cat='img', name='Photo collage maker',
+  short='2 to 9 photos in one post, with neat gaps.',
+  title='Photo collage maker for Instagram: free, 4:5 and story size, no watermark',
+  h1='Put several photos in one post.',
+  lede='Drop in 2 to 9 photos, pick a layout, and set the gaps, corners and background. Drag each photo to frame it, then download one sharp image at Instagram size.',
+  steps=[('Add your photos', 'Between 2 and 9. Layouts change with the number.'), ('Pick a layout', 'Set the gap, corners, background and size.'), ('Frame and download', 'Tap a photo to drag or zoom it, then download.')],
+  faq=[('What size is it?', '1080 × 1350 (4:5) for posts by default, or 1:1, 9:16 for stories, or 16:9.'),
+       ('Is there a watermark?', 'No.'),
+       ('Can I change the order?', 'Yes. Tap a photo, then use the arrows on it to swap it with the one next to it.'),
+       ('Are my photos uploaded?', 'No. The collage is made on your device.')]),
 ]
-ORDER = ['carousel-designer', 'video-vertical', 'reel-cover', 'fit-to-instagram', 'carousel-splitter', 'resize-all', 'compress-image', 'grid-maker', 'feed-preview',
-         'youtube-thumbnail', 'youtube-chapters', 'post-to-image', 'thread-splitter', 'linkedin-carousel', 'before-after', 'watermark',
-         'rate-calculator', 'media-kit', 'engagement-rate', 'safe-zones', 'ai-label-checker', 'character-counter', 'qr-code', 'whatsapp-link']
+ORDER = ['carousel-designer', 'auto-captions', 'remove-background', 'video-vertical', 'video-compress', 'reel-cover', 'fit-to-instagram', 'collage-maker', 'carousel-splitter', 'resize-all', 'compress-image', 'grid-maker', 'feed-preview',
+         'youtube-thumbnail', 'banner-maker', 'youtube-chapters', 'post-to-image', 'thread-splitter', 'linkedin-carousel', 'before-after', 'watermark',
+         'rate-calculator', 'media-kit', 'engagement-rate', 'safe-zones', 'ai-label-checker', 'character-counter', 'qr-code', 'whatsapp-link', 'content-calendar']
 TOOLS.sort(key=lambda t: ORDER.index(t['slug']))
 
 # X and Threads are the same kind of app (short text posts), so they share one page.
@@ -334,7 +407,7 @@ for t in TOOLS:
 del APPS['threads']
 # Every app gets a page. Tools made for that app come first, then common tools that also work there.
 PAGES = [a for a in APPS if a not in ('whatsapp', 'facebook')]  # not where creators publish, so no page of their own
-MADE = {'carousel-designer': ['instagram'], 'fit-to-instagram': ['instagram'], 'carousel-splitter': ['instagram'], 'grid-maker': ['instagram'], 'feed-preview': ['instagram'],
+MADE = {'carousel-designer': ['instagram'], 'banner-maker': ['youtube', 'linkedin', 'x'], 'collage-maker': ['instagram'], 'auto-captions': ['instagram', 'tiktok', 'youtube'], 'fit-to-instagram': ['instagram'], 'carousel-splitter': ['instagram'], 'grid-maker': ['instagram'], 'feed-preview': ['instagram'],
         'ai-label-checker': ['instagram'], 'safe-zones': ['instagram', 'tiktok', 'youtube'], 'reel-cover': ['instagram', 'tiktok'],
         'video-vertical': ['instagram', 'tiktok', 'youtube'], 'linkedin-carousel': ['linkedin'], 'thread-splitter': ['x'], 'post-to-image': ['x'],
         'youtube-thumbnail': ['youtube'], 'youtube-chapters': ['youtube']}
@@ -343,10 +416,6 @@ def home(t): return (t['made'] or [a for a in t['apps'] if a in PAGES] or PAGES)
 
 
 PLANNED = [
- ('auto-captions', 'Auto captions', 'Word-by-word captions burned into your reel, made on your device.'),
- ('remove-background', 'Remove background', 'Cut yourself or a product out of a photo for thumbnails and covers.'),
- ('video-compress', 'Shrink a video', 'Make a video small enough to send or upload, without it looking worse.'),
- ('content-calendar', 'Post planner', 'Plan the week’s posts across apps, saved in your browser.'),
 ]
 
 e = html.escape
@@ -378,8 +447,16 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{site}/assets/share.jpg">
+<meta property="og:image" content="{img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{alt}">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{img}">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="{up}assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}assets/icon-180.png">
@@ -402,16 +479,26 @@ FOOT = '''<footer class="foot"><div class="wrap">
 <script>document.addEventListener('click',e=>{{document.querySelectorAll('.bymenu[open]').forEach(d=>{{if(!d.contains(e.target))d.open=false}})}});document.addEventListener('keydown',e=>{{if(e.key==='Escape')document.querySelectorAll('.bymenu[open]').forEach(d=>d.open=false)}});</script>
 '''
 LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+def short_desc(s, n=158):
+    s = ' '.join(s.split())
+    if len(s) <= n: return s
+    cut = s[:n].rsplit(' ', 1)[0].rstrip(',;:')
+    return cut + '…'
 def crumbs(items):
     return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
+SHARE = []
+MODS = {}
 def write(path, out):
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    old = open(path, encoding='utf8').read() if os.path.exists(path) else None
+    if old != out: MODS[rel] = datetime.date.today().isoformat()
     open(path, 'w', encoding='utf8', newline='\n').write(out)
 
 def tool_page(t):
     src = open(os.path.join(ROOT, '_src', t['slug'] + '.html'), encoding='utf8').read()
     url = f'{SITE}/tools/{t["slug"]}/'
-    desc = t['lede'].replace('“', '"').replace('”', '"')
+    desc = short_desc(t['lede'].replace('“', '"').replace('”', '"'))
     ld = json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebApplication', 'name': t['name'], 'url': url, 'description': desc, 'applicationCategory': 'MultimediaApplication',
          'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
@@ -427,7 +514,9 @@ def tool_page(t):
         k = 'x' if a in SOLO else a
         return f'<span>{bsvg(k)}{e(SOLO.get(a) or APPS[a][0].split(" &")[0])}</span>'
     chips = ''.join(chip(a) for a in dict.fromkeys('x' if a == 'threads' and 'x' in t['apps'] else a for a in t['works']))
+    SHARE.append({'file': f"{t['slug']}/share.jpg", 'kick': APPS[home(t)][0] + ' tool', 'title': t['h1'], 'sub': t['short'], 'icon': ICONS[t['icon']], 'cat': t['cat']})
     out = HEAD.format(title=e(t['title']) + ' · Kazama Kit', desc=e(desc), url=url, site=SITE, up='../../', kit='../', ld=ld,
+                      img=f'{SITE}/tools/{t["slug"]}/share.jpg', alt=e(t['name'] + ' – free, runs on your device'),
                       nav=menu('../') + '<a class="pill hide-s" href="../">All tools</a>')
     out += f'''<main class="wrap">
 <section class="hero tool">
@@ -458,7 +547,9 @@ def app_page(a):
         {'@type': 'CollectionPage', 'name': title, 'url': url, 'description': desc,
          'hasPart': [{'@type': 'WebApplication', 'name': t['name'], 'url': f'{SITE}/tools/{t["slug"]}/'} for t in ts]},
         crumbs([('Kazama Kit', SITE + '/tools/'), (name + ' tools', url)])]}, ensure_ascii=False)
-    out = HEAD.format(title=e(title) + ' · Kazama Kit', desc=e(desc), url=url, site=SITE, up='../../', kit='../', ld=ld,
+    SHARE.append({'file': f'{a}/share.jpg', 'kick': 'Kazama Kit', 'title': f'Free {name} tools', 'sub': f'{len(for_app(a))} tools that run on your device. No sign-up.', 'app': a, 'icon': APPS[a][1], 'brand': BRAND[a]})
+    out = HEAD.format(title=e(title) + ' · Kazama Kit', desc=e(short_desc(desc)), url=url, site=SITE, up='../../', kit='../', ld=ld,
+                      img=f'{SITE}/tools/{a}/share.jpg', alt=e(f'Free {name} tools from Kazama Kit'),
                       nav=menu('../') + '<a class="pill hide-s" href="../">All tools</a>')
     out += f'''<main class="wrap">
 <section class="hero tool">
@@ -479,15 +570,17 @@ def app_page(a):
 
 def hub():
     url = SITE + '/tools/'
-    desc = ('Free tools for creators on Instagram, YouTube, TikTok, LinkedIn, X and Threads: turn videos vertical, make reel covers, '
-            'split carousels, check thumbnails, price brand deals and build a media kit. No sign-up, nothing uploaded.')
+    desc = ('Free tools for creators: auto captions, background remover, carousel designer, video to vertical, QR codes, '
+            'banners and more for Instagram, YouTube and TikTok. No sign-up, nothing uploaded.')
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Kazama Kit', 'url': url, 'description': desc,
         'publisher': {'@type': 'Organization', 'name': 'Kazama Studio', 'url': SITE + '/'},
         'hasPart': [{'@type': 'WebApplication', 'name': t['name'], 'url': f'{url}{t["slug"]}/'} for t in TOOLS]}, ensure_ascii=False)
     chips = ''.join(f'<button type="button" data-v="{k}">{n}</button>' for k, (n, _) in CATS.items())
     def key(t): return e((t['name'] + ' ' + t['short'] + ' ' + t['title'] + ' ' + ' '.join(APPS[a][0] for a in t['apps'])).lower())
     items = ''.join(card(t).replace('<li>', f'<li data-c="{t["cat"]}" data-k="{key(t)}">', 1) for t in TOOLS)
+    SHARE.append({'file': 'share.jpg', 'kick': 'Kazama Kit', 'title': 'Free tools for people who post', 'sub': f'{len(TOOLS)} tools for Instagram, YouTube, TikTok and more. Nothing uploaded.', 'icon': ICONS['deck'], 'cat': 'img'})
     out = HEAD.format(title='Kazama Kit: free tools for creators on Instagram, YouTube, TikTok and LinkedIn', desc=e(desc), url=url, site=SITE, up='../', kit='./', ld=ld,
+                      img=f'{SITE}/tools/share.jpg', alt='Kazama Kit: free tools for creators',
                       nav=menu('./'))
     out += f'''<main class="wrap">
 <section class="hero hub">
@@ -580,10 +673,15 @@ def catalog():
 GONE = ['caption-formatter', 'fancy-fonts', 'whatsapp-dp', 'profile-picture', 'facebook-cover'] + [a for a in ['instagram', 'whatsapp', 'youtube', 'linkedin', 'x', 'threads', 'tiktok', 'facebook'] if a not in PAGES]
 def sitemap():
     p = os.path.join(ROOT, '..', 'sitemap.xml'); s = open(p, encoding='utf8').read()
-    for g in GONE: s = s.replace(f'  <url><loc>{SITE}/tools/{g}/</loc></url>\n', '')
-    urls = [SITE + '/tools/'] + [f'{SITE}/tools/{a}/' for a in PAGES] + [f'{SITE}/tools/{t["slug"]}/' for t in TOOLS]
-    add = ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls if f'<loc>{u}</loc>' not in s)
+    lm_path = os.path.join(ROOT, '_lastmod.json')
+    lm = json.load(open(lm_path, encoding='utf8')) if os.path.exists(lm_path) else {}
+    lm.update(MODS); json.dump(lm, open(lm_path, 'w', encoding='utf8'), indent=0, sort_keys=True)
+    # drop every tools line, then add them back with dates
+    s = re.sub(r'  <url><loc>' + re.escape(SITE) + r'/tools/[^<]*</loc>(<lastmod>[^<]*</lastmod>)?</url>\n', '', s)
+    rows = [('index.html', SITE + '/tools/')] + [(f'{a}/index.html', f'{SITE}/tools/{a}/') for a in PAGES] + [(f'{t["slug"]}/index.html', f'{SITE}/tools/{t["slug"]}/') for t in TOOLS]
+    add = ''.join(f'  <url><loc>{u}</loc>' + (f'<lastmod>{lm[f]}</lastmod>' if f in lm else '') + '</url>\n' for f, u in rows)
     open(p, 'w', encoding='utf8', newline='\n').write(s.replace('</urlset>', add + '</urlset>'))
+    json.dump(SHARE, open(os.path.join(ROOT, '_share.json'), 'w', encoding='utf8'), ensure_ascii=False)
 
 if __name__ == '__main__':
     assert not set(APPS) & {t['slug'] for t in TOOLS}

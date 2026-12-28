@@ -13,7 +13,8 @@
       <div class="field" id="framef"><span>Frame from the video <b class="val" id="ftime"></b></span><input type="range" id="frame" min="0" max="1000" value="200"></div>
       <label class="field"><span>Title</span><textarea id="title" rows="2" maxlength="80">3 mistakes I made
 in my first year</textarea></label>
-      <div class="field"><span>Words look</span><div class="seg" id="look" data-v="box"><button type="button" data-v="box">White box</button><button type="button" data-v="mark">Highlight</button><button type="button" data-v="shadow">Plain</button></div></div>
+      <div class="field"><span>Words look</span><div class="seg" id="look" data-v="box"><button type="button" data-v="box">Box</button><button type="button" data-v="mark">Highlight</button><button type="button" data-v="shadow">Plain</button></div></div>
+      <div class="field"><span id="tcl">Box colour</span><div class="sw" id="tc"><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button><button type="button" data-c="#e6f21a" aria-label="Yellow" style="background:#e6f21a"></button><button type="button" data-c="#ff4d6d" aria-label="Pink" style="background:#ff4d6d"></button></div></div>
       <div class="field"><span>Where</span><div class="seg" id="pos" data-v="mid"><button type="button" data-v="top">Top</button><button type="button" data-v="mid">Middle</button><button type="button" data-v="bot">Bottom</button></div></div>
       <label class="field"><span>Text size <b class="val" id="tv"></b></span><input type="range" id="tsize" min="50" max="130" value="86"></label>
       <label class="field"><span>Photo zoom <b class="val" id="zv">100%</b></span><input type="range" id="zoom" min="100" max="250" value="100"></label>
@@ -40,7 +41,10 @@ in my first year</textarea></label>
 <script>
 const W=1080,H=1920,G0=H*.125,G1=H*.875;/* the profile grid shows the middle 3:4 */
 const cv=K.$('#cv'),x=cv.getContext('2d');let src=null,v=null,file=null,z=1,ox=0,oy=0;
-const look=K.seg(K.$('#look'),()=>later()),pos=K.seg(K.$('#pos'),()=>later());
+const DEF={box:'#ffffff',mark:'#e6f21a',shadow:'#ffffff'};let TC='#ffffff';
+const dark=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return .299*r+.587*g+.114*b<140};
+const tcc=K.colors(K.$('#tc'),{value:TC,on:v=>{TC=v;later()}});
+const look=K.seg(K.$('#look'),v=>{K.$('#tcl').textContent={box:'Box colour',mark:'Highlight colour',shadow:'Words colour'}[v];tcc.set(DEF[v]);later()}),pos=K.seg(K.$('#pos'),()=>later());
 K.drop(K.$('#drop'),{accept:'image/*,video/*,.mov,.mp4',onFiles:async([f])=>{const b=K.busy('Opening your file…');file=f;v=null;
   if(f.type.startsWith('video')||/\.(mov|mp4|m4v|webm)$/i.test(f.name)){try{v=await K.video(f,{muted:true})}catch{await b.done();K.toast('This video won’t open here. Try an MP4, or use a screenshot.');return}
     v.currentTime=v.duration*.2;await new Promise(r=>v.addEventListener('seeked',r,{once:true}));src=v}
@@ -51,9 +55,9 @@ function render(c,guides){const g=c.getContext('2d');c.width=W;c.height=H;const 
   ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy));g.imageSmoothingQuality='high';g.drawImage(src,(W-w)/2+ox,(H-h)/2+oy,w,h);
   const t=K.$('#title').value.trim();if(t){const fs=+K.$('#tsize').value,L=look.get();g.font=`800 ${fs}px "Inter Tight",system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';
     const lines=t.split('\n').flatMap(p=>KQ.wrap(g,p,W*.8)).filter(l=>l!==''),lh=fs*1.22,bh=lines.length*lh,top=pos.get()==='top'?G0+H*.06:pos.get()==='bot'?G1-H*.06-bh:(H-bh)/2;
-    if(L==='box'){const bw=Math.max(...lines.map(l=>g.measureText(l).width))+fs*1.2;g.fillStyle='#fff';g.shadowColor='#0004';g.shadowBlur=30;g.beginPath();g.roundRect((W-bw)/2,top-fs*.5,bw,bh+fs,fs*.4);g.fill();g.shadowColor='transparent'}
-    lines.forEach((l,i)=>{const y=top+lh*i+lh/2;if(L==='mark'){const lw=g.measureText(l).width+fs*.5;g.fillStyle='#e6f21a';g.beginPath();g.roundRect((W-lw)/2,y-lh*.48,lw,lh*.96,fs*.18);g.fill()}
-      if(L==='shadow'){g.shadowColor='#000a';g.shadowBlur=fs*.35;g.shadowOffsetY=fs*.04;g.fillStyle='#fff'}else g.fillStyle='#121212';g.fillText(l,W/2,y+fs*.04);g.shadowColor='transparent'})}
+    if(L==='box'){const bw=Math.max(...lines.map(l=>g.measureText(l).width))+fs*1.2;g.fillStyle=TC;g.shadowColor='#0004';g.shadowBlur=30;g.beginPath();g.roundRect((W-bw)/2,top-fs*.5,bw,bh+fs,fs*.4);g.fill();g.shadowColor='transparent'}
+    lines.forEach((l,i)=>{const y=top+lh*i+lh/2;if(L==='mark'){const lw=g.measureText(l).width+fs*.5;g.fillStyle=TC;g.beginPath();g.roundRect((W-lw)/2,y-lh*.48,lw,lh*.96,fs*.18);g.fill()}
+      if(L==='shadow'){g.shadowColor=dark(TC)?'#fff8':'#000a';g.shadowBlur=fs*.35;g.shadowOffsetY=fs*.04;g.fillStyle=TC}else g.fillStyle=dark(TC)?'#ffffff':'#121212';g.fillText(l,W/2,y+fs*.04);g.shadowColor='transparent'})}
   if(guides){g.fillStyle='#0000004d';g.fillRect(0,0,W,G0);g.fillRect(0,G1,W,H-G1);g.strokeStyle='#e6f21a';g.lineWidth=6;g.setLineDash([26,18]);g.strokeRect(3,G0,W-6,G1-G0);g.setLineDash([])}}
 function draw(){if(!src)return;render(cv,K.$('#guide').checked);const m=K.$('#mini'),mx=m.getContext('2d');mx.drawImage(cv,0,G0,W,G1-G0,0,0,300,400);
   if(K.$('#guide').checked){const [c]=K.canvas(1,1);render(c,false);mx.drawImage(c,0,G0,W,G1-G0,0,0,300,400)}

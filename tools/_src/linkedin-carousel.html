@@ -58,9 +58,7 @@ K.$('#pages').addEventListener('pointerdown',e=>{const li=e.target.closest('li')
 K.$('#pages').addEventListener('pointermove',e=>{if(from<0)return;K.$$('#pages li').forEach(l=>l.classList.remove('tgt'));const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('#pages li');if(t&&+t.dataset.i!==from)t.classList.add('tgt')});
 K.$('#pages').addEventListener('pointerup',e=>{if(from<0)return;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('#pages li'),f=from;from=-1;K.$$('#pages li').forEach(l=>l.classList.remove('lift','tgt'));
   if(t&&+t.dataset.i!==f){const [m]=items.splice(f,1);items.splice(+t.dataset.i,0,m);list()}});
-K.$('#sw').onclick=e=>{const b=e.target.closest('button');if(b){bg=b.dataset.c;mark();list()}};
-K.$('#pick').oninput=e=>{bg=e.target.value;mark();list()};
-const mark=()=>K.$$('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===bg));mark();
+K.colors(K.$('#sw'),{value:bg,on:v=>{bg=v;list()}});
 K.$('#nums').onchange=list;
 K.$('#make').onclick=async()=>{await document.fonts.load('700 32px "Inter Tight"');const b=K.busy('Making your PDF…'),pages=[];
   for(let i=0;i<items.length;i++){const [c]=K.canvas(1,1);render(items[i],i,c);const bl=await K.blob(c,'image/jpeg',.9);pages.push({jpeg:new Uint8Array(await bl.arrayBuffer()),w:c.width,h:c.height});b.set((i+1)/items.length);await new Promise(r=>setTimeout(r))}

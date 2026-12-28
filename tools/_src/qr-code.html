@@ -10,11 +10,26 @@
         <label class="check"><input type="checkbox" id="hid"> The network is hidden</label>
       </div>
       <div class="field" data-t="text" hidden><label class="lab" for="txt">Text</label><textarea id="txt" rows="3" placeholder="Anything: a note, an address, a code."></textarea></div>
+
+      <div class="field"><span>Pick a look <small>then change anything below</small></span><div class="looks" id="looks"></div></div>
+
       <div class="grid2">
-        <div class="field"><span>Dots</span><div class="seg" id="sty" data-v="square"><button type="button" data-v="square">Square</button><button type="button" data-v="dots">Round</button></div></div>
-        <div class="field"><span>Colours</span><div class="row"><label class="cpick"><input type="color" id="fg" value="#121212"> Dots</label><label class="cpick"><input type="color" id="bg" value="#ffffff"> Background</label></div></div>
+        <div class="field"><span>Dots</span><div class="seg" id="dot" data-v="square"><button type="button" data-v="square">Square</button><button type="button" data-v="round">Round</button><button type="button" data-v="fluid">Smooth</button><button type="button" data-v="diamond">Diamond</button><button type="button" data-v="bars">Lines</button></div></div>
+        <div class="field"><span>Corners</span><div class="seg" id="eye" data-v="square"><button type="button" data-v="square">Square</button><button type="button" data-v="rounded">Rounded</button><button type="button" data-v="circle">Circle</button><button type="button" data-v="leaf">Leaf</button></div></div>
       </div>
-      <label class="field"><span>Words under the code <small>(optional)</small></span><input id="lbl" type="text" maxlength="40" placeholder="Scan to see our menu"></label>
+      <div class="grid2">
+        <div class="field"><span>Dot colour</span><div class="sw" id="fgc"><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button><button type="button" data-c="#2364e0" aria-label="Blue" style="background:#2364e0"></button><button type="button" data-c="#c2185b" aria-label="Pink" style="background:#c2185b"></button><button type="button" data-c="#2f7a46" aria-label="Green" style="background:#2f7a46"></button></div>
+          <label class="check"><input type="checkbox" id="grad"> Blend into <input type="color" id="fg2" value="#e8572a" aria-label="Second colour"></label></div>
+        <div class="field"><span>Corner colour</span><div class="sw" id="eyc"><button type="button" data-c="same" class="same" aria-label="Same as the dots" title="Same as the dots"></button><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button><button type="button" data-c="#e8572a" aria-label="Orange" style="background:#e8572a"></button><button type="button" data-c="#6c4cf5" aria-label="Purple" style="background:#6c4cf5"></button></div></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><span>Code background</span><div class="sw" id="bgc"><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button><button type="button" data-c="#f4ecdc" aria-label="Cream" style="background:#f4ecdc"></button><button type="button" data-c="#fde2e8" aria-label="Pink" style="background:#fde2e8"></button><button type="button" data-c="#e3eefa" aria-label="Blue" style="background:#e3eefa"></button><button type="button" data-c="#ffe45c" aria-label="Yellow" style="background:#ffe45c"></button></div></div>
+        <div class="field"><span>Around the code</span><div class="sw" id="bdc"><button type="button" data-c="none" class="none" aria-label="Nothing" title="Nothing"></button><button type="button" data-c="g:#ffd3a5:#fd6585" aria-label="Sunset" style="background:linear-gradient(135deg,#ffd3a5,#fd6585)"></button><button type="button" data-c="g:#a1c4fd:#c2e9fb" aria-label="Sky" style="background:linear-gradient(135deg,#a1c4fd,#c2e9fb)"></button><button type="button" data-c="g:#d4fc79:#96e6a1" aria-label="Lime" style="background:linear-gradient(135deg,#d4fc79,#96e6a1)"></button><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button></div></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><span>Frame</span><div class="seg" id="frm" data-v="none"><button type="button" data-v="none">None</button><button type="button" data-v="bar">Scan me bar</button><button type="button" data-v="words">Words under</button></div></div>
+        <label class="field" id="lblf" hidden><span>Words</span><input id="lbl" type="text" maxlength="40" value="SCAN ME" placeholder="Scan to see our menu"></label>
+      </div>
       <div class="field"><span>Logo in the middle <small>(optional)</small></span><div class="row"><button class="btn ghost sm" id="logo" type="button">Add a logo</button><button class="btn ghost sm" id="nologo" type="button" hidden>Remove logo</button></div></div>
     </div>
     <div class="panel">
@@ -30,11 +45,18 @@
 </section>
 <style>
 .col{display:grid;gap:20px;align-content:start}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;align-items:end}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;align-items:start}
 @media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.cpick{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;padding:5px 12px 5px 5px;border-radius:99px;background:var(--soft);cursor:pointer}
-.cpick input{width:30px;height:30px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer}
-.cpick input::-webkit-color-swatch-wrapper{padding:0}.cpick input::-webkit-color-swatch{border-radius:50%;border:1px solid #0002}
+.grid2 .seg{flex-wrap:wrap}
+.looks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.looks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.looks button{padding:0;border:0;background:none;border-radius:14px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s,transform .15s;display:grid;gap:4px;font-size:11.5px;font-weight:600;color:var(--mut)}
+.looks button:active{transform:scale(.95)}
+.looks canvas{width:100%;height:auto;aspect-ratio:1;border-radius:12px;box-shadow:0 0 0 1px #1212121a}
+.looks [aria-pressed=true]{outline-color:var(--ink)}.looks [aria-pressed=true] span{color:var(--ink)}
+.sw .same{background:conic-gradient(var(--ink) 0 50%,#fff 0)}
+.sw .none{background:#fff;position:relative;overflow:hidden}.sw .none::after{content:"";position:absolute;left:50%;top:-10%;width:2px;height:120%;background:#c62828;rotate:45deg}
+.check input[type=color]{width:28px;height:28px;margin-left:4px}
 .qrbox{background:var(--soft) repeating-conic-gradient(#e7e7e4 0 25%,#f1f1ef 0 50%) 0 0/22px 22px;border-radius:18px;padding:16px;display:grid;place-items:center}
 .qrbox canvas{width:100%;max-width:290px;height:auto;border-radius:10px;box-shadow:0 10px 30px -14px #0006;transition:opacity .25s}
 .qrbox canvas.off{opacity:.2}
@@ -44,32 +66,105 @@
 <script src="../kit.js"></script>
 <script src="../kit-qr.js"></script>
 <script>
-const cv=K.$('#cv');let logo=null,data='';
-const type=K.seg(K.$('#type'),v=>{K.$$('[data-t]').forEach(el=>el.hidden=el.dataset.t!==v);up()}),sty=K.seg(K.$('#sty'),()=>up()),sec=K.seg(K.$('#sec'),()=>up());
+/* Looks: each one sets every option below; people can change anything after. */
+const LOOKS=[
+  {n:'Classic',dot:'square',eye:'square',fg:'#121212',fg2:null,eyc:'same',bg:'#ffffff',bd:'none'},
+  {n:'Soft',dot:'fluid',eye:'rounded',fg:'#2b2d42',fg2:null,eyc:'same',bg:'#ffffff',bd:'g:#ffd3a5:#fd6585'},
+  {n:'Ocean',dot:'round',eye:'circle',fg:'#0a84ff',fg2:'#5e5ce6',eyc:'same',bg:'#ffffff',bd:'g:#a1c4fd:#c2e9fb'},
+  {n:'Candy',dot:'round',eye:'leaf',fg:'#e8173f',fg2:'#e86a00',eyc:'same',bg:'#fff5f7',bd:'none'},
+  {n:'Garden',dot:'bars',eye:'rounded',fg:'#1f5135',fg2:null,eyc:'#c4461d',bg:'#f4f1e6',bd:'g:#d4fc79:#96e6a1'},
+  {n:'Night',dot:'fluid',eye:'circle',fg:'#121212',fg2:null,eyc:'#d8461b',bg:'#ffffff',bd:'#121212'},
+  {n:'Bold',dot:'square',eye:'leaf',fg:'#121212',fg2:null,eyc:'same',bg:'#ffe45c',bd:'none'},
+  {n:'Gem',dot:'diamond',eye:'leaf',fg:'#5b3be0',fg2:'#c2185b',eyc:'same',bg:'#ffffff',bd:'none'}];
+const cv=K.$('#cv');let logo=null,data='',S={dot:'square',eye:'square',fg:'#121212',fg2:null,eyc:'same',bg:'#ffffff',bd:'none',frm:'none'};
+const type=K.seg(K.$('#type'),v=>{K.$$('[data-t]').forEach(el=>el.hidden=el.dataset.t!==v);up()}),sec=K.seg(K.$('#sec'),()=>up());
+const dot=K.seg(K.$('#dot'),v=>{S.dot=v;mine()}),eye=K.seg(K.$('#eye'),v=>{S.eye=v;mine()});
+const frm=K.seg(K.$('#frm'),v=>{S.frm=v;K.$('#lblf').hidden=v==='none';const l=K.$('#lbl');if(v==='words'&&l.value==='SCAN ME')l.value='Scan to see our menu';if(v==='bar'&&!l.value.trim())l.value='SCAN ME';up()});
+const fgc=K.colors(K.$('#fgc'),{value:S.fg,on:v=>{S.fg=v;mine()}}),eyc=K.colors(K.$('#eyc'),{value:'same',on:v=>{S.eyc=v;mine()}});
+const bgc=K.colors(K.$('#bgc'),{value:S.bg,on:v=>{S.bg=v;mine()}}),bdc=K.colors(K.$('#bdc'),{value:'none',photo:true,on:v=>{S.bd=v;mine()}});
+K.$('#grad').onchange=e=>{S.fg2=e.target.checked?K.$('#fg2').value:null;mine()};
+K.$('#fg2').oninput=e=>{K.$('#grad').checked=true;S.fg2=e.target.value;mine()};
+
 const esc=s=>s.replace(/([\\;,:"])/g,'\\$1');
 function value(){const t=type.get();
   if(t==='url'){let u=K.$('#url').value.trim();if(!u)return'';if(!/^[a-z][\w+.-]*:/i.test(u))u='https://'+u;return u}
   if(t==='wifi'){const s=K.$('#ssid').value;if(!s)return'';const p=sec.get();return`WIFI:T:${p};S:${esc(s)};${p==='nopass'?'':'P:'+esc(K.$('#pw').value)+';'}${K.$('#hid').checked?'H:true;':''};`}
   return K.$('#txt').value.trim()}
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
-async function render(c,S){const fg=K.$('#fg').value,bg=K.$('#bg').value,lab=K.$('#lbl').value.trim(),x=c.getContext('2d');
-  const q=KQ.encode(data||'https://kazamastudio.github.io/tools/',logo?'H':'M'),extra=lab?Math.round(S*.12):0;c.width=S;c.height=S+extra;
-  x.fillStyle=bg;x.fillRect(0,0,S,S+extra);KQ.draw(x,q,0,0,S,{fg,bg,style:sty.get()});
-  if(logo){const n=q.size+8,m=S/n,box=Math.round(q.size*.24)*m,o=(S-box)/2;x.fillStyle=bg;x.beginPath();x.roundRect(o-m*.6,o-m*.6,box+m*1.2,box+m*1.2,m*1.6);x.fill();
-    const k=Math.min(box/logo.width,box/logo.height),w=logo.width*k,h=logo.height*k;x.drawImage(logo,(S-w)/2,(S-h)/2,w,h)}
-  if(lab){await document.fonts.load(`700 ${Math.round(S*.055)}px "Inter Tight"`);x.fillStyle=fg;x.textAlign='center';x.font=`700 ${Math.round(S*.055)}px "Inter Tight",system-ui,sans-serif`;x.fillText(lab,S/2,S+extra*.45,S*.9)}
-  return q}
-const up=K.frame(async()=>{data=value();const q=await render(cv,900);cv.classList.toggle('off',!data);K.$('#png').disabled=K.$('#svg').disabled=!data;
-  const fg=K.$('#fg').value,bg=K.$('#bg').value,a=lum(fg),b=lum(bg),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05),w=K.$('#warn');
-  if(a>b){w.textContent='Dots lighter than the background can fail on some phones. Use dark dots on a light background.';w.className='note bad'}
-  else if(r<3){w.textContent='The colours are too close. Some phones won’t read it. Make the dots darker.';w.className='note bad'}
+const ratio=(a,b)=>{const A=lum(a),B=lum(b);return(Math.max(A,B)+.05)/(Math.min(A,B)+.05)};
+
+/* Shapes are SVG path strings in module units, so one drawing makes both the PNG and the SVG. */
+const f=v=>+v.toFixed(3);
+function rr(x,y,w,h,[a,b,c,d]){return`M${f(x+a)} ${f(y)}H${f(x+w-b)}${b?`A${b} ${b} 0 0 1 ${f(x+w)} ${f(y+b)}`:''}V${f(y+h-c)}${c?`A${c} ${c} 0 0 1 ${f(x+w-c)} ${f(y+h)}`:''}H${f(x+d)}${d?`A${d} ${d} 0 0 1 ${f(x)} ${f(y+h-d)}`:''}V${f(y+a)}${a?`A${a} ${a} 0 0 1 ${f(x+a)} ${f(y)}`:''}Z`}
+const circ=(cx,cy,r)=>`M${f(cx-r)} ${f(cy)}a${r} ${r} 0 1 0 ${f(2*r)} 0a${r} ${r} 0 1 0 ${f(-2*r)} 0Z`;
+/* alignment squares (version 2 and up) must keep their shape or scanners can't find them */
+function aligns(q){const v=q.version,N=q.size;if(v<2)return[];const n=Math.floor(v/7)+2,step=v===32?26:Math.ceil((N-13)/(2*n-2))*2,pos=[6];for(let i=n-2;i>=0;i--)pos.push(N-7-i*step);
+  const out=[];for(const ay of pos)for(const ax of pos){if((ax<9&&ay<9)||(ax>N-10&&ay<9)||(ax<9&&ay>N-10))continue;out.push([ax-2,ay-2])}return out}
+function paths(q,o,skip){const N=q.size,AL=aligns(q),inAl=(x,y)=>AL.some(([ax,ay])=>x>=ax&&x<ax+5&&y>=ay&&y<ay+5),isEye=(x,y)=>(x<7&&y<7)||(x>=N-7&&y<7)||(x<7&&y>=N-7)||inAl(x,y),on=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&q.dark(x,y)&&!isEye(x,y)&&!skip(x,y);
+  let d='';
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(!on(x,y))continue;const X=x+o,Y=y+o;
+    if(S.dot==='square')d+=`M${X} ${Y}h1v1h-1Z`;
+    else if(S.dot==='round')d+=circ(X+.5,Y+.5,.45);
+    else if(S.dot==='diamond')d+=`M${X+.5} ${f(Y-.02)}L${f(X+1.02)} ${Y+.5}L${X+.5} ${f(Y+1.02)}L${f(X-.02)} ${Y+.5}Z`;
+    else if(S.dot==='bars'){const u=on(x,y-1),dn=on(x,y+1);d+=rr(X+.1,Y-(u?.01:0),.8,1+(u?.01:0)+(dn?.01:0),[u?0:.4,u?0:.4,dn?0:.4,dn?0:.4])}
+    else{const l=on(x-1,y),r=on(x+1,y),u=on(x,y-1),dn=on(x,y+1),R=.5;d+=rr(X-.005,Y-.005,1.01,1.01,[!l&&!u?R:0,!r&&!u?R:0,!r&&!dn?R:0,!l&&!dn?R:0])}}
+  let e='';for(const[ex,ey]of[[0,0],[N-7,0],[0,N-7]]){const X=ex+o,Y=ey+o;
+    if(S.eye==='square')e+=rr(X,Y,7,7,[0,0,0,0])+rr(X+1,Y+1,5,5,[0,0,0,0])+rr(X+2,Y+2,3,3,[0,0,0,0]);
+    else if(S.eye==='rounded')e+=rr(X,Y,7,7,[2.2,2.2,2.2,2.2])+rr(X+1,Y+1,5,5,[1.3,1.3,1.3,1.3])+rr(X+2,Y+2,3,3,[.9,.9,.9,.9]);
+    else if(S.eye==='circle')e+=circ(X+3.5,Y+3.5,3.5)+circ(X+3.5,Y+3.5,2.5)+circ(X+3.5,Y+3.5,1.5);
+    else e+=rr(X,Y,7,7,[3,0,3,0])+rr(X+1,Y+1,5,5,[2.2,0,2.2,0])+rr(X+2,Y+2,3,3,[1.4,0,1.4,0])}
+  for(const[ax,ay]of AL){const X=ax+o,Y=ay+o,r=S.eye==='square'?0:S.eye==='circle'?2.5:1.4,r2=S.eye==='square'?0:S.eye==='circle'?1.5:.8;
+    if(S.eye==='circle')e+=circ(X+2.5,Y+2.5,2.5)+circ(X+2.5,Y+2.5,1.5)+circ(X+2.5,Y+2.5,.6);
+    else e+=rr(X,Y,5,5,[r,r,r,r])+rr(X+1,Y+1,3,3,[r2,r2,r2,r2])+rr(X+2,Y+2,1,1,[0,0,0,0])}
+  return{d,e}}
+
+/* layout in pixels for a width W: the card (code background) holds the code and the frame */
+function layout(W,q){const hasBd=S.bd!=='none',mar=hasBd?Math.round(W*.08):0,card=W-2*mar,lab=K.$('#lbl').value.trim(),bar=S.frm==='bar'&&!!lab,words=S.frm==='words'&&!!lab;
+  const extra=bar?Math.round(card*.16):words?Math.round(card*.12):0,n=q.size+8,m=card/n;
+  return{W,H:W+extra,mar,card,cardH:card+extra,m,n,lab,bar,words,extra,rad:hasBd||bar?Math.round(W*.05):0}}
+function grad(x,x0,y0,s,c1,c2){if(!c2)return c1;const g=x.createLinearGradient(x0,y0,x0+s,y0+s);g.addColorStop(0,c1);g.addColorStop(1,c2);return g}
+async function render(c,W,q,small){const L=layout(W,q),x=c.getContext('2d');c.width=L.W;c.height=L.H;x.clearRect(0,0,L.W,L.H);
+  if(S.bd==='photo'&&bdc.img)K.cover(x,bdc.img,0,0,L.W,L.H);
+  else if(S.bd.startsWith('g:')){const[,a,b]=S.bd.split(':'),g=x.createLinearGradient(0,0,L.W,L.H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,L.W,L.H)}
+  else if(S.bd!=='none'){x.fillStyle=S.bd==='photo'?'#121212':S.bd;x.fillRect(0,0,L.W,L.H)}
+  x.save();if(S.bd!=='none'){x.shadowColor='#0000003d';x.shadowBlur=W*.05;x.shadowOffsetY=W*.015}
+  x.fillStyle=S.bg;x.beginPath();x.roundRect(L.mar,L.mar,L.card,L.cardH,L.rad);x.fill();x.restore();
+  const box=logo?Math.round(q.size*.24):0,lo=(q.size-box)/2,skip=logo?(cx,cy)=>cx+1>lo-.3&&cx<lo+box+.3&&cy+1>lo-.3&&cy<lo+box+.3:()=>false;
+  const P=paths(q,4,skip);x.save();x.translate(L.mar,L.mar);x.scale(L.m,L.m);
+  x.fillStyle=grad(x,0,0,L.n,S.fg,S.fg2);x.fill(new Path2D(P.d));
+  x.fillStyle=S.eyc==='same'?grad(x,0,0,L.n,S.fg,S.fg2):S.eyc;x.fill(new Path2D(P.e),'evenodd');x.restore();
+  if(logo){const bx=box*L.m,o=L.mar+(L.card-bx)/2,k=Math.min(bx/logo.width,bx/logo.height)*.92,w=logo.width*k,h=logo.height*k;x.drawImage(logo,o+(bx-w)/2,o+(bx-h)/2,w,h)}
+  if(L.bar||L.words){if(!small)await document.fonts.load(`800 ${Math.round(W*.06)}px "Inter Tight"`);const by=L.mar+L.card-L.m*1.5;
+    if(L.bar){const fs=Math.round(L.card*.06),bw=L.card-L.m*8,bh=L.extra*.72;x.fillStyle=grad(x,L.mar,by,L.card,S.fg,S.fg2);x.beginPath();x.roundRect(L.mar+L.m*4,by,bw,bh,bh/2);x.fill();x.fillStyle=S.bg;x.font=`800 ${fs}px "Inter Tight",system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.letterSpacing=(fs*.06)+'px';x.fillText(L.lab,L.mar+L.card/2,by+bh/2+fs*.04,bw*.88);x.letterSpacing='0px'}
+    else{const fs=Math.round(L.card*.055);x.fillStyle=S.fg;x.font=`700 ${fs}px "Inter Tight",system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(L.lab,L.mar+L.card/2,by+L.extra*.42,L.card*.9)}}
+  return L}
+function svgOut(q){const L=layout(1000,q),P=paths(q,4,()=>false),s=L.m,lab=L.lab.replace(/[<>&"]/g,''),g=S.fg2?`<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${S.fg}"/><stop offset="1" stop-color="${S.fg2}"/></linearGradient>`:'',dc=S.fg2?'url(#g)':S.fg,ec=S.eyc==='same'?dc:S.eyc;
+  let bd='',defs=g;if(S.bd.startsWith('g:')){const[,a,b]=S.bd.split(':');defs+=`<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;bd=`<rect width="${L.W}" height="${L.H}" fill="url(#b)"/>`}else if(S.bd!=='none'&&S.bd!=='photo')bd=`<rect width="${L.W}" height="${L.H}" fill="${S.bd}"/>`;
+  const card=`<rect x="${L.mar}" y="${L.mar}" width="${L.card}" height="${L.cardH}" rx="${L.rad}" fill="${S.bg}"/>`,by=L.mar+L.card-s*1.5;
+  let fr='';if(L.bar){const bh=L.extra*.72,fs=f(L.card*.06);fr=`<rect x="${f(L.mar+s*4)}" y="${f(by)}" width="${f(L.card-s*8)}" height="${f(bh)}" rx="${f(bh/2)}" fill="${dc}"/><text x="${L.mar+L.card/2}" y="${f(by+bh/2)}" fill="${S.bg}" font-family="Inter Tight, Arial, sans-serif" font-weight="800" font-size="${fs}" text-anchor="middle" dominant-baseline="central" letter-spacing="${f(fs*.06)}">${lab}</text>`}
+  else if(L.words)fr=`<text x="${L.mar+L.card/2}" y="${f(by+L.extra*.42)}" fill="${S.fg}" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="${f(L.card*.055)}" text-anchor="middle" dominant-baseline="central">${lab}</text>`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${L.W} ${L.H}">${defs?`<defs>${defs}</defs>`:''}${bd}${card}<g transform="translate(${L.mar} ${L.mar}) scale(${f(s)})"><path fill="${dc}" d="${P.d}"/><path fill="${ec}" fill-rule="evenodd" d="${P.e}"/></g>${fr}</svg>`}
+
+/* look previews, drawn with a sample code */
+const sample=KQ.encode('https://kazamastudio.github.io','M');
+K.$('#looks').innerHTML=LOOKS.map((l,i)=>`<button type="button" data-i="${i}" aria-label="${l.n} look"><canvas></canvas><span>${l.n}</span></button>`).join('');
+async function previews(){const keep={...S},hadLogo=logo;logo=null;S.frm='none';for(const[i,l]of LOOKS.entries()){Object.assign(S,l);await render(K.$(`#looks [data-i="${i}"] canvas`),180,sample,true)}Object.assign(S,keep);logo=hadLogo}
+function mine(){K.$$('#looks button').forEach(b=>b.setAttribute('aria-pressed',false));up()}
+function use(i){const l=LOOKS[i];Object.assign(S,l);dot.set(l.dot,false);eye.set(l.eye,false);fgc.set(l.fg,false);eyc.set(l.eyc,false);bgc.set(l.bg,false);bdc.set(l.bd,false);
+  K.$('#grad').checked=!!l.fg2;if(l.fg2)K.$('#fg2').value=l.fg2;K.$$('#looks button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));up()}
+K.$('#looks').onclick=e=>{const b=e.target.closest('button');if(b)use(+b.dataset.i)};
+
+const up=K.frame(async()=>{data=value();const q=KQ.encode(data||'https://kazamastudio.github.io/tools/',logo?'H':'M');await render(cv,900,q);cv.classList.toggle('off',!data);K.$('#png').disabled=K.$('#svg').disabled=!data;
+  const cols=[S.fg,S.fg2,S.eyc==='same'?null:S.eyc].filter(Boolean),w=K.$('#warn'),worst=Math.min(...cols.map(c=>ratio(c,S.bg))),light=cols.some(c=>lum(c)>lum(S.bg));
+  if(light){w.textContent='Dots lighter than the code background can fail on some phones. Use dark dots on a light background.';w.className='note bad'}
+  else if(worst<3){w.textContent='The colours are too close. Some phones won’t read it. Make the dots darker or the background lighter.';w.className='note bad'}
   else{w.className='note';w.textContent=data?(logo?'The logo covers part of the code, so it uses extra error correction. Keep the logo simple.':`${q.size} × ${q.size} squares. ${data.length>300?'That’s a lot of data: print it at least 4 cm wide.':''}`):'Type a link to make your code.'}});
-['url','ssid','pw','hid','txt','fg','bg','lbl'].forEach(id=>K.$('#'+id).addEventListener('input',up));
+['url','ssid','pw','hid','txt','lbl'].forEach(id=>K.$('#'+id).addEventListener('input',up));
 const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
 K.$('#logo').onclick=()=>inp.click();
 inp.onchange=async()=>{if(!inp.files[0])return;logo=await K.bitmap(inp.files[0]);inp.value='';K.$('#nologo').hidden=false;K.$('#logo').textContent='Change logo';up()};
 K.$('#nologo').onclick=()=>{logo=null;K.$('#nologo').hidden=true;K.$('#logo').textContent='Add a logo';up()};
-K.$('#png').onclick=async()=>{const [c]=K.canvas(1,1);await render(c,1400);K.save(await K.blob(c,'image/png'),'qr-code.png');K.toast('Downloaded')};
-K.$('#svg').onclick=()=>{const q=KQ.encode(data,logo?'H':'M');K.save(new Blob([KQ.svg(q,{fg:K.$('#fg').value,bg:K.$('#bg').value})],{type:'image/svg+xml'}),'qr-code.svg');K.toast(logo||K.$('#lbl').value.trim()?'Downloaded. The SVG is the code only, without the logo or words.':'Downloaded')};
-up();
+K.$('#png').onclick=async()=>{const [c]=K.canvas(1,1);await render(c,1500,KQ.encode(data,logo?'H':'M'));K.save(await K.blob(c,'image/png'),'qr-code.png');K.toast('Downloaded')};
+K.$('#svg').onclick=()=>{const q=KQ.encode(data,logo?'H':'M');K.save(new Blob([svgOut(q)],{type:'image/svg+xml'}),'qr-code.svg');K.toast(logo||S.bd==='photo'?'Downloaded. The SVG has the code, colours and frame, without the logo or photo.':'Downloaded')};
+document.fonts.load('800 40px "Inter Tight"').finally(async()=>{await previews();use(0)});
 </script>

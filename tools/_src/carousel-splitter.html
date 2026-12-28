@@ -19,7 +19,7 @@
       <label class="field"><span>Zoom <b class="val" id="zv">100%</b></span><input type="range" id="zoom" min="100" max="300" value="100"></label>
       <div class="field"><span>Moving</span><div class="seg" id="link" data-v="all"><button type="button" data-v="all">All slides together</button><button type="button" data-v="one">One slide at a time</button></div>
         <p class="note" id="lnote">Seams stay perfectly lined up.</p></div>
-      <div class="field"><span>Background</span><div class="seg" id="edge" data-v="auto"><button type="button" data-v="auto">Match</button><button type="button" data-v="#ffffff">White</button><button type="button" data-v="#121212">Black</button></div></div>
+      <div class="field"><span>Background</span><div class="sw" id="edge"><button type="button" data-c="auto" class="auto" title="Match the image" aria-label="Match the image"></button><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button><button type="button" data-c="#f4ecdc" aria-label="Cream" style="background:#f4ecdc"></button></div></div>
       <label class="check"><input type="checkbox" id="arrow"> Add a small swipe arrow to slide 1</label>
       <div class="acts">
         <button class="btn" id="dl" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download slides (.zip)</button>
@@ -57,7 +57,7 @@
 /* One big picture laid across n slides. Moving "all together" shifts the whole picture, so seams stay exact.
    "One at a time" gives the picked slide its own extra shift. */
 let it=null,n=3,z=1,ox=0,oy=0,d=[],sel=-1;
-const shape=K.seg(K.$('#shape'),()=>{fresh();draw()}),mode=K.seg(K.$('#mode'),()=>{reset();draw()}),edge=K.seg(K.$('#edge'),draw);
+const shape=K.seg(K.$('#shape'),()=>{fresh();draw()}),mode=K.seg(K.$('#mode'),()=>{reset();draw()}),edge=K.colors(K.$('#edge'),{value:'auto',on:()=>draw()});
 const link=K.seg(K.$('#link'),v=>{sel=v==='one'?Math.max(sel,0):-1;K.$('#lnote').textContent=v==='one'?'Tap a slide, then drag to move just that one. Seams may no longer match.':'Seams stay perfectly lined up.';draw()});
 const dims=()=>shape.get()==='45'?[1080,1350]:[1080,1080];
 const best=()=>{const [w,h]=dims();return Math.max(2,Math.min(20,Math.round((it.bm.width/it.bm.height)/(w/h))))};

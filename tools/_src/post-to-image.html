@@ -13,7 +13,7 @@
       <div class="field"><span>Profile photo</span><div class="row"><button class="btn ghost sm" id="av" type="button">Add a photo</button><label class="check"><input type="checkbox" id="date"> Show today’s date</label></div></div>
       <div class="field"><span>Card</span><div class="seg" id="th" data-v="light"><button type="button" data-v="light">Light</button><button type="button" data-v="dim">Dim</button><button type="button" data-v="dark">Dark</button></div></div>
       <div class="field"><span>Background</span><div class="sw" id="sw">
-        <button type="button" data-c="#f1f1ef" aria-label="Soft grey" style="background:#f1f1ef"></button><button type="button" data-c="#a9d3f2" aria-label="Blue" style="background:#a9d3f2"></button><button type="button" data-c="#e6f21a" aria-label="Yellow" style="background:#e6f21a"></button><button type="button" data-c="#beff96" aria-label="Green" style="background:#beff96"></button><button type="button" data-c="#ffc2dc" aria-label="Pink" style="background:#ffc2dc"></button><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button><input type="color" id="pick" value="#f4ecdc" aria-label="Pick any colour"></div></div>
+        <button type="button" data-c="#f1f1ef" aria-label="Soft grey" style="background:#f1f1ef"></button><button type="button" data-c="#a9d3f2" aria-label="Blue" style="background:#a9d3f2"></button><button type="button" data-c="#e6f21a" aria-label="Yellow" style="background:#e6f21a"></button><button type="button" data-c="#beff96" aria-label="Green" style="background:#beff96"></button><button type="button" data-c="#ffc2dc" aria-label="Pink" style="background:#ffc2dc"></button><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button><input type="color" value="#f4ecdc"></div></div>
       <div class="field"><span>Size</span><div class="seg" id="size" data-v="45"><button type="button" data-v="45">4:5 <small>post</small></button><button type="button" data-v="11">1:1</button><button type="button" data-v="916">9:16 <small>story</small></button></div></div>
       <div class="acts"><button class="btn" id="dl" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download PNG</button></div>
     </div>
@@ -33,7 +33,7 @@ const FF='"Inter Tight",system-ui,"Segoe UI",Roboto,"Apple Color Emoji","Segoe U
 let bg='#a9d3f2',av=null;
 const th=K.seg(K.$('#th'),()=>later()),size=K.seg(K.$('#size'),()=>later());
 const slides=()=>K.$('#txt').value.split(/\n\s*-{3,}\s*\n/).map(s=>s.trim()).filter(Boolean);let cur=0;
-function render(c,i=cur){const all=slides(),n=all.length||1;i=Math.min(i,n-1);const [W,H]=S[size.get()],x=c.getContext('2d'),t=TH[th.get()];c.width=W;c.height=H;x.fillStyle=bg;x.fillRect(0,0,W,H);
+function render(c,i=cur){const all=slides(),n=all.length||1;i=Math.min(i,n-1);const [W,H]=S[size.get()],x=c.getContext('2d'),t=TH[th.get()];c.width=W;c.height=H;if(bg==='photo'&&bgc.img){K.cover(x,bgc.img,0,0,W,H)}else{x.fillStyle=bg;x.fillRect(0,0,W,H)}
   const cw=W*.86,p=cw*.075,inner=cw-2*p,a=cw*.115,txt=all[i]||' ',dt=K.$('#date').checked;
   let f=58,lines,lh;for(;f>=26;f-=2){x.font=`500 ${f}px ${FF}`;lines=KQ.wrap(x,txt,inner);lh=f*1.32;if(a+p*.6+lines.length*lh+(dt?f*1.6:0)+2*p<=H*.84)break}
   const ch=2*p+a+p*.6+lines.length*lh+(dt?f*.6+30:0),cx=(W-cw)/2,cy=(H-ch)/2;
@@ -49,9 +49,7 @@ const later=K.frame(async()=>{await document.fonts.load(`500 40px "Inter Tight"`
   const s=slides()[cur]||'';K.$('#cnt').textContent=`${K.xlen(s)} / 280 on X · ${K.chars(s)} / 500 on Threads${n>1?' · this slide':''}`});
 K.$('#prev').onclick=()=>{cur=Math.max(0,cur-1);later()};K.$('#next').onclick=()=>{cur=Math.min((slides().length||1)-1,cur+1);later()};
 ['txt','nm','hd','date'].forEach(id=>K.$('#'+id).addEventListener('input',later));
-K.$('#sw').onclick=e=>{const b=e.target.closest('button');if(b){bg=b.dataset.c;mk();later()}};
-K.$('#pick').oninput=e=>{bg=e.target.value;mk();later()};
-const mk=()=>K.$$('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===bg));mk();
+const bgc=K.colors(K.$('#sw'),{value:bg,photo:true,on:v=>{bg=v;later()}});
 const inp=document.createElement('input');inp.type='file';inp.accept='image/*';K.$('#av').onclick=()=>inp.click();
 inp.onchange=async()=>{if(inp.files[0]){av=await K.bitmap(inp.files[0]);K.$('#av').textContent='Change photo';inp.value='';later()}};
 K.$('#dl').onclick=async()=>{const n=slides().length||1;if(n>1){K.zipWith(slides().map((_,i)=>({name:`slide-${i+1}.png`,make:()=>{const [c]=K.canvas(1,1);render(c,i);return K.blob(c,'image/png')}})),'post-slides.zip','Making your slides…');return}

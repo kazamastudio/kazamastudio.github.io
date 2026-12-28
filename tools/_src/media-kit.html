@@ -58,8 +58,7 @@ if(d.photo){const im=new Image();im.onload=()=>{photo=im;later()};im.src=d.photo
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}};
 document.querySelector('.form').addEventListener('input',e=>{const el=e.target;if(el.dataset.k)d[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;
   const r=el.closest('.prow');if(r)d.p[+r.dataset.i]=[...r.querySelectorAll('select,input')].map(x=>x.value);save();later()});
-K.$('#sw').onclick=e=>{const b=e.target.closest('button');if(b){d.acc=b.dataset.c;save();mk();later()}};
-const mk=()=>K.$$('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===d.acc));mk();
+K.colors(K.$('#sw'),{value:d.acc,on:v=>{d.acc=v;save();later()}});
 const inp=document.createElement('input');inp.type='file';inp.accept='image/*';K.$('#photo').onclick=()=>inp.click();
 inp.onchange=async()=>{if(!inp.files[0])return;const bm=await K.bitmap(inp.files[0]),[c,x]=K.canvas(480,480);K.cover(x,bm,0,0,480,480);d.photo=c.toDataURL('image/jpeg',.85);photo=c;save();inp.value='';later()};
 const num=s=>{const v=parseFloat(String(s).replace(/[,\s]/g,'').replace(/k$/i,'e3').replace(/m$/i,'e6'));if(!isFinite(v)||v<=0)return'';return v>=1e6?(v/1e6).toFixed(v<1e7?1:0).replace(/\.0$/,'')+'M':v>=1e3?(v/1e3).toFixed(v<1e5?1:0).replace(/\.0$/,'')+'K':String(Math.round(v))};

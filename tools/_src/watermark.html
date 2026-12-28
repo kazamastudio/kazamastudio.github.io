@@ -16,7 +16,7 @@
         <button type="button" data-p="tile" class="tile">Repeat across</button></div></div>
       <label class="field"><span>Size <b class="val" id="sv"></b></span><input type="range" id="size" min="3" max="40" value="12"></label>
       <label class="field"><span>See-through <b class="val" id="ov"></b></span><input type="range" id="op" min="10" max="100" value="60"></label>
-      <div class="field" id="colf"><span>Colour</span><div class="seg" id="col" data-v="#ffffff"><button type="button" data-v="#ffffff">White</button><button type="button" data-v="#121212">Black</button></div></div>
+      <div class="field" id="colf"><span>Colour</span><div class="sw" id="col"><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button><button type="button" data-c="#e6f21a" aria-label="Yellow" style="background:#e6f21a"></button></div></div>
       <label class="check"><input type="checkbox" id="shadow" checked> Soft shadow, so it shows on any photo</label>
       <div class="acts">
         <button class="btn" id="one" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
@@ -42,7 +42,7 @@
 <script>
 let items=[],cur=0,logo=null,pos='br';
 const cv=K.$('#cv');
-const kind=K.seg(K.$('#kind'),v=>{K.$('#textf').hidden=v!=='text';K.$('#logof').hidden=v!=='logo';K.$('#colf').hidden=v!=='text';draw()}),col=K.seg(K.$('#col'),()=>draw());
+const kind=K.seg(K.$('#kind'),v=>{K.$('#textf').hidden=v!=='text';K.$('#logof').hidden=v!=='logo';K.$('#colf').hidden=v!=='text';draw()}),col=K.colors(K.$('#col'),{value:'#ffffff',on:()=>draw()});
 const dz=K.drop(K.$('#drop'),{multiple:true,onFiles:async fs=>{const b=K.busy(fs.length>1?`Getting ${fs.length} photos ready…`:'Getting your photo ready…');
   for(let i=0;i<fs.length;i++){items.push({f:fs[i],bm:await K.bitmap(fs[i]),url:URL.createObjectURL(fs[i])});b.set((i+1)/fs.length)}
   await document.fonts.load('700 40px "Inter Tight"');await b.done();K.$('#drop').hidden=true;K.show(K.$('#work'));cur=items.length-fs.length;thumbs();draw()}});
@@ -59,7 +59,7 @@ function render(it,c){const bm=it.bm,k=Math.min(1,4000/Math.max(bm.width,bm.heig
   if(isT){if(!txt)return;const f=Math.max(10,W*s*.32);x.font=`700 ${f}px "Inter Tight",system-ui,sans-serif`;mw=x.measureText(txt).width;mh=f;
     if(mw>W*.9){const r=W*.9/mw;x.font=`700 ${f*r}px "Inter Tight",system-ui,sans-serif`;mw*=r;mh*=r}}
   else{if(!logo)return;mw=W*s*1.4;mh=mw*logo.height/logo.width;if(mh>H*.6){mh=H*.6;mw=mh*logo.width/logo.height}}
-  x.globalAlpha=+K.$('#op').value/100;if(K.$('#shadow').checked){x.shadowColor=isT&&col.get()==='#121212'?'#ffffff66':'#00000066';x.shadowBlur=Math.max(4,mh*.18);x.shadowOffsetY=mh*.03}
+  x.globalAlpha=+K.$('#op').value/100;if(K.$('#shadow').checked){x.shadowColor=isT&&(h=>{const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)<140})(col.get())?'#ffffff66':'#00000066';x.shadowBlur=Math.max(4,mh*.18);x.shadowOffsetY=mh*.03}
   const put=(cx,cy)=>{if(isT){x.fillStyle=col.get();x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy)}else x.drawImage(logo,cx-mw/2,cy-mh/2,mw,mh)};
   if(pos==='tile'){x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/7);const gx=mw*1.7,gy=mh*3.4,R=Math.hypot(W,H)/2;for(let yy=-R,r=0;yy<R+gy;yy+=gy,r++)for(let xx=-R-(r%2)*gx/2;xx<R+gx;xx+=gx)put(xx,yy);x.restore()}
   else{const h=pos[1],v=pos[0],cx=h==='l'?m+mw/2:h==='r'?W-m-mw/2:W/2,cy=v==='t'?m+mh/2:v==='b'?H-m-mh/2:H/2;put(cx,cy)}

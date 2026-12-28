@@ -61,8 +61,7 @@ let hit=-1;
 [['#cv',0],['#cv2',1]].forEach(([sel,ci])=>{const c=K.$(sel);K.drag(c,{start:e=>{const r=c.getBoundingClientRect(),k=c.width/r.width,px=(e.clientX-r.left)*k,py=(e.clientY-r.top)*k;
   const p=panels().find(([x,y,w,h,,cc])=>cc===ci&&px>=x&&px<=x+w&&py>=y&&py<=y+h);hit=p?p[4]:-1;return hit>=0},
   move:(dx,dy)=>{const k=c.width/c.getBoundingClientRect().width;st[hit].x+=dx*k;st[hit].y+=dy*k;later()}})});
-K.$('#sw').onclick=e=>{const b=e.target.closest('button');if(b){bg=b.dataset.c;mk();draw()}};
-const mk=()=>K.$$('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===bg));mk();
+K.colors(K.$('#sw'),{value:bg,on:v=>{bg=v;draw()}});
 K.$('#sw0').onclick=()=>pickers[0].pick();K.$('#sw1').onclick=()=>pickers[1].pick();
 K.$('#flip').onclick=()=>{[im[0],im[1]]=[im[1],im[0]];[st[0],st[1]]=[st[1],st[0]];const a=K.$('#z0').value;K.$('#z0').value=K.$('#z1').value;K.$('#z1').value=a;draw()};
 const blobOf=ci=>{const [c]=K.canvas(1,1);render(ci,c);return K.blob(c,'image/jpeg',.93)};

@@ -19,7 +19,8 @@
         <div class="meter"><i id="mk"></i></div><div class="ticks" id="ticks"></div></div>
       <p class="note" id="how"></p>
       <div class="acts"><button class="btn ghost" id="copy" type="button" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy for my media kit</button></div>
-      <p class="note">These bands are rough guides. Small accounts usually score higher than big ones, so compare yourself with accounts your size.</p>
+      <p class="note" id="vs"></p>
+      <p class="note">Typical rates come from 2025 studies (Socialinsider, Rival IQ, HypeAuditor). Small accounts always score higher than big ones, so you are only compared with accounts your size.</p>
     </div>
   </div>
 </section>
@@ -40,23 +41,37 @@
 </style>
 <script src="../kit.js"></script>
 <script>
-/* band edges in %: [low/average, average/good, good/very high] */
-const B={fol:[1,3,6],views:[2,5,10]},NAMES=['Low','Average','Good','Very high'];
+/* Typical (median) engagement for each app, from 2025 studies.
+   By followers: per post, (likes + comments + shares + saves) ÷ followers, for accounts under 10K, 10K–100K, 100K–1M and 1M+.
+   By views: interactions ÷ views (or impressions on LinkedIn), one typical number per app.
+   Sources: Socialinsider 2026 benchmarks (2025 data), Rival IQ 2025, HypeAuditor State of Influencer Marketing 2025. */
+const MED={
+  instagram:{fol:[2.2,1.1,.75,.55],views:3.5},
+  tiktok:{fol:[9,6,3.5,2.5],views:4.2},
+  youtube:{fol:[3,1.5,1,.6],views:3.5},
+  x:{fol:[.6,.3,.15,.1],views:1.5},
+  linkedin:{fol:[3,1.8,1,.7],views:5.2},
+  facebook:{fol:[.8,.35,.18,.12],views:2}};
+const TIER=['under 10K','10K to 100K','100K to 1M','over 1M'],NAMES=['Low','Average','Good','Very high'];
+/* bands around the typical number: under half is low, half to 1.5× average, 1.5× to 3× good, over 3× very high */
+const EDGE=[.5,1.5,3];
 const app=K.seg(K.$('#app'),()=>up()),by=K.seg(K.$('#by'),v=>{K.$('#ff').hidden=v!=='fol';K.$('#vf').hidden=v!=='views';up()});
 const n=id=>{const v=parseFloat(K.$('#'+id).value.replace(/[,\s_]/g,'').replace(/k$/i,'e3').replace(/m$/i,'e6'));return isFinite(v)&&v>0?v:0};
-const fmt=v=>v>=10?v.toFixed(1):v.toFixed(2);
+const fmt=v=>v>=10?v.toFixed(1):v.toFixed(2),f1=v=>v>=10?v.toFixed(0):v>=1?v.toFixed(1):v.toFixed(2);
 let line='';
 function up(){const a=app.get();K.$('#svf').hidden=a!=='instagram'&&a!=='tiktok';
-  const b=by.get(),base=b==='fol'?n('fol'):n('views'),posts=Math.max(1,n('posts')),act=n('likes')+n('com')+n('sh')+(K.$('#svf').hidden?0:n('sv'));
-  const e=B[b];K.$('#ticks').innerHTML=`<span>0–${e[0]}%</span><span>${e[0]}–${e[1]}%</span><span>${e[1]}–${e[2]}%</span><span>${e[2]}%+</span>`;
+  const b=by.get(),fol=n('fol'),base=b==='fol'?fol:n('views'),posts=Math.max(1,n('posts')),act=n('likes')+n('com')+n('sh')+(K.$('#svf').hidden?0:n('sv'));
+  const ti=fol<1e4?0:fol<1e5?1:fol<1e6?2:3,m=b==='fol'?MED[a].fol[ti]:MED[a].views,e=EDGE.map(k=>m*k);
+  K.$('#ticks').innerHTML=`<span>0–${f1(e[0])}%</span><span>${f1(e[0])}–${f1(e[1])}%</span><span>${f1(e[1])}–${f1(e[2])}%</span><span>${f1(e[2])}%+</span>`;
+  const nm={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',x:'X',linkedin:'LinkedIn',facebook:'Facebook'}[a];
+  K.$('#vs').textContent=b==='fol'?(fol?`Typical for ${nm} accounts with ${TIER[ti]} followers: about ${f1(m)}%.`:''):`Typical for ${nm} by ${a==='linkedin'?'impressions':'views'}: about ${f1(m)}%.`;
   const mk=K.$('#mk'),band=K.$('#band');
   if(!base||!act){K.$('#pct').textContent='–';band.className='band';band.textContent=base?'Add likes and comments':'Add your numbers';mk.classList.remove('on');K.$('#copy').disabled=true;
     K.$('#how').textContent=b==='fol'?'(likes + comments + shares + saves) ÷ posts ÷ followers × 100':'(likes + comments + shares + saves) ÷ views × 100';return}
   const r=b==='fol'?act/posts/base*100:act/base*100,i=r<e[0]?0:r<e[1]?1:r<e[2]?2:3;
   K.$('#pct').textContent=fmt(r)+'%';band.className='band b'+i;band.textContent=NAMES[i];
   const lo=[0,...e][i],hi=[...e,e[2]*2][i];mk.style.left=Math.min(99,(i+Math.min(1,(r-lo)/(hi-lo)))*25)+'%';mk.classList.add('on');
-  const per=Math.round(act/posts);K.$('#how').textContent=`About ${per.toLocaleString()} interactions per post${b==='views'?` from ${base.toLocaleString()} views`:''}.`;
-  const nm={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',x:'X',linkedin:'LinkedIn',facebook:'Facebook'}[a];
+  const per=Math.round(act/posts),x=r/m;K.$('#how').textContent=`About ${per.toLocaleString()} interactions per post${b==='views'?` from ${base.toLocaleString()} views`:''}. That is ${x>=1?`${x.toFixed(1)}× the typical rate`:`${Math.round(x*100)}% of the typical rate`} for accounts your size.`;
   line=`${nm} engagement rate: ${fmt(r)}% ${b==='fol'?'by followers':'by views'}${posts>1?`, average of my last ${posts} posts`:''}.`;K.$('#copy').disabled=false}
 ['fol','views','posts','likes','com','sh','sv'].forEach(id=>K.$('#'+id).addEventListener('input',up));
 K.$('#copy').onclick=()=>K.copy(line,'Copied');

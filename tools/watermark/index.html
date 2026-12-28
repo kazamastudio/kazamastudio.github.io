@@ -12,8 +12,16 @@
 <meta property="og:url" content="https://kazamastudio.github.io/tools/watermark/">
 <meta property="og:title" content="Add a watermark to photos: your name or logo, many at once · Kazama Kit">
 <meta property="og:description" content="Add your handle or logo to one photo or a whole batch, in a corner or across the picture, so your work is always credited.">
-<meta property="og:image" content="https://kazamastudio.github.io/assets/share.jpg">
+<meta property="og:image" content="https://kazamastudio.github.io/tools/watermark/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Watermark photos – free, runs on your device">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Add a watermark to photos: your name or logo, many at once · Kazama Kit">
+<meta name="twitter:description" content="Add your handle or logo to one photo or a whole batch, in a corner or across the picture, so your work is always credited.">
+<meta name="twitter:image" content="https://kazamastudio.github.io/tools/watermark/share.jpg">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/icon-180.png">
@@ -54,7 +62,7 @@
         <button type="button" data-p="tile" class="tile">Repeat across</button></div></div>
       <label class="field"><span>Size <b class="val" id="sv"></b></span><input type="range" id="size" min="3" max="40" value="12"></label>
       <label class="field"><span>See-through <b class="val" id="ov"></b></span><input type="range" id="op" min="10" max="100" value="60"></label>
-      <div class="field" id="colf"><span>Colour</span><div class="seg" id="col" data-v="#ffffff"><button type="button" data-v="#ffffff">White</button><button type="button" data-v="#121212">Black</button></div></div>
+      <div class="field" id="colf"><span>Colour</span><div class="sw" id="col"><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button><button type="button" data-c="#e6f21a" aria-label="Yellow" style="background:#e6f21a"></button></div></div>
       <label class="check"><input type="checkbox" id="shadow" checked> Soft shadow, so it shows on any photo</label>
       <div class="acts">
         <button class="btn" id="one" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
@@ -80,7 +88,7 @@
 <script>
 let items=[],cur=0,logo=null,pos='br';
 const cv=K.$('#cv');
-const kind=K.seg(K.$('#kind'),v=>{K.$('#textf').hidden=v!=='text';K.$('#logof').hidden=v!=='logo';K.$('#colf').hidden=v!=='text';draw()}),col=K.seg(K.$('#col'),()=>draw());
+const kind=K.seg(K.$('#kind'),v=>{K.$('#textf').hidden=v!=='text';K.$('#logof').hidden=v!=='logo';K.$('#colf').hidden=v!=='text';draw()}),col=K.colors(K.$('#col'),{value:'#ffffff',on:()=>draw()});
 const dz=K.drop(K.$('#drop'),{multiple:true,onFiles:async fs=>{const b=K.busy(fs.length>1?`Getting ${fs.length} photos ready…`:'Getting your photo ready…');
   for(let i=0;i<fs.length;i++){items.push({f:fs[i],bm:await K.bitmap(fs[i]),url:URL.createObjectURL(fs[i])});b.set((i+1)/fs.length)}
   await document.fonts.load('700 40px "Inter Tight"');await b.done();K.$('#drop').hidden=true;K.show(K.$('#work'));cur=items.length-fs.length;thumbs();draw()}});
@@ -97,7 +105,7 @@ function render(it,c){const bm=it.bm,k=Math.min(1,4000/Math.max(bm.width,bm.heig
   if(isT){if(!txt)return;const f=Math.max(10,W*s*.32);x.font=`700 ${f}px "Inter Tight",system-ui,sans-serif`;mw=x.measureText(txt).width;mh=f;
     if(mw>W*.9){const r=W*.9/mw;x.font=`700 ${f*r}px "Inter Tight",system-ui,sans-serif`;mw*=r;mh*=r}}
   else{if(!logo)return;mw=W*s*1.4;mh=mw*logo.height/logo.width;if(mh>H*.6){mh=H*.6;mw=mh*logo.width/logo.height}}
-  x.globalAlpha=+K.$('#op').value/100;if(K.$('#shadow').checked){x.shadowColor=isT&&col.get()==='#121212'?'#ffffff66':'#00000066';x.shadowBlur=Math.max(4,mh*.18);x.shadowOffsetY=mh*.03}
+  x.globalAlpha=+K.$('#op').value/100;if(K.$('#shadow').checked){x.shadowColor=isT&&(h=>{const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)<140})(col.get())?'#ffffff66':'#00000066';x.shadowBlur=Math.max(4,mh*.18);x.shadowOffsetY=mh*.03}
   const put=(cx,cy)=>{if(isT){x.fillStyle=col.get();x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy)}else x.drawImage(logo,cx-mw/2,cy-mh/2,mw,mh)};
   if(pos==='tile'){x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/7);const gx=mw*1.7,gy=mh*3.4,R=Math.hypot(W,H)/2;for(let yy=-R,r=0;yy<R+gy;yy+=gy,r++)for(let xx=-R-(r%2)*gx/2;xx<R+gx;xx+=gx)put(xx,yy);x.restore()}
   else{const h=pos[1],v=pos[0],cx=h==='l'?m+mw/2:h==='r'?W-m-mw/2:W/2,cy=v==='t'?m+mh/2:v==='b'?H-m-mh/2:H/2;put(cx,cy)}
@@ -115,7 +123,7 @@ draw();
 </script>
 <section class="sec"><h2>How it works</h2><ol class="steps"><li><b>Add photos</b><p>One or a whole batch.</p></li><li><b>Make your mark</b><p>Your name, handle or logo. Pick where it goes and how strong.</p></li><li><b>Download</b><p>One photo, or all of them in a zip, at full size.</p></li></ol></section>
 <section class="sec"><h2>Questions</h2><div class="faq"><details><summary>Where should a watermark go?</summary><p>A corner is calm and still credits you. Repeat across is best for previews you send clients before they pay.</p></details><details><summary>Will it lower the quality?</summary><p>No. Photos are saved at full size, up to 4000 pixels.</p></details><details><summary>Are my photos uploaded?</summary><p>No. The mark is added on your device.</p></details></div></section>
-<section class="sec"><h2>More tools</h2><ul class="cards"><li><a href="../resize-all/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2"/><path d="M12 3h9v9M21 3l-8 8"/></svg></span><b>Resize for every app</b><span>One image, every size: posts, stories, banners, thumbnails.</span></a></li><li><a href="../compress-image/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><b>Make photos smaller</b><span>Shrink photos for WhatsApp, email, forms and websites.</span></a></li><li><a href="../before-after/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="M7 10v4M17 10l-2 2 2 2"/></svg></span><b>Before and after</b><span>Two photos into one clean before and after post.</span></a></li></ul></section>
+<section class="sec"><h2>More tools</h2><ul class="cards"><li><a href="../remove-background/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5a3.5 3.5 0 1 0 7 0"/><path d="M6 21v-3.5A4.5 4.5 0 0 1 10.5 13h3a4.5 4.5 0 0 1 4.5 4.5V21"/><path d="M3 3h2M3 3v2M21 3h-2M21 3v2M3 21h2M3 21v-2M21 21h-2M21 21v-2"/></svg></span><b>Remove background</b><span>Cut out a person or product, free, at full size.</span></a></li><li><a href="../video-compress/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/><path d="M8 2.5 12 4l4-1.5M8 21.5l4-1.5 4 1.5"/></svg></span><b>Shrink a video</b><span>Make a video small enough for WhatsApp or email.</span></a></li><li><a href="../collage-maker/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M11 3v18M11 12h10"/></svg></span><b>Photo collage maker</b><span>2 to 9 photos in one post, with neat gaps.</span></a></li></ul></section>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="made"><img src="../../assets/gubbi-laptop.svg" alt="" width="40" height="40"><span>Made by <a href="../../">Kazama Studio</a>, a tiny studio that makes small websites and hand-drawn art.</span></div>

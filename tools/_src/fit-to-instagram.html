@@ -9,13 +9,13 @@
     <div class="panel">
       <div class="field"><span>Size</span><div class="seg" id="size" data-v="45">
         <button type="button" data-v="45">4:5 <small>feed</small></button><button type="button" data-v="11">1:1 <small>square</small></button><button type="button" data-v="916">9:16 <small>story</small></button><button type="button" data-v="191">1.91:1 <small>wide</small></button></div></div>
-      <div class="field"><span>Edges</span><div class="seg" id="fill" data-v="blur"><button type="button" data-v="blur">Blurred photo</button><button type="button" data-v="color">Colour</button></div></div>
-      <div class="field" id="colors" hidden><span>Edge colour</span><div class="sw" id="sw">
-        <button type="button" data-c="auto" title="Match the photo" aria-label="Match the photo" style="background:conic-gradient(#e5383b,#ffb703,#2a9d8f,#4361ee,#e5383b)"></button>
+      <div class="field"><span>Edges</span><div class="seg" id="fill" data-v="blur"><button type="button" data-v="blur">Blurred photo</button><button type="button" data-v="color">Colour or photo</button></div></div>
+      <div class="field" id="colors" hidden><span>Edge colour or photo</span><div class="sw" id="sw">
+        <button type="button" data-c="auto" title="Match the photo" aria-label="Match the photo" class="auto"></button>
         <button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button>
         <button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button>
         <button type="button" data-c="#f4ecdc" aria-label="Cream" style="background:#f4ecdc"></button>
-        <input type="color" id="pick" value="#a9d3f2" aria-label="Pick any colour"></div></div>
+        <input type="color" value="#a9d3f2"></div></div>
       <label class="field"><span>Zoom this photo <b class="val" id="zv">100%</b></span><input type="range" id="zoom" min="100" max="250" value="100"></label>
       <label class="field"><span>Space around the photo</span><input type="range" id="pad" min="0" max="18" value="0"></label>
       <div class="field"><span>Save as</span><div class="seg" id="fmt" data-v="jpg"><button type="button" data-v="jpg">JPG</button><button type="button" data-v="png">PNG</button></div></div>
@@ -52,9 +52,7 @@ K.$('#zoom').oninput=e=>{items[cur].z=e.target.value/100;K.$('#zv').textContent=
 K.$('#rst').onclick=()=>{Object.assign(items[cur],{z:1,x:0,y:0});sync();draw()};
 const later=K.frame(()=>draw());
 K.drag(cv,{move:(dx,dy)=>{const it=items[cur],f=cv.width/cv.getBoundingClientRect().width;it.x+=dx*f;it.y+=dy*f;later()}});
-K.$('#sw').onclick=e=>{const b=e.target.closest('button');if(b){edge=b.dataset.c;mark();draw()}};
-K.$('#pick').oninput=e=>{edge=e.target.value;mark();draw()};
-const mark=()=>K.$$('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===edge));mark();
+const ec=K.colors(K.$('#sw'),{value:edge,photo:true,on:v=>{edge=v;draw()}});
 K.$('#pad').oninput=draw;
 function render(it,c){
   const [W,H]=SIZES[size.get()],x=c.getContext('2d'),src=it.bm,p=+K.$('#pad').value/100;c.width=W;c.height=H;
@@ -62,7 +60,8 @@ function render(it,c){
     const [s,sx]=K.canvas(27,Math.round(27*H/W));sx.imageSmoothingQuality='high';K.cover(sx,src,0,0,s.width,s.height);
     const [m,mx]=K.canvas(108,Math.round(108*H/W));mx.imageSmoothingQuality='high';mx.drawImage(s,0,0,m.width,m.height);
     x.imageSmoothingQuality='high';x.drawImage(m,-W*.08,-H*.08,W*1.16,H*1.16);x.fillStyle='#00000014';x.fillRect(0,0,W,H);
-  }else{x.fillStyle=edge==='auto'?K.average(src):edge;x.fillRect(0,0,W,H)}
+  }else if(edge==='photo'&&ec.img)K.cover(x,ec.img,0,0,W,H);
+  else{x.fillStyle=edge==='auto'||edge==='photo'?K.average(src):edge;x.fillRect(0,0,W,H)}
   const bw=W*(1-2*p),bh=H*(1-2*p),k=Math.min(bw/src.width,bh/src.height)*it.z,w=src.width*k,h=src.height*k,ix=(W-w)/2+it.x,iy=(H-h)/2+it.y;
   if(p>0&&it.z===1&&!it.x&&!it.y){x.save();x.shadowColor='#0000003a';x.shadowBlur=W*.03;x.shadowOffsetY=W*.01;x.fillRect(ix,iy,w,h);x.restore()}
   x.save();x.beginPath();x.rect(W*p,H*p,bw,bh);x.clip();

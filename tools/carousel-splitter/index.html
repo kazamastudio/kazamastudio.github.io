@@ -12,8 +12,16 @@
 <meta property="og:url" content="https://kazamastudio.github.io/tools/carousel-splitter/">
 <meta property="og:title" content="Panorama carousel splitter for Instagram (seamless slides) · Kazama Kit">
 <meta property="og:description" content="Cut a panorama or a long design into slides that line up perfectly when people swipe.">
-<meta property="og:image" content="https://kazamastudio.github.io/assets/share.jpg">
+<meta property="og:image" content="https://kazamastudio.github.io/tools/carousel-splitter/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Panorama carousel – free, runs on your device">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Panorama carousel splitter for Instagram (seamless slides) · Kazama Kit">
+<meta name="twitter:description" content="Cut a panorama or a long design into slides that line up perfectly when people swipe.">
+<meta name="twitter:image" content="https://kazamastudio.github.io/tools/carousel-splitter/share.jpg">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/icon-180.png">
@@ -57,7 +65,7 @@
       <label class="field"><span>Zoom <b class="val" id="zv">100%</b></span><input type="range" id="zoom" min="100" max="300" value="100"></label>
       <div class="field"><span>Moving</span><div class="seg" id="link" data-v="all"><button type="button" data-v="all">All slides together</button><button type="button" data-v="one">One slide at a time</button></div>
         <p class="note" id="lnote">Seams stay perfectly lined up.</p></div>
-      <div class="field"><span>Background</span><div class="seg" id="edge" data-v="auto"><button type="button" data-v="auto">Match</button><button type="button" data-v="#ffffff">White</button><button type="button" data-v="#121212">Black</button></div></div>
+      <div class="field"><span>Background</span><div class="sw" id="edge"><button type="button" data-c="auto" class="auto" title="Match the image" aria-label="Match the image"></button><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button><button type="button" data-c="#f4ecdc" aria-label="Cream" style="background:#f4ecdc"></button></div></div>
       <label class="check"><input type="checkbox" id="arrow"> Add a small swipe arrow to slide 1</label>
       <div class="acts">
         <button class="btn" id="dl" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download slides (.zip)</button>
@@ -95,7 +103,7 @@
 /* One big picture laid across n slides. Moving "all together" shifts the whole picture, so seams stay exact.
    "One at a time" gives the picked slide its own extra shift. */
 let it=null,n=3,z=1,ox=0,oy=0,d=[],sel=-1;
-const shape=K.seg(K.$('#shape'),()=>{fresh();draw()}),mode=K.seg(K.$('#mode'),()=>{reset();draw()}),edge=K.seg(K.$('#edge'),draw);
+const shape=K.seg(K.$('#shape'),()=>{fresh();draw()}),mode=K.seg(K.$('#mode'),()=>{reset();draw()}),edge=K.colors(K.$('#edge'),{value:'auto',on:()=>draw()});
 const link=K.seg(K.$('#link'),v=>{sel=v==='one'?Math.max(sel,0):-1;K.$('#lnote').textContent=v==='one'?'Tap a slide, then drag to move just that one. Seams may no longer match.':'Seams stay perfectly lined up.';draw()});
 const dims=()=>shape.get()==='45'?[1080,1350]:[1080,1080];
 const best=()=>{const [w,h]=dims();return Math.max(2,Math.min(20,Math.round((it.bm.width/it.bm.height)/(w/h))))};
@@ -139,7 +147,7 @@ K.$('#clear').onclick=()=>{it=null;K.$('#work').hidden=true;K.$('#drop').hidden=
 </script>
 <section class="sec"><h2>How it works</h2><ol class="steps"><li><b>Add a wide image</b><p>A panorama, a long banner or a design you made.</p></li><li><b>Arrange it</b><p>Pick the number of slides, then drag and zoom. Move one slide on its own if you like.</p></li><li><b>Post in order</b><p>Download the numbered slides and add them to one post, 1 first.</p></li></ol></section>
 <section class="sec"><h2>Questions</h2><div class="faq"><details><summary>How many slides can a carousel have?</summary><p>Instagram allows up to 20 photos in one carousel post.</p></details><details><summary>Why do my slides not line up?</summary><p>Every slide must be the same shape and cut at the exact edge of the last one. This tool does both for you.</p></details><details><summary>Which shape should I pick?</summary><p>4:5 fills the most screen. 1:1 is safe if your image is not very tall.</p></details><details><summary>Can I move just one slide?</summary><p>Yes. Choose One slide at a time, tap a slide and drag it. The seam with its neighbours may stop matching, so check the swipe preview.</p></details><details><summary>Are my images uploaded?</summary><p>No. The cutting happens on your device.</p></details></div></section>
-<section class="sec"><h2>More tools</h2><ul class="cards"><li><a href="../carousel-designer/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="12" height="14" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2V16M7 12h5M7 15.5h3"/></svg></span><b>Carousel designer</b><span>Design a carousel from ready layouts, themes and fonts.</span></a></li><li><a href="../video-vertical/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M3 8v8M21 8v8M10.5 9.5v5l4-2.5z"/></svg></span><b>Video to vertical</b><span>Turn a landscape clip into a 9:16 Reel, Short or TikTok.</span></a></li><li><a href="../reel-cover/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 10h6M9 13h4"/></svg></span><b>Reel cover maker</b><span>Pick your best frame, add a title, check it on your grid.</span></a></li></ul></section>
+<section class="sec"><h2>More tools</h2><ul class="cards"><li><a href="../carousel-designer/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="12" height="14" rx="2"/><path d="M8 3.5h10.5a2 2 0 0 1 2 2V16M7 12h5M7 15.5h3"/></svg></span><b>Carousel designer</b><span>Design a carousel from ready layouts, themes and fonts.</span></a></li><li><a href="../auto-captions/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10.5 10.2a2.5 2.5 0 1 0 0 3.6M17.5 10.2a2.5 2.5 0 1 0 0 3.6"/></svg></span><b>Auto captions</b><span>Word-by-word captions on your reel, made on your device.</span></a></li><li><a href="../remove-background/"><span class="i c-img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5a3.5 3.5 0 1 0 7 0"/><path d="M6 21v-3.5A4.5 4.5 0 0 1 10.5 13h3a4.5 4.5 0 0 1 4.5 4.5V21"/><path d="M3 3h2M3 3v2M21 3h-2M21 3v2M3 21h2M3 21v-2M21 21h-2M21 21v-2"/></svg></span><b>Remove background</b><span>Cut out a person or product, free, at full size.</span></a></li></ul></section>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="made"><img src="../../assets/gubbi-laptop.svg" alt="" width="40" height="40"><span>Made by <a href="../../">Kazama Studio</a>, a tiny studio that makes small websites and hand-drawn art.</span></div>

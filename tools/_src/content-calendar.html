@@ -1,0 +1,134 @@
+<section class="app" aria-label="Post planner">
+  <div class="cal">
+    <div class="bar">
+      <div class="row nav"><button class="btn ghost sm" id="prev" type="button" aria-label="Previous week"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><b id="wk"></b><button class="btn ghost sm" id="next" type="button" aria-label="Next week"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button class="btn ghost sm" id="today" type="button">This week</button></div>
+      <div class="row"><span class="cnt" id="cnt"></span><button class="btn sm" id="new" type="button">+ New post</button></div>
+    </div>
+    <div class="week" id="week"></div>
+    <div class="ideas"><div class="ih"><b>Ideas for later</b><span class="note">No date yet. Drag one onto a day, or open it to pick a date.</span></div><div class="list" id="ideas" data-d=""></div></div>
+    <div class="row foot"><button class="btn ghost sm" id="ics" type="button">Add this week to my calendar (.ics)</button><button class="btn ghost sm" id="csv" type="button">Download all as a spreadsheet (.csv)</button><button class="btn ghost sm" id="wipe" type="button">Clear everything</button></div>
+    <p class="note">Saved in this browser only, on this device. Nothing is uploaded.</p>
+  </div>
+  <dialog id="dlg" aria-label="Post">
+    <form method="dialog" class="dform" id="form">
+      <div class="dh"><b id="dt">New post</b><button class="x" value="cancel" type="submit" aria-label="Close">×</button></div>
+      <label class="field"><span>Idea or title</span><input type="text" id="fT" maxlength="120" placeholder="5 mistakes I made starting out" required></label>
+      <div class="g3">
+        <label class="field"><span>Day</span><input type="date" id="fD"></label>
+        <label class="field"><span>Time</span><input type="time" id="fH"></label>
+        <label class="field"><span>Status</span><select id="fS"><option value="idea">Idea</option><option value="draft">Drafted</option><option value="ready">Ready</option><option value="posted">Posted</option></select></label>
+      </div>
+      <div class="field"><span>Where</span><div class="chips" id="fA"></div></div>
+      <div class="field"><span>What</span><div class="seg" id="fF" data-v="reel"></div></div>
+      <label class="field"><span>Caption or notes <small id="fCn"></small></span><textarea id="fC" rows="4" placeholder="Hook, points, call to action, hashtags…"></textarea></label>
+      <div class="row dacts"><button class="btn" value="save" type="submit" id="save">Save</button><button class="btn ghost" type="button" id="copyc">Copy caption</button><button class="btn ghost" type="button" id="dup">Duplicate</button><button class="btn ghost del" type="button" id="del">Delete</button></div>
+    </form>
+  </dialog>
+</section>
+<style>
+.cal{display:grid;gap:14px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.nav b{min-width:170px;text-align:center;font-size:16px}
+.nav .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin:0}
+.cnt{font-size:13.5px;color:var(--mut);font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:var(--soft);border-radius:16px;padding:8px;min-height:170px;display:grid;align-content:start;gap:6px;transition:background .15s,box-shadow .15s}
+.day.over,.list.over{box-shadow:inset 0 0 0 2px var(--ink);background:#e9e9e6}
+.day .dh2{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 4px}
+.day .dh2 b{font-size:13px}.day .dh2 span{font-size:12px;color:var(--mut);font-weight:600}
+.day.now{background:#eef6e6}.day.now .dh2 b::after{content:" · today";color:#2f7a46}
+.add1{border:1.5px dashed #12121226;background:none;border-radius:10px;min-height:34px;font-family:inherit;font-weight:600;font-size:13px;color:var(--mut);cursor:pointer;opacity:.0;transition:opacity .15s}
+.day:hover .add1,.day:focus-within .add1,.add1:focus{opacity:1}
+.card{background:var(--card);border-radius:12px;padding:8px 9px;display:grid;gap:4px;box-shadow:0 1px 0 #1212120d,0 4px 12px -8px #0000004d;cursor:grab;border:0;text-align:left;font:inherit;width:100%;touch-action:manipulation}
+.card:active{cursor:grabbing}.card.drag{opacity:.4}
+.card .t{font-size:13.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.card .m{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11.5px;color:var(--mut);font-weight:600}
+.card .a{width:16px;height:16px;border-radius:5px;display:inline-grid;place-items:center;color:#fff;font-size:9px;font-weight:800}
+.card .s{margin-left:auto;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.card .s.draft{background:#ffe9a8}.card .s.ready{background:#a9d3f2}.card .s.posted{background:#beff96}
+.card.posted .t{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.6}
+.ideas{background:var(--soft);border-radius:16px;padding:12px;display:grid;gap:10px}
+.ih{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.ih b{font-size:15px}
+.ideas .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;min-height:44px;border-radius:12px}
+.foot{gap:8px}
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100vw - 24px));box-shadow:0 30px 80px -20px #00000080}
+dialog::backdrop{background:#1212124d;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dform{display:grid;gap:14px;padding:18px 20px 20px}
+.dh{display:flex;justify-content:space-between;align-items:center}.dh b{font-size:18px}
+.x{border:0;background:var(--soft);width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+.g3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:5px 11px 5px 5px;background:var(--soft);font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+.chips button i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:10px;font-weight:800}
+.chips [aria-pressed=true]{background:var(--ink);color:#fff}
+.dacts{gap:8px}.dacts .del{color:#c62828;margin-left:auto}
+select{appearance:none;min-height:42px}
+@media(max-width:900px){.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0;grid-template-columns:minmax(0,1fr)}.add1{opacity:1;min-height:30px}}
+@media(max-width:520px){.g3{grid-template-columns:1fr 1fr}.g3 label:first-child{grid-column:1/-1}.dacts .btn{flex:1 1 40%}.dacts .del{margin-left:0}}
+</style>
+<script src="../kit.js"></script>
+<script>
+const KEY='kazama-kit-planner';
+const APPS={instagram:['Instagram','#e1306c','IG'],tiktok:['TikTok','#111111','TT'],youtube:['YouTube','#ff0000','YT'],x:['X','#000000','X'],threads:['Threads','#333333','@'],linkedin:['LinkedIn','#0a66c2','in'],facebook:['Facebook','#1877f2','f'],whatsapp:['WhatsApp','#25d366','W']};
+const FMT={reel:'Reel',carousel:'Carousel',post:'Post',story:'Story',video:'Long video',short:'Short',thread:'Thread',live:'Live'};
+const ST={idea:'Idea',draft:'Drafted',ready:'Ready',posted:'Posted'};
+let P;try{P=JSON.parse(localStorage.getItem(KEY))||[]}catch{P=[]}
+if(!Array.isArray(P))P=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{K.toast('Could not save: the browser storage is full')}};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+let wk=monday(new Date()),edit=null;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const days=()=>[...Array(7)].map((_,i)=>{const d=new Date(wk);d.setDate(d.getDate()+i);return d});
+function card(p){const a=APPS[p.app]||APPS.instagram;return`<button type="button" class="card ${p.st}" draggable="true" data-id="${p.id}"><span class="t">${esc(p.t)}</span><span class="m"><span class="a" style="background:${a[1]}">${a[2]}</span>${FMT[p.f]||''}${p.h?` · ${p.h}`:''}<span class="s ${p.st}">${ST[p.st]}</span></span></button>`}
+function draw(){const ds=days(),today=iso(new Date()),f=new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short'});
+  K.$('#wk').textContent=`${f.format(ds[0])} – ${f.format(ds[6])}`;
+  K.$('#week').innerHTML=ds.map(d=>{const k=iso(d),list=P.filter(p=>p.d===k).sort((a,b)=>(a.h||'99').localeCompare(b.h||'99'));
+    return`<div class="day${k===today?' now':''}" data-d="${k}"><div class="dh2"><b>${d.toLocaleDateString(undefined,{weekday:'short'})}</b><span>${d.getDate()}</span></div>${list.map(card).join('')}<button type="button" class="add1" data-d="${k}" aria-label="Add a post on ${d.toDateString()}">+ Add</button></div>`}).join('');
+  K.$('#ideas').innerHTML=P.filter(p=>!p.d).map(card).join('')||'<span class="note">Nothing here yet.</span>';
+  const inWk=P.filter(p=>p.d&&p.d>=iso(ds[0])&&p.d<=iso(ds[6]));K.$('#cnt').textContent=inWk.length?`${inWk.length} post${inWk.length>1?'s':''} this week · ${inWk.filter(p=>p.st==='posted').length} posted`:''}
+/* dialog */
+const dlg=K.$('#dlg');
+K.$('#fA').innerHTML=Object.entries(APPS).map(([k,[n,c,s]])=>`<button type="button" data-v="${k}"><i style="background:${c}">${s}</i>${n}</button>`).join('');
+K.$('#fF').innerHTML=Object.entries(FMT).map(([k,n])=>`<button type="button" data-v="${k}">${n}</button>`).join('');
+const ff=K.seg(K.$('#fF'));let app='instagram';
+const markApp=()=>K.$$('#fA button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===app));
+K.$('#fA').onclick=e=>{const b=e.target.closest('button');if(b){app=b.dataset.v;markApp()}};
+const cn=()=>{const n=K.chars(K.$('#fC').value),lim={instagram:2200,tiktok:4000,youtube:5000,x:280,threads:500,linkedin:3000,facebook:63206,whatsapp:700}[app];K.$('#fCn').textContent=n?`${n} / ${lim}`:''};
+K.$('#fC').oninput=cn;
+function open(p,day){edit=p||null;const q=p||{t:'',d:day??'',h:'',st:day?'draft':'idea',app:P.length?P[P.length-1].app:'instagram',f:'reel',c:''};
+  K.$('#dt').textContent=p?'Edit post':'New post';K.$('#fT').value=q.t;K.$('#fD').value=q.d;K.$('#fH').value=q.h;K.$('#fS').value=q.st;app=q.app;markApp();ff.set(q.f,false);K.$('#fC').value=q.c;cn();
+  K.$('#del').hidden=K.$('#dup').hidden=!p;dlg.showModal();setTimeout(()=>K.$('#fT').focus(),30)}
+K.$('#form').addEventListener('submit',e=>{if(e.submitter?.value!=='save')return;const t=K.$('#fT').value.trim();if(!t){e.preventDefault();K.$('#fT').focus();return}
+  const q={id:edit?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,d:K.$('#fD').value,h:K.$('#fH').value,st:K.$('#fS').value,app,f:ff.get(),c:K.$('#fC').value};
+  if(edit)Object.assign(edit,q);else P.push(q);save();draw();K.toast(edit?'Saved':'Added')});
+K.$('#del').onclick=()=>{P=P.filter(p=>p!==edit);save();dlg.close();draw();K.toast('Deleted')};
+K.$('#dup').onclick=()=>{const c={...edit,id:Date.now().toString(36),st:'draft'};P.push(c);save();dlg.close();draw();K.toast('Duplicated')};
+K.$('#copyc').onclick=()=>{const c=K.$('#fC').value.trim();if(c)K.copy(c,'Caption copied');else K.toast('No caption yet')};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+/* clicks and drag */
+const byId=id=>P.find(p=>p.id===id);
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c){open(byId(c.dataset.id));return}const a=e.target.closest('.add1');if(a)open(null,a.dataset.d)});
+let dragId=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest?.('.card');if(!c)return;dragId=c.dataset.id;c.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)});
+document.addEventListener('dragend',()=>{dragId=null;K.$$('.drag,.over').forEach(el=>el.classList.remove('drag','over'))});
+document.addEventListener('dragover',e=>{const z=e.target.closest?.('.day,.list');if(!z||!dragId)return;e.preventDefault();K.$$('.over').forEach(el=>el!==z&&el.classList.remove('over'));z.classList.add('over')});
+document.addEventListener('drop',e=>{const z=e.target.closest?.('.day,.list');if(!z||!dragId)return;e.preventDefault();const p=byId(dragId);if(p){p.d=z.dataset.d||'';if(p.d&&p.st==='idea')p.st='draft';if(!p.d)p.st='idea';save();draw()}});
+K.$('#prev').onclick=()=>{wk.setDate(wk.getDate()-7);draw()};K.$('#next').onclick=()=>{wk.setDate(wk.getDate()+7);draw()};K.$('#today').onclick=()=>{wk=monday(new Date());draw()};
+K.$('#new').onclick=()=>open(null,'');
+/* exports */
+const icsEsc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
+K.$('#ics').onclick=()=>{const ds=days(),a=iso(ds[0]),b=iso(ds[6]),list=P.filter(p=>p.d&&p.d>=a&&p.d<=b);if(!list.length){K.toast('No posts with a day this week');return}
+  const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ev=list.map(p=>{const d=p.d.replace(/-/g,''),t=p.h?p.h.replace(':','')+'00':'';const when=t?`DTSTART:${d}T${t}\r\nDURATION:PT30M`:`DTSTART;VALUE=DATE:${d}`;
+    return`BEGIN:VEVENT\r\nUID:${p.id}@kazama-kit\r\nDTSTAMP:${st}\r\n${when}\r\nSUMMARY:${icsEsc(`${(APPS[p.app]||APPS.instagram)[0]} ${FMT[p.f]||''}: ${p.t}`)}\r\nDESCRIPTION:${icsEsc(p.c)}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Time to post\r\nTRIGGER:-PT15M\r\nEND:VALARM\r\nEND:VEVENT`}).join('\r\n');
+  K.save(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Kazama Kit//Post planner//EN\r\n${ev}\r\nEND:VCALENDAR\r\n`],{type:'text/calendar'}),`posts-${a}.ics`);K.toast('Open the file to add the posts to your calendar')};
+K.$('#csv').onclick=()=>{if(!P.length){K.toast('Nothing to download yet');return}const q=s=>`"${String(s??'').replace(/"/g,'""')}"`;
+  const rows=[['Day','Time','App','Type','Status','Title','Caption'],...[...P].sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')).map(p=>[p.d,p.h,(APPS[p.app]||[''])[0],FMT[p.f],ST[p.st],p.t,p.c])];
+  K.save(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}),'post-plan.csv')};
+K.$('#wipe').onclick=()=>{if(!P.length)return;if(!confirm('Delete every post in the planner? This can’t be undone.'))return;P=[];save();draw();K.toast('Cleared')};
+if(!P.length&&!localStorage.getItem(KEY+'-seen')){localStorage.setItem(KEY+'-seen','1');const d=days();P=[{id:'ex1',t:'Behind the scenes: how I plan a week',d:iso(d[0]),h:'19:00',st:'ready',app:'instagram',f:'reel',c:'Hook: I plan a whole week of posts in 30 minutes. Here’s how.\n\n#contentplanning'},
+  {id:'ex2',t:'3 tools I use every day',d:iso(d[2]),h:'18:30',st:'draft',app:'instagram',f:'carousel',c:''},
+  {id:'ex3',t:'Answer the top question from my comments',d:'',h:'',st:'idea',app:'tiktok',f:'reel',c:''}];save()}
+draw();
+</script>
