@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavleona Folk Roots: Indian folk art and art therapy, online</title>
+<meta name="description" content="Learn Warli, Madhubani, Gond and five more Indian folk art traditions online with Ms. Pavani Vunnam. Courses and art therapy for children and adults.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8d9d2">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ivory:#fffaf0;--leaf:#e2e8c9;--water:#d3e5e6;--petal:#f8d9d2;--butter:#fbe6b8;--k:#4a1a33;--m:#704a59;--rose:#b0304f;--line:#4a1a332b;--bar:68px;--r:4px;--s:"Rozha One",Georgia,serif;--b:"Hanken Grotesk","Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;background:var(--ivory);color:var(--k);font:400 16.5px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--s);font-weight:400;text-wrap:balance}
+h2{font-size:clamp(30px,min(3.7vw,6.6svh),54px);line-height:1.1;letter-spacing:-.01em}
+p{text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.in{position:relative;z-index:1;width:100%;max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,4vw,56px)}
+.kick,h2.kick{font:500 14.5px/1.6 var(--b);letter-spacing:0;color:var(--rose)}
+.lead{color:var(--m);font-size:clamp(16px,1.2vw,18px);max-width:48ch}
+.arch{clip-path:url(#cusp);overflow:hidden}
+.print,.thumb{position:relative;overflow:hidden;flex:none}
+.print img,.thumb img{position:absolute;max-width:none}
+
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:8px 24px;border:1px solid var(--k);border-radius:var(--r);background:var(--k);color:var(--ivory);font-weight:500;text-decoration:none;transition:color .35s,border-color .35s}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--rose);transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s cubic-bezier(.65,0,.25,1)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1);transform-origin:0 50%}
+.btn:hover,.btn:focus-visible{border-color:var(--rose);color:var(--ivory)}
+.btn.line{background:none;color:var(--k)}.btn.line::before{background:var(--k)}
+.btn.line:hover,.btn.line:focus-visible{color:var(--ivory);border-color:var(--k)}
+.ar{width:16px;height:16px;flex:none;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+a:hover>.ar{transform:translateX(4px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* sections: each fills one screen, on its own pastel, with its own quiet folk pattern */
+main>section{position:relative;overflow:hidden;padding-block:72px}
+main>section::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--pat,none) 50% 50%/var(--ps) var(--ps);-webkit-mask:radial-gradient(ellipse 75% 72% at 50% 50%,transparent 45%,#000 105%);mask:radial-gradient(ellipse 75% 72% at 50% 50%,transparent 45%,#000 105%)}
+.leaf{background:var(--leaf)}.water{background:var(--water)}.petal{background:var(--petal)}.butter{background:var(--butter)}
+@media (min-width:900px) and (min-height:480px){
+  html{scroll-padding-top:0;scroll-snap-type:y mandatory}
+  main>section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--bar) + clamp(8px,2.4svh,40px)) clamp(16px,4svh,52px);scroll-snap-align:start}
+}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;height:var(--bar);transition:background .4s,box-shadow .4s,translate .35s}
+.top.away{translate:0 -100%}
+.top.solid{background:var(--ivory);box-shadow:0 1px 0 var(--line)}
+.top .in{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:36px}
+.logo{text-align:center;text-decoration:none;color:var(--rose)}
+.logo b{display:block;font:400 31px/1 var(--s)}.logo small{display:block;font-size:13px;line-height:1;color:var(--k);margin-top:3px}
+.nav{display:flex;gap:clamp(20px,2.6vw,38px)}.logo+.nav{justify-content:flex-end}
+.nav a{font-size:15.5px;font-weight:500;text-decoration:none;padding:6px 0;background:linear-gradient(var(--rose),var(--rose)) 0 100%/0 2px no-repeat;transition:background-size .35s}
+.nav a:hover,.nav .go-enrol{background-size:100% 2px}.nav .go-enrol{color:var(--rose);font-weight:600}
+
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;font-weight:600;padding:10px 0;display:flex;align-items:center;gap:9px}
+.menu summary::-webkit-details-marker{display:none}
+.menu i{width:20px;height:8px;border-block:2px solid var(--rose);transition:height .25s}.menu[open] i{height:2px;border-bottom-width:0}
+.menu nav{position:fixed;inset:var(--bar) 0 auto;background:var(--ivory);padding:6px clamp(20px,4vw,56px) 22px;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -28px #4a1a3380}
+.menu nav a{display:block;font:400 25px/1.2 var(--s);padding:12px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.menu nav a:last-child{color:var(--rose);border:0}
+.top:has(.menu[open]){background:var(--ivory);translate:none}
+
+/* 1. hero: a palace front of five cusped arches, each holding a student's painting */
+main>section.hero{padding-bottom:0;justify-content:flex-start}
+.hero>.in{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:1400px}
+.hero h1{font-size:clamp(44px,min(6.5vw,13svh),106px);line-height:1;letter-spacing:-.012em;color:var(--rose);margin-top:clamp(0px,1.6svh,20px)}
+.hero .lead{max-width:none;margin-top:clamp(8px,1.6svh,18px);color:var(--k)}
+.hero .acts{justify-content:center;margin-top:clamp(12px,2.6svh,28px)}
+.front{flex:1;display:flex;align-items:stretch;justify-content:center;gap:clamp(10px,1.6vw,26px);width:100%;min-height:clamp(200px,40svh,600px);margin-top:clamp(12px,2.6svh,32px)}
+.front figure{flex:1 1 0;max-width:250px;display:flex;flex-direction:column}
+.front figure::before{content:"";flex:calc(100 - var(--h)) 1 0}
+.front .jh{flex:var(--h) 1 0;min-height:0;padding:9px 9px 0;background:var(--c)}
+.front .thumb{width:100%;height:100%}
+.front figcaption{font-size:14px;line-height:1.3;padding:8px 0 9px;white-space:nowrap}
+.border{height:16px;flex:none;position:relative;z-index:1;color:var(--rose);background:var(--bord) 50% 0/32px 16px repeat-x}
+
+/* 2. the art: eight panels, one open */
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38ch);gap:8px 48px;align-items:end;margin-bottom:clamp(14px,3.2svh,34px)}
+.acc{display:flex;gap:8px;height:clamp(250px,56svh,600px)}
+.hd .lead{text-wrap:balance}
+.pn{flex:1 1 0;transition:flex-grow .8s cubic-bezier(.3,.7,.1,1)}
+.pn.on{flex-grow:6.5}
+.pn button{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;background:none;text-align:center}
+.pn .art{position:relative;display:block;flex:1;width:100%;min-height:0;overflow:hidden;border-radius:var(--r);background:var(--c)}
+.pn .strip,.pn .full{position:absolute;top:0;height:100%;left:50%;translate:-50% 0;transition:opacity .5s}
+.pn .strip{width:var(--cw,90px)}
+.pn .full{display:flex;align-items:center;justify-content:center;width:var(--ow,500px);padding:clamp(12px,2.4svh,26px);opacity:0}
+.pn.on .strip{opacity:0}.pn.on .full{opacity:1;transition-delay:.25s}
+.pn:not(.on) button:hover .strip{opacity:.8}
+.pn .print{box-shadow:0 18px 36px -20px #4a1a3380}
+.pn .lb{padding-top:9px;font-size:14px;line-height:1.3;color:var(--m);white-space:nowrap}
+.pn.on .lb{color:var(--k);font-weight:600}
+.pn figcaption{display:none}
+.cap{display:flex;justify-content:space-between;gap:12px 32px;margin-top:clamp(8px,1.8svh,18px);padding-top:clamp(8px,1.6svh,14px);border-top:1px solid var(--line);font-size:15px;color:var(--m)}
+.cap b{color:var(--k);font-weight:600}.cap span:last-child{font-size:14px;text-align:right}.cap a,.pn figcaption a{text-underline-offset:2px}
+
+/* 3. the creator */
+.creator .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(36px,7vw,110px)}
+.portrait{justify-self:center;height:clamp(330px,70svh,680px);aspect-ratio:.76;max-width:100%}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:56% 0}
+.creator h2{margin:10px 0 clamp(14px,2.8svh,26px)}
+.creator blockquote{font:400 clamp(18px,min(1.6vw,3.3svh),24px)/1.5 var(--b);max-width:34em}
+.creds{margin-top:clamp(16px,3.8svh,38px);border-top:1px solid var(--line)}
+.creds li{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:clamp(8px,1.7svh,15px) 0;border-bottom:1px solid var(--line)}
+.creds span{color:var(--m)}
+
+/* 4. her belief */
+.belief,.therapy,.gallery,.voices{text-align:center}
+.belief blockquote{font:400 clamp(28px,min(4.2vw,7.6svh),62px)/1.16 var(--s);letter-spacing:-.015em;text-wrap:balance;max-width:19em;margin:clamp(12px,2.6svh,24px) auto 0}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);max-width:900px;margin:clamp(24px,6svh,60px) auto 0}
+.vals li{padding:0 26px;border-left:1px solid var(--line)}.vals li:first-child{border:0}
+.vals b{display:block;font:400 clamp(20px,3.4svh,26px)/1.2 var(--s)}.vals span{color:var(--m)}
+.chain{display:block;width:100%;height:clamp(40px,8.4svh,72px);margin-top:clamp(24px,7svh,72px);color:var(--rose);opacity:.6}
+
+/* 5. what we offer: five arches in a row */
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
+.five a{display:flex;flex-direction:column;text-decoration:none}
+.five .arch{height:clamp(150px,35svh,380px);background:var(--petal)}
+.five img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}
+.five a:hover img{transform:scale(1.05)}
+.five h3{font-size:clamp(18px,min(1.6vw,3.2svh),23px);line-height:1.2;margin-top:clamp(10px,2svh,18px)}
+.five p{font-size:14.5px;line-height:1.45;color:var(--m);margin:5px 0 8px}
+.five .go{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--rose)}
+.five a:hover .ar{transform:translateX(4px)}
+
+/* 6. courses: paintings with their price, like labels in a gallery */
+.fees{display:grid;grid-template-columns:2.05fr 1fr 1fr 1fr;gap:clamp(10px,1.2vw,18px)}
+.fee{display:flex;flex-direction:column;background:var(--ivory);border-radius:var(--r);overflow:hidden;text-decoration:none}
+.fee .pic{height:clamp(100px,28.5svh,360px);flex:none}
+.fee .pic.thumb{width:100%}
+.fee .all{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.fee .all .thumb{height:100%}
+.fee .tx{flex:1;display:flex;flex-direction:column;padding:clamp(12px,2.4svh,26px) clamp(14px,1.5vw,24px)}
+.fee h3{font-size:clamp(22px,min(2vw,4.2svh),32px);line-height:1.1}
+.fee .sm{font-size:14.5px;line-height:1.45;margin-top:5px}
+.sm{color:var(--m)}
+.fee .cost{margin-top:auto;padding-top:10px;font:600 clamp(23px,4.4svh,34px)/1.1 var(--b);letter-spacing:-.03em}
+.fee .go{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px;font-weight:600;color:var(--rose)}
+.fee:hover .go .ar{transform:translateX(4px)}
+.fee.year{background:var(--k);color:var(--ivory)}
+.year .sm{color:#f1d3d3}
+.year .two{flex:1;display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.4vw,40px);margin-top:clamp(8px,1.8svh,18px)}
+.year .two>div{display:flex;flex-direction:column}
+.year .cost{padding:0;margin:0;font-size:clamp(32px,6.2svh,52px)}
+.year li{font-size:15px;line-height:1.4;padding:clamp(4px,.9svh,9px) 0;border-top:1px solid #fffaf033}.year li:first-child{border:0;padding-top:2px}
+.year .btn{background:var(--butter);border-color:var(--butter);color:var(--k);align-self:flex-start;margin-top:auto;min-height:42px}
+.year .btn:hover,.year .btn:focus-visible{color:var(--ivory);border-color:var(--rose)}
+.plus{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;margin-top:clamp(10px,2.2svh,22px);font-size:15px;color:var(--m)}
+.plus b{color:var(--k);font-weight:600}
+
+/* 7. art therapy */
+.therapy h2,.gallery h2{margin-top:8px}.therapy .lead{margin:10px auto 0;max-width:58ch}
+.t-body{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(28px,5vw,80px);margin-top:clamp(14px,3.4svh,36px);padding-bottom:36px}
+.t-side{display:grid;gap:clamp(16px,4.4svh,44px);max-width:290px}
+.t-side.l{justify-self:end;text-align:right}.t-side.r{text-align:left}
+.t-side b{display:block;font:400 clamp(22px,4svh,30px)/1.2 var(--s)}.t-side span{color:var(--m)}
+.calm{position:relative;width:clamp(210px,46svh,480px);aspect-ratio:1;border-radius:50%;background:var(--ivory)}
+.calm canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;touch-action:none;cursor:crosshair}
+.calm .msg{position:absolute;left:-60px;right:-60px;top:calc(100% + 10px);font-size:14.5px;color:var(--m)}
+.calm .msg button{border:0;background:none;padding:2px 4px;color:var(--rose);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* 8. student work: a deck with the current piece raised */
+.deck{position:relative;height:clamp(230px,55svh,590px);margin-top:clamp(14px,3.2svh,34px);touch-action:pan-y;user-select:none}
+.card{position:absolute;left:50%;display:flex;align-items:center;justify-content:center;padding:clamp(10px,1.8svh,20px);background:#fff;border-radius:var(--r);box-shadow:0 0 0 1px #4a1a3314,0 26px 50px -30px #4a1a3399;transition:transform .8s cubic-bezier(.2,.7,.1,1);cursor:pointer}
+.card .print{transition:opacity .8s}
+.card[data-d="0"]{z-index:5;cursor:default}
+.card[data-d="1"],.card[data-d="-1"]{z-index:4}
+.card[data-d="2"],.card[data-d="-2"]{z-index:3}
+.card[data-d="1"] .print,.card[data-d="-1"] .print{opacity:.6}
+.card[data-d="2"] .print,.card[data-d="-2"] .print{opacity:.3}
+.card.far{z-index:1;opacity:0;pointer-events:none}
+.g-foot{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:clamp(12px,2.6svh,26px)}
+#gcap{min-width:19ch;color:var(--m);font-size:15.5px}#gcap b{color:var(--k);font-weight:600}
+.nb{width:44px;height:44px;display:grid;place-items:center;border:1px solid #4a1a3355;border-radius:50%;background:none;transition:background .3s,color .3s}
+.nb:hover{background:var(--k);color:var(--ivory)}
+
+/* 9. voices: one at a time, everyone in view */
+.say{display:grid;align-items:center;margin-top:clamp(14px,3.6svh,40px)}
+.say figure{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.say .on{opacity:1;visibility:visible}
+.say blockquote{font:400 clamp(24px,min(3.1vw,5.8svh),46px)/1.24 var(--s);letter-spacing:-.01em;text-wrap:balance;max-width:21em;margin-inline:auto}
+.say p{color:var(--m);margin-bottom:10px}
+.who{display:grid;grid-template-columns:repeat(5,1fr);max-width:960px;margin:clamp(22px,6svh,64px) auto 0;border-top:1px solid var(--line)}
+.who button{position:relative;display:flex;flex-direction:column;align-items:center;padding:clamp(12px,2.6svh,26px) 8px 4px;border:0;background:none;font-size:14.5px;line-height:1.4;color:var(--m)}
+.who button::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--rose);transform:scaleX(0);transition:transform .5s}
+.who [aria-selected=true]::before{transform:none}
+.who b{display:block;color:var(--k);font-weight:600}
+.av{display:block;width:clamp(52px,10svh,80px);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;background:var(--ivory) var(--i) var(--x) var(--y)/var(--z) auto no-repeat;opacity:.7;transition:opacity .4s}
+.who [aria-selected=true] .av,.who button:hover .av{opacity:1}
+
+/* 10. begin */
+main>section.end{text-align:center;padding-bottom:0}
+.end>.in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:clamp(10px,3svh,40px)}
+.end h2{font-size:clamp(40px,min(6vw,11svh),88px);line-height:1.04}
+.end .lead{margin:clamp(12px,2.4svh,22px) auto clamp(18px,3.8svh,36px)}
+.info{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px;width:100%;margin-top:clamp(28px,8svh,90px);padding-top:clamp(12px,2.6svh,24px);border-top:1px solid var(--line);text-align:left}
+.info span{display:block;font-size:14.5px;color:var(--m)}.info a{text-decoration:none}.info a:hover{text-decoration:underline}
+footer{position:relative;z-index:1;background:var(--ivory);color:var(--m);font-size:13.5px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:12px}
+
+/* motion: things settle in once as you reach them */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.go-in{opacity:1;transform:none}
+.js .chain.rv.go-in{opacity:.6}
+.js .hero>.in>:not(.front){animation:up .9s cubic-bezier(.2,.7,.1,1) both}
+.js .hero .lead{animation-delay:.12s!important}.js .hero .acts{animation-delay:.22s!important}
+.js .front figure{animation:rise 1.2s cubic-bezier(.2,.75,.1,1) both;animation-delay:calc(.25s + var(--n)*.11s)}
+@keyframes rise{from{opacity:0;transform:translateY(45%)}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+
+@media (max-width:1000px){.top .in{grid-template-columns:1fr auto}.top .nav{display:none}.menu{display:block}.logo{text-align:left}}
+@media (min-width:900px) and (max-width:1100px){.pn .lb{font-size:12px}}
+@media (min-width:900px) and (max-height:700px){
+  body{font-size:15.5px}.lead{font-size:15.5px}
+  .btn{min-height:44px}.five p{font-size:14px;line-height:1.4}.creds li{font-size:15px}
+}
+@media (max-width:899px){
+  main>section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:88px 72px}
+  h2{font-size:clamp(31px,8.4vw,44px)}
+  .creator .in,.fees,.hd{grid-template-columns:minmax(0,1fr)}
+  main>section.hero{padding-block:calc(var(--bar) + 14px) 0}
+  .hero h1{font-size:clamp(46px,14vw,92px);line-height:.98}
+  .hero .lead{font-size:16.5px;line-height:1.5;max-width:30ch;text-wrap:balance}
+  /* one painting in full, its neighbours peeking in from the edges */
+  .front{margin-top:22px;gap:12px;width:100vw;max-height:min(118vw,560px);margin-top:auto;padding-top:22px}
+  .front figure{flex:0 0 min(58vw,300px);max-width:none}
+  .front figure:first-child,.front figure:last-child{display:none}
+  .front .jh{padding:7px 7px 0}.front figcaption{font-size:14px}
+  .front figure:not(:nth-child(3)) figcaption{visibility:hidden}
+  .acc{height:auto;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(20px,4vw,56px));padding-inline:clamp(20px,4vw,56px);scrollbar-width:none}
+  .acc::-webkit-scrollbar{display:none}
+  .pn,.pn.on{flex:0 0 min(80vw,420px);scroll-snap-align:center}
+  .pn button{height:auto;cursor:default}.pn .art{flex:none;height:min(98vw,480px)}
+  .pn .strip{display:none}.pn .full{opacity:1;width:100%;padding:18px}
+  .pn .lb,.pn.on .lb{font:400 24px/1.2 var(--s);color:var(--k);text-align:left;padding-top:14px;width:100%}
+  .pn figcaption{display:block;font-size:15px;color:var(--m);margin-top:4px}.pn figcaption small{display:block;font-size:13.5px;margin-top:4px}
+  .cap{display:none}
+  .portrait{height:auto;width:min(74vw,340px)}
+  .creds li{grid-template-columns:96px 1fr;gap:14px;font-size:15.5px}
+  .vals{grid-template-columns:1fr;gap:18px}.vals li{border:0}
+  .five{grid-template-columns:1fr;gap:0}
+  .five a{display:grid;grid-template-columns:92px 1fr;column-gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+  .five .arch{grid-row:1/4;height:124px}.five h3{font-size:22px;margin:0}.five p{font-size:15px}
+  .fee:not(.year){flex-direction:row}.fee:not(.year) .pic.thumb{width:122px;height:auto;min-height:138px}
+  .fee .pic{height:170px}.fee .tx{padding:16px 18px}.fee h3{font-size:26px}.year .two{grid-template-columns:1fr;gap:12px}.year .btn{margin-top:16px;min-height:48px}
+  .plus{flex-direction:column;margin-top:20px}
+  .t-body{grid-template-columns:minmax(0,1fr);justify-items:center;gap:60px;padding:0}
+  .calm{order:-1;width:min(80vw,380px)}.calm .msg{left:-24px;right:-24px}
+  .t-side.l,.t-side.r{justify-self:stretch;text-align:center;max-width:none;gap:20px}.t-side.r{margin-top:-40px}
+  .deck{height:min(92vw,440px)}
+  .say blockquote{font-size:clamp(24px,6.6vw,34px)}
+  .who button{padding-inline:2px;font-size:13px}.who small{display:none}.av{width:52px}
+  .info{grid-template-columns:1fr 1fr}.info div:nth-child(n+3){grid-column:1/-1}
+  footer .in{flex-direction:column}
+}
+@media (max-width:520px){.end .acts{flex-direction:column;align-items:stretch;width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+@media (max-width:520px){.hero .acts{flex-wrap:nowrap;gap:8px;width:100%}.hero .btn{flex:1 1 auto;padding-inline:12px;font-size:15.5px;white-space:nowrap}}
+/* phones: tighter, calmer versions of the busier sections */
+@media (max-width:899px){
+  main>section:not(.hero)::before{opacity:.55}
+  .hd{margin-bottom:24px}
+  .portrait{width:min(62vw,340px)}.creator .in{gap:28px}
+  .creator h2{font-size:clamp(28px,8.2vw,44px);margin-top:0;white-space:nowrap}
+  .creds{margin-top:22px}.creds li{grid-template-columns:1fr;gap:1px;padding:11px 0;line-height:1.45}.creds span{font-size:14px}
+  .t-body{grid-template-columns:1fr 1fr;gap:26px 20px;margin-top:24px;align-items:start}
+  .calm{grid-column:1/-1;width:min(76vw,380px);margin-bottom:52px}.calm .msg{line-height:1.4;text-wrap:balance}
+  .t-side.l,.t-side.r{display:contents}
+  .t-side>div{text-align:left;border-top:1px solid var(--line);padding-top:12px;font-size:15px;line-height:1.45}
+  .t-side b{font-size:21px;margin-bottom:4px}
+  .say{margin-top:20px}.who{margin-top:28px}
+  .fee .sm{font-size:14px}.fee:not(.year) .pic.thumb{width:112px}
+  .info{margin-top:36px;gap:16px 20px}
+}
+@media (max-width:380px){.hero .btn{font-size:15px;padding-inline:10px}.hero .btn .ar{display:none}.t-side b{font-size:19px}.fee:not(.year) .pic.thumb{width:104px}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="in">
+    <nav class="nav" aria-label="About"><a href="#art">The art</a><a href="#pavani">Pavani</a><a href="#offer">What we offer</a></nav>
+    <a class="logo" href="#home" aria-label="Pavleona Folk Roots, home"><b>Pavleona</b><small>Folk Roots</small></a>
+    <nav class="nav" aria-label="Join"><a href="#courses">Courses</a><a href="#gallery">Student work</a><a class="go-enrol" href="#enrol">Enrol</a></nav>
+    <details class="menu" id="menu"><summary>Menu<i aria-hidden="true"></i></summary><nav aria-label="Menu"><a href="#art">The art</a><a href="#pavani">Pavani</a><a href="#offer">What we offer</a><a href="#courses">Courses and fees</a><a href="#therapy">Art therapy</a><a href="#gallery">Student work</a><a href="#enrol">Enrol</a></nav></details>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="cusp" clipPathUnits="objectBoundingBox"><path d="M0 1V.36H.035A.085 .075 0 0 1 .07 .235A.1 .085 0 0 1 .185 .135A.1 .08 0 0 1 .34 .075Q.45 .06 .5 0Q.55 .06 .66 .075A.1 .08 0 0 1 .815 .135A.1 .085 0 0 1 .93 .235A.085 .075 0 0 1 .965 .36H1V1Z"/></clipPath></svg>
+<main>
+<!-- 1. the promise -->
+<section class="hero petal" id="home" aria-labelledby="h1">
+  <div class="in">
+    <h1 id="h1">Paint the stories of India.</h1>
+    <p class="lead">Live online folk art classes with Pavani Vunnam, for children and adults.</p>
+    <div class="acts"><a class="btn" href="#courses">See courses and fees<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn line" href="#art">Look at the art</a></div>
+    <div class="front">
+      <figure style="--h:80;--c:var(--butter);--n:2"><div class="jh arch"><div class="thumb arch" data-art="art-warli-circle.jpg"><img src="assets/art-warli-circle.jpg" alt="A Warli dance circle in many colours on yellow"></div></div><figcaption>Warli by Yakshitha, 17</figcaption></figure>
+      <figure style="--h:91;--c:var(--water);--n:1"><div class="jh arch"><div class="thumb arch" data-art="art-gond.jpg"><img src="assets/art-gond.jpg" alt="A Gond lotus in pink and blue"></div></div><figcaption>Gond by Dharmadeep, 22</figcaption></figure>
+      <figure style="--h:100;--c:#fffaf0;--n:0"><div class="jh arch"><div class="thumb arch" data-art="art-pichwai.jpg"><img src="assets/art-pichwai.jpg" alt="Pink lotuses rising from blue water, in Pichwai style"></div></div><figcaption>Pichwai by Bharani, 20</figcaption></figure>
+      <figure style="--h:91;--c:var(--leaf);--n:1"><div class="jh arch"><div class="thumb arch" data-art="art-kalamkari.jpg"><img src="assets/art-kalamkari.jpg" alt="A Kalamkari orange lotus with two golden fish"></div></div><figcaption>Kalamkari by Leonia, 11</figcaption></figure>
+      <figure style="--h:80;--c:var(--water);--n:2"><div class="jh arch"><div class="thumb arch" data-art="art-warli-village.jpg"><img src="assets/art-warli-village.jpg" alt="A Warli family walking over green hills"></div></div><figcaption>Warli by Aaria, 8</figcaption></figure>
+    </div>
+  </div>
+  <div class="border" aria-hidden="true"></div>
+</section>
+
+<!-- 2. the art -->
+<section class="art-sec" id="art" aria-labelledby="art-h">
+  <div class="in">
+    <div class="hd"><h2 id="art-h">Eight traditions, eight ways of seeing.</h2><p class="lead">Our students’ own pieces carry their name and age.</p></div>
+    <div class="acc" id="acc"></div>
+    <p class="cap"><span id="capL"></span><span id="capR"></span></p>
+  </div>
+</section>
+
+<!-- 3. the creator -->
+<section class="creator leaf" id="pavani" aria-labelledby="pavani-h">
+  <div class="in">
+    <figure class="portrait arch"><img src="assets/founder.jpg" alt="Ms. Pavani Vunnam, founder of Pavleona Folk Roots"></figure>
+    <div>
+      <h2 id="pavani-h">Meet Pavani Vunnam.</h2>
+      <blockquote>“Namaste. I help children and adults overcome anxiety, beat screen addiction, and discover creative healing through structured guidance.”</blockquote>
+      <ul class="creds">
+        <li><span>Role</span>Founder, Art Therapy Practitioner and Cultural Lead</li>
+        <li><span>Experience</span>15+ years across the medical field and traditional arts</li>
+        <li><span>Mission</span>Inspiring, empowering and healing young minds and women through Indian folk art</li>
+        <li><span>Based in</span>Secunderabad, Telangana, and teaching online</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. her belief -->
+<section class="belief butter" aria-labelledby="belief-h">
+  <div class="in">
+    <h2 class="kick" id="belief-h">Why Pavleona began</h2>
+    <blockquote>“Folk art is more than craft; it is the collective memory, emotion, and story of a culture.”</blockquote>
+    <ul class="vals"><li><b>Culture</b><span>with calmness</span></li><li><b>Creativity</b><span>with confidence</span></li><li><b>Community</b><span>with connection</span></li></ul>
+    <svg class="chain" id="chain" viewBox="0 0 1200 54" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<!-- 5. what we offer -->
+<section class="offer" id="offer" aria-labelledby="offer-h">
+  <div class="in">
+    <div class="hd"><h2 id="offer-h">Five ways to begin.</h2><p class="lead">Programmes for children, adults and schools.</p></div>
+    <div class="five">
+      <a href="#courses"><span class="arch"><img src="assets/offer-academy.jpg" alt="A young woman paints a white mandala on red cloth" style="object-position:50% 62%"></span><h3>Folk Art Academy</h3><p>A one-year certificate course, online, for every age.</p><span class="go">See the fees<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      <a href="#therapy"><span class="arch"><img src="assets/offer-therapy.jpg" alt="Hands colouring a bright mandala" style="object-position:60% 70%"></span><h3>Art therapy</h3><p>Online classes that ease stress and anxiety, for children and adults.</p><span class="go">How it helps<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      <a href="https://wa.me/917702555885" target="_blank" rel="noopener"><span class="arch"><img src="assets/offer-workshops.jpg" alt="People painting small canvases at one long table" style="object-position:45% 50%"></span><h3>Workshops</h3><p>Learn a folk tradition by hand, online or in person.</p><span class="go">Book one<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      <a href="https://wa.me/917702555885" target="_blank" rel="noopener"><span class="arch"><img src="assets/offer-webinars.jpg" alt="A girl in headphones at an online class" style="object-position:72% 50%"></span><h3>Student webinars</h3><p>For schools: self-confidence, mental well-being and focus.</p><span class="go">Invite us<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      <a href="https://wa.me/917702555885" target="_blank" rel="noopener"><span class="arch"><img src="assets/offer-competitions.jpg" alt="A wall of children’s paintings" style="object-position:50% 40%"></span><h3>Competitions</h3><p>National and inter-school folk art contests.</p><span class="go">Take part<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. courses and fees -->
+<section class="courses petal" id="courses" aria-labelledby="courses-h">
+  <div class="in">
+    <div class="hd"><h2 id="courses-h">Learn one art, or all eight.</h2><p class="lead">Live online every Saturday, with a certificate at the end.</p></div>
+    <div class="fees">
+      <article class="fee year"><div class="pic all"><div class="thumb" data-art="art-warli-village.jpg"><img src="assets/art-warli-village.jpg" alt=""></div><div class="thumb" data-art="art-madhubani.png"><img src="assets/art-madhubani.png" alt=""></div><div class="thumb" data-art="art-gond.jpg"><img src="assets/art-gond.jpg" alt=""></div><div class="thumb" data-art="art-kalamkari.jpg"><img src="assets/art-kalamkari.jpg" alt=""></div><div class="thumb" data-art="art-pattachitra.jpg"><img src="assets/art-pattachitra.jpg" alt=""></div><div class="thumb" data-art="art-cheriyal.jpg"><img src="assets/art-cheriyal.jpg" alt=""></div><div class="thumb" data-art="art-phad.jpg"><img src="assets/art-phad.jpg" alt=""></div><div class="thumb" data-art="art-mandala.jpg"><img src="assets/art-mandala.jpg" alt=""></div></div><div class="tx"><h3>All eight, in one year</h3><div class="two"><div><span class="cost">₹15,000</span><span class="sm">or ₹3,799 a quarter</span><a class="btn" href="#enrol">Reserve a seat<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div><ul><li>Folk Art Certification, foundation to advanced</li><li>Finish all four quarters for the Advanced Certificate</li><li>Six expert-led webinars, free</li></ul></div></div></article>
+      <a class="fee" href="https://wa.me/917702555885" target="_blank" rel="noopener"><div class="pic thumb" data-art="art-madhubani.png"><img src="assets/art-madhubani.png" alt=""></div><div class="tx"><h3>Madhubani</h3><span class="sm">1 month, 2 hrs a week</span><span class="cost">₹2,999</span><span class="go">Join<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></div></a>
+      <a class="fee" href="https://wa.me/917702555885" target="_blank" rel="noopener"><div class="pic thumb" data-art="art-mandala.jpg"><img src="assets/art-mandala.jpg" alt=""></div><div class="tx"><h3>Mandala</h3><span class="sm">2 months, 2 hrs a week</span><span class="cost">₹5,999</span><span class="go">Join<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></div></a>
+      <a class="fee" href="https://wa.me/917702555885" target="_blank" rel="noopener"><div class="pic thumb" data-art="art-warli-circle.jpg"><img src="assets/art-warli-circle.jpg" alt=""></div><div class="tx"><h3>Warli</h3><span class="sm">1 month, 2 hrs a week</span><span class="cost">₹2,999</span><span class="go">Join<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></div></a>
+    </div>
+    <div class="plus"><span><b>₹3,000 back</b> when you bring five friends</span><span><b>₹3,000 voucher</b> when you finish your course</span><span><b>Free webinars</b> with guest experts</span></div>
+  </div>
+</section>
+
+<!-- 7. art therapy -->
+<section class="therapy water" id="therapy" aria-labelledby="therapy-h">
+  <div class="in">
+    <h2 id="therapy-h">For the mind that won’t sit still.</h2>
+    <p class="lead">Art therapy classes for children and adults living with stress, anxiety or too much screen time. Try a little of it here.</p>
+    <div class="t-body">
+      <div class="t-side l"><div><b>Calm</b><span>Relief from stress, anxiety and low moods</span></div><div><b>Focus</b><span>Attention that grows week by week</span></div></div>
+      <div class="calm"><canvas id="pad" role="img" aria-label="A drawing pad: every line you draw repeats around the circle as a mandala"></canvas><p class="msg"><span id="padmsg">Draw inside the circle: each line repeats sixteen times.</span> <button type="button" id="clear" hidden>Clear</button></p></div>
+      <div class="t-side r"><div><b>Confidence</b><span>The pride of finishing something by hand</span></div><div><b>Less scrolling</b><span>“The weekly online sessions have completely replaced my evening scrolling.” Leonia, 11</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. student work -->
+<section class="gallery" id="gallery" aria-labelledby="gal-h">
+  <div class="in">
+    <h2 id="gal-h">Made by our students.</h2>
+    <div class="deck" id="deck" role="region" aria-roledescription="carousel" aria-label="Student artwork"></div>
+    <div class="g-foot"><button type="button" class="nb" id="gprev" aria-label="Previous artwork"><svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4"/></svg></button><p id="gcap"></p><button type="button" class="nb" id="gnext" aria-label="Next artwork"><svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
+  </div>
+</section>
+
+<!-- 9. their words -->
+<section class="voices butter" id="voices" aria-labelledby="voices-h">
+  <div class="in">
+    <h2 class="kick" id="voices-h">What they say, from age 9 to 55</h2>
+    <div class="say" id="say"></div>
+    <div class="who" id="who" role="tablist" aria-label="Students"></div>
+  </div>
+</section>
+
+<!-- 10. begin -->
+<section class="end petal" id="enrol" aria-labelledby="end-h">
+  <div class="in">
+    <h2 id="end-h">Start this Saturday.</h2>
+    <p class="lead">Message Pavani to ask about the next batch, choose a course, or book a first art therapy class.</p>
+    <div class="acts"><a class="btn" href="https://wa.me/917702555885" target="_blank" rel="noopener">Message on WhatsApp<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn line" href="tel:+917702555885">Call +91 77025 55885</a></div>
+    <div class="info"><div><span>Studio</span>Secunderabad, Telangana 500026</div><div><span>Hours</span>10am to 5pm</div><div><span>Email</span><a href="mailto:pavleona.2026@gmail.com">pavleona.2026@gmail.com</a></div><div><span>Instagram</span><a href="https://instagram.com/art.therapy_pavleona" target="_blank" rel="noopener">@art.therapy_pavleona</a></div></div>
+  </div>
+  <div class="border" aria-hidden="true"></div>
+  <footer><div class="in"><span>© 2026 Pavleona Folk Roots</span><span>Programme photos from Unsplash: Dhruv Vishwakarma, Christian Harb, Anya Richter, Thomas Park, Julia Taubitz</span><span>Redesign concept by <a href="../">Kazama Studio</a></span></div></footer>
+</section>
+</main>
+
+<script>
+/* a Warli figure: head, two triangles, stick limbs. Feet at 0,0 */
+function warli(pose=0){
+  const arms=['M-8 -27 -17 -20 -22 -27M8 -27 17 -20 22 -27','M-8 -27 -16 -33 -21 -26M8 -27 16 -21 22 -24','M-8 -27 -21 -24M8 -27 21 -24'][pose%3];
+  const legs=pose%2?'M-5 -10 -9 -2 -6 4M5 -10 8 -3 13 0':'M-5 -10 -10 -2 -12 4M5 -10 6 -2 9 4';
+  return `<circle cx="0" cy="-37" r="5" class="f"/><path class="f" d="M-9 -29H9L0 -17Z"/><path class="f" d="M0 -17-7 -9H7Z"/><path fill="none" d="${arms}${legs}"/>`;
+}
+
+/* the eight traditions */
+const T=[
+  {n:'Warli',w:'Maharashtra',d:'A whole village in circles, triangles and lines.',img:'art-warli-village.jpg',by:'by Aaria, 8',alt:'A Warli painting of a family walking over green hills with a cow, birds and a sun'},
+  {n:'Madhubani',w:'Bihar',d:'Fish, peacocks and lotuses, filled edge to edge.',img:'art-madhubani.png',by:'',alt:'A Madhubani painting with peacocks, fish, suns and a couple at the centre'},
+  {n:'Gond',w:'Madhya Pradesh',d:'Living things built from dots and dashes.',img:'art-gond.jpg',by:'by Dharmadeep, 22',alt:'A Gond painting of a pink and blue lotus with fish in the water'},
+  {n:'Kalamkari',w:'Andhra Pradesh',d:'“Pen work”, drawn with a bamboo pen.',img:'art-kalamkari.jpg',by:'by Leonia, 11',alt:'A Kalamkari painting of an orange lotus with two golden fish'},
+  {n:'Pattachitra',w:'Odisha',d:'Myths drawn in fine line, from Raghurajpur.',img:'art-pattachitra.jpg',by:'Traditional work · photo <a href="https://commons.wikimedia.org/wiki/File:Pattachitra_Painting_(16419877184).jpg" target="_blank" rel="noopener">Mike Prince</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>',alt:'A Pattachitra panel in fine black line on gold, with a great circle of figures above rows of scenes'},
+  {n:'Cheriyal',w:'Telangana',d:'Story scrolls on red, from our home state.',img:'art-cheriyal.jpg',by:'Traditional scroll · photo <a href="https://commons.wikimedia.org/wiki/File:Cheriyal_painting_-_toddy_tappers.jpg" target="_blank" rel="noopener">Subha murugan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>',alt:'A Cheriyal scroll on red ground, telling the legend of the toddy tappers in rows of figures, roosters and trees'},
+  {n:'Phad',w:'Rajasthan',d:'Long scrolls sung from by lamplight.',img:'art-phad.jpg',by:'Pabuji ka phad, National Museum · photo <a href="https://commons.wikimedia.org/wiki/File:Pabuji_ka_phad_03.JPG" target="_blank" rel="noopener">Nomu420</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>',alt:'A section of a Pabuji ka phad: the folk hero Pabuji in orange, holding a lotus, under an arch of peacocks'},
+  {n:'Mandala',w:'Across India',d:'A circle grown ring by ring.',img:'art-mandala.jpg',by:'by Gloriana, 13',alt:'A black ink mandala in a black and white frame'}
+];
+/* eight panels, one open at a time (on phones: a swipeable row, all open) */
+const acc=document.getElementById('acc'),TINT=['#f8d9d2','#d3e5e6','#fbe6b8'];
+(function(){
+  acc.innerHTML=T.map((t,i)=>`<figure class="pn" style="--c:${TINT[i%3]}"><button type="button" aria-label="${t.n}, ${t.w}"><span class="art"><span class="strip thumb" data-art="${t.img}"><img src="assets/${t.img}" alt=""></span><span class="full"><span class="print" data-art="${t.img}"><img src="assets/${t.img}" alt="${t.alt}"></span></span></span><span class="lb">${t.n}</span></button><figcaption>${t.w}. ${t.d}<small>${t.by.replace(/^by/,'Painted by')}</small></figcaption></figure>`).join('');
+  const P=[...acc.children],L=document.getElementById('capL'),C=document.getElementById('capR');let cur=0,timer=null,user=false;
+  const show=i=>{cur=i;P.forEach((p,k)=>{p.classList.toggle('on',k===i);p.firstElementChild.setAttribute('aria-pressed',k===i)});
+    L.innerHTML=`<b>${T[i].n}, ${T[i].w}.</b> ${T[i].d}`;C.innerHTML=T[i].by.replace(/^by/,'Painted by')};
+  P.forEach((p,i)=>p.firstElementChild.addEventListener('click',()=>{user=true;clearInterval(timer);show(i)}));
+  show(0);
+  new IntersectionObserver(([e])=>{clearInterval(timer);if(e.isIntersecting&&!user&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show((cur+1)%T.length),4500)},{threshold:.5}).observe(acc);
+})();
+const sizeAcc=()=>{const w=acc.clientWidth-7*8;acc.style.setProperty('--cw',w/14.5+2+'px');acc.style.setProperty('--ow',innerWidth<900?'100%':w*6.5/13.5+'px')};
+
+/* a painted border: triangles and dots, as on a Madhubani edge */
+document.documentElement.style.setProperty('--bord',`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="16"><path d="M0 1H32M0 15H32" stroke="#b0304f" stroke-width="1.5"/><path d="M0 15 8 4 16 15ZM16 15 24 4 32 15Z" fill="#b0304f"/><g fill="#4a1a33"><circle cx="0" cy="6" r="1.7"/><circle cx="16" cy="6" r="1.7"/><circle cx="32" cy="6" r="1.7"/></g></svg>')}")`);
+
+/* a different folk motif behind each section */
+(function(){
+  const K='#4a1a33',f=o=>`<g fill="${K}" fill-opacity="${o}">`,l=o=>`<g fill="none" stroke="${K}" stroke-opacity="${o}" stroke-width="1.1" stroke-linejoin="round">`;
+  const lotus='<path d="M16 22C12 17 13 11 16 8c3 3 4 9 0 14ZM16 22c-6 0-9-4-10-8 5 0 9 3 10 8ZM16 22c6 0 9-4 10-8-5 0-9 3-10 8Z"/>',mango='<path d="M13 25C5 25 4 14 10 9c4-3 8-3 9-7 4 8 4 23-6 23Z"/><path d="M13 21c-4 0-4-6-1-8 2-2 4-2 5-4 1 5 1 12-4 12Z"/>';
+  const dots='<circle cx="0" cy="0" r="1.5"/><circle cx="40" cy="0" r="1.5"/><circle cx="0" cy="40" r="1.5"/><circle cx="40" cy="40" r="1.5"/>';
+  const M={
+    hero:[64,76,l(.13)+lotus+`<g transform="translate(32 32)">${lotus}</g></g>`],
+    'art-sec':[40,52,l(.1)+'<path d="M20 7Q33 20 20 33Q7 20 20 7Z"/></g>'+f(.1)+dots+'</g>'],
+    creator:[32,38,l(.09)+'<path d="M0 16a8 8 0 0 1 16 0a8 8 0 0 1 16 0M-8 32a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0M-8 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0"/></g>'],
+    belief:[48,60,f(.07)+'<circle cx="12" cy="7" r="2.2"/><path d="M7 10h10l-5 6zM12 16l-5 6h10z"/><circle cx="36" cy="31" r="2.2"/><path d="M31 34h10l-5 6zM36 40l-5 6h10z"/></g>'],
+    offer:[64,92,l(.1)+'<g transform="translate(16 16)"><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(0)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(45)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(90)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(135)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(180)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(225)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(270)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(315)"/><circle r="2"/></g><g transform="translate(48 48)"><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(0)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(45)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(90)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(135)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(180)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(225)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(270)"/><path d="M0 -3Q5 -8 0 -13Q-5 -8 0 -3Z" transform="rotate(315)"/><circle r="2"/></g></g>'],
+    courses:[32,40,l(.09)+'<path d="M0 0 32 32M32 0 0 32"/></g>'],
+    therapy:[56,68,l(.11)+'<circle cx="28" cy="28" r="5"/><circle cx="28" cy="28" r="11"/><circle cx="28" cy="28" r="17" stroke-dasharray="1.5 4"/></g>'],
+    gallery:[40,44,f(.09)+dots+'<circle cx="20" cy="20" r="1.5"/></g>'],
+    voices:[56,76,l(.13)+mango+`<g transform="rotate(180 28 28)">${mango}</g></g>`],
+    end:[48,60,f(.1)+'<circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="19" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/><circle cx="36" cy="36" r="1.8"/></g>']
+  };
+  for(const [k,[t,s,g]] of Object.entries(M)){const e=document.querySelector('section.'+k);
+    e.style.setProperty('--pat',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${t}" height="${t}" viewBox="0 0 ${t} ${t}">${g}</svg>`)}")`);e.style.setProperty('--ps',s+'px')}
+})();
+
+/* crop each artwork to the painting (pixels inside the photo), then fit it */
+const ART={
+  'art-warli-village.jpg':[1028,846,122,118,908,700],
+  'art-madhubani.png':[500,500,55,55,445,445],
+  'art-gond.jpg':[864,1214,175,236,690,975],
+  'art-kalamkari.jpg':[880,1194,185,226,695,950],
+  'art-mandala.jpg':[896,1194,165,255,745,940],
+  'art-warli-circle.jpg':[945,938,92,78,852,862],
+  'art-pichwai.jpg':[896,1190,175,206,705,960],
+  'art-pattachitra.jpg':[960,1280,170,8,810,760],
+  'art-cheriyal.jpg':[960,1733,40,230,900,1350],
+  'art-phad.jpg':[960,1440,0,0,960,1440]
+};
+function fit(el){
+  const [iw,ih,x0,y0,x1,y1]=ART[el.dataset.art],cw=x1-x0,ch=y1-y0;let W,H;
+  if(el.classList.contains('print')){
+    const p=el.parentElement,cs=getComputedStyle(p);
+    const PW=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),PH=p.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    const k=Math.min(PW/cw,PH/ch);W=Math.round(cw*k);H=Math.round(ch*k);el.style.width=W+'px';el.style.height=H+'px';
+  }else{W=el.clientWidth;H=el.clientHeight}
+  const sc=Math.max(W/cw,H/ch);
+  Object.assign(el.firstElementChild.style,{width:iw*sc+'px',height:ih*sc+'px',left:(W/2-(x0+cw/2)*sc)+'px',top:(H/2-(y0+ch/2)*sc)+'px'});
+}
+const fitAll=()=>{sizeAcc();document.querySelectorAll('[data-art]').forEach(fit)};
+fitAll();
+new ResizeObserver(fitAll).observe(document.body);
+
+/* the student gallery: a deck that turns on its own, with the current piece raised */
+(function(){
+  const G=[
+    {img:'art-pichwai.jpg',n:'Pichwai',by:'Bharani, 20',alt:'Pink lotuses rising from blue water, in Pichwai style'},
+    {img:'art-warli-village.jpg',n:'Warli',by:'Aaria, 8',alt:'A Warli family walking over green hills with a cow, birds and a sun'},
+    {img:'art-kalamkari.jpg',n:'Kalamkari',by:'Leonia, 11',alt:'A Kalamkari orange lotus with two golden fish'},
+    {img:'art-gond.jpg',n:'Gond',by:'Dharmadeep, 22',alt:'A Gond lotus in pink and blue with fish in the water'},
+    {img:'art-mandala.jpg',n:'Mandala',by:'Gloriana, 13',alt:'A black ink mandala'},
+    {img:'art-warli-circle.jpg',n:'Warli',by:'Yakshitha, 17',alt:'A Warli dance circle in many colours on yellow'}
+  ];
+  const deck=document.getElementById('deck'),cap=document.getElementById('gcap'),n=G.length;let cur=0,timer=null,hold=false;
+  deck.innerHTML=G.map((g,i)=>`<figure class="card" data-i="${i}" aria-label="${i+1} of ${n}"><div class="print" data-art="${g.img}"><img src="assets/${g.img}" alt="${g.alt}" draggable="false"></div></figure>`).join('');
+  deck.tabIndex=0;
+  const cards=[...deck.children],S=[1,.8,.64];
+  cards.forEach(c=>{const a=ART[c.firstElementChild.dataset.art],r=(a[4]-a[2])/(a[5]-a[3]);c.dataset.r=c.style.aspectRatio=Math.min(1.25,Math.max(.72,r))});
+  new ResizeObserver(()=>{place();cards.forEach(c=>fit(c.firstElementChild))}).observe(deck);
+  const W=k=>cards[((k%n)+n)%n].offsetWidth;
+  const place=()=>{
+    /* each neighbour shows about half of itself beside the one in front */
+    const H=deck.clientHeight,max=deck.clientWidth*.8;
+    cards.forEach(c=>{const r=+c.dataset.r,h=Math.min(H,max/r);c.style.height=h+'px';c.style.top=(H-h)/2+'px'});
+    const o={0:0};for(const sg of[1,-1]){let edge=W(cur)/2;for(let a=1;a<=3;a++){const w=W(cur+sg*a)*(S[a]||.5);edge+=w*(a===1?.56:.42);o[sg*a]=sg*(edge-w/2)}}
+    cards.forEach((c,k)=>{let d=((k-cur)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);
+    c.dataset.d=d;c.classList.toggle('far',a>2);c.setAttribute('aria-hidden',d!==0);
+    c.style.transform=`translateX(calc(-50% + ${o[d]??0}px)) scale(${S[a]||.5})`});
+    cap.innerHTML=`<b>${G[cur].n}</b> · by ${G[cur].by}`};
+  const go=i=>{cur=(i+n)%n;place()};
+  const user=()=>{clearInterval(timer);timer=null;hold=true};
+  document.getElementById('gprev').onclick=()=>{user();go(cur-1)};
+  document.getElementById('gnext').onclick=()=>{user();go(cur+1)};
+  cards.forEach((c,k)=>c.addEventListener('click',()=>{const d=+c.dataset.d;if(d){user();go(cur+d)}}));
+  deck.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){user();go(cur-1)}if(e.key==='ArrowRight'){user();go(cur+1)}});
+  let x0=null;deck.addEventListener('pointerdown',e=>{x0=e.clientX});
+  deck.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){user();go(cur+(dx<0?1:-1))}});
+  deck.addEventListener('mouseenter',()=>{clearInterval(timer);timer=null});
+  deck.addEventListener('mouseleave',()=>{if(!hold&&!timer)timer=setInterval(()=>go(cur+1),4200)});
+  new IntersectionObserver(([e])=>{clearInterval(timer);timer=null;if(e.isIntersecting&&!hold&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(cur+1),4200)},{threshold:.4}).observe(deck);
+  place();cards.forEach(c=>fit(c.firstElementChild));
+})();
+
+/* a line of dancers holding hands */
+(function(){let g='<g fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">';for(let i=0;i<28;i++)g+=`<g transform="translate(${22+i*42.5} 52) scale(1.05)">${warli(i).replace(/class="f"/g,'stroke="none"')}</g>`;document.getElementById('chain').innerHTML=g+'<path d="M0 53H1200" fill="none"/></g>'})();
+
+/* a mandala drawing pad: every stroke is turned eight ways and mirrored */
+(function(){
+  const box=document.querySelector('.calm'),c=document.getElementById('pad'),x=c.getContext('2d'),btn=document.getElementById('clear'),msg=document.getElementById('padmsg');
+  const N=8,lines=[];let cur=null,D=0,demo=true;
+  const size=()=>{D=c.clientWidth;const r=devicePixelRatio||1;c.width=c.height=Math.round(D*r);x.setTransform(r,0,0,r,0,0);draw()};
+  const guide=()=>{x.save();x.strokeStyle='rgba(74,26,51,.09)';x.lineWidth=1;
+    for(const f of[.3,.6,.9]){x.beginPath();x.arc(D/2,D/2,D/2*f,0,7);x.stroke()}
+    for(let i=0;i<N;i++){const a=i*2*Math.PI/N;x.beginPath();x.moveTo(D/2,D/2);x.lineTo(D/2+Math.cos(a)*D/2,D/2+Math.sin(a)*D/2);x.stroke()}x.restore()};
+  const stroke=l=>{if(l.p.length<2)return;
+    for(let k=0;k<N;k++)for(const m of[1,-1]){x.save();x.translate(D/2,D/2);x.rotate(k*2*Math.PI/N);x.scale(1,m);
+      x.beginPath();l.p.forEach(([u,v],i)=>i?x.lineTo(u*D/2,v*D/2):x.moveTo(u*D/2,v*D/2));x.restore();x.stroke()}};
+  function draw(){x.clearRect(0,0,D,D);x.save();x.beginPath();x.arc(D/2,D/2,D/2-1,0,7);x.clip();guide();
+    x.strokeStyle='#b0304f';x.lineCap=x.lineJoin='round';
+    lines.forEach(l=>{x.globalAlpha=l.a;x.lineWidth=Math.max(1.4,D/260);stroke(l)});x.restore()}
+  const pt=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)/b.width*2-1,(e.clientY-b.top)/b.height*2-1]};
+  c.addEventListener('pointerdown',e=>{if(demo){lines.length=0;demo=false}
+    const p=pt(e);if(Math.hypot(...p)>1)return;c.setPointerCapture(e.pointerId);cur={a:1,p:[p]};lines.push(cur);box.classList.add('used');btn.hidden=false;
+    msg.textContent='Slow lines make the calmest patterns.'});
+  c.addEventListener('pointermove',e=>{if(!cur)return;const p=pt(e),q=cur.p[cur.p.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])>.006){cur.p.push(p);draw()}});
+  const up=()=>{cur=null};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  btn.onclick=()=>{lines.length=0;draw();btn.hidden=true;box.classList.remove('used');msg.textContent='Draw inside the circle: each line repeats sixteen times.'};
+  new ResizeObserver(size).observe(c);
+  /* an example mandala draws itself once, so the circle is never empty; the first touch clears it */
+  const W=Math.PI/N,P=(f,n=40)=>Array.from({length:n+1},(_,i)=>f(i/n)),polar=(r,a)=>[Math.cos(a)*r,Math.sin(a)*r];
+  const seq=[
+    P(t=>polar(.06+.16*t,W*.55*Math.sin(Math.PI*t))),
+    P(t=>polar(.26+.3*t,W*.85*Math.sin(Math.PI*t))),
+    P(t=>polar(.6+.02*Math.sin(Math.PI*t*2),W*t),16),
+    P(t=>polar(.66+.16*Math.sin(Math.PI*t),W*(1-t))),
+    P(t=>polar(.9,W*t),12)];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){seq.forEach(p=>lines.push({a:.75,p}));size();return}
+  let started=false;
+  const play=()=>{if(started)return;started=true;let i=0,j=0,l=null;
+    const tick=()=>{if(!demo||i>=seq.length)return;if(!l){l={a:.75,p:[]};lines.push(l)}
+      for(let k=0;k<2&&i<seq.length;k++){l.p.push(seq[i][j++]);if(j>=seq[i].length){i++;j=0;l=null;break}}draw();requestAnimationFrame(tick)};tick()};
+  new IntersectionObserver(([e])=>{if(e.isIntersecting)setTimeout(play,500)},{threshold:.3}).observe(box.closest('section'));
+})();
+
+/* student voices */
+(function(){
+  const V=[
+    ['girija','M. Girija Devi, 55','Principal and physics teacher','…this foundation course proved otherwise by breaking down complex motifs into structured, approachable steps.',320,47,31,'Girija used to believe folk art needed formal training in fine arts.'],
+    ['kaushik','Kaushik, 28','Workshop student','Ms. Pavani’s 15+ years of experience really shine through in every class.',210,61,44],
+    ['radhika','Radhika, 36','Parent of two','The blend of traditional Indian folk storytelling with therapeutic art is truly unique.',170,65,30],
+    ['gloriana','Gloriana, 13','Student','Taking the One-Year Folk Art Foundational Course was one of the best decisions I’ve made.',250,13,17],
+    ['kavya','Kavya, 9','Madhubani student','Learning Madhubani painting here is so much fun!',140,50,39]],start=2;
+  const say=document.getElementById('say'),who=document.getElementById('who');
+  say.innerHTML=V.map((v,i)=>`<figure id="say${i}" role="tabpanel" aria-labelledby="who${i}">${v[7]?`<p>${v[7]}</p>`:''}<blockquote>“${v[3]}”</blockquote></figure>`).join('');
+  who.innerHTML=V.map((v,i)=>`<button type="button" role="tab" id="who${i}" aria-controls="say${i}"><span class="av" style="--i:url(assets/people/${v[0]}.jpg);--z:${v[4]}%;--x:${v[5]}%;--y:${v[6]}%"></span><b>${v[1]}</b><small>${v[2]}</small></button>`).join('');
+  const Q=[...say.children],B=[...who.children];let cur=start,timer=null,user=false;
+  const show=i=>{cur=i;Q.forEach((q,k)=>q.classList.toggle('on',k===i));B.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1})};
+  const pick=i=>{user=true;clearInterval(timer);show(i)};
+  B.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+  who.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;pick((cur+d+V.length)%V.length);B[cur].focus()});
+  show(start);
+  new IntersectionObserver(([e])=>{clearInterval(timer);if(e.isIntersecting&&!user&&!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show((cur+1)%V.length),6000)},{threshold:.4}).observe(say);
+})();
+
+/* blocks settle in as they arrive, one after another */
+(function(){
+  const els=[...document.querySelectorAll('main>section:not(.hero) :is(h2,.lead,.belief blockquote,.creator blockquote,.acc,.cap,.portrait,.creds li,.vals li,.chain,.five a,.fee,.plus,.t-side>div,.calm,.deck,.g-foot,.say,.who,.acts,.info)')];
+  els.forEach(e=>e.classList.add('rv'));
+  const io=new IntersectionObserver(es=>{let k=0;es.filter(e=>e.isIntersecting).forEach(e=>{e.target.style.setProperty('--i',Math.min(k++,7));e.target.classList.add('go-in');io.unobserve(e.target)})},{threshold:.1});
+  els.forEach(e=>io.observe(e));
+})();
+
+/* header: slips away going down, returns going up, turns ivory after the hero */
+(function(){
+  const bar=document.getElementById('top');let last=scrollY;
+  addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)<6)return;bar.classList.toggle('away',y>last&&y>120);last=y},{passive:true});
+  bar.addEventListener('focusin',()=>bar.classList.remove('away'));
+  new IntersectionObserver(([e])=>bar.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-68px 0px 0px 0px'}).observe(document.querySelector('.hero'));
+})();
+
+/* the phone menu closes once a link is chosen, on Escape, or on a tap outside */
+(function(){
+  const m=document.getElementById('menu');
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>m.open=false));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.firstElementChild.focus()}});
+  addEventListener('pointerdown',e=>{if(m.open&&!m.contains(e.target))m.open=false});
+})();
+</script>
+</body>
+</html>
