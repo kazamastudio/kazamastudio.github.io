@@ -59,6 +59,8 @@
         <div class="field"><span>Add a section</span><div class="addb" id="add"></div></div>
       </div>
       <div id="td" hidden>
+        <div class="field"><span>Your logo <small>(on the cover and at the foot of each page)</small></span>
+          <div class="imgf"><img id="logoi" alt="" hidden><label class="btn ghost sm" style="cursor:pointer"><input type="file" id="logof" accept="image/*,.heic,.heif" hidden><span id="logol">Upload a logo</span></label><button type="button" class="btn ghost sm" id="logox" hidden>Remove</button></div></div>
         <div class="field"><span>Look</span><div class="themes" id="themes"></div></div>
         <div class="field"><span>Accent colour</span><div class="sw" id="acc"><button type="button" data-c="theme" aria-label="Theme colour" class="auto"></button><button type="button" data-c="#ff5a1f" aria-label="Orange" style="background:#ff5a1f"></button><button type="button" data-c="#2f6b4f" aria-label="Green" style="background:#2f6b4f"></button><button type="button" data-c="#2563eb" aria-label="Blue" style="background:#2563eb"></button><button type="button" data-c="#7c3aed" aria-label="Purple" style="background:#7c3aed"></button><input type="color" value="#d6336c" aria-label="Pick any colour"></div></div>
         <div class="field"><span>Fonts</span><div class="seg" id="font" data-v="modern"><button type="button" data-v="modern">Modern</button><button type="button" data-v="editorial">Editorial</button><button type="button" data-v="bold">Bold</button><button type="button" data-v="soft">Soft</button></div></div>
@@ -79,9 +81,12 @@
 </section>
 <style>
 .pv{min-width:0}
+@media(min-width:901px){.app .work{grid-template-columns:minmax(0,1fr) 384px}}
+.panel{grid-template-columns:minmax(0,1fr);overflow-x:hidden}.panel>*,.panel .field{min-width:0}
+#tpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#tpl button{white-space:normal;line-height:1.15;padding-left:6px;padding-right:6px;min-width:0}
 .pages{display:grid;gap:18px;justify-items:center}
 .pages canvas{display:block;width:100%;max-width:560px;height:auto;border-radius:6px;box-shadow:0 1px 2px #0002,0 14px 36px -18px #0007;cursor:pointer;background:#fff}
-.blocks{display:grid;gap:8px}
+.blocks{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.blk{min-width:0}.bod{grid-template-columns:minmax(0,1fr)}
 .blk{border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .blk[open]{box-shadow:inset 0 0 0 2px var(--ink)}
 .blk summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;cursor:pointer;min-height:48px}
@@ -167,7 +172,7 @@ const fresh=t=>({tpl:t,theme:'paper',acc:'theme',font:'modern',space:'airy',corn
 try{D=JSON.parse(localStorage.getItem(KEY))}catch{}if(!D||!D.blocks)D=fresh('brand');
 let dirty=false;const store=K.frame(()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{K.toast('Too big to save on this device. Use a smaller photo.')}});
 const changed=()=>{dirty=true;store();later()};
-async function loadImgs(){for(const b of D.blocks)if(b.img&&!BM[b.img]){const im=new Image();im.src=b.img;try{await im.decode();BM[b.img]=im}catch{}}}
+async function loadImgs(){if(D.logo&&!BM[D.logo]){const im=new Image();im.src=D.logo;try{await im.decode();BM[D.logo]=im}catch{}}for(const b of D.blocks)if(b.img&&!BM[b.img]){const im=new Image();im.src=b.img;try{await im.decode();BM[b.img]=im}catch{}}}
 
 /* ---------- drawing ---------- */
 let x;const pal=()=>{const[,bg,ink,card,a]=THEMES[D.theme],acc=D.acc==='theme'?a:D.acc,dark=lum(bg)<.3;return{bg,ink,card,acc,mut:ink+(dark?'a8':'99'),line:ink+(dark?'26':'1c'),on:lum(acc)>.55?'#121212':'#ffffff',soft:mix(acc,bg,dark?.78:.86),dark}};
@@ -243,6 +248,7 @@ function fit(s,w){s=String(s||'');if(x.measureText(s).width<=w)return s;while(s.
 function drawCover(S,cv){const{PW,PH,P,F,pad,R,Wc}=S,b=cv.b,im=BM[b.img];
   if(D.cpat&&D.cpat!=='none')K.pattern(x,{kind:D.cpat,W:PW,H:PH,bg:P.bg,strength:.9});
   let y=pad;if(b.kicker){setF(BW(700),10);const w=x.measureText(b.kicker.toUpperCase()).width+26;rr(pad,y,w,26,13,P.acc);txt(b.kicker.toUpperCase(),pad+13,y+13.5,P.on)}
+  const lg=D.logo&&BM[D.logo];if(lg){const h=44,w=Math.min(170,h*lg.width/lg.height),hh=w*lg.height/lg.width;x.drawImage(lg,PW-pad-w,y+13-hh/2,w,hh)}
   const M=(b.meta||[]).filter(m=>m[0]||m[1]),mh=M.length?Math.ceil(M.length/2)*54+22:0;
   setF(F.T,46);const L=wrap(b.title,Wc),th=L.length*50;setF(BW(500),14);const SL=b.sub?wrap(b.sub,Wc*.9):[],sh=SL.length*22;
   const imh=im?Math.min(250,Wc*im.height/im.width):0,block=th+(sh?sh+16:0)+(imh?imh+28:0);
@@ -253,7 +259,8 @@ function drawCover(S,cv){const{PW,PH,P,F,pad,R,Wc}=S,b=cv.b,im=BM[b.img];
 function render(c,pg,i,n,S,s){const{PW,PH,P,pad}=S;c.width=Math.round(PW*s);c.height=Math.round(PH*s);x=c.getContext('2d');x.setTransform(s,0,0,s,0,0);x.fillStyle=P.bg;x.fillRect(0,0,PW,PH);
   const links=[],hits=[];if(pg.cover){drawCover(S,pg.cover);hits.push({b:pg.cover.bi,y0:0,y1:PH});(pg.cover.b.meta||[]).forEach(()=>{})}
   else for(const{p,y}of pg.items){p.draw(pad,y,links);hits.push({b:p.b,y0:y,y1:y+p.h})}
-  if(D.pnum&&n>1&&!pg.cover){setF(BW(600),8.5);txt(fit(titleOf(),S.Wc*.7),pad,PH-pad*.62,P.mut);txt(`${i+1} / ${n}`,PW-pad,PH-pad*.62,P.mut,'right')}
+  const lg=D.logo&&BM[D.logo];let fx=pad;if(lg&&!pg.cover){const h=16,w=Math.min(70,h*lg.width/lg.height),hh=w*lg.height/lg.width;x.drawImage(lg,pad,PH-pad*.62-hh/2-3,w,hh);fx=pad+w+10}
+  if(D.pnum&&n>1&&!pg.cover){setF(BW(600),8.5);txt(fit(titleOf(),S.Wc*.6),fx,PH-pad*.62,P.mut);txt(`${i+1} / ${n}`,PW-pad,PH-pad*.62,P.mut,'right')}
   return{links,hits}}
 const titleOf=()=>{const c=D.blocks.find(b=>b.type==='cover');return c?c.title:'Proposal'};
 
@@ -303,7 +310,7 @@ K.$('#add').onclick=e=>{const t=e.target.closest('[data-t]');if(!t)return;const 
 /* ---------- design ---------- */
 const tab=K.seg(K.$('#tab'),v=>{K.$('#tc').hidden=v!=='c';K.$('#td').hidden=v!=='d';if(v==='d')cp.paint()});
 const tpl=K.seg(K.$('#tpl'),v=>{if(v===D.tpl)return;if(dirty&&!confirm('Start from this template? Your current text will be replaced.')){tpl.set(D.tpl,false);return}
-  const keep={theme:D.theme,acc:D.acc,font:D.font,space:D.space,corner:D.corner,size:D.size,cpat:D.cpat,pnum:D.pnum};D={...fresh(v),...keep,own:fresh(v).own??true};dirty=false;open=0;editor();store();later()});
+  const keep={theme:D.theme,acc:D.acc,font:D.font,space:D.space,corner:D.corner,size:D.size,cpat:D.cpat,pnum:D.pnum,logo:D.logo};D={...fresh(v),...keep,own:fresh(v).own??true};dirty=false;open=0;editor();store();later()});
 K.$('#themes').innerHTML=Object.entries(THEMES).map(([k,[n,bg,ink,card,a]])=>`<button type="button" data-k="${k}" aria-pressed="${k===D.theme}" style="background:${bg};color:${ink};box-shadow:inset 0 0 0 1px ${ink}22">${n}<i><b style="background:${card}"></b><b style="background:${a}"></b></i></button>`).join('');
 K.$('#themes').onclick=e=>{const t=e.target.closest('[data-k]');if(!t)return;D.theme=t.dataset.k;K.$$('#themes button').forEach(b=>b.setAttribute('aria-pressed',b===t));cp.paint();changed()};
 const acc=K.colors(K.$('#acc'),{value:D.acc,on:v=>{D.acc=v;changed()}});
@@ -322,6 +329,9 @@ K.$('#pdf').onclick=async()=>{const b=K.busy('Making your PDF…'),P=await pages
   await b.done();K.save(KQ.pdf(out),fname()+'.pdf')};
 K.$('#png').onclick=async()=>{const P=await pagesAt(2.4);if(P.length===1){K.save(await K.blob(P[0].c,'image/png'),fname()+'.png');return}
   K.zipWith(P.map((p,i)=>({name:`${fname()}-page-${i+1}.png`,make:()=>K.blob(p.c,'image/png')})),fname()+'-pages.zip')};
+const logoUI=()=>{K.$('#logoi').hidden=!D.logo;if(D.logo)K.$('#logoi').src=D.logo;K.$('#logox').hidden=!D.logo;K.$('#logol').textContent=D.logo?'Change logo':'Upload a logo'};
+K.$('#logof').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const bm=await K.bitmap(f),k=Math.min(1,600/Math.max(bm.width,bm.height)),[c,y]=K.canvas(Math.round(bm.width*k),Math.round(bm.height*k));y.drawImage(bm,0,0,c.width,c.height);D.logo=c.toDataURL('image/png');logoUI();changed()}catch{K.toast('That file could not be opened')}};
+K.$('#logox').onclick=()=>{D.logo='';logoUI();changed()};logoUI();
 K.$('#reset').onclick=()=>{if(!confirm('Start over? This clears your proposal on this device.'))return;D=fresh(tpl.get());dirty=false;open=0;syncDesign();editor();store();later()};
 
 syncDesign();editor();

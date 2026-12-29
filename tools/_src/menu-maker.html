@@ -16,8 +16,14 @@
       <div id="td" hidden>
         <div class="field"><span>Theme</span><div class="thm" id="thm"></div></div>
         <div class="field"><span>Colours</span><div class="pals" id="pal"></div></div>
+        <div class="field"><span>Pattern <small>(bold, in a deeper shade of the background)</small></span><div id="pat"></div></div>
         <div class="field"><span>Letters</span><div class="seg" id="font" data-v="round"><button type="button" data-v="round">Rounded</button><button type="button" data-v="hand">Hand</button><button type="button" data-v="serif">Serif</button><button type="button" data-v="clean">Clean</button></div></div>
         <div class="field"><span>Doodles</span><div class="seg" id="set" data-v="coffee"><button type="button" data-v="coffee">Coffee</button><button type="button" data-v="bakery">Bakery</button><button type="button" data-v="drinks">Drinks</button><button type="button" data-v="food">Food</button><button type="button" data-v="none">None</button></div></div>
+        <div class="field"><span>Background photo <small>(menu slides keep a paper card so prices stay readable)</small></span>
+          <div class="artrow"><label class="btn ghost artup"><input type="file" id="bgf" accept="image/*,.heic,.heif" hidden><span id="bgl">Upload a photo</span></label><button type="button" class="btn ghost" id="bgx" hidden>Remove</button></div></div>
+        <div class="field"><span>Your drawing or logo <small>(used in place of the doodles)</small></span>
+          <div class="artrow"><label class="btn ghost artup"><input type="file" id="artf" accept="image/*,.heic,.heif" hidden><span id="artl">Upload a drawing</span></label><button type="button" class="btn ghost" id="artx" hidden>Remove</button></div>
+          <div class="picks" id="artopt" hidden><label><input type="checkbox" id="artw" checked>Remove white paper</label><label><input type="checkbox" id="artt">Colour it to match</label></div></div>
         <div class="field"><span>Slides</span><div class="picks" id="picks"></div></div>
         <div class="field"><span>Size</span><div class="seg" id="size" data-v="45"><button type="button" data-v="45">4:5 <small>feed</small></button><button type="button" data-v="11">1:1</button><button type="button" data-v="916">9:16 <small>story</small></button></div></div>
       </div>
@@ -39,6 +45,7 @@
 .pals button i{flex:1}.pals button[aria-pressed=true]{outline-color:var(--ink)}
 .thm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.thm button{border:0;padding:0;background:none;display:grid;gap:4px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;outline:2px solid transparent;outline-offset:2px;border-radius:12px}
 .thm canvas{width:100%;aspect-ratio:4/5;display:block;border-radius:12px;box-shadow:inset 0 0 0 1px #0001}.thm button[aria-pressed=true]{outline-color:var(--ink)}
+.artrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.artup{cursor:pointer}
 .picks{display:flex;flex-wrap:wrap;gap:6px}
 .picks label{display:flex;gap:6px;align-items:center;padding:7px 12px;border-radius:99px;background:var(--soft);font-size:13.5px;font-weight:600;cursor:pointer}
 .picks input{width:16px;height:16px;accent-color:var(--ink)}
@@ -94,6 +101,18 @@ const D={
  fork:x=>{x.moveTo(34,8);x.lineTo(34,30);x.moveTo(26,8);x.lineTo(26,30);x.bezierCurveTo(26,40,42,40,42,30);x.lineTo(42,8);x.moveTo(34,40);x.lineTo(34,92);x.moveTo(66,92);x.lineTo(66,8);x.bezierCurveTo(78,14,80,40,66,48)}};
 function doodle(x,k,cx,cy,size,col,lw=3.4){if(!D[k])return;x.save();x.translate(cx-size/2,cy-size/2);x.scale(size/100,size/100);x.beginPath();D[k](x);x.strokeStyle=col;x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.stroke();x.restore()}
 
+/* ---------- your own drawing ---------- */
+let BGP=null;const BKEY='kazama-kit-menu-bg';
+async function useBg(f,keep=true){try{BGP=await K.bitmap(f)}catch{K.toast('That file could not be opened');return}K.$('#bgx').hidden=false;K.$('#bgl').textContent='Change photo';
+  if(keep){try{const k=Math.min(1,1600/Math.max(BGP.width,BGP.height)),[c,x]=K.canvas(Math.round(BGP.width*k),Math.round(BGP.height*k));x.drawImage(BGP,0,0,c.width,c.height);localStorage.setItem(BKEY,c.toDataURL('image/jpeg',.82))}catch{}}later()}
+let RAW=null,ART=null,TC={};const AKEY='kazama-kit-menu-art';
+function prep(){TC={};if(!RAW){ART=null;return}const k=Math.min(1,1400/Math.max(RAW.width,RAW.height)),w=Math.round(RAW.width*k),h=Math.round(RAW.height*k),[c,x]=K.canvas(w,h);x.drawImage(RAW,0,0,w,h);
+  if(K.$('#artw').checked){const d=x.getImageData(0,0,w,h),a=d.data;for(let i=0;i<a.length;i+=4){const l=.299*a[i]+.587*a[i+1]+.114*a[i+2];if(l>238)a[i+3]=0;else if(l>200)a[i+3]=Math.round(a[i+3]*(238-l)/38)}x.putImageData(d,0,0)}
+  ART=c}
+function art(x,cx,cy,size,col){let im=ART;if(K.$('#artt').checked){if(!TC[col]){const[c,y]=K.canvas(ART.width,ART.height);y.drawImage(ART,0,0);y.globalCompositeOperation='source-in';y.fillStyle=col;y.fillRect(0,0,c.width,c.height);TC[col]=c}im=TC[col]}
+  const k=size/Math.max(im.width,im.height),w=im.width*k,h=im.height*k;x.drawImage(im,cx-w/2,cy-h/2,w,h)}
+async function useArt(f,keep=true){try{RAW=await K.bitmap(f)}catch{K.toast('That file could not be opened');return}prep();K.$('#artx').hidden=false;K.$('#artopt').hidden=false;K.$('#artl').textContent='Change drawing';
+  if(keep){try{const k=Math.min(1,900/Math.max(RAW.width,RAW.height)),[c,x]=K.canvas(Math.round(RAW.width*k),Math.round(RAW.height*k));x.drawImage(RAW,0,0,c.width,c.height);localStorage.setItem(AKEY,c.toDataURL('image/png'))}catch{}}later();thumbs()}
 /* ---------- slides ---------- */
 const parse=()=>{const out=[];let cur=null;S.menu.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('#')){cur={h:l.replace(/^#+\s*/,''),items:[]};out.push(cur);return}if(!cur){cur={h:'',items:[]};out.push(cur)}const[a,b,c]=l.split('|').map(s=>(s||'').trim());cur.items.push({n:a,p:b||'',d:c||''})});return out};
 function slides(){const list=[];const on=new Set(S.on),secs=parse();
@@ -101,16 +120,18 @@ function slides(){const list=[];const on=new Set(S.on),secs=parse();
   if(on.has('menu')){/* split long menus: about 11 rows a slide */let page=[],rows=0;const cap=S.size==='916'?15:S.size==='11'?9:11;
     secs.forEach(s=>{const r=s.items.reduce((a,i)=>a+(i.d?1.5:1),0)+(s.h?1.4:0);if(rows+r>cap&&page.length){list.push({k:'menu',secs:page});page=[];rows=0}page.push(s);rows+=r});if(page.length||!secs.length)list.push({k:'menu',secs:page})}
   if(on.has('quote'))list.push({k:'quote'});if(on.has('hours'))list.push({k:'hours'});
-  const set=SETS[S.set];if(set)['d1','d2','d3'].forEach((d,i)=>{if(on.has(d))list.push({k:'doodle',d:set[i+1]})});
+  const set=SETS[S.set];['d1','d2','d3'].forEach((d,i)=>{if(!on.has(d))return;if(ART&&i===0)list.push({k:'doodle',art:true});else if(set)list.push({k:'doodle',d:set[i+1]})});
   return list}
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;let GR={};function grain(light){if(GR[light])return GR[light];const[c,x]=K.canvas(256,256),d=x.createImageData(256,256),r=rnd(light?11:5);for(let i=0;i<d.data.length;i+=4){const v=light?255:0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=r()*(light?26:30)}x.putImageData(d,0,0);return GR[light]=c}
 function fitFont(x,s,f,w,max,maxW){let z=max;do{x.font=`${w} ${z}px ${f}`;z-=2}while(x.measureText(s).width>maxW&&z>20);return z+2}
 function draw(c,sl,i,scale=1){const[W,H]=SIZES[S.size];c.width=W*scale;c.height=H*scale;const x=c.getContext('2d');x.setTransform(scale,0,0,scale,0,0);
   const[A,Pp,onA,onP]=PALS[S.pal],[TF,TW,BF,BWt]=FONTS[S.font],set=SETS[S.set]||[],main=(i%2===0);
   const st=S.style||'flat',sm0=Math.min(W,H);let bg=sl.k==='menu'?Pp:sl.k==='doodle'?(main?A:Pp):sl.k==='hours'?Pp:A,ink=bg===A?onA:onP;
-  if(st==='panel'&&(sl.k==='menu'||sl.k==='hours')){x.fillStyle=A;x.fillRect(0,0,W,H);const m=sm0*.06;x.save();x.shadowColor='#0000002a';x.shadowBlur=30;x.shadowOffsetY=10;x.fillStyle=Pp;x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,sm0*.05);x.fill();x.restore();bg=Pp;ink=onP}
-  else{x.fillStyle=bg;x.fillRect(0,0,W,H)}
-  if(st==='chalk'||st==='kraft'){x.save();x.fillStyle=x.createPattern(grain(st==='chalk'),'repeat');x.fillRect(0,0,W,H);x.restore()}
+  const PN=slides().length,PT=S.pat||'none',card=()=>{const m=sm0*.06;x.save();x.shadowColor='#0000002a';x.shadowBlur=30;x.shadowOffsetY=10;x.fillStyle=Pp;x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,sm0*.05);x.fill();x.restore()};
+  if(BGP&&sl.k!=='doodle'){K.cover(x,BGP,0,0,W,H);x.fillStyle='#0000005e';x.fillRect(0,0,W,H);if(sl.k==='menu'){card();bg=Pp;ink=onP}else{bg='photo';ink='#ffffff'}}
+  else if(st==='panel'&&(sl.k==='menu'||sl.k==='hours')){x.fillStyle=A;x.fillRect(0,0,W,H);K.pattern(x,{kind:PT,W,H,bg:A,i,n:PN});const m=sm0*.06;x.save();x.shadowColor='#0000002a';x.shadowBlur=30;x.shadowOffsetY=10;x.fillStyle=Pp;x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,sm0*.05);x.fill();x.restore();bg=Pp;ink=onP}
+  else{x.fillStyle=bg;x.fillRect(0,0,W,H);K.pattern(x,{kind:PT,W,H,bg,i,n:PN})}
+  if((st==='chalk'||st==='kraft')&&bg!=='photo'){x.save();x.fillStyle=x.createPattern(grain(st==='chalk'),'repeat');x.fillRect(0,0,W,H);x.restore()}
   if(st==='chalk'){x.save();x.strokeStyle=ink+'99';x.lineWidth=4;x.setLineDash([18,14]);x.beginPath();x.roundRect(sm0*.045,sm0*.045,W-sm0*.09,H-sm0*.09,sm0*.03);x.stroke();x.restore()}
   if(st==='bold'){x.strokeStyle=bg===A?onA:A;x.lineWidth=16;x.strokeRect(sm0*.045,sm0*.045,W-sm0*.09,H-sm0*.09)}
   if(st==='minimal'){x.strokeStyle=ink+'40';x.lineWidth=2;x.strokeRect(sm0*.05,sm0*.05,W-sm0*.1,H-sm0*.1)}
@@ -119,8 +140,8 @@ function draw(c,sl,i,scale=1){const[W,H]=SIZES[S.size];c.width=W*scale;c.height=
   x.textAlign='center';x.textBaseline='middle';x.fillStyle=ink;
   const sm=Math.min(W,H);
   if(sl.k==='cover'){const z=fitFont(x,S.name,TF,TW,190,W*.82);x.fillText(S.name,W/2,H*.3);x.font=`${BWt} ${Math.round(sm*.04)}px ${BF}`;try{x.letterSpacing='3px'}catch{}x.fillText(S.tag,W/2,H*.3+z*.62);try{x.letterSpacing='0px'}catch{}
-    if(set[0])doodle(x,set[0],W/2,H*.64,sm*.42,ink,3.2);x.font=`${BWt} ${Math.round(sm*.03)}px ${BF}`;x.globalAlpha=.8;x.fillText(S.handle,W/2,H*.9);x.globalAlpha=1}
-  if(sl.k==='menu'){const top=H*.08;if(set[0])doodle(x,set[0],W/2,top+sm*.07,sm*.13,A,4);x.font=`${TW} ${Math.round(sm*.1)}px ${TF}`;x.fillStyle=ink;x.fillText('Menu',W/2,top+sm*.21);
+    if(ART)art(x,W/2,H*.64,sm*.46,ink);else if(set[0])doodle(x,set[0],W/2,H*.64,sm*.42,ink,3.2);x.font=`${BWt} ${Math.round(sm*.03)}px ${BF}`;x.globalAlpha=.8;x.fillText(S.handle,W/2,H*.9);x.globalAlpha=1}
+  if(sl.k==='menu'){const top=H*.08;if(ART)art(x,W/2,top+sm*.07,sm*.14,pop(A,Pp,ink));else if(set[0])doodle(x,set[0],W/2,top+sm*.07,sm*.13,A,4);x.font=`${TW} ${Math.round(sm*.1)}px ${TF}`;x.fillStyle=ink;x.fillText('Menu',W/2,top+sm*.21);
     let y=top+sm*.32;const L=W*.13,R=W*.87,rowH=sm*.062;
     for(const s of sl.secs){if(s.h){x.font=`${BWt} ${Math.round(sm*.028)}px ${BF}`;x.fillStyle=pop(A,Pp,ink);try{x.letterSpacing='4px'}catch{}x.textAlign='left';x.fillText(s.h.toUpperCase(),L,y);try{x.letterSpacing='0px'}catch{}y+=rowH*1.05}
       for(const it of s.items){x.fillStyle=ink;x.textAlign='left';x.font=`${BWt} ${Math.round(sm*.037)}px ${BF}`;const nw=x.measureText(it.n).width;x.fillText(it.n,L,y);x.textAlign='right';x.fillText(it.p,R,y);const pw=x.measureText(it.p).width;
@@ -130,8 +151,9 @@ function draw(c,sl,i,scale=1){const[W,H]=SIZES[S.size];c.width=W*scale;c.height=
   if(sl.k==='quote'){const words=S.quote.toUpperCase().split(/\s+/),lines=[];let line='';x.font=`${BWt} ${Math.round(sm*.072)}px ${BF}`;try{x.letterSpacing='8px'}catch{}for(const w of words){const t=line?line+' '+w:w;if(x.measureText(t).width>W*.66&&line){lines.push(line);line=w}else line=t}lines.push(line);
     try{x.letterSpacing='8px'}catch{}x.textAlign='left';lines.forEach((l,k)=>x.fillText(l,W*.17,H/2+(k-(lines.length-1)/2)*sm*.1));try{x.letterSpacing='0px'}catch{}
     if(set[4])doodle(x,set[4],W*.78,H*.82,sm*.16,ink,3.6)}
-  if(sl.k==='hours'){x.fillStyle=pop(A,Pp,ink);x.font=`${TW} ${Math.round(sm*.13)}px ${TF}`;x.fillText('WE ARE',W/2,H*.42);x.font=`600 ${Math.round(sm*.17)}px Caveat`;x.fillText('open',W/2,H*.53);
+  if(sl.k==='hours'){x.fillStyle=bg==='photo'?ink:pop(A,Pp,ink);x.font=`${TW} ${Math.round(sm*.13)}px ${TF}`;x.fillText('WE ARE',W/2,H*.42);x.font=`600 ${Math.round(sm*.17)}px Caveat`;x.fillText('open',W/2,H*.53);
     x.fillStyle=ink;x.font=`${BWt} ${Math.round(sm*.035)}px ${BF}`;x.fillText(S.hours,W/2,H*.64);x.globalAlpha=.75;x.font=`${BWt} ${Math.round(sm*.028)}px ${BF}`;x.fillText(S.handle,W/2,H*.9);x.globalAlpha=1}
+  if(sl.k==='doodle'&&sl.art){art(x,W/2,H/2,sm*.62,bg===A?onA:A);return}
   if(sl.k==='doodle'){doodle(x,sl.d,W/2,H/2,sm*.5,bg===A?onA:A,2.8)}}
 const later=K.frame(()=>{save();const L=slides(),box=K.$('#slides');while(box.children.length<L.length)box.append(document.createElement('canvas'));while(box.children.length>L.length)box.lastChild.remove();
   const[W]=SIZES[S.size],s=Math.min(1,(innerWidth<900?Math.min(innerWidth*.7,340):260)*(devicePixelRatio||1)/W);L.forEach((sl,i)=>{draw(box.children[i],sl,i,s);box.children[i].setAttribute('aria-label',`Slide ${i+1} of ${L.length}`)});
@@ -147,6 +169,14 @@ K.$('#thm').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const[
 K.$('#picks').innerHTML=KINDS.map(([k,n])=>`<label><input type="checkbox" data-k="${k}"${S.on.includes(k)?' checked':''}>${n}</label>`).join('');
 K.$('#picks').onchange=e=>{S.on=K.$$('#picks input').filter(i=>i.checked).map(i=>i.dataset.k);later()};
 const segs={font:K.seg(K.$('#font'),v=>{S.font=v;later()}),set:K.seg(K.$('#set'),v=>{S.set=v;later()}),size:K.seg(K.$('#size'),v=>{S.size=v;later()})};Object.entries(segs).forEach(([k,s])=>s.set(S[k],false));
+K.patterns(K.$('#pat'),{value:S.pat||'none',bg:()=>PALS[S.pal][0],on:v=>{S.pat=v;later()}});
+K.$('#bgf').onchange=e=>{const f=e.target.files[0];if(f)useBg(f);e.target.value=''};
+K.$('#bgx').onclick=()=>{BGP=null;K.$('#bgx').hidden=true;K.$('#bgl').textContent='Upload a photo';try{localStorage.removeItem(BKEY)}catch{}later()};
+try{const u=localStorage.getItem(BKEY);if(u)fetch(u).then(r=>r.blob()).then(b=>useBg(b,false))}catch{}
+K.$('#artf').onchange=e=>{const f=e.target.files[0];if(f)useArt(f);e.target.value=''};
+K.$('#artx').onclick=()=>{RAW=null;prep();K.$('#artx').hidden=true;K.$('#artopt').hidden=true;K.$('#artl').textContent='Upload a drawing';try{localStorage.removeItem(AKEY)}catch{}later();thumbs()};
+['artw','artt'].forEach(id=>K.$('#'+id).onchange=()=>{prep();later();thumbs()});
+try{const u=localStorage.getItem(AKEY);if(u)fetch(u).then(r=>r.blob()).then(b=>useArt(b,false))}catch{}
 K.seg(K.$('#tab'),v=>{K.$('#tw').hidden=v!=='w';K.$('#td').hidden=v!=='d';if(v==='d')thumbs()});
 const nm=i=>(S.name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()||'menu')+'-'+(i+1)+'.png';
 const mk=(sl,i)=>{const c=document.createElement('canvas');draw(c,sl,i,1);return K.blob(c,'image/png')};

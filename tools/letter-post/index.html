@@ -60,14 +60,16 @@
         <label class="check"><input type="checkbox" id="date" checked> Write today’s date</label>
       </div>
       <div id="td" hidden>
-        <div class="field"><span>Paper</span><div class="papers" id="paper"></div></div>
+        <div class="field"><span>Style</span><div class="papers" id="paper"></div></div>
         <div class="field"><span>Writing</span><div class="seg" id="font" data-v="hand"><button type="button" data-v="hand">Handwritten</button><button type="button" data-v="neat">Neat hand</button><button type="button" data-v="type">Typewriter</button><button type="button" data-v="serif">Serif</button></div></div>
         <div class="field"><span>Ink</span><div class="sw" id="ink"><button type="button" data-c="#1d3f8f" aria-label="Blue ink" style="background:#1d3f8f"></button><button type="button" data-c="#1c1c1c" aria-label="Black ink" style="background:#1c1c1c"></button><button type="button" data-c="#5a3420" aria-label="Brown ink" style="background:#5a3420"></button><button type="button" data-c="#9b2335" aria-label="Red ink" style="background:#9b2335"></button><input type="color" value="#2f6b4f" aria-label="Pick any colour"></div></div>
         <div class="field"><span>Text size</span><div class="seg" id="ts" data-v="m"><button type="button" data-v="s">Small</button><button type="button" data-v="m">Medium</button><button type="button" data-v="l">Large</button></div></div>
         <div class="field"><span>Size</span><div class="seg" id="size" data-v="45"><button type="button" data-v="45">4:5 <small>feed</small></button><button type="button" data-v="11">1:1</button><button type="button" data-v="916">9:16 <small>story</small></button></div></div>
+        <details class="extras"><summary>Extras <small>desk, tape and stamp</small></summary>
         <div class="field"><span>Behind the paper</span><div class="sw" id="desk"><button type="button" data-c="none" aria-label="Paper fills the slide" class="auto"></button><button type="button" data-c="#e9dfcf" aria-label="Linen" style="background:#e9dfcf"></button><button type="button" data-c="#b9cfe0" aria-label="Sky" style="background:#b9cfe0"></button><button type="button" data-c="#f3c9c9" aria-label="Rose" style="background:#f3c9c9"></button><button type="button" data-c="#2b2b2b" aria-label="Charcoal" style="background:#2b2b2b"></button><input type="color" value="#cfe3c4" aria-label="Pick any colour"></div></div>
         <label class="check"><input type="checkbox" id="tape" checked> Tape on the corners</label>
         <label class="check"><input type="checkbox" id="stamp" checked> Stamp on the first slide</label>
+        </details>
       </div>
       <div class="acts">
         <button class="btn" id="zip" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
@@ -81,6 +83,7 @@
 .slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .slides canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 10px 28px -14px #0006;cursor:pointer}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.extras{margin-top:6px;border-top:1px solid var(--line,#0001);padding-top:10px}.extras summary{cursor:pointer;font-weight:600;font-size:14px;padding:4px 0 10px}.extras summary small{color:var(--mute);font-weight:500}
 .papers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .papers button{border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;outline:2px solid transparent;outline-offset:2px;background:none;display:grid;gap:4px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink)}
 .papers canvas{width:100%;aspect-ratio:4/3;display:block;border-radius:12px;box-shadow:inset 0 0 0 1px #0001}
@@ -96,21 +99,20 @@ Thank you for every small thing this year: the late-night calls, the bad jokes, 
 I don’t say it enough, so here it is, in writing, where you can keep it: you make ordinary days feel lighter.
 
 Let’s keep doing nothing together for a very long time.`;
-const PAPERS={lined:['Lined','#fdfbf3'],plain:['Cream','#f6efdf'],grid:['Grid','#fbfbf8'],airmail:['Airmail','#fbfaf6'],kraft:['Kraft','#d8b98f'],blush:['Blush','#fdebec'],night:['Night','#1e2230']};
-const FONTS={hand:['Caveat',600,1.15],neat:['Kalam',400,.92],type:['"Special Elite"',400,.82],serif:['"Instrument Serif"',400,1]};
+const PAPERS={plain:['Cream','#f6efdf'],ivory:['Ivory','#f5f2ea'],white:['White','#fdfcf9'],lined:['Lined','#fdfbf3'],blush:['Blush','#f8e9e6'],sage:['Sage','#e8ece0'],night:['Night','#1e2230']};
+/* complete minimal looks: paper, writing, ink */
+const STYLES={cream:['Cream serif','plain','serif','#2b2622'],type:['Typewriter','ivory','type','#1c1c1c'],hand:['Handwritten','white','hand','#1d3f8f'],lined:['Lined note','lined','neat','#2a2a2a'],blush:['Soft blush','blush','serif','#7a2f3a'],sage:['Sage','sage','type','#2f3b2a'],night:['Night','night','serif','#f1ead8']};
+const FONTS={hand:['Caveat',600,1.15],neat:['Kalam',400,.92],type:['"Special Elite"',400,.82],serif:['"Instrument Serif"',400,1.2]};
 const SIZES={45:[1080,1350],11:[1080,1080],916:[1080,1920]};
-const KEY='kazama-kit-letter';let S={to:'Dear you,',body:SAMPLE,off:'With love,',from:'Meera',date:true,paper:'lined',font:'hand',ink:'#1d3f8f',ts:'m',size:'45',desk:'#e9dfcf',tape:true,stamp:true};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch{}
+const KEY='kazama-kit-letter';let S={to:'Dear you,',body:SAMPLE,off:'With love,',from:'Meera',date:true,style:'cream',paper:'plain',font:'serif',ink:'#2b2622',ts:'m',size:'45',desk:'none',tape:false,stamp:false};
+try{const o=JSON.parse(localStorage.getItem(KEY))||{};if(o.style&&STYLES[o.style])Object.assign(S,o);else{for(const k of ['to','body','off','from','date','ts','size'])if(k in o)S[k]=o[k]}}catch{}
 const save=K.frame(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}});
 /* seeded noise so grain looks the same in preview and download */
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 let grainC=null;function grain(){if(grainC)return grainC;const[c,x]=K.canvas(256,256),d=x.createImageData(256,256),r=rnd(7);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=14}x.putImageData(d,0,0);return grainC=c}
 function paperBg(x,k,X,Y,w,h,lh,top,left){const col=PAPERS[k][1];x.fillStyle=col;x.fillRect(X,Y,w,h);
-  if(k==='kraft'||k==='plain'||k==='night'){x.save();x.globalAlpha=k==='night'?.5:1;x.fillStyle=x.createPattern(grain(),'repeat');x.fillRect(X,Y,w,h);x.restore()}
-  if(k==='lined'||k==='blush'){x.fillStyle=k==='lined'?'#8fb0d64d':'#e7a3ad55';for(let y=top+lh;y<Y+h-lh*.3;y+=lh)x.fillRect(X,y,w,2);if(k==='lined'){x.fillStyle='#e88f8f88';x.fillRect(left-28,Y,2.5,h)}}
-  if(k==='grid'){x.fillStyle='#00000012';const g=lh/2;for(let y=Y+g;y<Y+h;y+=g)x.fillRect(X,y,w,1.5);for(let xx=X+g;xx<X+w;xx+=g)x.fillRect(xx,Y,1.5,h)}
-  if(k==='airmail'){const b=26;x.save();x.beginPath();x.rect(X,Y,w,h);x.rect(X+b,Y+b,w-2*b,h-2*b);x.clip('evenodd');for(let i=-h;i<w+h;i+=56){x.fillStyle=(i/56)%2?'#2a57b8':'#d33b3b';x.beginPath();x.moveTo(X+i,Y);x.lineTo(X+i+28,Y);x.lineTo(X+i+28-h,Y+h);x.lineTo(X+i-h,Y+h);x.fill()}x.restore()}
-  if(k==='night'){x.fillStyle='#ffffff12';for(let y=top+lh;y<Y+h-lh*.3;y+=lh)x.fillRect(X,y,w,2)}}
+  if(k==='plain'||k==='night'){x.save();x.globalAlpha=k==='night'?.5:1;x.fillStyle=x.createPattern(grain(),'repeat');x.fillRect(X,Y,w,h);x.restore()}
+  if(k==='lined'){x.fillStyle='#8fb0d638';for(let y=top+lh;y<Y+h-lh*.3;y+=lh)x.fillRect(X,y,w,2)}}
 function tape(x,cx,cy,a){x.save();x.translate(cx,cy);x.rotate(a);x.fillStyle='#f4ecd2c4';x.shadowColor='#0002';x.shadowBlur=6;x.beginPath();const w=190,h=54;x.moveTo(-w/2,-h/2);for(let i=0;i<=8;i++)x.lineTo(-w/2+i*w/8,-h/2+(i%2?3:-3));x.lineTo(w/2,h/2);for(let i=8;i>=0;i--)x.lineTo(-w/2+i*w/8,h/2+(i%2?3:-3));x.closePath();x.fill();x.restore()}
 function stamp(x,X,Y,ink){const w=150,h=180;x.save();x.translate(X,Y);x.rotate(.06);x.shadowColor='#0003';x.shadowBlur=8;x.shadowOffsetY=3;x.fillStyle='#fffdf7';x.fillRect(0,0,w,h);x.shadowColor='transparent';
   x.fillStyle=PAPERS[S.paper][1];for(let i=0;i<=10;i++){[[i*w/10,0],[i*w/10,h],[0,i*h/10],[w,i*h/10]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,6,0,7);x.fill()})}
@@ -119,13 +121,13 @@ function stamp(x,X,Y,ink){const w=150,h=180;x.save();x.translate(X,Y);x.rotate(.
   x.save();x.strokeStyle=ink+'88';x.lineWidth=3;x.beginPath();x.arc(X-30,Y+120,58,0,7);x.stroke();for(let i=0;i<4;i++){x.beginPath();for(let k=0;k<=24;k++){const xx=X-190+k*10,yy=Y+70+i*22+Math.sin(k*.9)*5;k?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke()}x.restore()}
 /* layout: lines snap to the paper's ruled lines */
 function lay(x,W,H){const[f,w,k]=FONTS[S.font],fs=Math.round({s:44,m:54,l:66}[S.ts]*k),lh=Math.round(fs*(S.font==='hand'?1.3:1.55)),desk=S.desk!=='none',m=desk?Math.round(W*.07):0;
-  const P={X:m,Y:m,w:W-2*m,h:H-2*m},left=P.X+Math.round(W*.11)+(S.paper==='airmail'?20:0),right=P.X+P.w-Math.round(W*.09)-(S.paper==='airmail'?20:0),top=P.Y+Math.round(H*.1)+(S.paper==='airmail'?20:0),bottom=P.Y+P.h-Math.round(H*.09);
+  const P={X:m,Y:m,w:W-2*m,h:H-2*m},left=P.X+Math.round(W*.11),right=P.X+P.w-Math.round(W*.09),top=P.Y+Math.round(H*.1),bottom=P.Y+P.h-Math.round(H*.09);
   x.font=`${w} ${fs}px ${f}`;const maxW=right-left,L=[];const wrapP=s=>{for(const para of s.split('\n')){if(!para.trim()){L.push({t:''});continue}let line='';for(const wd of para.split(/\s+/)){const t=line?line+' '+wd:wd;if(x.measureText(t).width>maxW&&line){L.push({t:line});line=wd}else line=t}L.push({t:line})}};
   if(S.to.trim())L.push({t:S.to.trim(),greet:true},{t:''});wrapP(S.body.trim());if(S.off.trim()||S.from.trim()){L.push({t:''});if(S.off.trim())L.push({t:S.off.trim(),end:true});if(S.from.trim())L.push({t:S.from.trim(),name:true})}
   const per=Math.max(3,Math.floor((bottom-top)/lh)),dateRows=S.date?1:0,slides=[];let i=0,first=true;
   while(i<L.length){if(!first)while(i<L.length&&!L[i].t)i++;if(i>=L.length)break;let n=per-(first?dateRows+(S.stamp?2:0):0);
     /* don't leave the sign-off alone: if only sign-off lines spill over, bring two body lines with them */
-    const rest=L.slice(i+n);if(rest.length&&rest.every(l=>!l.t||l.end||l.name)){let j=i+n;while(j>i&&(!L[j-1].t||L[j-1].end||L[j-1].name))j--;j-=2;if(j-i>2)n=j-i}
+    const body=l=>l.t&&!l.end&&!l.name,rest=L.slice(i+n);if(rest.length&&rest.some(l=>l.end||l.name)){let j=i+n,need=2-rest.filter(body).length;while(need>0&&j>i+3){j--;if(body(L[j]))need--}n=j-i}
     slides.push({lines:L.slice(i,i+n),first});i+=n;first=false;if(slides.length>20)break}
   return{fs,lh,f,w,P,left,right,top,bottom,slides,desk,dateRows}}
 function draw(c,si,scale=1){const[W,H]=SIZES[S.size];c.width=W*scale;c.height=H*scale;const x=c.getContext('2d');x.setTransform(scale,0,0,scale,0,0);const Lo=lay(x,W,H),sl=Lo.slides[si],{P}=Lo;
@@ -146,20 +148,20 @@ const lumOf=h=>{const n=parseInt(h.slice(1,7),16);return(.299*(n>>16)+.587*(n>>8
 const later=K.frame(()=>{save();const box=K.$('#slides'),t=document.createElement('canvas'),n=draw(t,0,.05);while(box.children.length<n)box.append(document.createElement('canvas'));while(box.children.length>n)box.lastChild.remove();
   const[W]=SIZES[S.size],s=Math.min(1,(innerWidth<900?Math.min(innerWidth*.72,360):300)*(devicePixelRatio||1)/W);[...box.children].forEach((c,i)=>{draw(c,i,s);c.setAttribute('aria-label',`Slide ${i+1} of ${n}`)});
   K.$('#info').textContent=n>1?`${n} slides. Post them as one carousel, in order.`:'One slide. Write more and it carries on to a second slide.';K.$('#zip').lastChild.textContent=n>1?`Download ${n} slides (.zip)`:'Download'});
-/* paper picker */
-K.$('#paper').innerHTML=Object.entries(PAPERS).map(([k,[n]])=>`<button type="button" data-k="${k}" aria-pressed="${k===S.paper}"><canvas width="160" height="120"></canvas>${n}</button>`).join('');
-K.$$('#paper canvas').forEach((c,i)=>{const k=Object.keys(PAPERS)[i],x=c.getContext('2d');paperBg(x,k,0,0,160,120,22,4,40);x.fillStyle=k==='night'?'#f1ead8':'#1d3f8f';x.font='600 22px Caveat';x.fillText('Dear you,',38,44)});
-K.$('#paper').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;S.paper=b.dataset.k;K.$$('#paper button').forEach(x=>x.setAttribute('aria-pressed',x===b));later()};
+/* style picker: each is a complete, quiet look */
+K.$('#paper').innerHTML=Object.entries(STYLES).map(([k,[n]])=>`<button type="button" data-k="${k}" aria-pressed="${k===S.style}"><canvas width="160" height="120"></canvas>${n}</button>`).join('');
+function styleThumbs(){K.$$('#paper canvas').forEach((c,i)=>{const[,paper,font,ink]=Object.values(STYLES)[i],[f,w,k]=FONTS[font],x=c.getContext('2d');paperBg(x,paper,0,0,160,120,22,4,40);x.fillStyle=ink;x.font=`${w} ${Math.round(21*k)}px ${f}`;x.fillText('Dear you,',22,46);x.globalAlpha=.35;x.fillRect(22,62,110,2);x.fillRect(22,76,90,2);x.globalAlpha=1})}
+K.$('#paper').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const[,paper,font,ink]=STYLES[b.dataset.k];Object.assign(S,{style:b.dataset.k,paper,font,ink});K.$$('#paper button').forEach(x=>x.setAttribute('aria-pressed',x===b));segs.font.set(font,false);inkP.set(ink,false);later()};
 /* controls */
 const bind=(id,k,ev='input')=>{const el=K.$('#'+id);if(el.type==='checkbox'){el.checked=!!S[k];el.onchange=()=>{S[k]=el.checked;later()}}else{el.value=S[k];el.addEventListener(ev,()=>{S[k]=el.value;later()})}};
 bind('to','to');bind('body','body');bind('off','off');bind('from','from');bind('date','date');bind('tape','tape');bind('stamp','stamp');
 const segs={font:K.seg(K.$('#font'),v=>{S.font=v;later()}),ts:K.seg(K.$('#ts'),v=>{S.ts=v;later()}),size:K.seg(K.$('#size'),v=>{S.size=v;later()})};Object.entries(segs).forEach(([k,s])=>s.set(S[k],false));
-K.colors(K.$('#ink'),{value:S.ink,on:v=>{S.ink=v;later()}});K.colors(K.$('#desk'),{value:S.desk,on:v=>{S.desk=v;later()}});
+const inkP=K.colors(K.$('#ink'),{value:S.ink,on:v=>{S.ink=v;later()}});K.colors(K.$('#desk'),{value:S.desk,on:v=>{S.desk=v;later()}});
 K.seg(K.$('#tab'),v=>{K.$('#tw').hidden=v!=='w';K.$('#td').hidden=v!=='d'});
 K.$('#slides').onclick=e=>{const c=e.target.closest('canvas');if(!c)return;const i=[...c.parentNode.children].indexOf(c),o=document.createElement('canvas');draw(o,i,1);o.toBlob(b=>{K.save(b,`letter-${i+1}.png`)},'image/png')};
 K.$('#zip').onclick=()=>{const t=document.createElement('canvas'),n=draw(t,0,.05),mk=i=>{const c=document.createElement('canvas');draw(c,i,1);return K.blob(c,'image/png')};
   if(n===1){mk(0).then(b=>K.save(b,'letter.png'));return}K.zipWith([...Array(n)].map((_,i)=>({name:`letter-${i+1}.png`,make:()=>mk(i)})),'letter-slides.zip')};
-Promise.all(['600 40px Caveat','400 40px Kalam','400 40px "Special Elite"','400 40px "Instrument Serif"','600 22px "Inter Tight"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{later();const cs=K.$$('#paper canvas');cs.forEach((c,i)=>{const k=Object.keys(PAPERS)[i],x=c.getContext('2d');paperBg(x,k,0,0,160,120,22,4,40);x.fillStyle=k==='night'?'#f1ead8':'#1d3f8f';x.font='600 22px Caveat';x.fillText('Dear you,',38,44)})});
+Promise.all(['600 40px Caveat','400 40px Kalam','400 40px "Special Elite"','400 40px "Instrument Serif"','600 22px "Inter Tight"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{later();styleThumbs()});
 later();
 </script>
 <section class="sec"><h2>How it works</h2><ol class="steps"><li><b>Write it</b><p>Who it’s for, your letter, and how you sign off.</p></li><li><b>Pick the paper</b><p>Lined, cream, grid, airmail, kraft, blush or night, with tape and a stamp if you like.</p></li><li><b>Post the slides</b><p>Download them in order and post them as one carousel.</p></li></ol></section>
