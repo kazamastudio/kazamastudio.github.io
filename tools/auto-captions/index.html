@@ -153,7 +153,7 @@ function draw(){if(!v)return;const W=cv.width,H=cv.height,t=v.currentTime;x.draw
   const c=caps.find(c=>t>=c.s&&t<c.e);if(c)caption(x,c,t,W,H)}
 function caption(x,c,t,W,H){const S=sty.get(),up=K.$('#caps').checked,fs=Math.round(Math.min(W,H)*.068*(+K.$('#tsize').value/100)),y0=H*(+K.$('#ypos').value/100);
   x.font=`800 ${fs}px "Inter Tight",system-ui,sans-serif`;x.textBaseline='middle';x.textAlign='left';x.lineJoin='round';
-  const ws=c.words.map(w=>({...w,t:up?w.w.toUpperCase():w.w})),sp=x.measureText(' ').width*1.05,maxW=W*.86;
+  const ws=c.words.map(w=>({...w,t:up?w.w.toUpperCase():w.w})),sp=Math.max(x.measureText(' ').width*1.05,fs*.3)+(S==='pop'||S==='d3'?fs*.2:0),maxW=W*.86;/* outlines eat into the gap, so give words room */
   const lines=[];let line=[],lw=0;for(const w of ws){w.wd=x.measureText(w.t).width;if(line.length&&lw+sp+w.wd>maxW){lines.push([line,lw]);line=[];lw=0}lw+=(line.length?sp:0)+w.wd;line.push(w)}lines.push([line,lw]);
   const lh=fs*1.22,top=y0-lines.length*lh/2,F=fxs.get(),ca=t-c.s,ck=Math.min(Math.max(ca/.22,0),1);
   /* line entrance: the whole caption pops or slides in when it starts */
