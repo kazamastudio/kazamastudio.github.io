@@ -86,3 +86,17 @@ Ideas that failed the bar: hashtag generators (they don't help reach), "best tim
 - Patterns in: text to post, carousel designer (replaces the old repeating backgrounds; Finish = plain/grain/glow), banner maker (+ accent glow), QR backdrop, LinkedIn carousel, giveaway winner post.
 - Auto captions: Effect (none, pop in, slide up, bounce, word by word) and two new styles (Neon, 3D). The box grows word by word.
 - Popular cards on the hub are now equal height.
+
+## Round 7 (2026-12-29): bulk tools and honest engagement
+- New: Convert to JPG (/heic-to-jpg/, bulk HEIC/PNG/WebP/AVIF → JPG/PNG/WebP, rename), Photos to PDF (drag order, A4/Letter/photo-shaped pages, 1/2/4 per page, ~300 dpi), Bulk QR codes (list → zip of PNGs + A4 print sheet of 2–24 cards).
+- HEIC now opens in every tool: K.bitmap falls back to vendor/heic-to.js (LGPL, loaded only when the browser can't decode HEIC itself; Safari can).
+- Upgrades: Resize for every app takes many images (own focus dot each, folder per image in the zip); Fit to Instagram has Crop to fill; Make photos smaller can rename.
+- Engagement rate: added an under-1K band (estimate, ~6% IG) and 1K–10K (~3%), plus a note that tiny accounts run high. Rate calculator ignores engagement under 1K followers and, when views are given, lets engagement move the price only ±8% (was up to +35%).
+- Left out: bulk metadata stripper (it would remove AI labels too).
+
+## Round 8: proposals, letters, menus
+
+- **Proposal maker** (new): clean proposal and quote PDFs. Big padding, round corners, 6 themes, 4 font pairs, packages, price table with auto total, timeline, sign-off with clickable email, phone and links in the PDF. Sections never split badly across pages. No fake testimonials in templates, no watermark.
+- **Letter post** (new): letters as carousel slides on lined, cream, grid, airmail, kraft, blush or night paper, with tape and a stamp. Lines snap to the ruling. A long letter carries on to the next slide, and the sign-off never ends up alone.
+- **Menu maker** (new): café menu and brand slides with 6 complete themes (café doodle, chalkboard, bakery, kraft, bold, minimal), 10 colourways and original line doodles. Headings fall back to the ink colour when the main colour barely shows.
+- Landing page: a Kazama Kit band between Drawings and Prices with popular tools. It's a card, not a second floating button, so it doesn't crowd the "Why a website?" house.

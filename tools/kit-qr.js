@@ -90,8 +90,13 @@ const KQ = (() => {
     obj(1, () => add('<< /Type /Catalog /Pages 2 0 R >>'));
     obj(2, () => add(`<< /Type /Pages /Kids [${kids}] /Count ${n} >>`));
     pages.forEach((p, i) => {
-      const id = 3 + i * 3, W = (p.w * .75).toFixed(2), H = (p.h * .75).toFixed(2), cs = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
-      obj(id, () => add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${id + 2} 0 R >> >> /Contents ${id + 1} 0 R >>`));
+      /* optional page size and placement in points: { pw, ph, at: [x, y, w, h] } (y measured from the top, white page behind) */
+      const id = 3 + i * 3, W = (p.pw || p.w * .75).toFixed(2), H = (p.ph || p.h * .75).toFixed(2),
+        cs = p.pw ? `q 1 1 1 rg 0 0 ${W} ${H} re f Q q ${p.at[2].toFixed(2)} 0 0 ${p.at[3].toFixed(2)} ${p.at[0].toFixed(2)} ${(p.ph - p.at[1] - p.at[3]).toFixed(2)} cm /Im0 Do Q` : `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+      /* clickable links: p.links = [{ x, y, w, h, url }] in points, y from the top */
+      const esc = s => s.replace(/[\\()]/g, m => '\\' + m).replace(/[^\x20-\x7e]/g, c => encodeURI(c));
+      const annots = (p.links || []).map(l => `<< /Type /Annot /Subtype /Link /Rect [${l.x.toFixed(2)} ${(H - l.y - l.h).toFixed(2)} ${(l.x + l.w).toFixed(2)} ${(H - l.y).toFixed(2)}] /Border [0 0 0] /A << /S /URI /URI (${esc(l.url)}) >> >>`).join(' ');
+      obj(id, () => add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${id + 2} 0 R >> >> /Contents ${id + 1} 0 R${annots ? ` /Annots [${annots}]` : ''} >>`));
       obj(id + 1, () => { add(`<< /Length ${cs.length} >>\nstream\n`); add(cs); add('\nendstream'); });
       obj(id + 2, () => { add(`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpeg.length} >>\nstream\n`); add(p.jpeg); add('\nendstream'); });
     });

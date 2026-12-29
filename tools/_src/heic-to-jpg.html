@@ -1,0 +1,67 @@
+<section class="app" aria-label="Convert photos to JPG">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop photos here or tap to choose</b><span>HEIC from an iPhone, PNG, WebP, AVIF, GIF or BMP. As many as you like.</span></div>
+  <div class="work" id="work" hidden>
+    <div>
+      <ul class="cl" id="list"></ul>
+    </div>
+    <div class="panel">
+      <div class="field"><span>Turn them into</span><div class="seg" id="fmt" data-v="jpg"><button type="button" data-v="jpg">JPG <small>works everywhere</small></button><button type="button" data-v="png">PNG</button><button type="button" data-v="webp">WebP</button></div></div>
+      <div class="field" id="qf"><span>Quality</span><div class="seg" id="q" data-v="92"><button type="button" data-v="92">Best</button><button type="button" data-v="82">Good <small>smaller</small></button></div></div>
+      <div class="field"><span>Longest side</span><div class="seg" id="max" data-v="0"><button type="button" data-v="0">Keep</button><button type="button" data-v="2048">2048</button><button type="button" data-v="1080">1080</button></div></div>
+      <label class="field"><span>Name them <small>(leave empty to keep the names)</small></span><input type="text" id="nm" placeholder="e.g. trip-goa" maxlength="40" autocomplete="off"></label>
+      <div class="sum" id="sum"></div>
+      <div class="acts">
+        <button class="btn" id="all" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
+        <div class="row"><button class="btn ghost sm" id="more" type="button">Add photos</button><button class="btn ghost sm" id="clear" type="button">Start over</button></div>
+      </div>
+      <p class="note">Photos never leave your device. iPhone photos open with a small helper that loads the first time you need it.</p>
+    </div>
+  </div>
+</section>
+<style>
+.cl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.cl li{position:relative;display:grid;gap:6px;padding:8px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.cl .ph{aspect-ratio:1;border-radius:11px;background:var(--soft);overflow:hidden;display:grid;place-items:center}
+.cl img{width:100%;height:100%;object-fit:cover;display:block}
+.cl b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl span{font-size:12px;color:var(--mut)}
+.cl .bad span{color:#b3261e}
+.cl .x{position:absolute;top:12px;right:12px;width:28px;height:28px;border:0;border-radius:50%;background:#121212b8;color:#fff;display:grid;place-items:center;padding:0}
+.cl .x svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;fill:none}
+.cl .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ink);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.sum{padding:14px 16px;border-radius:16px;background:var(--soft);display:grid;gap:2px}
+.sum b{font-size:22px;letter-spacing:-.02em}.sum span{font-size:13.5px;color:var(--mut)}
+</style>
+<script src="../kit.js"></script>
+<script>
+let items=[],run=0;
+const fmt=K.seg(K.$('#fmt'),v=>{K.$('#qf').hidden=v==='png';go()}),q=K.seg(K.$('#q'),()=>go()),max=K.seg(K.$('#max'),()=>go());
+const kb=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
+const ext=()=>fmt.get(),mime=()=>({jpg:'image/jpeg',png:'image/png',webp:'image/webp'})[ext()];
+const dz=K.drop(K.$('#drop'),{multiple:true,accept:'image/*,.heic,.heif,.avif',onFiles:async fs=>{
+  const start=items.length;fs.forEach(f=>items.push({f,id:Math.random()}));K.$('#drop').hidden=true;K.show(K.$('#work'));list();
+  const b=K.busy(fs.length>1?`Opening ${fs.length} photos…`:'Opening your photo…');
+  for(let i=start;i<items.length;i++){const it=items[i];try{it.bm=await K.bitmap(it.f)}catch{it.bad=true}b.set((i-start+1)/(items.length-start))}
+  await b.done();go()}});
+async function enc(it){const m=+max.get(),L=Math.max(it.bm.width,it.bm.height),s=m&&L>m?m/L:1,[c,x]=K.canvas(it.bm.width*s,it.bm.height*s);
+  if(ext()==='jpg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.imageSmoothingQuality='high';x.drawImage(it.bm,0,0,c.width,c.height);
+  if(!it.thumb){const k=Math.min(1,300/Math.max(c.width,c.height)),[t,tx]=K.canvas(c.width*k,c.height*k);tx.drawImage(c,0,0,t.width,t.height);it.thumb=t.toDataURL('image/jpeg',.7)}
+  it.w=c.width;it.h=c.height;return K.blob(c,mime(),+q.get()/100)}
+async function go(){const my=++run,todo=items.filter(it=>it.bm);if(!todo.length){list();return}
+  const b=K.busy(todo.length>1?`Converting ${todo.length} photos…`:'Converting…');
+  for(let i=0;i<todo.length;i++){const it=todo[i],o=await enc(it);if(my!==run){b.done();return}it.out=o;b.set((i+1)/todo.length);if(i%6===5)list()}
+  await b.done();if(my===run)list()}
+const name=(it,i)=>{const n=K.$('#nm').value.trim().replace(/[^\w\- ]+/g,'').replace(/\s+/g,'-');return(n?`${n}-${String(i+1).padStart(Math.max(2,String(items.length).length),'0')}`:K.base(it.f.name))+'.'+ext()};
+function list(){const ok=items.filter(it=>it.out);
+  K.$('#list').innerHTML=items.map((it,i)=>`<li data-i="${i}" class="${it.bad?'bad':''}"><div class="ph">${it.thumb?`<img src="${it.thumb}" alt="">`:it.bad?'':'<i class="spin"></i>'}</div><b>${it.out?name(it,i):it.f.name}</b><span>${it.bad?'Couldn’t open this one':it.out?`${it.w} × ${it.h} · ${kb(it.out.size)}`:'Working…'}</span><button type="button" class="x" aria-label="Remove ${it.f.name.replace(/"/g,'')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`).join('');
+  const bad=items.filter(it=>it.bad).length;
+  K.$('#sum').innerHTML=`<b>${ok.length} of ${items.length} ready</b><span>${ok.length?kb(ok.reduce((s,it)=>s+it.out.size,0))+' in total as '+ext().toUpperCase():'Getting them ready'}${bad?` · ${bad} couldn’t be opened`:''}</span>`;
+  K.$('#all').disabled=!ok.length;K.$('#all').lastChild.textContent=ok.length>1?`Download all ${ok.length} as .zip`:'Download'}
+K.$('#list').onclick=e=>{const x=e.target.closest('.x');if(!x)return;items.splice(+x.closest('li').dataset.i,1);if(!items.length)K.$('#clear').click();else list()};
+K.$('#nm').addEventListener('input',K.frame(list));
+K.$('#all').onclick=()=>{const ok=items.map((it,i)=>[it,i]).filter(([it])=>it.out);if(ok.length===1){K.save(ok[0][0].out,name(...ok[0]));return}
+  const seen={};K.zipWith(ok.map(([it,i])=>{let n=name(it,i);while(seen[n])n=n.replace(/(\.\w+)$/,'-'+(++seen[n])+'$1');seen[n]=1;return{name:n,make:async()=>it.out}}),(K.$('#nm').value.trim().replace(/[^\w\- ]+/g,'').replace(/\s+/g,'-')||'converted')+'-photos.zip')};
+K.$('#more').onclick=()=>dz.pick();
+K.$('#clear').onclick=()=>{items=[];run++;K.$('#work').hidden=true;K.$('#drop').hidden=false};
+</script>

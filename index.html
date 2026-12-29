@@ -102,6 +102,17 @@ nav .btn{min-height:44px;padding:8px 20px}
 #vis g{transform-origin:60px 96px}#vis .l1,#vis .l2{transform-origin:60px 82px}#vis.go .l1{animation:leg .32s linear infinite alternate}#vis.go .l2{animation:leg .32s linear infinite alternate-reverse}
 @keyframes leg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
 
+/* Kazama Kit band */
+#kit{padding:clamp(18px,4svh,44px) clamp(18px,4vw,60px)}
+.kit{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,4vw,56px);align-items:center;background:#121212;color:#fff;border-radius:28px;padding:clamp(24px,4vw,52px)}
+.kit .kl{display:inline-block;background:#beff96;color:#121212;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px}
+.kit h2{font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.035em;margin:14px 0 10px}
+.kit .kt>p:not(.kl){color:#b9babb;font-size:clamp(16px,1.3vw,19px);max-width:36ch;margin-bottom:22px}
+.kit .btn{background:#beff96;color:#121212;gap:8px}
+.kc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0}
+.kc a{display:block;padding:12px 16px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff1f;color:#fff;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,translate .2s}
+.kc a:hover{background:#ffffff24;translate:0 -2px}.kc a.all{background:#fff;color:#121212}
+@media(max-width:760px){.kit{grid-template-columns:1fr}.kc a{padding:10px 13px;font-size:14px}}
 /* the little house that floats at the edge */
 .nb{--sky:#fff;--line:#121212;position:fixed;z-index:15;right:14px;bottom:14px;width:56px;height:56px;border-radius:28px;overflow:hidden;background:var(--sky);color:var(--line);text-decoration:none;box-shadow:0 1px 2px #0003,0 10px 34px #0003;transition:width .45s cubic-bezier(.2,.9,.3,1.15),height .45s cubic-bezier(.2,.9,.3,1.15),border-radius .45s,--sky .35s,--line .35s,opacity .3s,translate .3s,visibility .3s}
 .nb.off{opacity:0;visibility:hidden;translate:0 20px}
@@ -382,6 +393,11 @@ dialog[open]{animation:up .3s cubic-bezier(.2,.9,.3,1.1)}@keyframes up{from{tran
     <li class="a-house"><a href="art/#house"><div class="pic"><img src="assets/art-house.webp" alt="A hand-drawn house seen from above, with a kitchen, a yellow living room, bedrooms and a garden with washing lines" loading="lazy" width="2400" height="1616"></div><span class="chip">Home portrait</span><div class="cap"><h3>A house from above</h3><p>Nobody’s home, but something left paw prints</p></div></a></li>
     <li class="w-more a-more"><a href="art/"><div class="pic"><img src="assets/gubbi-artist.svg" alt="" loading="lazy"></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span><div class="cap"><h3>See all art</h3><p>Look closer at every detail</p></div></a></li>
   </ul>
+</section>
+
+<section id="kit" aria-label="Kazama Kit, free tools for creators">
+  <div class="kit"><div class="kt"><p class="kl">Free for creators</p><h2>Kazama Kit</h2><p>40 free tools for posts, reels and YouTube. No sign-up, no watermark, and your files stay on your phone.</p><a class="btn" href="tools/">Open the free tools <span aria-hidden="true">→</span></a></div>
+    <ul class="kc"><li><a href="tools/carousel-designer/">Carousel designer</a></li><li><a href="tools/auto-captions/">Auto captions</a></li><li><a href="tools/collage-maker/">Collage maker</a></li><li><a href="tools/fit-to-instagram/">Fit to Instagram</a></li><li><a href="tools/youtube-thumbnail-download/">Thumbnail downloader</a></li><li><a href="tools/menu-maker/">Menu maker</a></li><li><a href="tools/qr-code/">QR codes</a></li><li><a class="all" href="tools/">All 40 tools</a></li></ul></div>
 </section>
 
 <section class="s" id="money">

@@ -1,0 +1,157 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Gaegu:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Caveat:wght@600&display=swap">
+<section class="app" aria-label="Menu and café post maker">
+  <div class="work">
+    <div class="pv">
+      <div class="slides" id="slides"></div>
+      <p class="hint" style="margin-top:10px" id="info"></p>
+    </div>
+    <div class="panel">
+      <div class="seg tabs" id="tab" data-v="w"><button type="button" data-v="w">Words</button><button type="button" data-v="d">Design</button></div>
+      <div id="tw">
+        <div class="two"><label class="field"><span>Name</span><input type="text" id="name" maxlength="30"></label><label class="field"><span>Under the name</span><input type="text" id="tag" maxlength="40"></label></div>
+        <label class="field"><span>Menu <small>(## for a heading, then: item | price | note)</small></span><textarea id="menu" rows="9" spellcheck="false"></textarea></label>
+        <label class="field"><span>Quote slide</span><input type="text" id="quote" maxlength="60"></label>
+        <div class="two"><label class="field"><span>Open hours</span><input type="text" id="hours" maxlength="40"></label><label class="field"><span>Handle or address</span><input type="text" id="handle" maxlength="40"></label></div>
+      </div>
+      <div id="td" hidden>
+        <div class="field"><span>Theme</span><div class="thm" id="thm"></div></div>
+        <div class="field"><span>Colours</span><div class="pals" id="pal"></div></div>
+        <div class="field"><span>Letters</span><div class="seg" id="font" data-v="round"><button type="button" data-v="round">Rounded</button><button type="button" data-v="hand">Hand</button><button type="button" data-v="serif">Serif</button><button type="button" data-v="clean">Clean</button></div></div>
+        <div class="field"><span>Doodles</span><div class="seg" id="set" data-v="coffee"><button type="button" data-v="coffee">Coffee</button><button type="button" data-v="bakery">Bakery</button><button type="button" data-v="drinks">Drinks</button><button type="button" data-v="food">Food</button><button type="button" data-v="none">None</button></div></div>
+        <div class="field"><span>Slides</span><div class="picks" id="picks"></div></div>
+        <div class="field"><span>Size</span><div class="seg" id="size" data-v="45"><button type="button" data-v="45">4:5 <small>feed</small></button><button type="button" data-v="11">1:1</button><button type="button" data-v="916">9:16 <small>story</small></button></div></div>
+      </div>
+      <div class="acts">
+        <button class="btn" id="zip" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
+      </div>
+      <p class="note">Tap a slide to download just that one. Saved on this device as you type.</p>
+    </div>
+  </div>
+</section>
+<style>
+.pv{min-width:0}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.slides canvas{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 10px 26px -14px #0006;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#menu{font:500 14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.pals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pals button{border:0;border-radius:14px;height:46px;cursor:pointer;outline:2px solid transparent;outline-offset:2px;display:flex;overflow:hidden;padding:0}
+.pals button i{flex:1}.pals button[aria-pressed=true]{outline-color:var(--ink)}
+.thm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.thm button{border:0;padding:0;background:none;display:grid;gap:4px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;outline:2px solid transparent;outline-offset:2px;border-radius:12px}
+.thm canvas{width:100%;aspect-ratio:4/5;display:block;border-radius:12px;box-shadow:inset 0 0 0 1px #0001}.thm button[aria-pressed=true]{outline-color:var(--ink)}
+.picks{display:flex;flex-wrap:wrap;gap:6px}
+.picks label{display:flex;gap:6px;align-items:center;padding:7px 12px;border-radius:99px;background:var(--soft);font-size:13.5px;font-weight:600;cursor:pointer}
+.picks input{width:16px;height:16px;accent-color:var(--ink)}
+@media(max-width:900px){.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 16px 16px;margin:0 -16px}.slides canvas{flex:none;width:70vw;max-width:340px;scroll-snap-align:center}}
+</style>
+<script src="../kit.js"></script>
+<script>
+/* two colours each: [main, paper, ink on main, ink on paper] */
+const PALS={sky:['#a6d4f2','#fdf3dc','#ffffff','#2c6fa3'],matcha:['#9cc58b','#f8f3e3','#ffffff','#3d6b31'],rose:['#f2b8c0','#fff4ec','#ffffff','#b2475a'],
+  mocha:['#7a5440','#f3e6d3','#f7e9d6','#6b4532'],lemon:['#ffe066','#fffaf0','#3a2f12','#8a6d00'],night:['#1f2a44','#f4efe4','#f4efe4','#1f2a44'],
+  chalk:['#2e3a34','#27302b','#f3efe4','#f3efe4'],kraft:['#c6a173','#e3cba6','#3b2a1a','#4a3320'],ink:['#ffffff','#ffffff','#121212','#121212'],bold:['#ffd93d','#121212','#121212','#ffd93d']};
+/* headings use the main colour, unless it barely shows on the paper colour */
+const lumC=h=>{const n=parseInt(h.slice(1,7),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255},pop=(A,Pp,ink)=>Math.abs(lumC(A)-lumC(Pp))<.28?ink:A;
+/* complete looks: colours, letters, doodles and a frame style */
+const THEMES={cafe:['Café doodle','sky','round','coffee','flat'],chalk:['Chalkboard','chalk','hand','coffee','chalk'],bakery:['Bakery','rose','serif','bakery','panel'],
+  kraft:['Kraft','kraft','hand','bakery','kraft'],bold:['Bold','bold','clean','food','bold'],minimal:['Minimal','ink','clean','none','minimal']};
+const FONTS={round:['Fredoka',600,'Fredoka',500],hand:['Gaegu',700,'Gaegu',700],serif:['Fraunces',600,'Fraunces',500],clean:['"Inter Tight"',800,'"Inter Tight"',500]};
+const SIZES={45:[1080,1350],11:[1080,1080],916:[1080,1920]};
+const SETS={coffee:['cup','beans','moka','bag','iced'],bakery:['croissant','loaf','cake','donut','cup'],drinks:['iced','juice','boba','lemon','cup'],food:['bowl','burger','pizza','fork','cup']};
+const KINDS=[['cover','Cover'],['menu','Menu'],['quote','Quote'],['hours','We are open'],['d1','Doodle 1'],['d2','Doodle 2'],['d3','Doodle 3']];
+const KEY='kazama-kit-menu';let S={name:'Little Bean',tag:'small batch coffee',menu:`## Coffee
+Espresso | 120
+Americano | 150
+Cappuccino | 180 | with oat milk +30
+Latte | 190
+## Cold
+Iced coffee | 180
+Vanilla cold brew | 220
+## Bites
+Butter croissant | 140
+Banana bread | 160`,quote:'Coffee is always a good idea',hours:'8:00 am – 10:00 pm',handle:'@littlebean.cafe',pal:'sky',font:'round',set:'coffee',style:'flat',theme:'cafe',size:'45',on:['cover','menu','quote','hours','d1','d2','d3']};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch{}
+const save=K.frame(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}});
+
+/* ---------- doodles: line drawings in a 100 × 100 box ---------- */
+const D={
+ cup:x=>{x.moveTo(22,38);x.lineTo(28,82);x.quadraticCurveTo(29,88,36,88);x.lineTo(62,88);x.quadraticCurveTo(69,88,70,82);x.lineTo(76,38);x.closePath();x.moveTo(75,48);x.bezierCurveTo(94,46,94,72,71,70);x.moveTo(16,92);x.lineTo(84,92);
+   [38,50,62].forEach((s,i)=>{x.moveTo(s,30);x.bezierCurveTo(s-6,22,s+6,18,s,10)})},
+ beans:x=>{[[34,40,-.5],[64,36,.4],[50,68,-.1]].forEach(([cx,cy,a])=>{x.save();x.translate(cx,cy);x.rotate(a);x.moveTo(13,0);x.ellipse(0,0,13,19,0,0,Math.PI*2);x.moveTo(0,-17);x.bezierCurveTo(-7,-6,7,6,0,17);x.restore()})},
+ moka:x=>{x.moveTo(30,92);x.lineTo(70,92);x.lineTo(64,56);x.lineTo(36,56);x.closePath();x.moveTo(36,56);x.lineTo(40,48);x.lineTo(60,48);x.lineTo(64,56);x.moveTo(40,48);x.lineTo(34,16);x.lineTo(66,16);x.lineTo(60,48);x.moveTo(34,16);x.lineTo(24,22);x.moveTo(42,10);x.lineTo(58,10);x.lineTo(56,16);x.moveTo(66,22);x.bezierCurveTo(84,24,82,44,62,42)},
+ bag:x=>{x.moveTo(26,30);x.lineTo(20,88);x.lineTo(80,88);x.lineTo(74,30);x.moveTo(22,30);x.bezierCurveTo(30,22,40,34,50,26);x.bezierCurveTo(60,18,70,34,78,28);x.moveTo(38,58);x.ellipse(50,58,9,13,.4,0,Math.PI*2);x.moveTo(46,48);x.bezierCurveTo(52,56,46,62,54,68);x.moveTo(34,78);x.lineTo(66,78)},
+ iced:x=>{x.moveTo(28,30);x.lineTo(34,92);x.lineTo(66,92);x.lineTo(72,30);x.closePath();x.moveTo(24,30);x.lineTo(76,30);x.moveTo(56,30);x.lineTo(64,8);x.lineTo(74,8);[[40,48],[54,56],[44,66]].forEach(([a,b])=>{x.moveTo(a,b);x.rect(a,b,10,10)});x.moveTo(31,58);x.bezierCurveTo(42,54,56,62,69,56)},
+ croissant:x=>{x.moveTo(12,66);x.bezierCurveTo(14,40,40,26,50,26);x.bezierCurveTo(60,26,86,40,88,66);x.bezierCurveTo(78,72,70,62,66,58);x.bezierCurveTo(60,70,40,70,34,58);x.bezierCurveTo(30,62,22,72,12,66);x.moveTo(34,58);x.bezierCurveTo(34,46,38,36,44,30);x.moveTo(66,58);x.bezierCurveTo(66,46,62,36,56,30);x.moveTo(50,26);x.lineTo(50,66)},
+ loaf:x=>{x.moveTo(14,80);x.lineTo(14,52);x.bezierCurveTo(14,30,86,30,86,52);x.lineTo(86,80);x.closePath();[[34,44],[50,42],[66,44]].forEach(([a,b])=>{x.moveTo(a-6,b+6);x.lineTo(a+6,b-4)})},
+ cake:x=>{x.moveTo(18,84);x.lineTo(82,84);x.lineTo(82,50);x.lineTo(18,50);x.closePath();x.moveTo(18,64);x.bezierCurveTo(28,72,36,58,46,66);x.bezierCurveTo(56,74,66,58,82,66);x.moveTo(50,50);x.lineTo(50,34);x.moveTo(50,28);x.bezierCurveTo(44,22,50,16,50,12);x.bezierCurveTo(56,18,56,24,50,28)},
+ donut:x=>{x.moveTo(86,52);x.ellipse(50,52,36,32,0,0,Math.PI*2);x.moveTo(60,52);x.ellipse(50,52,10,8,0,0,Math.PI*2);x.moveTo(20,44);x.bezierCurveTo(26,30,40,28,46,34);x.bezierCurveTo(52,26,74,30,80,44);[[32,40,36,36],[62,36,66,40],[72,50,74,46]].forEach(([a,b,c,d])=>{x.moveTo(a,b);x.lineTo(c,d)})},
+ juice:x=>{x.moveTo(30,36);x.lineTo(36,92);x.lineTo(64,92);x.lineTo(70,36);x.closePath();x.moveTo(26,36);x.lineTo(74,36);x.moveTo(52,36);x.lineTo(60,6);x.moveTo(78,34);x.arc(70,26,12,0,Math.PI*2);x.moveTo(70,14);x.lineTo(70,38);x.moveTo(58,26);x.lineTo(82,26)},
+ boba:x=>{x.moveTo(30,30);x.lineTo(36,92);x.lineTo(64,92);x.lineTo(70,30);x.moveTo(26,30);x.bezierCurveTo(26,18,74,18,74,30);x.closePath();x.moveTo(54,22);x.lineTo(62,2);[[42,80],[52,84],[58,76],[46,72]].forEach(([a,b])=>{x.moveTo(a+4,b);x.arc(a,b,4,0,Math.PI*2)})},
+ lemon:x=>{x.moveTo(88,54);x.ellipse(50,54,38,30,-.2,0,Math.PI*2);x.moveTo(14,60);x.lineTo(6,64);x.moveTo(86,46);x.lineTo(94,42);x.moveTo(60,26);x.bezierCurveTo(66,12,80,12,84,16);x.bezierCurveTo(78,26,68,28,60,26)},
+ bowl:x=>{x.moveTo(10,50);x.lineTo(90,50);x.bezierCurveTo(90,74,72,88,50,88);x.bezierCurveTo(28,88,10,74,10,50);x.moveTo(36,92);x.lineTo(64,92);[[30,40],[46,36],[62,40]].forEach(([a,b])=>{x.moveTo(a+8,b);x.arc(a,b,8,0,Math.PI,true)});x.moveTo(70,48);x.lineTo(90,14);x.moveTo(76,48);x.lineTo(96,18)},
+ burger:x=>{x.moveTo(14,44);x.bezierCurveTo(14,16,86,16,86,44);x.closePath();x.moveTo(12,54);x.bezierCurveTo(30,46,40,62,50,54);x.bezierCurveTo(60,46,70,62,88,54);x.moveTo(14,64);x.lineTo(86,64);x.moveTo(16,72);x.lineTo(84,72);x.bezierCurveTo(84,86,16,86,16,72);[[36,30],[50,26],[64,30]].forEach(([a,b])=>{x.moveTo(a-3,b);x.lineTo(a+3,b-2)})},
+ pizza:x=>{x.moveTo(50,92);x.lineTo(14,22);x.bezierCurveTo(36,10,64,10,86,22);x.closePath();x.moveTo(18,30);x.bezierCurveTo(38,20,62,20,82,30);[[44,40],[60,46],[50,62]].forEach(([a,b])=>{x.moveTo(a+6,b);x.arc(a,b,6,0,Math.PI*2)})},
+ fork:x=>{x.moveTo(34,8);x.lineTo(34,30);x.moveTo(26,8);x.lineTo(26,30);x.bezierCurveTo(26,40,42,40,42,30);x.lineTo(42,8);x.moveTo(34,40);x.lineTo(34,92);x.moveTo(66,92);x.lineTo(66,8);x.bezierCurveTo(78,14,80,40,66,48)}};
+function doodle(x,k,cx,cy,size,col,lw=3.4){if(!D[k])return;x.save();x.translate(cx-size/2,cy-size/2);x.scale(size/100,size/100);x.beginPath();D[k](x);x.strokeStyle=col;x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.stroke();x.restore()}
+
+/* ---------- slides ---------- */
+const parse=()=>{const out=[];let cur=null;S.menu.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('#')){cur={h:l.replace(/^#+\s*/,''),items:[]};out.push(cur);return}if(!cur){cur={h:'',items:[]};out.push(cur)}const[a,b,c]=l.split('|').map(s=>(s||'').trim());cur.items.push({n:a,p:b||'',d:c||''})});return out};
+function slides(){const list=[];const on=new Set(S.on),secs=parse();
+  if(on.has('cover'))list.push({k:'cover'});
+  if(on.has('menu')){/* split long menus: about 11 rows a slide */let page=[],rows=0;const cap=S.size==='916'?15:S.size==='11'?9:11;
+    secs.forEach(s=>{const r=s.items.reduce((a,i)=>a+(i.d?1.5:1),0)+(s.h?1.4:0);if(rows+r>cap&&page.length){list.push({k:'menu',secs:page});page=[];rows=0}page.push(s);rows+=r});if(page.length||!secs.length)list.push({k:'menu',secs:page})}
+  if(on.has('quote'))list.push({k:'quote'});if(on.has('hours'))list.push({k:'hours'});
+  const set=SETS[S.set];if(set)['d1','d2','d3'].forEach((d,i)=>{if(on.has(d))list.push({k:'doodle',d:set[i+1]})});
+  return list}
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;let GR={};function grain(light){if(GR[light])return GR[light];const[c,x]=K.canvas(256,256),d=x.createImageData(256,256),r=rnd(light?11:5);for(let i=0;i<d.data.length;i+=4){const v=light?255:0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=r()*(light?26:30)}x.putImageData(d,0,0);return GR[light]=c}
+function fitFont(x,s,f,w,max,maxW){let z=max;do{x.font=`${w} ${z}px ${f}`;z-=2}while(x.measureText(s).width>maxW&&z>20);return z+2}
+function draw(c,sl,i,scale=1){const[W,H]=SIZES[S.size];c.width=W*scale;c.height=H*scale;const x=c.getContext('2d');x.setTransform(scale,0,0,scale,0,0);
+  const[A,Pp,onA,onP]=PALS[S.pal],[TF,TW,BF,BWt]=FONTS[S.font],set=SETS[S.set]||[],main=(i%2===0);
+  const st=S.style||'flat',sm0=Math.min(W,H);let bg=sl.k==='menu'?Pp:sl.k==='doodle'?(main?A:Pp):sl.k==='hours'?Pp:A,ink=bg===A?onA:onP;
+  if(st==='panel'&&(sl.k==='menu'||sl.k==='hours')){x.fillStyle=A;x.fillRect(0,0,W,H);const m=sm0*.06;x.save();x.shadowColor='#0000002a';x.shadowBlur=30;x.shadowOffsetY=10;x.fillStyle=Pp;x.beginPath();x.roundRect(m,m,W-2*m,H-2*m,sm0*.05);x.fill();x.restore();bg=Pp;ink=onP}
+  else{x.fillStyle=bg;x.fillRect(0,0,W,H)}
+  if(st==='chalk'||st==='kraft'){x.save();x.fillStyle=x.createPattern(grain(st==='chalk'),'repeat');x.fillRect(0,0,W,H);x.restore()}
+  if(st==='chalk'){x.save();x.strokeStyle=ink+'99';x.lineWidth=4;x.setLineDash([18,14]);x.beginPath();x.roundRect(sm0*.045,sm0*.045,W-sm0*.09,H-sm0*.09,sm0*.03);x.stroke();x.restore()}
+  if(st==='bold'){x.strokeStyle=bg===A?onA:A;x.lineWidth=16;x.strokeRect(sm0*.045,sm0*.045,W-sm0*.09,H-sm0*.09)}
+  if(st==='minimal'){x.strokeStyle=ink+'40';x.lineWidth=2;x.strokeRect(sm0*.05,sm0*.05,W-sm0*.1,H-sm0*.1)}
+  if(st==='kraft'){x.save();x.strokeStyle=ink+'70';x.lineWidth=3;x.strokeRect(sm0*.05,sm0*.05,W-sm0*.1,H-sm0*.1);x.strokeRect(sm0*.065,sm0*.065,W-sm0*.13,H-sm0*.13);x.restore()}
+  const acc=bg===A?onA:A;
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle=ink;
+  const sm=Math.min(W,H);
+  if(sl.k==='cover'){const z=fitFont(x,S.name,TF,TW,190,W*.82);x.fillText(S.name,W/2,H*.3);x.font=`${BWt} ${Math.round(sm*.04)}px ${BF}`;try{x.letterSpacing='3px'}catch{}x.fillText(S.tag,W/2,H*.3+z*.62);try{x.letterSpacing='0px'}catch{}
+    if(set[0])doodle(x,set[0],W/2,H*.64,sm*.42,ink,3.2);x.font=`${BWt} ${Math.round(sm*.03)}px ${BF}`;x.globalAlpha=.8;x.fillText(S.handle,W/2,H*.9);x.globalAlpha=1}
+  if(sl.k==='menu'){const top=H*.08;if(set[0])doodle(x,set[0],W/2,top+sm*.07,sm*.13,A,4);x.font=`${TW} ${Math.round(sm*.1)}px ${TF}`;x.fillStyle=ink;x.fillText('Menu',W/2,top+sm*.21);
+    let y=top+sm*.32;const L=W*.13,R=W*.87,rowH=sm*.062;
+    for(const s of sl.secs){if(s.h){x.font=`${BWt} ${Math.round(sm*.028)}px ${BF}`;x.fillStyle=pop(A,Pp,ink);try{x.letterSpacing='4px'}catch{}x.textAlign='left';x.fillText(s.h.toUpperCase(),L,y);try{x.letterSpacing='0px'}catch{}y+=rowH*1.05}
+      for(const it of s.items){x.fillStyle=ink;x.textAlign='left';x.font=`${BWt} ${Math.round(sm*.037)}px ${BF}`;const nw=x.measureText(it.n).width;x.fillText(it.n,L,y);x.textAlign='right';x.fillText(it.p,R,y);const pw=x.measureText(it.p).width;
+        x.fillStyle=ink+'55';for(let dx=L+nw+18;dx<R-pw-18;dx+=14){x.beginPath();x.arc(dx,y+sm*.012,2.2,0,7);x.fill()}
+        if(it.d){x.textAlign='left';x.fillStyle=ink+'aa';x.font=`${BWt} ${Math.round(sm*.026)}px ${BF}`;x.fillText(it.d,L,y+rowH*.6);y+=rowH*.5}y+=rowH}y+=rowH*.4}
+    if(set[1])doodle(x,set[1],W*.82,H-sm*.13,sm*.15,A,4)}
+  if(sl.k==='quote'){const words=S.quote.toUpperCase().split(/\s+/),lines=[];let line='';x.font=`${BWt} ${Math.round(sm*.072)}px ${BF}`;try{x.letterSpacing='8px'}catch{}for(const w of words){const t=line?line+' '+w:w;if(x.measureText(t).width>W*.66&&line){lines.push(line);line=w}else line=t}lines.push(line);
+    try{x.letterSpacing='8px'}catch{}x.textAlign='left';lines.forEach((l,k)=>x.fillText(l,W*.17,H/2+(k-(lines.length-1)/2)*sm*.1));try{x.letterSpacing='0px'}catch{}
+    if(set[4])doodle(x,set[4],W*.78,H*.82,sm*.16,ink,3.6)}
+  if(sl.k==='hours'){x.fillStyle=pop(A,Pp,ink);x.font=`${TW} ${Math.round(sm*.13)}px ${TF}`;x.fillText('WE ARE',W/2,H*.42);x.font=`600 ${Math.round(sm*.17)}px Caveat`;x.fillText('open',W/2,H*.53);
+    x.fillStyle=ink;x.font=`${BWt} ${Math.round(sm*.035)}px ${BF}`;x.fillText(S.hours,W/2,H*.64);x.globalAlpha=.75;x.font=`${BWt} ${Math.round(sm*.028)}px ${BF}`;x.fillText(S.handle,W/2,H*.9);x.globalAlpha=1}
+  if(sl.k==='doodle'){doodle(x,sl.d,W/2,H/2,sm*.5,bg===A?onA:A,2.8)}}
+const later=K.frame(()=>{save();const L=slides(),box=K.$('#slides');while(box.children.length<L.length)box.append(document.createElement('canvas'));while(box.children.length>L.length)box.lastChild.remove();
+  const[W]=SIZES[S.size],s=Math.min(1,(innerWidth<900?Math.min(innerWidth*.7,340):260)*(devicePixelRatio||1)/W);L.forEach((sl,i)=>{draw(box.children[i],sl,i,s);box.children[i].setAttribute('aria-label',`Slide ${i+1} of ${L.length}`)});
+  K.$('#info').textContent=L.length?`${L.length} matching slides. Post them as a carousel, or one at a time to fill your grid.`:'Pick at least one slide in Design.';K.$('#zip').disabled=!L.length;K.$('#zip').lastChild.textContent=L.length>1?`Download ${L.length} slides (.zip)`:'Download'});
+/* controls */
+['name','tag','menu','quote','hours','handle'].forEach(k=>{const el=K.$('#'+k);el.value=S[k];el.addEventListener('input',()=>{S[k]=el.value;later()})});
+K.$('#pal').innerHTML=Object.entries(PALS).map(([k,[a,p]])=>`<button type="button" data-k="${k}" aria-pressed="${k===S.pal}" aria-label="${k}"><i style="background:${a}"></i><i style="background:${p}"></i></button>`).join('');
+K.$('#pal').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;S.pal=b.dataset.k;K.$$('#pal button').forEach(x=>x.setAttribute('aria-pressed',x===b));later()};
+K.$('#thm').innerHTML=Object.entries(THEMES).map(([k,[n]])=>`<button type="button" data-k="${k}" aria-pressed="${k===S.theme}"><canvas></canvas>${n}</button>`).join('');
+function thumbs(){const keep={...S};K.$$('#thm canvas').forEach((c,i)=>{const[,pal,font,set,style]=Object.values(THEMES)[i];Object.assign(S,{pal,font,set,style,size:'45'});draw(c,{k:i%2?'menu':'cover',secs:parse()},0,.16)});Object.assign(S,keep)}
+K.$('#thm').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const[,pal,font,set,style]=THEMES[b.dataset.k];Object.assign(S,{theme:b.dataset.k,pal,font,set,style});
+  K.$$('#thm button').forEach(x=>x.setAttribute('aria-pressed',x===b));K.$$('#pal button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===pal));segs.font.set(font,false);segs.set.set(set,false);later()};
+K.$('#picks').innerHTML=KINDS.map(([k,n])=>`<label><input type="checkbox" data-k="${k}"${S.on.includes(k)?' checked':''}>${n}</label>`).join('');
+K.$('#picks').onchange=e=>{S.on=K.$$('#picks input').filter(i=>i.checked).map(i=>i.dataset.k);later()};
+const segs={font:K.seg(K.$('#font'),v=>{S.font=v;later()}),set:K.seg(K.$('#set'),v=>{S.set=v;later()}),size:K.seg(K.$('#size'),v=>{S.size=v;later()})};Object.entries(segs).forEach(([k,s])=>s.set(S[k],false));
+K.seg(K.$('#tab'),v=>{K.$('#tw').hidden=v!=='w';K.$('#td').hidden=v!=='d';if(v==='d')thumbs()});
+const nm=i=>(S.name.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()||'menu')+'-'+(i+1)+'.png';
+const mk=(sl,i)=>{const c=document.createElement('canvas');draw(c,sl,i,1);return K.blob(c,'image/png')};
+K.$('#slides').onclick=async e=>{const c=e.target.closest('canvas');if(!c)return;const i=[...c.parentNode.children].indexOf(c);K.save(await mk(slides()[i],i),nm(i))};
+K.$('#zip').onclick=async()=>{const L=slides();if(L.length===1){K.save(await mk(L[0],0),nm(0));return}K.zipWith(L.map((sl,i)=>({name:nm(i),make:()=>mk(sl,i)})),nm(0).replace(/-1\.png$/,'')+'-slides.zip')};
+Promise.all(['600 60px Fredoka','500 60px Fredoka','700 60px Gaegu','600 60px Fraunces','500 60px Fraunces','600 60px Caveat','800 60px "Inter Tight"','500 60px "Inter Tight"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{later();thumbs()});
+later();
+</script>

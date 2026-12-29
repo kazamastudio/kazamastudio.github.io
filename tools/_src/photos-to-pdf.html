@@ -1,0 +1,85 @@
+<section class="app" aria-label="Photos to PDF">
+  <div class="drop" id="drop"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Drop photos here or tap to choose</b><span>Menus, price lists, receipts, a portfolio. JPG, PNG, HEIC and more.</span></div>
+  <div class="work" id="work" hidden>
+    <div>
+      <p class="hint"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Drag pages to change the order. Each page shows how it will print.</p>
+      <ol class="pp" id="pages"></ol>
+    </div>
+    <div class="panel">
+      <div class="field"><span>Page size</span><div class="seg" id="size" data-v="a4"><button type="button" data-v="a4">A4</button><button type="button" data-v="letter">Letter</button><button type="button" data-v="fit">Same as photo</button></div></div>
+      <div class="field" id="orf"><span>Turn pages</span><div class="seg" id="or" data-v="auto"><button type="button" data-v="auto">To fit each photo</button><button type="button" data-v="p">Upright</button><button type="button" data-v="l">Sideways</button></div></div>
+      <div class="field" id="perf"><span>Photos per page</span><div class="seg" id="per" data-v="1"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="4">4</button></div></div>
+      <div class="field"><span>Margin</span><div class="seg" id="mg" data-v="s"><button type="button" data-v="0">None</button><button type="button" data-v="s">Small</button><button type="button" data-v="l">Wide</button></div></div>
+      <label class="field"><span>File name</span><input type="text" id="nm" value="photos" maxlength="40" autocomplete="off"></label>
+      <div class="sum" id="sum"></div>
+      <div class="acts">
+        <button class="btn" id="go" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download PDF</button>
+        <div class="row"><button class="btn ghost sm" id="more" type="button">Add photos</button><button class="btn ghost sm" id="clear" type="button">Start over</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.pp{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;counter-reset:pg}
+.pp li{position:relative;display:grid;gap:6px;justify-items:center;touch-action:none;cursor:grab;user-select:none;counter-increment:pg}
+.pp li.lift{opacity:.35}
+.pp li.ghost{position:fixed;z-index:60;pointer-events:none;opacity:.95;transform:rotate(-2deg) scale(1.04)}
+.pp canvas{display:block;width:100%;height:auto;border-radius:4px;background:#fff;box-shadow:0 1px 2px #0002,0 8px 22px -12px #0006}
+.pp span{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pp span::before{content:"Page " counter(pg)}
+.pp .x{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:50%;background:#121212b8;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.pp .x svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;fill:none}
+.sum{padding:14px 16px;border-radius:16px;background:var(--soft);display:grid;gap:2px}
+.sum b{font-size:22px;letter-spacing:-.02em}.sum span{font-size:13.5px;color:var(--mut)}
+</style>
+<script src="../kit.js"></script>
+<script src="../kit-qr.js"></script>
+<script>
+/* sizes in points (1/72 inch) */
+const PAGE={a4:[595.28,841.89],letter:[612,792]};
+let items=[];
+const size=K.seg(K.$('#size'),v=>{K.$('#orf').hidden=K.$('#perf').hidden=v==='fit';draw()}),or=K.seg(K.$('#or'),()=>draw()),per=K.seg(K.$('#per'),()=>draw()),mg=K.seg(K.$('#mg'),()=>draw());
+const dz=K.drop(K.$('#drop'),{multiple:true,accept:'image/*,.heic,.heif',onFiles:async fs=>{const b=K.busy(fs.length>1?`Opening ${fs.length} photos…`:'Opening your photo…');let bad=0;
+  for(let i=0;i<fs.length;i++){try{items.push({f:fs[i],bm:await K.bitmap(fs[i])})}catch{bad++}b.set((i+1)/fs.length)}
+  await b.done();if(bad)K.toast(`${bad} couldn’t be opened`);if(items.length){K.$('#drop').hidden=true;K.show(K.$('#work'));draw()}}});
+/* pages: [{w,h,slots:[{it,x,y,w,h}]}] in points */
+function layout(){const n=+per.get(),fit=size.get()==='fit',pages=[];
+  if(fit){for(const it of items){const k=842/Math.max(it.bm.width,it.bm.height),w=it.bm.width*k,h=it.bm.height*k,m=mgn(Math.min(w,h));pages.push({w:w+2*m,h:h+2*m,slots:[{it,x:m,y:m,w,h}]})}return pages}
+  for(let i=0;i<items.length;i+=n){const grp=items.slice(i,i+n);let [W,H]=PAGE[size.get()];
+    const wide=n===1?grp[0].bm.width>grp[0].bm.height:n===2?grp.every(g=>g.bm.width<g.bm.height):false,o=or.get();
+    if(o==='l'||(o==='auto'&&wide))[W,H]=[H,W];
+    const m=mgn(Math.min(W,H)),g=m?m*.6:0,cols=n===4?2:n===2&&W>H?2:1,rows=n===1?1:n===4?2:W>H?1:2,cw=(W-2*m-(cols-1)*g)/cols,ch=(H-2*m-(rows-1)*g)/rows;
+    pages.push({w:W,h:H,slots:grp.map((it,j)=>{const c=j%cols,r=Math.floor(j/cols),k=Math.min(cw/it.bm.width,ch/it.bm.height),w=it.bm.width*k,h=it.bm.height*k;
+      return{it,x:m+c*(cw+g)+(cw-w)/2,y:m+r*(ch+g)+(ch-h)/2,w,h}})})}
+  return pages}
+const mgn=s=>({0:0,s:.045,l:.1})[mg.get()]*s;
+function paint(c,p,scale){const x=c.getContext('2d');c.width=Math.round(p.w*scale);c.height=Math.round(p.h*scale);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';
+  for(const s of p.slots)x.drawImage(s.it.bm,s.x*scale,s.y*scale,s.w*scale,s.h*scale)}
+function draw(){const pages=layout(),n=+per.get(),fit=size.get()==='fit';
+  K.$('#pages').innerHTML=pages.map((p,i)=>`<li data-i="${i}"><canvas></canvas><span></span><button type="button" class="x" aria-label="Remove page ${i+1}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`).join('');
+  K.$$('#pages canvas').forEach((c,i)=>paint(c,pages[i],240/Math.max(pages[i].w,pages[i].h)));
+  K.$('#sum').innerHTML=`<b>${pages.length} page${pages.length>1?'s':''}</b><span>${items.length} photo${items.length>1?'s':''}${fit?', each page the shape of its photo':`, ${size.get()==='a4'?'A4':'Letter'}${n>1?`, ${n} per page`:''}`}</span>`}
+/* drag to reorder: pages map to groups of photos */
+let drag=null;
+K.$('#pages').addEventListener('pointerdown',e=>{const li=e.target.closest('li');if(!li||e.target.closest('.x'))return;const r=li.getBoundingClientRect();
+  drag={li,from:+li.dataset.i,to:+li.dataset.i,dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY,on:false,w:r.width};li.setPointerCapture(e.pointerId)});
+K.$('#pages').addEventListener('pointermove',e=>{if(!drag)return;if(!drag.on){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;drag.on=true;
+    drag.g=drag.li.cloneNode(true);drag.g.classList.add('ghost');drag.g.style.width=drag.w+'px';
+    const gc=drag.g.querySelector('canvas');gc.getContext('2d').drawImage(drag.li.querySelector('canvas'),0,0);document.body.append(drag.g);drag.li.classList.add('lift')}
+  drag.g.style.left=e.clientX-drag.dx+'px';drag.g.style.top=e.clientY-drag.dy+'px';
+  const over=[...K.$$('#pages li')].find(l=>{const r=l.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
+  if(over&&over!==drag.li){const list=K.$('#pages'),a=[...list.children],ia=a.indexOf(drag.li),ib=a.indexOf(over);list.insertBefore(drag.li,ia<ib?over.nextSibling:over);drag.to=[...list.children].indexOf(drag.li)}});
+const end=()=>{if(!drag)return;const d=drag;drag=null;if(d.g)d.g.remove();d.li.classList.remove('lift');if(!d.on||d.from===d.to)return;
+  const n=size.get()==='fit'?1:+per.get(),groups=[];for(let i=0;i<items.length;i+=n)groups.push(items.slice(i,i+n));const [g]=groups.splice(d.from,1);groups.splice(d.to,0,g);items=groups.flat();draw()};
+K.$('#pages').addEventListener('pointerup',end);K.$('#pages').addEventListener('pointercancel',end);
+K.$('#pages').addEventListener('click',e=>{const x=e.target.closest('.x');if(!x)return;const n=size.get()==='fit'?1:+per.get(),i=+x.closest('li').dataset.i;items.splice(i*n,n);if(!items.length)K.$('#clear').click();else draw()});
+K.$('#go').onclick=async()=>{const pages=layout(),b=K.busy('Making your PDF…'),out=[];
+  for(let i=0;i<pages.length;i++){const p=pages[i];let src,at;
+    if(p.slots.length===1){/* one photo: embed it at its own resolution, up to about 300 dpi */
+      const s=p.slots[0],k=Math.min(1,s.w*300/72/s.it.bm.width),[c,x]=K.canvas(s.it.bm.width*k,s.it.bm.height*k);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(s.it.bm,0,0,c.width,c.height);src=c;at=[s.x,s.y,s.w,s.h]}
+    else{const [c]=K.canvas(1,1);paint(c,p,220/72);src=c;at=[0,0,p.w,p.h]}
+    const j=new Uint8Array(await (await K.blob(src,'image/jpeg',.88)).arrayBuffer());out.push({jpeg:j,w:src.width,h:src.height,pw:p.w,ph:p.h,at});b.set((i+1)/pages.length)}
+  const pdf=KQ.pdf(out);await b.done();K.save(pdf,(K.$('#nm').value.trim().replace(/[^\w\- ]+/g,'')||'photos')+'.pdf')};
+K.$('#more').onclick=()=>dz.pick();
+K.$('#clear').onclick=()=>{items=[];K.$('#work').hidden=true;K.$('#drop').hidden=false};
+</script>

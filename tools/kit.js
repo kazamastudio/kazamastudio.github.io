@@ -39,10 +39,17 @@ const K = (() => {
   };
 
   /* images */
+  /* HEIC (iPhone photos): Safari opens them natively; elsewhere a decoder loads only when first needed */
+  const ROOT = (document.currentScript && document.currentScript.src || location.href).replace(/[^/]*$/, '');
+  const isHeic = async f => /\.(heic|heif)$/i.test(f.name || '') || /hei[cf]/i.test(f.type || '') ||
+    /ftyp(heic|heix|hevc|heim|heis|mif1|msf1)/.test(new TextDecoder('latin1').decode(await f.slice(0, 32).arrayBuffer()));
+  let heicLib = null;
+  const heic = async f => { heicLib = heicLib || import(ROOT + 'vendor/heic-to.js'); const { heicTo } = await heicLib; return heicTo({ blob: f, type: 'bitmap' }); };
   const bitmap = async file => {
     try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); }
     catch {
-      const url = URL.createObjectURL(file), im = new Image(); im.src = url; await im.decode(); return im;
+      try { const url = URL.createObjectURL(file), im = new Image(); im.src = url; await im.decode(); return im; }
+      catch (e) { if (await isHeic(file)) return heic(file); throw e; }
     }
   };
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return [c, c.getContext('2d')]; };
@@ -253,5 +260,5 @@ const K = (() => {
   /* run fn at most once per frame */
   const frame = fn => { let q = 0; return () => { if (!q) q = requestAnimationFrame(() => { q = 0; fn(); }); }; };
 
-  return { pattern, patterns, tone, PATTERNS, colors, video, $, $$, toast, busy, show, zipWith, drag, frame, copy, drop, bitmap, canvas, blob, base, save, cover, average, zip, seg, chars, xlen };
+  return { pattern, patterns, tone, PATTERNS, colors, video, $, $$, toast, busy, show, zipWith, drag, frame, copy, drop, bitmap, isHeic, canvas, blob, base, save, cover, average, zip, seg, chars, xlen };
 })();

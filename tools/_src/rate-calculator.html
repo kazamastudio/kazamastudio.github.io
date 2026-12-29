@@ -46,7 +46,7 @@ const CURVE={in:[[1e3,1500],[1e4,5000],[5e4,15000],[1e5,30000],[5e5,120000],[1e6
 const F={ig:{reel:['Reel',1,.3],post:['Feed post',.7,.15],car:['Carousel',.8,.18],story:['3 stories',.5,.08]},
  tt:{vid:['Video',.8,.35]},yt:{int:['60-second mention',1.3,.12],ded:['Whole video',3,.12],short:['Short',.6,.2]}};
 /* typical engagement by followers (per post), used to see if yours is above or below normal */
-const ER={ig:[2.2,1.1,.75,.55],tt:[9,6,3.5,2.5],yt:[3,1.5,1,.6]};
+const ER={ig:[6,3,1.1,.75,.55],tt:[12,9,6,3.5,2.5],yt:[5,3,1.5,1,.6]};
 const TIER=['under 10K','10K–100K','100K–1M','over 1M'];
 const app=K.seg(K.$('#app'),()=>{kinds();calc()}),use=K.seg(K.$('#use'),()=>calc()),mkt=K.seg(K.$('#mkt'),()=>calc());let kind;
 function kinds(){const a=app.get(),el=K.$('#kind');el.innerHTML=Object.entries(F[a]).map(([k,[n]])=>`<button type="button" data-v="${k}">${n}</button>`).join('');el.dataset.v=Object.keys(F[a])[0];kind=K.seg(el,()=>calc());
@@ -63,7 +63,9 @@ function calc(){const a=app.get(),[name,mult,reach]=F[a][kind.get()],fol=n('fol'
   const ti=fol<1e4?0:fol<1e5?1:fol<1e6?2:3,inr=m==='in',sym=inr?'₹':'$',local=inr?'en-IN':'en-US';
   const base=curve(CURVE[inr?'in':'us'],fol)*(m==='ot'?.5:1);
   /* real views and engagement move the price up or down, gently */
-  const vf=views?clampN(Math.sqrt(views/(fol*reach)),.6,1.6):1,ef=er?clampN(Math.sqrt(er/ER[a][ti]),.75,1.35):1;
+  const vf=views?clampN(Math.sqrt(views/(fol*reach)),.6,1.6):1,ei=fol<1e3?0:fol<1e4?1:fol<1e5?2:fol<1e6?3:4,
+    /* views say more than engagement: with views, engagement only nudges ±8%; under 1K followers it is ignored (friends inflate it) */
+    ef=er&&fol>=1000?clampN(Math.sqrt(er/ER[a][ei]),views?.92:.8,views?1.08:1.2):1;
   const u=+use.get(),ex=K.$('#exc').checked?.2:0,mid=base*mult*vf*ef*(1+u+ex);
   const lo=round(mid*.8),hi=round(Math.max(mid*1.25,lo*1.2)),f=v=>sym+v.toLocaleString(local);
   K.$('#price').textContent=`${f(lo)} – ${f(hi)}`;K.$('#what').textContent=`A fair price for one ${name.toLowerCase()}`;
@@ -71,7 +73,7 @@ function calc(){const a=app.get(),[name,mult,reach]=F[a][kind.get()],fol=n('fol'
   const tf=t=>f(round(curve(CURVE[inr?'in':'us'],t)*(m==='ot'?.5:1)*mult));
   const band=[[1e3,1e4],[1e4,1e5],[1e5,1e6],[1e6,5e6]][ti];
   K.$('#typ').textContent=`Creators with ${TIER[ti]} ${a==='yt'?'subscribers':'followers'} usually get ${tf(band[0])} – ${tf(band[1])} for a ${name.toLowerCase()}${m==='in'?' in India':m==='us'?' in the US and UK':''}.`;
-  K.$('#why').innerHTML=[['Your size',`${Math.round(fol).toLocaleString()} ${a==='yt'?'subscribers':'followers'}`],['Views',views?(vf>1.02?`above normal, ×${vf.toFixed(2)}`:vf<.98?`below normal, ×${vf.toFixed(2)}`:'normal'):'not added'],['Engagement',er?(ef>1.02?`above normal, ×${ef.toFixed(2)}`:ef<.98?`below normal, ×${ef.toFixed(2)}`:'normal'):'not added'],['Usage rights',u?`+${Math.round(u*100)}%`:'none'],['Exclusivity',ex?'+20%':'none']].map(([a,b])=>`<li>${a}<b>${b}</b></li>`).join('');
+  K.$('#why').innerHTML=[['Your size',`${Math.round(fol).toLocaleString()} ${a==='yt'?'subscribers':'followers'}`],['Views',views?(vf>1.02?`above normal, ×${vf.toFixed(2)}`:vf<.98?`below normal, ×${vf.toFixed(2)}`:'normal'):'not added'],['Engagement',er&&fol<1000?'not used under 1K':er?(ef>1.02?`above normal, ×${ef.toFixed(2)}`:ef<.98?`below normal, ×${ef.toFixed(2)}`:'normal'):'not added'],['Usage rights',u?`+${Math.round(u*100)}%`:'none'],['Exclusivity',ex?'+20%':'none']].map(([a,b])=>`<li>${a}<b>${b}</b></li>`).join('');
   line=`${name}: ${f(lo)} – ${f(hi)}`;K.$('#copy').disabled=false}
 ['fol','views','er'].forEach(id=>K.$('#'+id).addEventListener('input',calc));K.$('#exc').onchange=calc;
 K.$('#copy').onclick=()=>K.copy(line,'Copied');

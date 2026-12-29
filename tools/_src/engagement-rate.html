@@ -46,13 +46,14 @@
    By views: interactions ÷ views (or impressions on LinkedIn), one typical number per app.
    Sources: Socialinsider 2026 benchmarks (2025 data), Rival IQ 2025, HypeAuditor State of Influencer Marketing 2025. */
 const MED={
-  instagram:{fol:[2.2,1.1,.75,.55],views:3.5},
-  tiktok:{fol:[9,6,3.5,2.5],views:4.2},
-  youtube:{fol:[3,1.5,1,.6],views:3.5},
-  x:{fol:[.6,.3,.15,.1],views:1.5},
-  linkedin:{fol:[3,1.8,1,.7],views:5.2},
-  facebook:{fol:[.8,.35,.18,.12],views:2}};
-const TIER=['under 10K','10K to 100K','100K to 1M','over 1M'],NAMES=['Low','Average','Good','Very high'];
+  instagram:{fol:[6,3,1.1,.75,.55],views:3.5},
+  tiktok:{fol:[12,9,6,3.5,2.5],views:4.2},
+  youtube:{fol:[5,3,1.5,1,.6],views:3.5},
+  x:{fol:[1.2,.6,.3,.15,.1],views:1.5},
+  linkedin:{fol:[5,3,1.8,1,.7],views:5.2},
+  facebook:{fol:[1.6,.8,.35,.18,.12],views:2}};
+/* under 1K: no study covers it; tiny accounts run high because friends engage, so this is a careful estimate */
+const TIER=['under 1K','1K to 10K','10K to 100K','100K to 1M','over 1M'],NAMES=['Low','Average','Good','Very high'];
 /* bands around the typical number: under half is low, half to 1.5× average, 1.5× to 3× good, over 3× very high */
 const EDGE=[.5,1.5,3];
 const app=K.seg(K.$('#app'),()=>up()),by=K.seg(K.$('#by'),v=>{K.$('#ff').hidden=v!=='fol';K.$('#vf').hidden=v!=='views';up()});
@@ -61,7 +62,7 @@ const fmt=v=>v>=10?v.toFixed(1):v.toFixed(2),f1=v=>v>=10?v.toFixed(0):v>=1?v.toF
 let line='';
 function up(){const a=app.get();K.$('#svf').hidden=a!=='instagram'&&a!=='tiktok';
   const b=by.get(),fol=n('fol'),base=b==='fol'?fol:n('views'),posts=Math.max(1,n('posts')),act=n('likes')+n('com')+n('sh')+(K.$('#svf').hidden?0:n('sv'));
-  const ti=fol<1e4?0:fol<1e5?1:fol<1e6?2:3,m=b==='fol'?MED[a].fol[ti]:MED[a].views,e=EDGE.map(k=>m*k);
+  const ti=fol<1e3?0:fol<1e4?1:fol<1e5?2:fol<1e6?3:4,m=b==='fol'?MED[a].fol[ti]:MED[a].views,e=EDGE.map(k=>m*k);
   K.$('#ticks').innerHTML=`<span>0–${f1(e[0])}%</span><span>${f1(e[0])}–${f1(e[1])}%</span><span>${f1(e[1])}–${f1(e[2])}%</span><span>${f1(e[2])}%+</span>`;
   const nm={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',x:'X',linkedin:'LinkedIn',facebook:'Facebook'}[a];
   K.$('#vs').textContent=b==='fol'?(fol?`Typical for ${nm} accounts with ${TIER[ti]} followers: about ${f1(m)}%.`:''):`Typical for ${nm} by ${a==='linkedin'?'impressions':'views'}: about ${f1(m)}%.`;
@@ -71,7 +72,7 @@ function up(){const a=app.get();K.$('#svf').hidden=a!=='instagram'&&a!=='tiktok'
   const r=b==='fol'?act/posts/base*100:act/base*100,i=r<e[0]?0:r<e[1]?1:r<e[2]?2:3;
   K.$('#pct').textContent=fmt(r)+'%';band.className='band b'+i;band.textContent=NAMES[i];
   const lo=[0,...e][i],hi=[...e,e[2]*2][i];mk.style.left=Math.min(99,(i+Math.min(1,(r-lo)/(hi-lo)))*25)+'%';mk.classList.add('on');
-  const per=Math.round(act/posts),x=r/m;K.$('#how').textContent=`About ${per.toLocaleString()} interactions per post${b==='views'?` from ${base.toLocaleString()} views`:''}. That is ${x>=1?`${x.toFixed(1)}× the typical rate`:`${Math.round(x*100)}% of the typical rate`} for accounts your size.`;
+  const per=Math.round(act/posts),x=r/m;K.$('#how').textContent=`About ${per.toLocaleString()} interactions per post${b==='views'?` from ${base.toLocaleString()} views`:''}. That is ${x>=1?`${x.toFixed(1)}× the typical rate`:`${Math.round(x*100)}% of the typical rate`} for accounts your size.${b==='fol'&&fol<1000?' Under 1,000 followers most likes come from people who know you, so this runs high. Brands look at views, so try “Views or reach” too.':''}`;
   line=`${nm} engagement rate: ${fmt(r)}% ${b==='fol'?'by followers':'by views'}${posts>1?`, average of my last ${posts} posts`:''}.`;K.$('#copy').disabled=false}
 ['fol','views','posts','likes','com','sh','sv'].forEach(id=>K.$('#'+id).addEventListener('input',up));
 K.$('#copy').onclick=()=>K.copy(line,'Copied');

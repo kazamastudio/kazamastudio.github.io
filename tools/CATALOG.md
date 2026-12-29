@@ -8,11 +8,13 @@ Shared helpers: `tools/kit.js` (drop zone, image loading, zip, copy, progress, d
 
 Bar for a new tool: people must already search for it and use it every week. No novelty tools (the caption formatter and bio fonts were cut for this).
 
-## Built (34)
+## Built (40)
 
 | Tool | Page | Made for | Works for | What it does |
 |---|---|---|---|---|
 | Carousel designer | `/tools/carousel-designer/` | Instagram | Instagram, LinkedIn, TikTok | Design a carousel from ready layouts, themes and fonts. |
+| Letter post | `/tools/letter-post/` | Instagram | Instagram, Facebook, X & Threads, WhatsApp | Write a letter, post it as pretty paper slides. |
+| Menu and café posts | `/tools/menu-maker/` | Instagram | Instagram, Facebook, WhatsApp | Menu, opening hours and doodle posts that match. |
 | Auto captions | `/tools/auto-captions/` | Instagram, TikTok, YouTube | Instagram, TikTok, YouTube, LinkedIn, Facebook | Word-by-word captions on your reel, made on your device. |
 | Video to vertical | `/tools/video-vertical/` | Instagram, TikTok, YouTube | Instagram, TikTok, YouTube | Turn a landscape clip into a 9:16 Reel, Short or TikTok. |
 | Shrink a video | `/tools/video-compress/` | all (common) | WhatsApp, Instagram, YouTube, TikTok, LinkedIn, X & Threads, Facebook | Make a video small enough for WhatsApp or email. |
@@ -24,6 +26,8 @@ Bar for a new tool: people must already search for it and use it every week. No 
 | Panorama carousel | `/tools/carousel-splitter/` | Instagram | Instagram | Cut one wide image into seamless carousel slides. |
 | Resize for every app | `/tools/resize-all/` | all (common) | Instagram, YouTube, X & Threads, LinkedIn, Facebook, TikTok, WhatsApp | One image, every size: posts, stories, banners, thumbnails. |
 | Make photos smaller | `/tools/compress-image/` | all (common) | WhatsApp, Instagram, Facebook, LinkedIn, X & Threads | Shrink photos for WhatsApp, email, forms and websites. |
+| Convert to JPG | `/tools/heic-to-jpg/` | all (common) | WhatsApp, Instagram, Facebook, LinkedIn, X & Threads | HEIC, PNG and WebP to JPG, many at once. |
+| Photos to PDF | `/tools/photos-to-pdf/` | all (common) | WhatsApp, Instagram, LinkedIn, Facebook | Many photos into one PDF, in your order. |
 | Profile grid maker | `/tools/grid-maker/` | Instagram | Instagram | Split one image into a 3-wide grid for your profile. |
 | Feed preview | `/tools/feed-preview/` | Instagram | Instagram | See how your next posts look on your profile grid. |
 | Thumbnail preview | `/tools/youtube-thumbnail/` | YouTube | YouTube | See your thumbnail on the home page, in search and up next. |
@@ -36,12 +40,14 @@ Bar for a new tool: people must already search for it and use it every week. No 
 | Before and after | `/tools/before-after/` | all (common) | Instagram, LinkedIn, X & Threads, Facebook | Two photos into one clean before and after post. |
 | Watermark photos | `/tools/watermark/` | all (common) | Instagram, Facebook, X & Threads | Add your name or logo to many photos at once. |
 | Brand deal rate calculator | `/tools/rate-calculator/` | all (common) | Instagram, TikTok, YouTube | What to charge for a Reel, TikTok or YouTube mention. |
+| Proposal maker | `/tools/proposal-maker/` | all (common) | Instagram, YouTube, TikTok, LinkedIn, WhatsApp | Clean PDF proposals and quotes for brands and clients. |
 | Media kit maker | `/tools/media-kit/` | all (common) | Instagram, YouTube, TikTok, LinkedIn, X & Threads | A one-page PDF of your numbers to send to brands. |
 | Engagement rate | `/tools/engagement-rate/` | all (common) | Instagram, TikTok, YouTube, X & Threads, LinkedIn, Facebook | Your engagement rate, and whether it is good. |
 | Safe zones | `/tools/safe-zones/` | Instagram, TikTok, YouTube | Instagram, TikTok, YouTube, WhatsApp | See what buttons cover on reels, stories, TikTok and Shorts. |
 | AI label checker | `/tools/ai-label-checker/` | Instagram | Instagram, Facebook, TikTok, LinkedIn | Find the tags that make Instagram say “AI info”. |
 | Character counter | `/tools/character-counter/` | all (common) | Instagram, X & Threads, LinkedIn, YouTube, TikTok | Limits for Instagram, X, Threads, LinkedIn and more. |
 | QR code maker | `/tools/qr-code/` | all (common) | WhatsApp, Instagram | QR codes for links and Wi-Fi, in your colours, free forever. |
+| Bulk QR codes | `/tools/bulk-qr-code/` | all (common) | WhatsApp, Instagram, Facebook | Many QR codes from a list, plus a print sheet. |
 | WhatsApp link maker | `/tools/whatsapp-link/` | all (common) | WhatsApp, Instagram | A wa.me chat link and QR code, with a message ready. |
 | Follow button maker | `/tools/follow-buttons/` | all (common) | Instagram, YouTube, TikTok, LinkedIn, X & Threads, Facebook, WhatsApp | Follow and subscribe buttons for your website, in 8 styles. |
 | Giveaway picker | `/tools/giveaway-picker/` | all (common) | Instagram, YouTube, TikTok, X & Threads, Facebook | Pick fair, random giveaway winners from comments. |
@@ -51,11 +57,11 @@ Bar for a new tool: people must already search for it and use it every week. No 
 
 | App | Page | Made for it | Also works |
 |---|---|---|---|
-| Instagram | `/tools/instagram/` | 11 | 17 |
-| YouTube | `/tools/youtube/` | 7 | 10 |
-| LinkedIn | `/tools/linkedin/` | 2 | 13 |
-| X & Threads | `/tools/x/` | 3 | 13 |
-| TikTok | `/tools/tiktok/` | 4 | 12 |
+| Instagram | `/tools/instagram/` | 13 | 21 |
+| YouTube | `/tools/youtube/` | 7 | 11 |
+| LinkedIn | `/tools/linkedin/` | 2 | 16 |
+| X & Threads | `/tools/x/` | 3 | 15 |
+| TikTok | `/tools/tiktok/` | 4 | 13 |
 
 ## Planned (0)
 

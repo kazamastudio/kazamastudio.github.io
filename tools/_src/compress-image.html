@@ -11,6 +11,7 @@
       <div class="field" id="capf" hidden><span>Each photo under</span><div class="seg" id="cap" data-v="500"><button type="button" data-v="200">200 KB</button><button type="button" data-v="500">500 KB</button><button type="button" data-v="1024">1 MB</button><button type="button" data-v="2048">2 MB</button></div></div>
       <div class="field"><span>Longest side</span><div class="seg" id="max" data-v="2048"><button type="button" data-v="0">Keep</button><button type="button" data-v="2048">2048</button><button type="button" data-v="1600">1600</button><button type="button" data-v="1080">1080</button></div></div>
       <div class="field"><span>Save as</span><div class="seg" id="fmt" data-v="jpg"><button type="button" data-v="jpg">JPG <small>works everywhere</small></button><button type="button" data-v="webp">WebP <small>smaller, for websites</small></button></div></div>
+      <label class="field"><span>Rename them <small>(optional)</small></span><input type="text" id="rn" placeholder="e.g. shopname" maxlength="40" autocomplete="off"></label>
       <div class="sum" id="sum"></div>
       <div class="acts">
         <button class="btn" id="all" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download</button>
@@ -62,7 +63,8 @@ function show(){const it=items[cur];if(!it)return;K.$('#ia').src=it.url;K.$('#ib
 K.$('#res').onclick=e=>{const li=e.target.closest('li');if(li){cur=+li.dataset.i;K.$$('#res li').forEach(l=>l.setAttribute('aria-current',l===li));show()}};
 const cmp=K.$('#cmp'),setP=e=>{const r=cmp.getBoundingClientRect();cmp.style.setProperty('--p',Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100))+'%')};
 K.drag(cmp,{start:setP,move:(dx,dy,e)=>setP(e)});
-const nm=it=>it.kept?it.f.name:K.base(it.f.name)+'-small.'+(fmt.get()==='webp'?'webp':'jpg');
+const nm=it=>{const r=K.$('#rn').value.trim().replace(/[^\w\- ]+/g,'').replace(/\s+/g,'-'),e=it.kept?(it.f.name.match(/\.\w+$/)||['.jpg'])[0].toLowerCase():'.'+(fmt.get()==='webp'?'webp':'jpg');
+  if(r)return`${r}-${String(items.indexOf(it)+1).padStart(Math.max(2,String(items.length).length),'0')}${e}`;return it.kept?it.f.name:K.base(it.f.name)+'-small'+e};
 K.$('#all').onclick=()=>{if(items.length===1){K.save(items[0].out,nm(items[0]));K.toast('Downloaded');return}K.zipWith(items.map(it=>({name:nm(it),make:async()=>it.out})),'smaller-photos.zip')};
 K.$('#more').onclick=()=>dz.pick();
 K.$('#clear').onclick=()=>{items=[];cur=0;K.$('#work').hidden=true;K.$('#drop').hidden=false};

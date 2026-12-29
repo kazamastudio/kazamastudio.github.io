@@ -1,0 +1,71 @@
+<section class="app" aria-label="Bulk QR code maker">
+  <div class="work">
+    <div>
+      <label class="field"><span>One per line <small>(a link, or a name, a comma, then the link)</small></span><textarea id="in" rows="7" spellcheck="false" placeholder="Table 1, https://myshop.com/menu?t=1&#10;Table 2, https://myshop.com/menu?t=2&#10;Instagram, instagram.com/myshop">Table 1, https://example.com/menu?table=1
+Table 2, https://example.com/menu?table=2
+Table 3, https://example.com/menu?table=3
+Table 4, https://example.com/menu?table=4</textarea></label>
+      <p class="hint" id="cnt"></p>
+      <ul class="qg" id="grid"></ul>
+    </div>
+    <div class="panel">
+      <div class="field"><span>Dots</span><div class="seg" id="sty" data-v="square"><button type="button" data-v="square">Square</button><button type="button" data-v="dots">Round</button></div></div>
+      <div class="field"><span>Code colour</span><div class="sw" id="fg"><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button><button type="button" data-c="#1f5135" aria-label="Green" style="background:#1f5135"></button><button type="button" data-c="#0b4f9c" aria-label="Blue" style="background:#0b4f9c"></button><button type="button" data-c="#8a1538" aria-label="Wine" style="background:#8a1538"></button><input type="color" value="#5b3be0" aria-label="Pick any colour"></div></div>
+      <div class="field"><span>Background</span><div class="sw" id="bg"><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button><button type="button" data-c="#f4ecdc" aria-label="Cream" style="background:#f4ecdc"></button><button type="button" data-c="#ffe45c" aria-label="Yellow" style="background:#ffe45c"></button><input type="color" value="#dff3ff" aria-label="Pick any colour"></div></div>
+      <label class="check"><input type="checkbox" id="lbl" checked> Print the name under each code</label>
+      <div class="field"><span>Print sheet</span><div class="seg" id="sheet" data-v="6"><button type="button" data-v="2">2 <small>per A4</small></button><button type="button" data-v="6">6</button><button type="button" data-v="12">12</button><button type="button" data-v="24">24</button></div></div>
+      <p class="note" id="warn" hidden></p>
+      <div class="acts">
+        <button class="btn" id="zip" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Download all as .zip</button>
+        <button class="btn ghost" id="pdf" type="button"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>Print sheet (PDF)</button>
+      </div>
+      <p class="note">Each code is a PNG named after its line. Scan one with your phone before you print a big batch.</p>
+    </div>
+  </div>
+</section>
+<style>
+#in{width:100%;font:500 14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:12px 14px;border-radius:14px;border:0;background:var(--soft);resize:vertical;min-height:150px;color:var(--ink)}
+.qg{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.qg li{display:grid;gap:4px;justify-items:center;padding:8px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.qg canvas{width:100%;height:auto;border-radius:8px;display:block}
+.qg b{font-size:11.5px;font-weight:500;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qg li.bad{color:#b3261e;font-size:12.5px;place-content:center;min-height:120px;text-align:center}
+.qg .more{display:grid;place-items:center;font-size:13px;color:var(--mut);min-height:120px}
+</style>
+<script src="../kit.js"></script>
+<script src="../kit-qr.js"></script>
+<script>
+let fg='#121212',bg='#ffffff',rows=[];
+const sty=K.seg(K.$('#sty'),()=>later()),sheet=K.seg(K.$('#sheet'));
+K.colors(K.$('#fg'),{value:fg,on:v=>{fg=v;later()}});K.colors(K.$('#bg'),{value:bg,on:v=>{bg=v;later()}});
+const url=v=>/^[a-z][\w+.-]*:/i.test(v)||/\s/.test(v)||!/^[\w-]+(\.[\w-]+)+(\/|$|\?)/.test(v)?v:'https://'+v;
+function parse(){return K.$('#in').value.split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{let name='',val=l;
+  const tab=l.indexOf('\t'),m=l.match(/^([^,]{1,60}),\s*(\S.*)$/);
+  if(tab>0){name=l.slice(0,tab).trim();val=l.slice(tab+1).trim()}else if(m&&!/^[a-z][\w+.-]*:\/\//i.test(l)){name=m[1].trim();val=m[2].trim()}
+  val=url(val);let q=null;try{q=KQ.encode(val,'M')}catch{}return{name,val,q,i}})}
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+/* one card: code with quiet zone, name underneath */
+function card(r,S){const lab=K.$('#lbl').checked&&r.name,H=lab?Math.round(S*1.16):S,[c,x]=K.canvas(S,H);x.fillStyle=bg;x.fillRect(0,0,S,H);
+  KQ.draw(x,r.q,0,0,S,{fg,bg,style:sty.get()});
+  if(lab){let fs=S*.075;x.font=`700 ${fs}px "Inter Tight",system-ui,sans-serif`;while(x.measureText(r.name).width>S*.86&&fs>S*.035){fs-=1;x.font=`700 ${fs}px "Inter Tight",system-ui,sans-serif`}
+    x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(r.name,S/2,S*1.06)}
+  return c}
+const SHOW=60;
+const later=K.frame(()=>{rows=parse();const ok=rows.filter(r=>r.q),bad=rows.length-ok.length;
+  K.$('#cnt').textContent=rows.length?`${ok.length} QR code${ok.length===1?'':'s'}${bad?`, ${bad} too long to fit`:''}`:'Add a link on each line.';
+  K.$('#grid').innerHTML=rows.slice(0,SHOW).map(r=>r.q?`<li><canvas></canvas><b title="${r.val.replace(/"/g,'&quot;')}">${r.val.replace(/^https?:\/\/(www\.)?/i,'').replace(/</g,'&lt;')}</b></li>`:`<li class="bad">Line ${r.i+1} is too long for a QR code</li>`).join('')+(rows.length>SHOW?`<li class="more">+${rows.length-SHOW} more</li>`:'');
+  const cs=K.$$('#grid canvas');rows.slice(0,SHOW).filter(r=>r.q).forEach((r,i)=>{const c=card(r,240),d=cs[i];d.width=c.width;d.height=c.height;d.getContext('2d').drawImage(c,0,0)});
+  const low=Math.abs(lum(fg)-lum(bg))<.35||lum(fg)>lum(bg);K.$('#warn').hidden=!low;K.$('#warn').textContent='Some phones can’t read light codes on dark backgrounds, or colours too close together. Use a dark code on a light background.';
+  K.$('#zip').disabled=K.$('#pdf').disabled=!ok.length});
+K.$('#in').addEventListener('input',later);K.$('#lbl').onchange=later;
+const fname=r=>(r.name||r.val.replace(/^[a-z]+:\/\//i,'')).replace(/[^\w\- ]+/g,'-').replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'qr';
+K.$('#zip').onclick=()=>{const seen={};K.zipWith(rows.filter(r=>r.q).map((r,i)=>{let n=String(i+1).padStart(2,'0')+'-'+fname(r);if(seen[n])n+='-'+i;seen[n]=1;return{name:n+'.png',make:()=>K.blob(card(r,1024),'image/png')}}),'qr-codes.zip','Making your QR codes…')};
+K.$('#pdf').onclick=async()=>{const ok=rows.filter(r=>r.q),per=+sheet.get(),[cols,rws]={2:[1,2],6:[2,3],12:[3,4],24:[4,6]}[per],W=595.28,H=841.89,m=28,g=14,cw=(W-2*m-(cols-1)*g)/cols,ch=(H-2*m-(rws-1)*g)/rws,dpi=200/72,b=K.busy('Making your print sheet…'),pages=[];
+  for(let p=0;p<ok.length;p+=per){const [c,x]=K.canvas(W*dpi,H*dpi);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    ok.slice(p,p+per).forEach((r,j)=>{const col=j%cols,row=Math.floor(j/cols),cx=(m+col*(cw+g))*dpi,cy=(m+row*(ch+g))*dpi,w=cw*dpi,h=ch*dpi;
+      x.fillStyle=bg;x.beginPath();x.roundRect(cx,cy,w,h,10*dpi);x.fill();x.strokeStyle='#0000001f';x.setLineDash([4*dpi,4*dpi]);x.lineWidth=dpi*.75;x.stroke();x.setLineDash([]);
+      const cd=card(r,Math.round(Math.min(w*.82,h*.82/(K.$('#lbl').checked&&r.name?1.16:1))));x.drawImage(cd,cx+(w-cd.width)/2,cy+(h-cd.height)/2)});
+    pages.push({jpeg:new Uint8Array(await (await K.blob(c,'image/jpeg',.92)).arrayBuffer()),w:c.width,h:c.height,pw:W,ph:H,at:[0,0,W,H]});b.set(Math.min(1,(p+per)/ok.length))}
+  await b.done();K.save(KQ.pdf(pages),'qr-codes-sheet.pdf')};
+later();
+</script>
