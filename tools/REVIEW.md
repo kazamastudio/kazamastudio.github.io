@@ -80,3 +80,9 @@ Also: a colour wheel and photo backgrounds everywhere a colour is picked (`K.col
 - Hook and caption checker for reels (on-screen text length, safe zones) only if creators ask for it.
 
 Ideas that failed the bar: hashtag generators (they don't help reach), "best time to post" (we have no real data), link-in-bio pages (they need hosting), fancy-font bio text, DP checkers, background remover (built, then removed on 2026-12-29: small in-browser models cut out worse than the free apps people already use, and the download was large).
+
+## Round 6 (2026-12-29)
+- Shared bold pattern engine (K.pattern / K.patterns): rings, waves, arcs, stripes, sunburst, blobs, zigzag, ribbon. Tone on tone, continuous across slides.
+- Patterns in: text to post, carousel designer (replaces the old repeating backgrounds; Finish = plain/grain/glow), banner maker (+ accent glow), QR backdrop, LinkedIn carousel, giveaway winner post.
+- Auto captions: Effect (none, pop in, slide up, bounce, word by word) and two new styles (Neon, 3D). The box grows word by word.
+- Popular cards on the hub are now equal height.

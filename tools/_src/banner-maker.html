@@ -19,7 +19,7 @@
         <span class="note" id="dragn" hidden>Drag the photo on the banner to move it.</span></div>
       <label class="field" id="zf" hidden><span>Photo zoom <b class="val" id="zv">100%</b></span><input type="range" id="zoom" min="100" max="300" value="100"></label>
       <label class="field" id="df" hidden><span>Darken the photo <b class="val" id="dv"></b></span><input type="range" id="dim" min="0" max="80" value="35"></label>
-      <div class="field"><span>Pattern</span><div class="seg" id="tex" data-v="none"><button type="button" data-v="none">None</button><button type="button" data-v="grid">Grid</button><button type="button" data-v="dots">Dots</button><button type="button" data-v="waves">Waves</button><button type="button" data-v="glow">Glow</button></div></div>
+      <div class="field"><span>Pattern</span><div id="tex"></div><label class="check"><input type="checkbox" id="glow"> Soft glow in your accent colour</label></div>
       <div class="field"><span>Accent colour</span><div class="sw" id="ac"><button type="button" data-c="#e6f21a" aria-label="Yellow" style="background:#e6f21a"></button><button type="button" data-c="#ff4d1f" aria-label="Orange" style="background:#ff4d1f"></button><button type="button" data-c="#2364e0" aria-label="Blue" style="background:#2364e0"></button><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button></div></div>
       <div class="acts"><button class="btn" id="dl" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span>Download banner</span></button>
         <button class="btn ghost sm" id="all" type="button">Download all four (.zip)</button></div>
@@ -46,8 +46,8 @@ const A={yt:{n:'YouTube',W:2560,H:1440,safe:[507,508.5,1546,423],shown:[0,508.5,
   fb:{n:'Facebook',W:1640,H:624,safe:[310,0,1020,624],pfp:[[80,440,340]],note:'Phones show the middle part only, so keep words between the lines.'}};
 const FONTS={modern:{T:[800,'"Inter Tight"',-.045,0],B:[500,'"Inter Tight"']},editorial:{T:[400,'"Instrument Serif"',-.01,1],B:[500,'"Inter Tight"']},bold:{T:[800,'"Bricolage Grotesque"',-.04,0],B:[500,'"Bricolage Grotesque"']},soft:{T:[600,'Fraunces',-.03,1],B:[500,'"Inter Tight"']}};
 const cv=K.$('#cv');let bgv='#121212',acc='#e6f21a',fx=.5,fy=.5;
-const app=K.seg(K.$('#app'),()=>later()),al=K.seg(K.$('#al'),()=>later()),tex=K.seg(K.$('#tex'),()=>later());
-const bg=K.colors(K.$('#bg'),{value:bgv,photo:true,on:v=>{bgv=v;const ph=v==='photo';K.$('#zf').hidden=K.$('#df').hidden=K.$('#dragn').hidden=!ph;cv.classList.toggle('grab',ph);cv.style.touchAction=ph?'none':'auto';later()}});
+const app=K.seg(K.$('#app'),()=>later()),al=K.seg(K.$('#al'),()=>later()),tex=K.patterns(K.$('#tex'),{value:'none',bg:()=>/^#/.test(bgv)?bgv:'#333333',on:()=>later()});K.$('#glow').onchange=()=>later();
+const bg=K.colors(K.$('#bg'),{value:bgv,photo:true,on:v=>{bgv=v;tex.paint();const ph=v==='photo';K.$('#zf').hidden=K.$('#df').hidden=K.$('#dragn').hidden=!ph;cv.classList.toggle('grab',ph);cv.style.touchAction=ph?'none':'auto';later()}});
 K.colors(K.$('#ac'),{value:acc,on:v=>{acc=v;later()}});
 const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 function base(){if(bgv==='photo')return'#000000';if(bgv.startsWith('g:')){const[,a,b]=bgv.split(':');return(lum(a)+lum(b))/2>.4?'#ffffff':'#000000'}return bgv}
@@ -58,10 +58,8 @@ function render(c,k,guides){const a=A[k],W=a.W,H=a.H,x=c.getContext('2d');c.widt
   const ink=lum(base())>.4?'#151515':'#ffffff',[sx,sy,sw,sh]=a.safe,T=FONTS[K.$('#font').value].T,B=FONTS[K.$('#font').value].B,u=sh/423;
   /* pattern */
   x.save();const t=tex.get();
-  if(t==='grid'){x.strokeStyle=ink;x.globalAlpha=.08;x.lineWidth=2*u;const g=60*u;for(let v=g;v<W;v+=g){x.beginPath();x.moveTo(v,0);x.lineTo(v,H);x.stroke()}for(let v=g;v<H;v+=g){x.beginPath();x.moveTo(0,v);x.lineTo(W,v);x.stroke()}}
-  if(t==='dots'){x.fillStyle=ink;x.globalAlpha=.14;const g=42*u;for(let yy=g/2;yy<H;yy+=g)for(let xx=g/2;xx<W;xx+=g){x.beginPath();x.arc(xx,yy,3.2*u,0,7);x.fill()}}
-  if(t==='waves'){x.strokeStyle=acc;x.globalAlpha=.35;x.lineWidth=5*u;for(let i=0;i<7;i++){x.beginPath();for(let xx=0;xx<=W;xx+=10){const yy=H*.72+i*26*u+Math.sin(xx/(140*u)+i*.6)*22*u;xx?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke()}}
-  if(t==='glow'){for(const[gx,gy,r,o]of[[W*.82,H*.15,W*.4,.55],[W*.12,H*.95,W*.35,.35]]){const g=x.createRadialGradient(gx,gy,0,gx,gy,r);g.addColorStop(0,acc);g.addColorStop(1,acc+'00');x.globalAlpha=o;x.fillStyle=g;x.fillRect(0,0,W,H)}}
+  if(bgv!=='photo'){const grad=bgv.startsWith('g:');K.pattern(x,{kind:t,W,H,bg:grad?'#808080':bgv,color:grad?(ink==='#ffffff'?'rgba(255,255,255,.1)':'rgba(0,0,0,.07)'):undefined})}
+  if(K.$('#glow').checked){for(const[gx,gy,r,o]of[[W*.82,H*.15,W*.4,.55],[W*.12,H*.95,W*.35,.35]]){const g=x.createRadialGradient(gx,gy,0,gx,gy,r);g.addColorStop(0,acc);g.addColorStop(1,acc+'00');x.globalAlpha=o;x.fillStyle=g;x.fillRect(0,0,W,H)}}
   x.restore();
   /* words inside the safe area */
   const L=al.get(),pad=sh*.12,X=L==='left'?sx+pad:L==='right'?sx+sw-pad:sx+sw/2,maxW=sw-pad*2;x.textAlign=L==='left'?'left':L==='right'?'right':'center';x.textBaseline='alphabetic';

@@ -154,6 +154,43 @@ const K = (() => {
     return { get: () => v, set, get img() { return img; }, pick: () => fi.click() };
   };
 
+  /* Bold background patterns, drawn in a deeper shade of the background (tone on tone), like a printed card.
+     For carousels pass i (this slide) and n (all slides): the pattern is drawn as one long strip, so it carries on across the slides. */
+  const PATTERNS = [['none', 'Plain'], ['rings', 'Rings'], ['waves', 'Waves'], ['arcs', 'Arcs'], ['stripes', 'Stripes'], ['sun', 'Sunburst'], ['blobs', 'Blobs'], ['zigzag', 'Zigzag'], ['ribbon', 'Ribbon']];
+  const hexRgb = h => { h = String(h || '#ffffff').replace('#', ''); if (h.length === 3) h = h.replace(/./g, c => c + c); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0); };
+  const lumOf = h => { const [r, g, b] = hexRgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const tone = (bg, s = 1) => { const c = hexRgb(bg), dark = lumOf(bg) < .18, k = (dark ? .11 : .085) * s, to = dark ? 255 : 0; return '#' + c.map(v => Math.round(v + (to - v) * k).toString(16).padStart(2, '0')).join(''); };
+  const pattern = (x, { kind, W, H, bg, color, strength = 1, i = 0, n = 1 }) => {
+    if (!kind || kind === 'none') return;
+    const u = Math.min(W, H), T = W * n, ox = i * W, col = color || tone(bg, strength), L = ox - u, R = ox + W + u;
+    x.save(); x.beginPath(); x.rect(0, 0, W, H); x.clip(); x.translate(-ox, 0);
+    x.strokeStyle = x.fillStyle = col; x.lineCap = 'round'; x.lineJoin = 'round';
+    const anchors = n === 1 ? [[W, H]] : [[0, 0], ...Array.from({ length: n - 1 }, (_, k) => [(k + 1) * W, (k + 1) % 2 ? H : 0]), [T, n % 2 ? H : 0]];
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    if (kind === 'rings') { x.lineWidth = u * .058; for (const [ax, ay] of anchors) { if (ax < L - u || ax > R + u) continue; for (const r of (n === 1 ? [.17, .31, .45, .59, .73, .87] : [.14, .27, .4, .53])) { x.beginPath(); x.arc(ax, ay, u * r, 0, 7); x.stroke(); } } }
+    if (kind === 'arcs') { x.lineWidth = u * .07; const an = n === 1 ? [[0, 0], [W, H]] : anchors; for (const [ax, ay] of an) { if (ax < L - u || ax > R + u) continue; for (const r of [.24, .42]) { x.beginPath(); x.arc(ax, ay, u * r, 0, 7); x.stroke(); } } }
+    if (kind === 'waves' || kind === 'zigzag') { const gap = u * .2, m = Math.ceil(H / gap) + 1, amp = u * (kind === 'waves' ? .045 : .05), lam = u * (kind === 'waves' ? .42 : .24);
+      x.lineWidth = u * .045; if (kind === 'zigzag') x.lineJoin = 'miter';
+      for (let j = 0; j < m; j++) { const y0 = gap * (j + .2); x.beginPath();
+        for (let gx = Math.floor(L / (lam / 2)) * (lam / 2); gx <= R; gx += kind === 'waves' ? lam / 24 : lam / 2) { const y = kind === 'waves' ? y0 + amp * Math.sin(gx / lam * Math.PI * 2) : y0 + (Math.round(gx / (lam / 2)) % 2 ? amp : -amp); gx === Math.floor(L / (lam / 2)) * (lam / 2) ? x.moveTo(gx, y) : x.lineTo(gx, y); }
+        x.stroke(); } }
+    if (kind === 'stripes') { const P = u * .17; x.lineWidth = P * .42; x.lineCap = 'butt'; for (let c = Math.floor((L - H) / P) * P; c <= R; c += P) { x.beginPath(); x.moveTo(c, -10); x.lineTo(c + H + 20, H + 10); x.stroke(); } }
+    if (kind === 'sun') { const cs = n === 1 ? [[0, H]] : anchors; for (const [cx, cy] of cs) { if (cx < L - u * 1.5 || cx > R + u * 1.5) continue; const N = 28, rr = u * (n === 1 ? 1.6 : .95);
+      for (let k = 0; k < N; k += 2) { const a0 = k / N * Math.PI * 2, a1 = (k + 1) / N * Math.PI * 2; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, rr, a0, a1); x.closePath(); x.fill(); } } }
+    if (kind === 'blobs') { const m = n === 1 ? 3 : n * 2 + 1; for (let k = 0; k < m; k++) { const bx = (k + .3 + rnd() * .4) * T / m, by = (k % 2 ? .12 + rnd() * .15 : .78 + rnd() * .15) * H, r = u * (.2 + rnd() * .2); if (bx + r < L || bx - r > R) continue; x.beginPath(); x.arc(bx, by, r, 0, 7); x.fill(); } }
+    if (kind === 'ribbon') { x.lineWidth = u * .1; x.beginPath(); let first = true;
+      for (let gx = L; gx <= R; gx += 8) { const y = H * (.5 + .3 * Math.sin(gx / W * Math.PI * .9 + .6)) + H * .07 * Math.sin(gx / W * Math.PI * 2.3); first ? x.moveTo(gx, y) : x.lineTo(gx, y); first = false; } x.stroke(); }
+    x.restore();
+  };
+  /* a row of small previews to pick a pattern; bg() gives the current background colour */
+  const patterns = (el, { value = 'none', on, bg = () => '#f1f1ef', kinds } = {}) => {
+    let v = value; const list = kinds ? PATTERNS.filter(([k]) => kinds.includes(k)) : PATTERNS;
+    el.classList.add('pats'); el.innerHTML = list.map(([k, nm]) => `<button type="button" data-p="${k}" aria-label="${nm}" title="${nm}"><canvas width="88" height="110"></canvas><span>${nm}</span></button>`).join('');
+    const paint = () => { const b = bg(); $$('button', el).forEach(btn => { const c = $('canvas', btn), x = c.getContext('2d'); x.fillStyle = /^#/.test(b) ? b : '#f1f1ef'; x.fillRect(0, 0, 88, 110); pattern(x, { kind: btn.dataset.p, W: 88, H: 110, bg: x.fillStyle, strength: 1.5 }); btn.setAttribute('aria-pressed', btn.dataset.p === v); }); };
+    el.addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b) return; v = b.dataset.p; paint(); on?.(v); });
+    paint(); return { get: () => v, set: (nv, fire = true) => { v = nv; paint(); if (fire) on?.(v); }, paint };
+  };
+
   /* text helpers */
   const seg8 = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter() : null;
   const chars = s => seg8 ? [...seg8.segment(s)].length : [...s].length;
@@ -216,5 +253,5 @@ const K = (() => {
   /* run fn at most once per frame */
   const frame = fn => { let q = 0; return () => { if (!q) q = requestAnimationFrame(() => { q = 0; fn(); }); }; };
 
-  return { colors, video, $, $$, toast, busy, show, zipWith, drag, frame, copy, drop, bitmap, canvas, blob, base, save, cover, average, zip, seg, chars, xlen };
+  return { pattern, patterns, tone, PATTERNS, colors, video, $, $$, toast, busy, show, zipWith, drag, frame, copy, drop, bitmap, canvas, blob, base, save, cover, average, zip, seg, chars, xlen };
 })();

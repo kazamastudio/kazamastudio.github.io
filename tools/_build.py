@@ -659,7 +659,7 @@ def hub():
 .sec.pop{{padding-top:26px;margin-top:0}}.pop h2.lab{{display:block;margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--mut)}}
 .popl .i{{width:44px;height:44px;border-radius:13px;display:grid;place-items:center}}.popl .i svg{{width:23px;height:23px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
 .popl{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
-.popl a{{position:relative;display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:var(--card);text-decoration:none;color:inherit;box-shadow:0 1px 2px #0000000d;transition:transform .15s,box-shadow .15s}}
+.popl li{{display:flex}}.popl a{{flex:1;position:relative;display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:var(--card);text-decoration:none;color:inherit;box-shadow:0 1px 2px #0000000d;transition:transform .15s,box-shadow .15s}}
 .popl a:hover{{transform:translateY(-2px);box-shadow:0 8px 24px #0000001a}}
 .popl .i{{flex:none}}.popl .pt{{display:grid;gap:2px;min-width:0}}.popl b{{font-size:15.5px}}.popl .pt span{{font-size:13px;color:var(--mut);line-height:1.35}}
 .popl em{{justify-self:start;font-style:normal;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--ink);color:#fff;margin-bottom:2px;letter-spacing:.02em}}

@@ -56,6 +56,7 @@
       <div class="field" id="fitf"><span>If a slide is a different shape</span><div class="seg" id="fit" data-v="contain"><button type="button" data-v="contain">Show it all</button><button type="button" data-v="cover">Fill the page</button></div></div>
       <div class="field" id="bgf"><span>Space around</span><div class="sw" id="sw">
         <button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button><button type="button" data-c="#f4ecdc" aria-label="Cream" style="background:#f4ecdc"></button><input type="color" id="pick" value="#a9d3f2" aria-label="Pick any colour"></div></div>
+        <div id="lpat" style="margin-top:6px"></div>
       <label class="check"><input type="checkbox" id="nums"> Page numbers (2 / 8)</label>
       <label class="field"><span>File name</span><input type="text" id="fname" value="carousel" autocomplete="off"></label>
       <div class="acts">
@@ -89,7 +90,7 @@ async function add(files){const b=K.busy(`Getting ${files.length} slide${files.l
   await b.done();drop.hidden=true;K.show(work);list()}
 function size(bm){const s=shape.get();if(s==='45')return[1080,1350];if(s==='11')return[1080,1080];const k=Math.min(1,1600/bm.width);return[Math.round(bm.width*k),Math.round(bm.height*k)]}
 function render(it,i,c,scale=1){const [W,H]=size(it.bm),x=c.getContext('2d');c.width=Math.round(W*scale);c.height=Math.round(H*scale);x.scale(scale,scale);
-  x.fillStyle=bg;x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';
+  x.fillStyle=bg;x.fillRect(0,0,W,H);K.pattern(x,{kind:lp.get(),W,H,bg,i,n:items.length});x.imageSmoothingQuality='high';
   if(shape.get()==='keep'||fit.get()==='cover')K.cover(x,it.bm,0,0,W,H);else{const k=Math.min(W/it.bm.width,H/it.bm.height),w=it.bm.width*k,h=it.bm.height*k;x.drawImage(it.bm,(W-w)/2,(H-h)/2,w,h)}
   if(K.$('#nums').checked){const t=`${i+1} / ${items.length}`,f=Math.round(W*.03);x.font=`700 ${f}px "Inter Tight",system-ui,sans-serif`;const w=x.measureText(t).width+f*1.2;x.fillStyle='#121212cc';x.beginPath();x.roundRect(W-w-f,H-f*2.6,w,f*1.7,f);x.fill();x.fillStyle='#fff';x.textAlign='center';x.fillText(t,W-f-w/2,H-f*1.4)}}
 const AR={up:'<path d="M15 18l-6-6 6-6"/>',dn:'<path d="M9 18l6-6-6-6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
@@ -104,7 +105,8 @@ K.$('#pages').addEventListener('pointerdown',e=>{const li=e.target.closest('li')
 K.$('#pages').addEventListener('pointermove',e=>{if(from<0)return;K.$$('#pages li').forEach(l=>l.classList.remove('tgt'));const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('#pages li');if(t&&+t.dataset.i!==from)t.classList.add('tgt')});
 K.$('#pages').addEventListener('pointerup',e=>{if(from<0)return;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('#pages li'),f=from;from=-1;K.$$('#pages li').forEach(l=>l.classList.remove('lift','tgt'));
   if(t&&+t.dataset.i!==f){const [m]=items.splice(f,1);items.splice(+t.dataset.i,0,m);list()}});
-K.colors(K.$('#sw'),{value:bg,on:v=>{bg=v;list()}});
+K.colors(K.$('#sw'),{value:bg,on:v=>{bg=v;lp.paint();list()}});
+const lp=K.patterns(K.$('#lpat'),{value:'none',bg:()=>bg,kinds:['none','rings','waves','stripes','sun','ribbon'],on:()=>list()});
 K.$('#nums').onchange=list;
 K.$('#make').onclick=async()=>{await document.fonts.load('700 32px "Inter Tight"');const b=K.busy('Making your PDF…'),pages=[];
   for(let i=0;i<items.length;i++){const [c]=K.canvas(1,1);render(items[i],i,c);const bl=await K.blob(c,'image/jpeg',.9);pages.push({jpeg:new Uint8Array(await bl.arrayBuffer()),w:c.width,h:c.height});b.set((i+1)/items.length);await new Promise(r=>setTimeout(r))}

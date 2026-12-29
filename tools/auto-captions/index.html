@@ -63,7 +63,8 @@
         <div class="acts"><button class="btn" id="tr" type="button"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Make captions</button></div>
       </div>
       <div id="step2" class="pgrp" hidden>
-        <div class="field"><span>Style</span><div class="seg" id="sty" data-v="pop"><button type="button" data-v="pop">Pop</button><button type="button" data-v="box">Box</button><button type="button" data-v="pill">Highlight</button><button type="button" data-v="clean">Clean</button></div></div>
+        <div class="field"><span>Style</span><div class="seg" id="sty" data-v="pop"><button type="button" data-v="pop">Pop</button><button type="button" data-v="box">Box</button><button type="button" data-v="pill">Highlight</button><button type="button" data-v="clean">Clean</button><button type="button" data-v="neon">Neon</button><button type="button" data-v="d3">3D</button></div></div>
+        <div class="field"><span>Effect</span><div class="seg" id="fx" data-v="pop"><button type="button" data-v="none">None</button><button type="button" data-v="pop">Pop in</button><button type="button" data-v="rise">Slide up</button><button type="button" data-v="bounce">Bounce</button><button type="button" data-v="reveal">Word by word</button></div></div>
         <div class="field"><span>Words at a time</span><div class="seg" id="wpl" data-v="3"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="8">Full line</button></div></div>
         <div class="field"><span>Spoken word colour</span><div class="sw" id="hc"><button type="button" data-c="#ffe234" aria-label="Yellow" style="background:#ffe234"></button><button type="button" data-c="#7dff6b" aria-label="Green" style="background:#7dff6b"></button><button type="button" data-c="#ff4d6d" aria-label="Pink" style="background:#ff4d6d"></button><button type="button" data-c="#5ec8ff" aria-label="Blue" style="background:#5ec8ff"></button><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button></div></div>
         <label class="field"><span>Height on screen <b class="val" id="yv"></b></span><input type="range" id="ypos" min="12" max="88" value="68"></label>
@@ -106,7 +107,7 @@ const gpu=!!navigator.gpu,cv=K.$('#cv'),x=cv.getContext('2d');
 let v=null,file=null,words=[],caps=[],asr={},actx=null,dest=null,spk=null,busy=false,hl='#ffe234';
 /* phones get the lighter model first: less data and memory */
 if(matchMedia('(max-width:640px)').matches)K.$('#mdl').dataset.v='tiny';
-const mdl=K.seg(K.$('#mdl')),sty=K.seg(K.$('#sty'),()=>later()),wpl=K.seg(K.$('#wpl'),()=>{group();list();later()});
+const mdl=K.seg(K.$('#mdl')),sty=K.seg(K.$('#sty'),()=>later()),fxs=K.seg(K.$('#fx'),()=>later()),wpl=K.seg(K.$('#wpl'),()=>{group();list();later()});
 K.colors(K.$('#hc'),{value:hl,on:c=>{hl=c;later()}});
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 K.drop(K.$('#drop'),{accept:'video/*,.mov,.mp4,.m4v,.webm',onFiles:async([f])=>{const b=K.busy('Opening your video…');file=f;words=[];caps=[];if(v){v.pause();actx&&actx.close();actx=null}
@@ -154,17 +155,27 @@ function caption(x,c,t,W,H){const S=sty.get(),up=K.$('#caps').checked,fs=Math.ro
   x.font=`800 ${fs}px "Inter Tight",system-ui,sans-serif`;x.textBaseline='middle';x.textAlign='left';x.lineJoin='round';
   const ws=c.words.map(w=>({...w,t:up?w.w.toUpperCase():w.w})),sp=x.measureText(' ').width*1.05,maxW=W*.86;
   const lines=[];let line=[],lw=0;for(const w of ws){w.wd=x.measureText(w.t).width;if(line.length&&lw+sp+w.wd>maxW){lines.push([line,lw]);line=[];lw=0}lw+=(line.length?sp:0)+w.wd;line.push(w)}lines.push([line,lw]);
-  const lh=fs*1.22,top=y0-lines.length*lh/2;
-  if(S==='box'){const bw=Math.max(...lines.map(l=>l[1]))+fs*.9,bh=lines.length*lh+fs*.5;x.fillStyle='#000000c4';x.beginPath();x.roundRect((W-bw)/2,top-fs*.25,bw,bh,fs*.3);x.fill()}
+  const lh=fs*1.22,top=y0-lines.length*lh/2,F=fxs.get(),ca=t-c.s,ck=Math.min(Math.max(ca/.22,0),1);
+  /* line entrance: the whole caption pops or slides in when it starts */
+  x.save();if(F==='pop'){const s=.55+.45*back(ck);x.translate(W/2,y0);x.scale(s,s);x.translate(-W/2,-y0);x.globalAlpha=Math.min(ca/.08,1)}
+  if(F==='rise'){x.translate(0,fs*.7*(1-ease(ck)));x.globalAlpha=ease(ck)}
+  if(S==='box'){/* with word by word, the box grows as the words arrive */
+    const ext=lines.map(([l,w])=>{const L=(W-w)/2;let r=L,cx=L;for(const q of l){if(F!=='reveal'||t>=q.s)r=cx+q.wd;cx+=q.wd+sp}return[L,r]}).filter(e=>e[1]>e[0]);
+    if(ext.length){const L=Math.min(...ext.map(e=>e[0]))-fs*.45,R=Math.max(...ext.map(e=>e[1]))+fs*.45,bh=ext.length*lh+fs*.5;x.fillStyle='#000000c4';x.beginPath();x.roundRect(L,top-fs*.25,R-L,bh,fs*.3);x.fill()}}
   lines.forEach(([l,w],li)=>{let cx=(W-w)/2;const cy=top+lh*li+lh/2;
-    for(const q of l){const on=t>=q.s&&t<q.e+.05,pop=S==='pop'&&on?1.08:1;
-      x.save();x.translate(cx+q.wd/2,cy);x.scale(pop,pop);x.translate(-q.wd/2,0);
+    for(const q of l){const on=t>=q.s&&t<q.e+.05,qa=t-q.s;let pop=S==='pop'&&on?1.08:1,dy=0;
+      if(F==='reveal'){if(qa<0){cx+=q.wd+sp;continue}pop*=.6+.4*back(Math.min(qa/.16,1))}
+      if(F==='bounce'&&on)dy=-fs*.22*Math.sin(Math.PI*Math.min(qa/.28,1));
+      x.save();x.translate(cx+q.wd/2,cy+dy);x.scale(pop,pop);x.translate(-q.wd/2,0);
       if(S==='pill'&&on){x.fillStyle=hl;x.beginPath();x.roundRect(-fs*.18,-fs*.62,q.wd+fs*.36,fs*1.18,fs*.26);x.fill()}
       if(S==='pop'){x.lineWidth=fs*.2;x.strokeStyle='#000';x.strokeText(q.t,0,0)}
       if(S==='clean'){x.shadowColor='#000c';x.shadowBlur=fs*.35;x.shadowOffsetY=fs*.05}
+      if(S==='neon'){const g=on?hl:'#ffffff';x.shadowColor=g;x.fillStyle=g;x.shadowBlur=fs*(on?.7:.4);x.fillText(q.t,0,0);x.shadowBlur=fs*(on?.3:.18);x.fillText(q.t,0,0);x.shadowBlur=fs*.12;x.fillStyle=on?'#fff':'#ffffffee';x.fillText(q.t,0,0);x.restore();cx+=q.wd+sp;continue}
+      if(S==='d3'){const d=Math.max(2,Math.round(fs*.085));x.fillStyle='#000';for(let k=d;k>0;k--)x.fillText(q.t,k*.7,k);x.lineWidth=fs*.08;x.strokeStyle='#000';x.strokeText(q.t,0,0)}
       x.fillStyle=S==='pill'?(on?(lum(hl)>.5?'#111':'#fff'):'#fff'):(on&&S!=='clean'?hl:'#fff');
       if(S==='pill'&&!on){x.lineWidth=fs*.16;x.strokeStyle='#000';x.strokeText(q.t,0,0)}
-      x.fillText(q.t,0,0);x.restore();cx+=q.wd+sp}})}
+      x.fillText(q.t,0,0);x.restore();cx+=q.wd+sp}});x.restore()}
+const ease=k=>1-Math.pow(1-k,3),back=k=>{const s=1.9;return 1+(s+1)*Math.pow(k-1,3)+s*Math.pow(k-1,2)};
 const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
 function loop(){icon(true);const step=()=>{draw();tick();if(!v.paused&&!v.ended)(v.requestVideoFrameCallback?v.requestVideoFrameCallback(step):requestAnimationFrame(step))};step()}
 function tick(){K.$('#tm').textContent=`${fmt(v.currentTime)} / ${fmt(v.duration)}`;K.$('#scrub').value=v.currentTime/v.duration*1000;

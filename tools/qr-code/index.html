@@ -71,6 +71,7 @@
       <div class="grid2">
         <div class="field"><span>Code background</span><div class="sw" id="bgc"><button type="button" data-c="#ffffff" aria-label="White" style="background:#fff"></button><button type="button" data-c="#f4ecdc" aria-label="Cream" style="background:#f4ecdc"></button><button type="button" data-c="#fde2e8" aria-label="Pink" style="background:#fde2e8"></button><button type="button" data-c="#e3eefa" aria-label="Blue" style="background:#e3eefa"></button><button type="button" data-c="#ffe45c" aria-label="Yellow" style="background:#ffe45c"></button></div></div>
         <div class="field"><span>Around the code</span><div class="sw" id="bdc"><button type="button" data-c="none" class="none" aria-label="Nothing" title="Nothing"></button><button type="button" data-c="g:#ffd3a5:#fd6585" aria-label="Sunset" style="background:linear-gradient(135deg,#ffd3a5,#fd6585)"></button><button type="button" data-c="g:#a1c4fd:#c2e9fb" aria-label="Sky" style="background:linear-gradient(135deg,#a1c4fd,#c2e9fb)"></button><button type="button" data-c="g:#d4fc79:#96e6a1" aria-label="Lime" style="background:linear-gradient(135deg,#d4fc79,#96e6a1)"></button><button type="button" data-c="#121212" aria-label="Black" style="background:#121212"></button></div></div>
+        <div class="field" id="bdpf" hidden><span>Pattern around it</span><div id="bdp"></div></div>
       </div>
       <div class="grid2">
         <div class="field"><span>Frame</span><div class="seg" id="frm" data-v="none"><button type="button" data-v="none">None</button><button type="button" data-v="bar">Scan me bar</button><button type="button" data-v="words">Words under</button></div></div>
@@ -127,7 +128,7 @@ const type=K.seg(K.$('#type'),v=>{K.$$('[data-t]').forEach(el=>el.hidden=el.data
 const dot=K.seg(K.$('#dot'),v=>{S.dot=v;mine()}),eye=K.seg(K.$('#eye'),v=>{S.eye=v;mine()});
 const frm=K.seg(K.$('#frm'),v=>{S.frm=v;K.$('#lblf').hidden=v==='none';const l=K.$('#lbl');if(v==='words'&&l.value==='SCAN ME')l.value='Scan to see our menu';if(v==='bar'&&!l.value.trim())l.value='SCAN ME';up()});
 const fgc=K.colors(K.$('#fgc'),{value:S.fg,on:v=>{S.fg=v;mine()}}),eyc=K.colors(K.$('#eyc'),{value:'same',on:v=>{S.eyc=v;mine()}});
-const bgc=K.colors(K.$('#bgc'),{value:S.bg,on:v=>{S.bg=v;mine()}}),bdc=K.colors(K.$('#bdc'),{value:'none',photo:true,on:v=>{S.bd=v;mine()}});
+const bgc=K.colors(K.$('#bgc'),{value:S.bg,on:v=>{S.bg=v;mine()}}),bdc=K.colors(K.$('#bdc'),{value:'none',photo:true,on:v=>{S.bd=v;K.$('#bdpf').hidden=!/^#/.test(v);bdp.paint();mine()}}),bdp=K.patterns(K.$('#bdp'),{value:'none',bg:()=>/^#/.test(S.bd)?S.bd:'#f1f1ef',kinds:['none','rings','sun','stripes','waves','blobs'],on:()=>up()});
 K.$('#grad').onchange=e=>{S.fg2=e.target.checked?K.$('#fg2').value:null;mine()};
 K.$('#fg2').oninput=e=>{K.$('#grad').checked=true;S.fg2=e.target.value;mine()};
 
@@ -172,7 +173,7 @@ function grad(x,x0,y0,s,c1,c2){if(!c2)return c1;const g=x.createLinearGradient(x
 async function render(c,W,q,small){const L=layout(W,q),x=c.getContext('2d');c.width=L.W;c.height=L.H;x.clearRect(0,0,L.W,L.H);
   if(S.bd==='photo'&&bdc.img)K.cover(x,bdc.img,0,0,L.W,L.H);
   else if(S.bd.startsWith('g:')){const[,a,b]=S.bd.split(':'),g=x.createLinearGradient(0,0,L.W,L.H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,L.W,L.H)}
-  else if(S.bd!=='none'){x.fillStyle=S.bd==='photo'?'#121212':S.bd;x.fillRect(0,0,L.W,L.H)}
+  else if(S.bd!=='none'){x.fillStyle=S.bd==='photo'?'#121212':S.bd;x.fillRect(0,0,L.W,L.H);if(/^#/.test(S.bd))K.pattern(x,{kind:bdp.get(),W:L.W,H:L.H,bg:S.bd,strength:1.2})}
   x.save();if(S.bd!=='none'){x.shadowColor='#0000003d';x.shadowBlur=W*.05;x.shadowOffsetY=W*.015}
   x.fillStyle=S.bg;x.beginPath();x.roundRect(L.mar,L.mar,L.card,L.cardH,L.rad);x.fill();x.restore();
   const box=logo?Math.round(q.size*.24):0,lo=(q.size-box)/2,skip=logo?(cx,cy)=>cx+1>lo-.3&&cx<lo+box+.3&&cy+1>lo-.3&&cy<lo+box+.3:()=>false;
@@ -196,7 +197,7 @@ const sample=KQ.encode('https://kazamastudio.github.io','M');
 K.$('#looks').innerHTML=LOOKS.map((l,i)=>`<button type="button" data-i="${i}" aria-label="${l.n} look"><canvas></canvas><span>${l.n}</span></button>`).join('');
 async function previews(){const keep={...S},hadLogo=logo;logo=null;S.frm='none';for(const[i,l]of LOOKS.entries()){Object.assign(S,l);await render(K.$(`#looks [data-i="${i}"] canvas`),180,sample,true)}Object.assign(S,keep);logo=hadLogo}
 function mine(){K.$$('#looks button').forEach(b=>b.setAttribute('aria-pressed',false));up()}
-function use(i){const l=LOOKS[i];Object.assign(S,l);dot.set(l.dot,false);eye.set(l.eye,false);fgc.set(l.fg,false);eyc.set(l.eyc,false);bgc.set(l.bg,false);bdc.set(l.bd,false);
+function use(i){const l=LOOKS[i];Object.assign(S,l);dot.set(l.dot,false);eye.set(l.eye,false);fgc.set(l.fg,false);eyc.set(l.eyc,false);bgc.set(l.bg,false);bdc.set(l.bd,false);K.$('#bdpf').hidden=!/^#/.test(l.bd);
   K.$('#grad').checked=!!l.fg2;if(l.fg2)K.$('#fg2').value=l.fg2;K.$$('#looks button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));up()}
 K.$('#looks').onclick=e=>{const b=e.target.closest('button');if(b)use(+b.dataset.i)};
 
@@ -211,7 +212,7 @@ K.$('#logo').onclick=()=>inp.click();
 inp.onchange=async()=>{if(!inp.files[0])return;logo=await K.bitmap(inp.files[0]);inp.value='';K.$('#nologo').hidden=false;K.$('#logo').textContent='Change logo';up()};
 K.$('#nologo').onclick=()=>{logo=null;K.$('#nologo').hidden=true;K.$('#logo').textContent='Add a logo';up()};
 K.$('#png').onclick=async()=>{const [c]=K.canvas(1,1);await render(c,1500,KQ.encode(data,logo?'H':'M'));K.save(await K.blob(c,'image/png'),'qr-code.png');K.toast('Downloaded')};
-K.$('#svg').onclick=()=>{const q=KQ.encode(data,logo?'H':'M');K.save(new Blob([svgOut(q)],{type:'image/svg+xml'}),'qr-code.svg');K.toast(logo||S.bd==='photo'?'Downloaded. The SVG has the code, colours and frame, without the logo or photo.':'Downloaded')};
+K.$('#svg').onclick=()=>{const q=KQ.encode(data,logo?'H':'M');K.save(new Blob([svgOut(q)],{type:'image/svg+xml'}),'qr-code.svg');K.toast(logo||S.bd==='photo'||(/^#/.test(S.bd)&&bdp.get()!=='none')?'Downloaded. The SVG has the code, colours and frame, without the logo, photo or pattern.':'Downloaded')};
 document.fonts.load('800 40px "Inter Tight"').finally(async()=>{await previews();use(0)});
 </script>
 <section class="sec"><h2>How it works</h2><ol class="steps"><li><b>Choose what it opens</b><p>A link, your Wi-Fi or some text.</p></li><li><b>Make it yours</b><p>Colours, round dots, a logo and a few words underneath.</p></li><li><b>Download and test</b><p>PNG for screens, SVG for print. Scan it with your phone first.</p></li></ol></section>

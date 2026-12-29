@@ -365,3 +365,8 @@ input[type=color]:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(min-width:901px){.app .panel input:is([type=text],[type=url],[type=email],[type=tel],[type=number],:not([type])),.app .panel select{min-height:40px;padding-block:8px;font-size:15px}.app .panel textarea{font-size:15px}}
 .works>span:not(:first-child){display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 5px;border-radius:99px;background:var(--card);font-size:13.5px;font-weight:600}
 .seg:not(.tabs) button{min-width:36px}
+/* pattern picker */
+.pats{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+.pats button{display:grid;gap:3px;justify-items:center;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-size:11.5px;font-weight:600;color:var(--mut)}
+.pats canvas{width:100%;height:auto;aspect-ratio:4/5;border-radius:10px;box-shadow:inset 0 0 0 1px #0000001a;outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s}
+.pats [aria-pressed=true]{color:var(--ink)}.pats [aria-pressed=true] canvas{outline-color:var(--ink)}
